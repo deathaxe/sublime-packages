@@ -914,7 +914,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: \b(?i:current_schema)\b
-      scope: constant.language.psql
+      scope: variable.language.sql
     # next publication object, or the next schema
     - include: pgsql-publication-object-separators
     - include: create-with-clauses
@@ -1664,15 +1664,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - match: \b(?i:for)\b
       scope: keyword.other.sql
-      push: pgsql-expect-user-mapping-user
-
-  pgsql-expect-user-mapping-user:
-    - meta_include_prototype: false
-    # (USER is an alias of CURRENT_USER)
-    - match: \b(?i:user)\b
-      scope: support.function.user.sql
-      pop: 1
-    - include: expect-grantee
+      push: expect-grantee
 
   pgsql-user-mapping-meta:
     - meta_include_prototype: false

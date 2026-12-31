@@ -1466,6 +1466,7 @@ variables:
 
   # (CQL has no functions like CURRENT_USER, these words are names)
   builtin_user_functions: (?!x)x
+  session_values: (?!x)x
 
 ###[ LITERALS ]################################################################
 

@@ -395,10 +395,9 @@ ALTER AGGREGATE n (*) OWNER TO CURRENT_ROLE;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.identifier.sql
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER AGGREGATE <name> (*) OWNER TO CURRENT_USER
@@ -409,10 +408,9 @@ ALTER AGGREGATE n (*) OWNER TO CURRENT_USER;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.identifier.sql
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER AGGREGATE <name> (*) OWNER TO SESSION_USER
@@ -423,10 +421,9 @@ ALTER AGGREGATE n (*) OWNER TO SESSION_USER;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.identifier.sql
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -478,22 +475,20 @@ ALTER COLLATION c REFRESH;
 ALTER COLLATION n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.collation
 --^^^^ meta.statement.alter.sql - meta.collation
---    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql - meta.function-call.identifier
---                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql - meta.function-call.identifier
 --                                     ^ - meta.statement - meta.collation - meta.function-call.identifier
 --                ^^^^^ keyword.other.psql
 --                      ^^ keyword.other.sql
---                         ^^^^^^^^^^^^ support.function.user.sql
+--                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER COLLATION <name> OWNER TO CURRENT_USER
 ALTER COLLATION n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.collation
 --^^^^ meta.statement.alter.sql - meta.collation
---    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql - meta.function-call.identifier
---                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql - meta.function-call.identifier
 --                                     ^ - meta.statement - meta.collation - meta.function-call.identifier
---                         ^^^^^^^^^^^^ support.function.user.sql
+--                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER COLLATION <name> SET SCHEMA <new schema>
@@ -510,10 +505,9 @@ ALTER COLLATION n SET SCHEMA s;
 ALTER COLLATION n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.collation
 --^^^^ meta.statement.alter.sql - meta.collation
---    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql - meta.function-call.identifier
---                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.collation.sql - meta.function-call.identifier
 --                                     ^ - meta.statement - meta.collation - meta.function-call.identifier
---                         ^^^^^^^^^^^^ support.function.user.sql
+--                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -537,22 +531,20 @@ ALTER CONVERSION c RENAME TO d;
 ALTER CONVERSION n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.conversion
 --^^^^ meta.statement.alter.sql - meta.conversion
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.conversion - meta.function-call.identifier
 --                 ^^^^^ keyword.other.psql
 --                       ^^ keyword.other.sql
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER CONVERSION <name> OWNER TO CURRENT_USER
 ALTER CONVERSION n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.conversion
 --^^^^ meta.statement.alter.sql - meta.conversion
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.conversion - meta.function-call.identifier
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER CONVERSION <name> SET SCHEMA <new schema>
@@ -569,10 +561,9 @@ ALTER CONVERSION n SET SCHEMA s;
 ALTER CONVERSION n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.conversion
 --^^^^ meta.statement.alter.sql - meta.conversion
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.conversion - meta.function-call.identifier
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -752,12 +743,11 @@ ALTER DATABASE d IS_TEMPLATE CONNECTION LIMIT 5;
 ALTER DATABASE n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
 --^^^^ meta.statement.alter.sql - meta.schema
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.schema - meta.function-call.identifier
 --               ^^^^^ keyword.other.psql
 --                     ^^ keyword.other.sql
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <name> RENAME TO <new name>
@@ -774,10 +764,9 @@ ALTER DATABASE n RENAME TO n;
 ALTER DATABASE n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
 --^^^^ meta.statement.alter.sql - meta.schema
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.schema - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <name> SET TABLESPACE <new tablespace>
@@ -794,10 +783,9 @@ ALTER DATABASE n SET TABLESPACE t;
 ALTER DATABASE n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
 --^^^^ meta.statement.alter.sql - meta.schema
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.schema - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <name> SET <configuration parameter> TO DEFAULT
@@ -1445,7 +1433,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0) NOT VALID;
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
---                                     ^^^^^ constant.language.sql - meta.column-name
+--                                     ^^^^^ variable.language.sql - meta.column-name
 --                                           ^ keyword.operator.comparison.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.section.group.end.sql
@@ -1600,16 +1588,15 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (length(VALUE) > 0) NOT VALID;
 --                                                       ^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.group
 --                                                                 ^ - meta.statement - meta.domain
 --                            ^ meta.constraint-name.sql
---                                            ^^^^^ constant.language.sql - meta.column-name
+--                                            ^^^^^ variable.language.sql - meta.column-name
 
 -- ALTER DOMAIN <name> OWNER TO CURRENT_ROLE
 ALTER DOMAIN n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.domain
 --^^^^ meta.statement.alter.sql - meta.domain
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.domain - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <name> DROP DEFAULT
@@ -1626,10 +1613,9 @@ ALTER DOMAIN n DROP DEFAULT;
 ALTER DOMAIN n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.domain
 --^^^^ meta.statement.alter.sql - meta.domain
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.domain - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <name> SET NOT NULL
@@ -1654,10 +1640,9 @@ ALTER DOMAIN n DROP CONSTRAINT c RESTRICT;
 ALTER DOMAIN n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.domain
 --^^^^ meta.statement.alter.sql - meta.domain
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.domain - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1737,8 +1722,7 @@ ALTER EVENT TRIGGER e OWNER TO r;
 ALTER EVENT TRIGGER e OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
 --^^^^ meta.statement.alter.sql - meta.trigger
---    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
 --                                         ^ - meta.statement - meta.trigger - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
@@ -1746,15 +1730,14 @@ ALTER EVENT TRIGGER e OWNER TO CURRENT_ROLE;
 --                  ^ meta.other-name.sql
 --                    ^^^^^ keyword.other.psql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER EVENT TRIGGER <name> OWNER TO SESSION_USER
 ALTER EVENT TRIGGER e OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
 --^^^^ meta.statement.alter.sql - meta.trigger
---    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
 --                                         ^ - meta.statement - meta.trigger - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
@@ -1762,7 +1745,7 @@ ALTER EVENT TRIGGER e OWNER TO SESSION_USER;
 --                  ^ meta.other-name.sql
 --                    ^^^^^ keyword.other.psql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER EVENT TRIGGER <name> RENAME TO <new name>
@@ -1805,10 +1788,9 @@ x;
 ALTER EVENT TRIGGER n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
 --^^^^ meta.statement.alter.sql - meta.trigger
---    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call.identifier
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.trigger - meta.function-call.identifier
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2060,20 +2042,18 @@ ALTER FOREIGN DATA WRAPPER n CONNECTION f OPTIONS (SET o);
 ALTER FOREIGN DATA WRAPPER n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.foreign-data-wrapper
 --^^^^ meta.statement.alter.sql - meta.foreign-data-wrapper
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql - meta.function-call.identifier
 --                                                ^ - meta.statement - meta.foreign-data-wrapper - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ALTER FOREIGN DATA WRAPPER <name> OWNER TO CURRENT_USER
 ALTER FOREIGN DATA WRAPPER n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.foreign-data-wrapper
 --^^^^ meta.statement.alter.sql - meta.foreign-data-wrapper
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql - meta.function-call.identifier
 --                                                ^ - meta.statement - meta.foreign-data-wrapper - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ALTER FOREIGN DATA WRAPPER <name> RENAME TO <new name>
@@ -2100,10 +2080,9 @@ ALTER FOREIGN DATA WRAPPER n OPTIONS (DROP o);
 ALTER FOREIGN DATA WRAPPER n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.foreign-data-wrapper
 --^^^^ meta.statement.alter.sql - meta.foreign-data-wrapper
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql - meta.function-call.identifier
 --                                                ^ - meta.statement - meta.foreign-data-wrapper - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2144,8 +2123,7 @@ ALTER FUNCTION f (IN a integer, VARIADIC b text[]) OWNER TO CURRENT_USER;
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql - meta.brackets
 --                                             ^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql meta.brackets.sql
 --                                               ^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql - meta.brackets
---                                                ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function-call - meta.function.parameters - meta.group - meta.brackets
---                                                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql - meta.brackets
+--                                                ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function-call - meta.function.parameters - meta.group - meta.brackets
 --                                                                      ^ - meta.statement - meta.function-call - meta.function
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
@@ -2163,7 +2141,7 @@ ALTER FUNCTION f (IN a integer, VARIADIC b text[]) OWNER TO CURRENT_USER;
 --                                               ^ punctuation.section.group.end.sql
 --                                                 ^^^^^ keyword.other.psql
 --                                                       ^^ keyword.other.sql
---                                                          ^^^^^^^^^^^^ support.function.user.sql
+--                                                          ^^^^^^^^^^^^ variable.language.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER FUNCTION <schema name> . <name> SET SCHEMA <new schema>
@@ -2394,10 +2372,9 @@ ALTER FUNCTION n OWNER TO CURRENT_ROLE;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --             ^ meta.statement.alter.sql meta.function.identifier.sql
---              ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.function - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER FUNCTION <name> PARALLEL RESTRICTED
@@ -2417,10 +2394,9 @@ ALTER FUNCTION n OWNER TO SESSION_USER;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --             ^ meta.statement.alter.sql meta.function.identifier.sql
---              ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.function - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2616,10 +2592,9 @@ x;
 ALTER LANGUAGE n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.language
 --^^^^ meta.statement.alter.sql - meta.language
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.language - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER LANGUAGE <name> RENAME TO <new name>
@@ -2636,20 +2611,18 @@ ALTER LANGUAGE n RENAME TO n;
 ALTER LANGUAGE n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.language
 --^^^^ meta.statement.alter.sql - meta.language
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.language - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER LANGUAGE <name> OWNER TO SESSION_USER
 ALTER LANGUAGE n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.language
 --^^^^ meta.statement.alter.sql - meta.language
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.language - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2685,30 +2658,27 @@ ALTER LARGE;
 ALTER LARGE OBJECT 1 OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.large-object
 --^^^^ meta.statement.alter.sql - meta.large-object
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql - meta.function-call.identifier
---                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql - meta.function-call.identifier
 --                                        ^ - meta.statement - meta.large-object - meta.function-call.identifier
---                            ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER LARGE OBJECT <large object oid> OWNER TO CURRENT_USER
 ALTER LARGE OBJECT 1 OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.large-object
 --^^^^ meta.statement.alter.sql - meta.large-object
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql - meta.function-call.identifier
---                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql - meta.function-call.identifier
 --                                        ^ - meta.statement - meta.large-object - meta.function-call.identifier
---                            ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER LARGE OBJECT <large object oid> OWNER TO SESSION_USER
 ALTER LARGE OBJECT 1 OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.large-object
 --^^^^ meta.statement.alter.sql - meta.large-object
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql - meta.function-call.identifier
---                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql - meta.function-call.identifier
 --                                        ^ - meta.statement - meta.large-object - meta.function-call.identifier
---                            ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3101,22 +3071,20 @@ x;
 ALTER OPERATOR CLASS n USING m OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
 --^^^^ meta.statement.alter.sql - meta.operator
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
 --                                                  ^ - meta.statement - meta.operator - meta.function-call.identifier
 --                             ^^^^^ keyword.other.psql
 --                                   ^^ keyword.other.sql
---                                      ^^^^^^^^^^^^ support.function.user.sql
+--                                      ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR CLASS <name> USING <index method> OWNER TO CURRENT_USER
 ALTER OPERATOR CLASS n USING m OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
 --^^^^ meta.statement.alter.sql - meta.operator
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
 --                                                  ^ - meta.statement - meta.operator - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ support.function.user.sql
+--                                      ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR CLASS <name> USING <index method> SET SCHEMA <new schema>
@@ -3133,10 +3101,9 @@ ALTER OPERATOR CLASS n USING m SET SCHEMA s;
 ALTER OPERATOR CLASS n USING m OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
 --^^^^ meta.statement.alter.sql - meta.operator
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
 --                                                  ^ - meta.statement - meta.operator - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ support.function.user.sql
+--                                      ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR FAMILY <name> USING <index method> ADD OPERATOR <strategy
@@ -3163,12 +3130,11 @@ ALTER OPERATOR FAMILY n USING m ADD OPERATOR 1 @@ (int, int) FOR ORDER BY f, OPE
 ALTER OPERATOR FAMILY n USING m OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
 --^^^^ meta.statement.alter.sql - meta.operator
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
---                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
 --                                                   ^ - meta.statement - meta.operator - meta.function-call.identifier
 --                              ^^^^^ keyword.other.psql
 --                                    ^^ keyword.other.sql
---                                       ^^^^^^^^^^^^ support.function.user.sql
+--                                       ^^^^^^^^^^^^ variable.language.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR FAMILY <name> USING <index method> RENAME TO <new name>
@@ -3185,10 +3151,9 @@ ALTER OPERATOR FAMILY n USING m RENAME TO n;
 ALTER OPERATOR FAMILY n USING m OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
 --^^^^ meta.statement.alter.sql - meta.operator
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
---                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
 --                                                   ^ - meta.statement - meta.operator - meta.function-call.identifier
---                                       ^^^^^^^^^^^^ support.function.user.sql
+--                                       ^^^^^^^^^^^^ variable.language.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR FAMILY <name> USING <index method> SET SCHEMA <new
@@ -3206,10 +3171,9 @@ ALTER OPERATOR FAMILY n USING m SET SCHEMA s;
 ALTER OPERATOR FAMILY n USING m OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
 --^^^^ meta.statement.alter.sql - meta.operator
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
---                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.function-call.identifier
 --                                                   ^ - meta.statement - meta.operator - meta.function-call.identifier
---                                       ^^^^^^^^^^^^ support.function.user.sql
+--                                       ^^^^^^^^^^^^ variable.language.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR FAMILY <name> USING <index method> ADD FUNCTION <support
@@ -3246,11 +3210,10 @@ ALTER OPERATOR @@ (NONE, int) OWNER TO CURRENT_ROLE;
 --^^^^ meta.statement.alter.sql - meta.operator
 --    ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group
 --                ^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.group.sql
---                           ^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group - meta.function-call.identifier
---                                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group - meta.function-call.identifier
 --                                                 ^ - meta.statement - meta.operator - meta.function-call.identifier
 --                 ^^^^ constant.language.null.sql
---                                     ^^^^^^^^^^^^ support.function.user.sql
+--                                     ^^^^^^^^^^^^ variable.language.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR <name> (<left type>, <right type>) SET (HASHES, MERGES)
@@ -3285,10 +3248,9 @@ ALTER OPERATOR @@ (int, int) OWNER TO CURRENT_USER;
 --^^^^ meta.statement.alter.sql - meta.operator
 --    ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group
 --                ^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.group.sql
---                          ^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group - meta.function-call.identifier
 --                                                ^ - meta.statement - meta.operator - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR <name> (<left type>, <right type>) SET (COMMUTATOR = <com
@@ -3311,10 +3273,9 @@ ALTER OPERATOR @@ (int, int) OWNER TO SESSION_USER;
 --^^^^ meta.statement.alter.sql - meta.operator
 --    ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group
 --                ^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.group.sql
---                          ^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.function-call.identifier.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group - meta.function-call.identifier
 --                                                ^ - meta.statement - meta.operator - meta.function-call.identifier
---                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3373,24 +3334,20 @@ ALTER POLICY p ON t TO bob USING (a > 0) WITH CHECK (b = 1);
 ALTER POLICY n ON t TO PUBLIC, CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.policy
 --^^^^ meta.statement.alter.sql - meta.policy
---    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql - meta.function-call.identifier
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.policy - meta.function-call.identifier
 --                     ^^^^^^ constant.language.public.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER POLICY <name> ON <table name> TO CURRENT_USER, SESSION_USER
 ALTER POLICY n ON t TO CURRENT_USER, SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.policy
 --^^^^ meta.statement.alter.sql - meta.policy
---    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql - meta.function-call.identifier
---                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql meta.function-call.identifier.sql
---                                 ^^ meta.statement.alter.sql meta.policy.sql - meta.function-call.identifier
---                                   ^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql - meta.function-call.identifier
 --                                               ^ - meta.statement - meta.policy - meta.function-call.identifier
---                     ^^^^^^^^^^^^ support.function.user.sql
---                                   ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
+--                                   ^^^^^^^^^^^^ variable.language.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3453,10 +3410,9 @@ ALTER PROCEDURE n OWNER TO CURRENT_ROLE;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
---               ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                     ^ - meta.statement - meta.function - meta.function-call.identifier
---                         ^^^^^^^^^^^^ support.function.user.sql
+--                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER PROCEDURE <name> RENAME TO <new name>
@@ -3477,10 +3433,9 @@ ALTER PROCEDURE n OWNER TO CURRENT_USER;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
---               ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                     ^ - meta.statement - meta.function - meta.function-call.identifier
---                         ^^^^^^^^^^^^ support.function.user.sql
+--                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER PROCEDURE <name> SET SCHEMA <new schema>
@@ -3512,10 +3467,9 @@ ALTER PROCEDURE n OWNER TO SESSION_USER;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
---               ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                     ^ - meta.statement - meta.function - meta.function-call.identifier
---                         ^^^^^^^^^^^^ support.function.user.sql
+--                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3557,7 +3511,7 @@ ALTER PUBLICATION p ADD TABLE t1, t2;
 ALTER PUBLICATION p SET TABLES IN SCHEMA s, CURRENT_SCHEMA;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.publication
 --^^^^ meta.statement.alter.sql - meta.publication
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call
 --                                                        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -3568,7 +3522,7 @@ ALTER PUBLICATION p SET TABLES IN SCHEMA s, CURRENT_SCHEMA;
 --                                ^^^^^^ keyword.other.noun.sql
 --                                       ^ meta.database-name.sql
 --                                        ^ punctuation.separator.sequence.sql
---                                          ^^^^^^^^^^^^^^ constant.language.psql
+--                                          ^^^^^^^^^^^^^^ variable.language.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER PUBLICATION <name> DROP TABLE <table name>
@@ -3625,20 +3579,18 @@ ALTER PUBLICATION p OWNER TO joe;
 ALTER PUBLICATION n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.publication
 --^^^^ meta.statement.alter.sql - meta.publication
---    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call.identifier
---                           ^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call.identifier
 --                                       ^ - meta.statement - meta.publication - meta.function-call.identifier
---                           ^^^^^^^^^^^^ support.function.user.sql
+--                           ^^^^^^^^^^^^ variable.language.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER PUBLICATION <name> OWNER TO CURRENT_USER
 ALTER PUBLICATION n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.publication
 --^^^^ meta.statement.alter.sql - meta.publication
---    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call.identifier
---                           ^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call.identifier
 --                                       ^ - meta.statement - meta.publication - meta.function-call.identifier
---                           ^^^^^^^^^^^^ support.function.user.sql
+--                           ^^^^^^^^^^^^ variable.language.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER PUBLICATION <name> RENAME TO <new name>
@@ -3655,10 +3607,9 @@ ALTER PUBLICATION n RENAME TO n;
 ALTER PUBLICATION n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.publication
 --^^^^ meta.statement.alter.sql - meta.publication
---    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call.identifier
---                           ^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql - meta.function-call.identifier
 --                                       ^ - meta.statement - meta.publication - meta.function-call.identifier
---                           ^^^^^^^^^^^^ support.function.user.sql
+--                           ^^^^^^^^^^^^ variable.language.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3744,13 +3695,11 @@ ALTER ROLE ALL RESET ALL;
 ALTER ROLE CURRENT_USER SET search_path TO DEFAULT;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
 --^^^^ meta.statement.alter.sql - meta.role
---    ^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
---         ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.function-call.identifier.sql
---                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
 --                                                ^ - meta.statement - meta.role
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
---         ^^^^^^^^^^^^ support.function.user.sql
+--         ^^^^^^^^^^^^ variable.language.sql
 --                      ^^^ keyword.other.verb.sql
 --                          ^^^^^^^^^^^ variable.other.sql
 --                                      ^^ keyword.operator.assignment.sql
@@ -3852,11 +3801,9 @@ ALTER ROLE r SET a = on;
 ALTER GROUP CURRENT_ROLE ADD USER u;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
 --^^^^ meta.statement.alter.sql - meta.role
---    ^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call.identifier
---          ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.function-call.identifier.sql
---                       ^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call.identifier
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call.identifier
 --                                 ^ - meta.statement - meta.role
---          ^^^^^^^^^^^^ support.function.user.sql
+--          ^^^^^^^^^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER GROUP <group name> RENAME TO <new name>
@@ -3873,11 +3820,9 @@ ALTER GROUP g RENAME TO n;
 ALTER GROUP SESSION_USER ADD USER u;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
 --^^^^ meta.statement.alter.sql - meta.role
---    ^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call.identifier
---          ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.function-call.identifier.sql
---                       ^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call.identifier
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call.identifier
 --                                 ^ - meta.statement - meta.role
---          ^^^^^^^^^^^^ support.function.user.sql
+--          ^^^^^^^^^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER ROLE <role name> NOCREATEDB
@@ -4060,12 +4005,11 @@ ALTER ROUTINE n OWNER TO CURRENT_ROLE;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --            ^ meta.statement.alter.sql meta.function.identifier.sql
---             ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                   ^ - meta.statement - meta.function - meta.function-call.identifier
 --              ^^^^^ keyword.other.psql
 --                    ^^ keyword.other.sql
---                       ^^^^^^^^^^^^ support.function.user.sql
+--                       ^^^^^^^^^^^^ variable.language.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER ROUTINE <name> NO DEPENDS ON EXTENSION <extension name>
@@ -4100,10 +4044,9 @@ ALTER ROUTINE n OWNER TO CURRENT_USER;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --            ^ meta.statement.alter.sql meta.function.identifier.sql
---             ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                   ^ - meta.statement - meta.function - meta.function-call.identifier
---                       ^^^^^^^^^^^^ support.function.user.sql
+--                       ^^^^^^^^^^^^ variable.language.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER ROUTINE <name> SET SCHEMA <new schema>
@@ -4124,10 +4067,9 @@ ALTER ROUTINE n OWNER TO SESSION_USER;
 --^^^^ meta.statement.alter.sql - meta.function
 --    ^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --            ^ meta.statement.alter.sql meta.function.identifier.sql
---             ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
---                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.function-call.identifier.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function-call.identifier
 --                                   ^ - meta.statement - meta.function - meta.function-call.identifier
---                       ^^^^^^^^^^^^ support.function.user.sql
+--                       ^^^^^^^^^^^^ variable.language.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4158,13 +4100,12 @@ ALTER RULE r ON t RENAME TO s;
 ALTER SCHEMA n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
 --^^^^ meta.statement.alter.sql - meta.schema
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.schema - meta.function-call.identifier
 --    ^^^^^^ keyword.other.noun.sql
 --             ^^^^^ keyword.other.psql
 --                   ^^ keyword.other.sql
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER SCHEMA <name> RENAME TO <new name>
@@ -4182,20 +4123,18 @@ ALTER SCHEMA n RENAME TO n;
 ALTER SCHEMA n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
 --^^^^ meta.statement.alter.sql - meta.schema
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.schema - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER SCHEMA <name> OWNER TO SESSION_USER
 ALTER SCHEMA n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
 --^^^^ meta.statement.alter.sql - meta.schema
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.schema - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4308,20 +4247,18 @@ ALTER SEQUENCE n MINVALUE 1 MAXVALUE 1 START WITH 1 RESTART WITH 1 CACHE 1;
 ALTER SEQUENCE n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.sequence
 --^^^^ meta.statement.alter.sql - meta.sequence
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.sequence - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER SEQUENCE <name> OWNER TO CURRENT_USER
 ALTER SEQUENCE n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.sequence
 --^^^^ meta.statement.alter.sql - meta.sequence
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.sequence - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER SEQUENCE <name> RENAME TO <new name>
@@ -4357,10 +4294,9 @@ ALTER SEQUENCE n SET LOGGED;
 ALTER SEQUENCE n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.sequence
 --^^^^ meta.statement.alter.sql - meta.sequence
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql - meta.function-call.identifier
 --                                    ^ - meta.statement - meta.sequence - meta.function-call.identifier
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4432,20 +4368,18 @@ ALTER SERVER s OPTIONS (ADD "host" 'x', SET toast."y" 'z');
 ALTER SERVER n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.server
 --^^^^ meta.statement.alter.sql - meta.server
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.server - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVER <name> OWNER TO CURRENT_USER
 ALTER SERVER n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.server
 --^^^^ meta.statement.alter.sql - meta.server
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.server - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVER <name> RENAME TO <new name>
@@ -4472,10 +4406,9 @@ ALTER SERVER n OPTIONS (DROP o);
 ALTER SERVER n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.server
 --^^^^ meta.statement.alter.sql - meta.server
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.function-call.identifier
 --                                  ^ - meta.statement - meta.server - meta.function-call.identifier
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4499,22 +4432,20 @@ ALTER STATISTICS s SET STATISTICS 100;
 ALTER STATISTICS n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.statistics
 --^^^^ meta.statement.alter.sql - meta.statistics
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.statistics - meta.function-call.identifier
 --                 ^^^^^ keyword.other.psql
 --                       ^^ keyword.other.sql
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER STATISTICS <name> OWNER TO CURRENT_USER
 ALTER STATISTICS n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.statistics
 --^^^^ meta.statement.alter.sql - meta.statistics
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.statistics - meta.function-call.identifier
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER STATISTICS <name> RENAME TO <new name>
@@ -4541,10 +4472,9 @@ ALTER STATISTICS n SET SCHEMA s;
 ALTER STATISTICS n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.statistics
 --^^^^ meta.statement.alter.sql - meta.statistics
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.statistics - meta.function-call.identifier
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER STATISTICS <name> SET STATISTICS DEFAULT
@@ -4732,22 +4662,20 @@ ALTER SUBSCRIPTION s SET (slot_name = NONE, streaming);
 ALTER SUBSCRIPTION n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.subscription
 --^^^^ meta.statement.alter.sql - meta.subscription
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql - meta.function-call.identifier
---                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql - meta.function-call.identifier
 --                                        ^ - meta.statement - meta.subscription - meta.function-call.identifier
 --                   ^^^^^ keyword.other.psql
 --                         ^^ keyword.other.sql
---                            ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER SUBSCRIPTION <name> OWNER TO CURRENT_USER
 ALTER SUBSCRIPTION n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.subscription
 --^^^^ meta.statement.alter.sql - meta.subscription
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql - meta.function-call.identifier
---                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql - meta.function-call.identifier
 --                                        ^ - meta.statement - meta.subscription - meta.function-call.identifier
---                            ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER SUBSCRIPTION <name> RENAME TO <new name>
@@ -4795,10 +4723,9 @@ ALTER SUBSCRIPTION n DROP PUBLICATION p WITH (o);
 ALTER SUBSCRIPTION n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.subscription
 --^^^^ meta.statement.alter.sql - meta.subscription
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql - meta.function-call.identifier
---                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql - meta.function-call.identifier
 --                                        ^ - meta.statement - meta.subscription - meta.function-call.identifier
---                            ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5329,15 +5256,14 @@ ALTER TABLE t RENAME a TO b;
 ALTER TABLE t OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.function-call
---                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.function-call
 --                                 ^ - meta.statement - meta.table - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^^^ keyword.other.psql
 --                  ^^ keyword.other.sql
---                     ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> SET LOGGED , SET UNLOGGED
@@ -6091,9 +6017,7 @@ ALTER TABLE t ALTER a RESET;
 ALTER TABLE ALL IN TABLESPACE a OWNED BY b, CURRENT_USER SET TABLESPACE d NOWAIT;
 -- <- meta.statement.alter.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.function-call
---                                          ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.function-call.identifier.sql
---                                                       ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.function-call
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.function-call
 --                                                                              ^ - meta.statement - meta.table
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^ keyword.other.sql
@@ -6104,7 +6028,7 @@ ALTER TABLE ALL IN TABLESPACE a OWNED BY b, CURRENT_USER SET TABLESPACE d NOWAIT
 --                                    ^^ keyword.other.sql
 --                                       ^ meta.role-name.sql
 --                                        ^ punctuation.separator.sequence.sql
---                                          ^^^^^^^^^^^^ support.function.user.sql
+--                                          ^^^^^^^^^^^^ variable.language.sql
 --                                                       ^^^ keyword.other.verb.sql
 --                                                           ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                      ^ meta.other-name.sql
@@ -6790,12 +6714,11 @@ ALTER TABLESPACE t SET (seq_page_cost = 1.1, random_page_cost = 2);
 ALTER TABLESPACE n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
 --^^^^ meta.statement.alter.sql - meta.tablespace
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.tablespace - meta.function-call.identifier
 --                 ^^^^^ keyword.other.psql
 --                       ^^ keyword.other.sql
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLESPACE <name> RENAME TO <new name>
@@ -6812,20 +6735,18 @@ ALTER TABLESPACE n RENAME TO n;
 ALTER TABLESPACE n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
 --^^^^ meta.statement.alter.sql - meta.tablespace
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.tablespace - meta.function-call.identifier
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLESPACE <name> OWNER TO SESSION_USER
 ALTER TABLESPACE n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
 --^^^^ meta.statement.alter.sql - meta.tablespace
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.tablespace - meta.function-call.identifier
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -6966,12 +6887,11 @@ x;
 ALTER TEXT SEARCH CONFIGURATION n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
 --^^^^ meta.statement.alter.sql - meta.text-search
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
---                                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
 --                                                     ^ - meta.statement - meta.text-search - meta.function-call.identifier
 --                                ^^^^^ keyword.other.psql
 --                                      ^^ keyword.other.sql
---                                         ^^^^^^^^^^^^ support.function.user.sql
+--                                         ^^^^^^^^^^^^ variable.language.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH CONFIGURATION <name> ALTER MAPPING REPLACE <old
@@ -7001,10 +6921,9 @@ ALTER TEXT SEARCH CONFIGURATION n RENAME TO n;
 ALTER TEXT SEARCH CONFIGURATION n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
 --^^^^ meta.statement.alter.sql - meta.text-search
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
---                                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
 --                                                     ^ - meta.statement - meta.text-search - meta.function-call.identifier
---                                         ^^^^^^^^^^^^ support.function.user.sql
+--                                         ^^^^^^^^^^^^ variable.language.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH CONFIGURATION <name> SET SCHEMA <new schema>
@@ -7021,10 +6940,9 @@ ALTER TEXT SEARCH CONFIGURATION n SET SCHEMA s;
 ALTER TEXT SEARCH CONFIGURATION n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
 --^^^^ meta.statement.alter.sql - meta.text-search
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
---                                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
 --                                                     ^ - meta.statement - meta.text-search - meta.function-call.identifier
---                                         ^^^^^^^^^^^^ support.function.user.sql
+--                                         ^^^^^^^^^^^^ variable.language.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH CONFIGURATION <name> ALTER MAPPING FOR <token type>
@@ -7041,22 +6959,20 @@ ALTER TEXT SEARCH CONFIGURATION n ALTER MAPPING FOR int WITH d;
 ALTER TEXT SEARCH DICTIONARY n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
 --^^^^ meta.statement.alter.sql - meta.text-search
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
 --                                                  ^ - meta.statement - meta.text-search - meta.function-call.identifier
 --                             ^^^^^ keyword.other.psql
 --                                   ^^ keyword.other.sql
---                                      ^^^^^^^^^^^^ support.function.user.sql
+--                                      ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH DICTIONARY <name> OWNER TO CURRENT_USER
 ALTER TEXT SEARCH DICTIONARY n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
 --^^^^ meta.statement.alter.sql - meta.text-search
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
 --                                                  ^ - meta.statement - meta.text-search - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ support.function.user.sql
+--                                      ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH DICTIONARY <name> SET SCHEMA <new schema>
@@ -7073,10 +6989,9 @@ ALTER TEXT SEARCH DICTIONARY n SET SCHEMA s;
 ALTER TEXT SEARCH DICTIONARY n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
 --^^^^ meta.statement.alter.sql - meta.text-search
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql - meta.function-call.identifier
 --                                                  ^ - meta.statement - meta.text-search - meta.function-call.identifier
---                                      ^^^^^^^^^^^^ support.function.user.sql
+--                                      ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH PARSER <name> RENAME TO <new name>
@@ -7436,12 +7351,11 @@ ALTER TYPE t RENAME ATTRIBUTE a TO b CASCADE;
 ALTER TYPE n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
 --^^^^ meta.statement.alter.sql - meta.type
---    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function-call.identifier
 --                                ^ - meta.statement - meta.type - meta.function-call.identifier
 --           ^^^^^ keyword.other.psql
 --                 ^^ keyword.other.sql
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER TYPE <name> ALTER ATTRIBUTE <attribute name> TYPE <data type>
@@ -7460,10 +7374,9 @@ ALTER TYPE n ALTER ATTRIBUTE a TYPE int COLLATE c RESTRICT, DROP ATTRIBUTE a CAS
 ALTER TYPE n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
 --^^^^ meta.statement.alter.sql - meta.type
---    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function-call.identifier
 --                                ^ - meta.statement - meta.type - meta.function-call.identifier
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER TYPE <name> SET SCHEMA <new schema>
@@ -7480,10 +7393,9 @@ ALTER TYPE n SET SCHEMA s;
 ALTER TYPE n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
 --^^^^ meta.statement.alter.sql - meta.type
---    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function-call.identifier
 --                                ^ - meta.statement - meta.type - meta.function-call.identifier
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER TYPE <name> ADD ATTRIBUTE <attribute name> <data type> RESTRICT
@@ -7552,11 +7464,11 @@ MAPPING
 ALTER USER MAPPING FOR USER SERVER s OPTIONS (ADD o);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.user-mapping
 --^^^^ meta.statement.alter.sql - meta.user-mapping
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.group - meta.function-call
 --                                           ^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql meta.group.sql
 --                                                  ^ - meta.statement - meta.user-mapping - meta.group
 --    ^^^^ keyword.other.noun.sql
---                     ^^^^ support.function.user.sql
+--                     ^^^^ variable.language.sql
 --                                            ^^^ keyword.other.verb.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -7565,12 +7477,10 @@ ALTER USER MAPPING FOR USER SERVER s OPTIONS (ADD o);
 ALTER USER MAPPING FOR CURRENT_ROLE SERVER s OPTIONS (DROP o);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.user-mapping
 --^^^^ meta.statement.alter.sql - meta.user-mapping
---    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.function-call.identifier
---                     ^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                  ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.group - meta.function-call.identifier
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.function-call.identifier - meta.group
 --                                                   ^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql meta.group.sql
 --                                                           ^ - meta.statement - meta.user-mapping - meta.group
---                     ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
 --                                                    ^^^^ keyword.other.verb.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -7579,12 +7489,10 @@ ALTER USER MAPPING FOR CURRENT_ROLE SERVER s OPTIONS (DROP o);
 ALTER USER MAPPING FOR CURRENT_USER SERVER s OPTIONS (o);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.user-mapping
 --^^^^ meta.statement.alter.sql - meta.user-mapping
---    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.function-call.identifier
---                     ^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                  ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.group - meta.function-call.identifier
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.function-call.identifier - meta.group
 --                                                   ^^^ meta.statement.alter.sql meta.user-mapping.sql meta.group.sql
 --                                                      ^ - meta.statement - meta.user-mapping - meta.group
---                     ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER USER MAPPING FOR SESSION_USER SERVER <server name> OPTIONS
@@ -7592,12 +7500,10 @@ ALTER USER MAPPING FOR CURRENT_USER SERVER s OPTIONS (o);
 ALTER USER MAPPING FOR SESSION_USER SERVER s OPTIONS (o);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.user-mapping
 --^^^^ meta.statement.alter.sql - meta.user-mapping
---    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.function-call.identifier
---                     ^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                  ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.group - meta.function-call.identifier
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql - meta.function-call.identifier - meta.group
 --                                                   ^^^ meta.statement.alter.sql meta.user-mapping.sql meta.group.sql
 --                                                      ^ - meta.statement - meta.user-mapping - meta.group
---                     ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER USER MAPPING FOR PUBLIC SERVER <server name> OPTIONS (<option>)
@@ -7706,10 +7612,9 @@ ALTER VIEW v ALTER c DROP DEFAULT;
 ALTER VIEW n OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
 --^^^^ meta.statement.alter.sql - meta.view
---    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call.identifier
 --                                ^ - meta.statement - meta.view - meta.function-call.identifier
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER VIEW <name> RENAME COLUMN <column name> TO <new column name>
@@ -7727,20 +7632,18 @@ ALTER VIEW n RENAME COLUMN c TO c;
 ALTER VIEW n OWNER TO CURRENT_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
 --^^^^ meta.statement.alter.sql - meta.view
---    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call.identifier
 --                                ^ - meta.statement - meta.view - meta.function-call.identifier
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER VIEW <name> OWNER TO SESSION_USER
 ALTER VIEW n OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
 --^^^^ meta.statement.alter.sql - meta.view
---    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.function-call.identifier.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call.identifier
 --                                ^ - meta.statement - meta.view - meta.function-call.identifier
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER VIEW <name> SET SCHEMA <new schema>
@@ -10703,7 +10606,7 @@ CREATE DOMAIN d AS int DEFAULT 0 NOT NULL CHECK (VALUE > 0);
 --                                   ^^^^ constant.language.null.sql
 --                                        ^^^^^ keyword.other.verb.sql
 --                                              ^ punctuation.section.group.begin.sql
---                                               ^^^^^ constant.language.sql - meta.column-name
+--                                               ^^^^^ variable.language.sql - meta.column-name
 --                                                     ^ keyword.operator.comparison.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                        ^ punctuation.section.group.end.sql
@@ -10750,13 +10653,13 @@ CREATE DOMAIN d AS u CHECK (VALUE ~ '^\d{5}$' OR VALUE::text = 'a' OR VALUE[1] >
 --                                                                                    ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
 --                                                                                           ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
 --                                                                                                  ^ - meta.statement - meta.domain - meta.group
---                          ^^^^^ constant.language.sql - meta.column-name
+--                          ^^^^^ variable.language.sql - meta.column-name
 --                                ^ keyword.operator.comparison.sql
 --                                    ^^ keyword.control.character-class.regexp
---                                               ^^^^^ constant.language.sql - meta.column-name
+--                                               ^^^^^ variable.language.sql - meta.column-name
 --                                                    ^^ keyword.operator.cast.psql
---                                                                    ^^^^^ constant.language.sql - meta.column-name
---                                                                                     ^^^^^ constant.language.sql - meta.column-name
+--                                                                    ^^^^^ variable.language.sql - meta.column-name
+--                                                                                     ^^^^^ variable.language.sql - meta.column-name
 --                                                                                            ^^^ - constant
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( regexp_like ( ... , <pattern> ) ... SUBSTRING ( ... FROM <pattern> ) ... VALUE OPERATOR ( ... ) ... )
@@ -10783,7 +10686,7 @@ CREATE DOMAIN d AS text CHECK (regexp_like(a, '^b') AND substring(a FROM '^c') =
 --                                                                                                             ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                                                                 ^ - meta.statement - meta.domain - meta.group
---                                                                                      ^^^^^ constant.language.sql - meta.column-name
+--                                                                                      ^^^^^ variable.language.sql - meta.column-name
 --                                                                                            ^^^^^^^^ keyword.other.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( EXTRACT ( <field> FROM VALUE ) ... SUBSTRING ( VALUE FROM <pattern> ) ... )
@@ -10805,9 +10708,9 @@ CREATE DOMAIN d AS date CHECK (EXTRACT(year FROM VALUE) > 0 AND substring(VALUE 
 --                                                                                              ^ - meta.statement - meta.domain - meta.group
 --                                     ^^^^ keyword.other.unit.sql
 --                                          ^^^^ keyword.other.sql
---                                               ^^^^^ constant.language.sql
+--                                               ^^^^^ variable.language.sql
 --                                                              ^^^^^^^^^ support.function.sql
---                                                                        ^^^^^ constant.language.sql
+--                                                                        ^^^^^ variable.language.sql
 --                                                                              ^^^^ keyword.other.sql
 --                                                                                    ^ keyword.control.anchor.regexp.sql
 
@@ -10831,12 +10734,12 @@ CREATE DOMAIN d AS jsonb CHECK (JSON_VALUE(VALUE, '$.a' RETURNING int NULL ON EM
 --                                                                                                                          ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                           ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                                                                            ^ - meta.statement - meta.domain - meta.group
---                                         ^^^^^ constant.language.sql
+--                                         ^^^^^ variable.language.sql
 --                                              ^ punctuation.separator.arguments.sql
 --                                                      ^^^^^^^^^ keyword.other.sql
 --                                                                    ^^^^ constant.language.null.sql
 --                                                                            ^^^^^ keyword.other.sql
---                                                                                                             ^^^^^ constant.language.sql
+--                                                                                                             ^^^^^ variable.language.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( regexp_like ( VALUE , <pattern> , <flags> ) AND TRIM ( VALUE , <characters> ) )
 CREATE DOMAIN d AS text CHECK (regexp_like(VALUE, '^b+', 'i') AND trim(VALUE, 'a') = '');
@@ -10859,11 +10762,11 @@ CREATE DOMAIN d AS text CHECK (regexp_like(VALUE, '^b+', 'i') AND trim(VALUE, 'a
 --                                                                                   ^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.string.sql
 --                                                                                     ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.string
 --                                                                                      ^ - meta.statement - meta.domain - meta.group
---                                         ^^^^^ constant.language.sql
+--                                         ^^^^^ variable.language.sql
 --                                              ^ punctuation.separator.arguments.sql
 --                                                 ^ keyword.control.anchor.regexp.sql
 --                                                        ^ storage.modifier.mode.regexp.sql
---                                                                     ^^^^^ constant.language.sql
+--                                                                     ^^^^^ variable.language.sql
 --                                                                          ^ punctuation.separator.arguments.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( EXTRACT ( <field> FROM ( VALUE ... ) ) ... VALUE <column name> )
@@ -10884,7 +10787,7 @@ CREATE DOMAIN d AS date CHECK (EXTRACT(epoch FROM (VALUE - now())) > 0 AND extra
 --                                                                                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
 --                                                                                                   ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                                                        ^ - meta.statement - meta.domain - meta.group
---                                                 ^^^^^ constant.language.sql
+--                                                 ^^^^^ variable.language.sql
 --                                                                                             ^^^^^ meta.column-name.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( EXTRACT ( <field> FROM VALUE ) ... JSON_EXISTS ( VALUE , <path> PASSING <column name> AS <name> ) ) with blanks before the brackets
@@ -10903,9 +10806,9 @@ CREATE DOMAIN d AS date CHECK (EXTRACT (year FROM VALUE) > 0 AND JSON_EXISTS (VA
 --                                                                                                      ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                                                       ^ - meta.statement - meta.domain - meta.group
 --                                     ^ punctuation.section.arguments.begin.sql
---                                                ^^^^^ constant.language.sql
+--                                                ^^^^^ variable.language.sql
 --                                                                           ^ punctuation.section.arguments.begin.sql
---                                                                            ^^^^^ constant.language.sql
+--                                                                            ^^^^^ variable.language.sql
 --                                                                                               ^ meta.column-name.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( regexp_like ( <column name> , <pattern expression> , <flags> ) ... substring ( VALUE FOR <count> ) ) with blanks before the brackets
@@ -10930,7 +10833,7 @@ CREATE DOMAIN d AS text CHECK (regexp_like (x, y, 'i') AND substring (VALUE FOR 
 --                                             ^ meta.column-name.sql
 --                                                 ^ storage.modifier.mode.regexp.sql
 --                                                                   ^ punctuation.section.arguments.begin.sql
---                                                                    ^^^^^ constant.language.sql
+--                                                                    ^^^^^ variable.language.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE EVENT TRIGGER statements
@@ -15539,26 +15442,22 @@ CREATE POLICY p ON t WITH;
 CREATE POLICY n ON t AS RESTRICTIVE FOR INSERT TO CURRENT_ROLE, CURRENT_USER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.policy
 --^^^^^ meta.statement.create.sql - meta.policy
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function-call.identifier
---                                                ^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.function-call.identifier.sql
---                                                            ^^ meta.statement.create.sql meta.policy.sql - meta.function-call.identifier
---                                                              ^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function-call.identifier
 --                                                                          ^ - meta.statement - meta.policy - meta.function-call.identifier
 --                      ^^^^^^^^^^^ storage.modifier.psql
 --                                      ^^^^^^ keyword.other.verb.sql
---                                                ^^^^^^^^^^^^ support.function.user.sql
---                                                              ^^^^^^^^^^^^ support.function.user.sql
+--                                                ^^^^^^^^^^^^ variable.language.sql
+--                                                              ^^^^^^^^^^^^ variable.language.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
 -- CREATE POLICY <name> ON <table name> FOR UPDATE TO SESSION_USER
 CREATE POLICY n ON t FOR UPDATE TO SESSION_USER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.policy
 --^^^^^ meta.statement.create.sql - meta.policy
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function-call.identifier
---                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function-call.identifier
 --                                             ^ - meta.statement - meta.policy - meta.function-call.identifier
 --                       ^^^^^^ keyword.other.verb.sql
---                                 ^^^^^^^^^^^^ support.function.user.sql
+--                                 ^^^^^^^^^^^^ variable.language.sql
 --                                             ^ punctuation.terminator.statement.sql
 
 -- CREATE POLICY <name> ON <table name> FOR DELETE
@@ -15834,7 +15733,7 @@ CREATE PUBLICATION p FOR TABLE ONLY t (a, b) WHERE (a > 0), u WITH (publish = 'i
 CREATE PUBLICATION p FOR TABLES IN SCHEMA s, CURRENT_SCHEMA;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.publication
 --^^^^^ meta.statement.create.sql - meta.publication
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.publication.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.publication.sql - meta.function-call
 --                                                         ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
@@ -15845,7 +15744,7 @@ CREATE PUBLICATION p FOR TABLES IN SCHEMA s, CURRENT_SCHEMA;
 --                                 ^^^^^^ keyword.other.noun.sql
 --                                        ^ meta.database-name.sql
 --                                         ^ punctuation.separator.sequence.sql
---                                           ^^^^^^^^^^^^^^ constant.language.psql
+--                                           ^^^^^^^^^^^^^^ variable.language.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- CREATE PUBLICATION <name> FOR TABLE <table name> , <reserved word> (reserved words are no names)
@@ -16567,38 +16466,35 @@ CREATE SCHEMA IF NOT EXISTS s;
 CREATE SCHEMA IF NOT EXISTS AUTHORIZATION CURRENT_ROLE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
 --^^^^^ meta.statement.create.sql - meta.schema
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.function-call.identifier
---                                        ^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.function-call.identifier
 --                                                    ^ - meta.statement - meta.schema - meta.function-call.identifier
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^ keyword.operator.logical.sql
 --                   ^^^^^^ support.function.sql
 --                          ^^^^^^^^^^^^^ keyword.other.sql
---                                        ^^^^^^^^^^^^ support.function.user.sql
+--                                        ^^^^^^^^^^^^ variable.language.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- CREATE SCHEMA AUTHORIZATION CURRENT_USER
 CREATE SCHEMA AUTHORIZATION CURRENT_USER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
 --^^^^^ meta.statement.create.sql - meta.schema
---     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.function-call.identifier
 --                                      ^ - meta.statement - meta.schema - meta.function-call.identifier
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^^^^^^^^ keyword.other.sql
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE SCHEMA IF NOT EXISTS <schema name> AUTHORIZATION SESSION_USER
 CREATE SCHEMA IF NOT EXISTS s AUTHORIZATION SESSION_USER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
 --^^^^^ meta.statement.create.sql - meta.schema
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.function-call.identifier
---                                          ^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.function-call.identifier
 --                                                      ^ - meta.statement - meta.schema - meta.function-call.identifier
 --                            ^^^^^^^^^^^^^ keyword.other.sql
---                                          ^^^^^^^^^^^^ support.function.user.sql
+--                                          ^^^^^^^^^^^^ variable.language.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -18802,11 +18698,9 @@ CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
 -- <- meta.statement.create.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
---             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
---                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql
---                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                                  ^ - meta.statement - meta.table - meta.group
---                             ^^^^ support.function.user.sql - meta.column-name
+--                             ^^^^ variable.language.sql - meta.column-name
 --                                  ^^^ keyword.operator.logical.sql
 --                                            ^ variable.other.member.declaration.sql
 
@@ -19208,36 +19102,30 @@ CREATE TABLESPACE ts OWNER bob LOCATION '/data' WITH (seq_page_cost = 1);
 CREATE TABLESPACE t OWNER CURRENT_ROLE LOCATION 'x';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
 --^^^^^ meta.statement.create.sql - meta.tablespace
---     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql meta.function-call.identifier.sql
---                                     ^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.string - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.function-call.identifier - meta.string
 --                                              ^^^ meta.statement.create.sql meta.tablespace.sql meta.string.sql
 --                                                 ^ - meta.statement - meta.tablespace - meta.string
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLESPACE <tablespace name> OWNER CURRENT_USER LOCATION 'x'
 CREATE TABLESPACE t OWNER CURRENT_USER LOCATION 'x';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
 --^^^^^ meta.statement.create.sql - meta.tablespace
---     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql meta.function-call.identifier.sql
---                                     ^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.string - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.function-call.identifier - meta.string
 --                                              ^^^ meta.statement.create.sql meta.tablespace.sql meta.string.sql
 --                                                 ^ - meta.statement - meta.tablespace - meta.string
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLESPACE <tablespace name> OWNER SESSION_USER LOCATION 'x'
 CREATE TABLESPACE t OWNER SESSION_USER LOCATION 'x';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
 --^^^^^ meta.statement.create.sql - meta.tablespace
---     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.function-call.identifier
---                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql meta.function-call.identifier.sql
---                                     ^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.string - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.function-call.identifier - meta.string
 --                                              ^^^ meta.statement.create.sql meta.tablespace.sql meta.string.sql
 --                                                 ^ - meta.statement - meta.tablespace - meta.string
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -20661,15 +20549,13 @@ CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER s;
 CREATE USER MAPPING FOR CURRENT_USER SERVER s;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.user-mapping
 --^^^^^ meta.statement.create.sql - meta.user-mapping
---     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call
---                      ^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                   ^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call
 --                                           ^ - meta.statement - meta.user-mapping
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
 --                  ^^^ keyword.other.sql
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                   ^^^^^^ keyword.other.noun.sql
 --                                          ^ meta.other-name.sql
 --                                           ^ punctuation.terminator.statement.sql
@@ -20691,10 +20577,10 @@ MAPPING
 CREATE USER MAPPING FOR USER SERVER s;
 -- <- meta.statement.create.sql - meta.user-mapping
 --^^^^^ meta.statement.create.sql - meta.user-mapping
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call
 --                                   ^ - meta.statement - meta.user-mapping
 --                  ^^^ keyword.other.sql
---                      ^^^^ support.function.user.sql - meta.role-name
+--                      ^^^^ variable.language.sql - meta.role-name
 --                           ^^^^^^ keyword.other.noun.sql
 --                                  ^ meta.other-name.sql
 
@@ -20702,11 +20588,9 @@ CREATE USER MAPPING FOR USER SERVER s;
 CREATE USER MAPPING FOR CURRENT_ROLE SERVER s;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.user-mapping
 --^^^^^ meta.statement.create.sql - meta.user-mapping
---     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call.identifier
---                      ^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                   ^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.function-call.identifier
 --                                           ^ - meta.statement - meta.user-mapping
---                      ^^^^^^^^^^^^ support.function.user.sql
+--                      ^^^^^^^^^^^^ variable.language.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -24396,30 +24280,24 @@ DROP ORDERING FOR t RESTRICT ;
 -- DROP OWNED BY <role name> [ , ... ] CASCADE
 DROP OWNED BY bob, CURRENT_USER CASCADE;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function-call
---^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function-call
---                 ^^^^^^^^^^^^^ meta.statement.drop.sql meta.function-call.identifier.sql
---                              ^^^^^^^ meta.statement.drop.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function-call
 --                                     ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.psql
 --         ^^ keyword.other.sql
 --            ^^^ meta.role-name.sql
 --               ^ punctuation.separator.sequence.sql
---                 ^^^^^^^^^^^^ support.function.user.sql
+--                 ^^^^^^^^^^^^ variable.language.sql
 --                              ^^^^^^^ keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- DROP OWNED BY CURRENT_ROLE, SESSION_USER RESTRICT
 DROP OWNED BY CURRENT_ROLE, SESSION_USER RESTRICT;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function-call.identifier
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.function-call.identifier
---            ^^^^^^^^^^^^ meta.statement.drop.sql meta.function-call.identifier.sql
---                        ^^ meta.statement.drop.sql - meta.function-call.identifier
---                          ^^^^^^^^^^^^^ meta.statement.drop.sql meta.function-call.identifier.sql
---                                       ^^^^^^^^ meta.statement.drop.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function-call.identifier
 --                                               ^ - meta.statement
---            ^^^^^^^^^^^^ support.function.user.sql
---                          ^^^^^^^^^^^^ support.function.user.sql
+--            ^^^^^^^^^^^^ variable.language.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 --                                       ^^^^^^^^ keyword.other.sql
 --                                               ^ punctuation.terminator.statement.sql
 
@@ -25287,32 +25165,28 @@ MAPPING
 DROP USER MAPPING FOR USER SERVER s;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.user-mapping
 --^^^ meta.statement.drop.sql - meta.user-mapping
---   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call
 --                                 ^ - meta.statement - meta.user-mapping
 --   ^^^^ keyword.other.noun.sql
---                    ^^^^ support.function.user.sql
+--                    ^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- DROP USER MAPPING FOR CURRENT_ROLE SERVER <server name>
 DROP USER MAPPING FOR CURRENT_ROLE SERVER s;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.user-mapping
 --^^^ meta.statement.drop.sql - meta.user-mapping
---   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                 ^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call.identifier
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.user-mapping
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- DROP USER MAPPING FOR CURRENT_USER SERVER <server name>
 DROP USER MAPPING FOR CURRENT_USER SERVER s;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.user-mapping
 --^^^ meta.statement.drop.sql - meta.user-mapping
---   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call.identifier
---                    ^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql meta.function-call.identifier.sql
---                                 ^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call.identifier
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.user-mapping
---                    ^^^^^^^^^^^^ support.function.user.sql
+--                    ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -26725,14 +26599,13 @@ GRANT SELECT (c) ON TABLE t TO CURRENT_ROLE;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^ meta.statement.grant.sql - meta.group
 --           ^^^ meta.statement.grant.sql meta.group.sql
---              ^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group - meta.function-call.identifier
---                             ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
 --    ^^^^^^ keyword.other.verb.sql
 --               ^^ keyword.other.sql
 --                  ^^^^^ keyword.other.noun.sql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA <schema name> TO <role
@@ -26816,15 +26689,11 @@ GRANT INSERT (c) ON t TO CURRENT_USER, SESSION_USER WITH GRANT OPTION;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^ meta.statement.grant.sql - meta.group
 --           ^^^ meta.statement.grant.sql meta.group.sql
---              ^^^^^^^^^ meta.statement.grant.sql - meta.group - meta.function-call.identifier
---                       ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
---                                   ^^ meta.statement.grant.sql - meta.function-call.identifier
---                                     ^^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
---                                                  ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call.identifier
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group - meta.function-call.identifier
 --                                                                   ^ - meta.statement
 --    ^^^^^^ keyword.other.verb.sql
---                       ^^^^^^^^^^^^ support.function.user.sql
---                                     ^^^^^^^^^^^^ support.function.user.sql
+--                       ^^^^^^^^^^^^ variable.language.sql
+--                                     ^^^^^^^^^^^^ variable.language.sql
 --                                                  ^^^^ keyword.other.sql
 --                                                       ^^^^^ keyword.other.sql
 --                                                             ^^^^^^ keyword.other.sql
@@ -29139,16 +29008,14 @@ RAISE NOTICE USING MESSAGE = 'm';
 -- REASSIGN OWNED BY { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } , ... TO <role name>
 REASSIGN OWNED BY a, CURRENT_USER TO b;
 -- <- meta.statement.reassign.sql keyword.other.verb.sql - meta.function-call
---^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call
---                   ^^^^^^^^^^^^^ meta.statement.reassign.sql meta.function-call.identifier.sql
---                                ^^^^ meta.statement.reassign.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call
 --                                    ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^^ keyword.other.psql
 --             ^^ keyword.other.sql
 --                ^ meta.role-name.sql
 --                 ^ punctuation.separator.sequence.sql
---                   ^^^^^^^^^^^^ support.function.user.sql
+--                   ^^^^^^^^^^^^ variable.language.sql
 --                                ^^ keyword.other.sql
 --                                   ^ meta.role-name.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -29179,34 +29046,27 @@ REASSIGN OWNED BY a TO b/* c */;
 -- REASSIGN OWNED BY CURRENT_ROLE, SESSION_USER TO CURRENT_ROLE
 REASSIGN OWNED BY CURRENT_ROLE, SESSION_USER TO CURRENT_ROLE;
 -- <- meta.statement.reassign.sql keyword.other.verb.sql - meta.function-call.identifier
---^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call.identifier
---                ^^^^^^^^^^^^ meta.statement.reassign.sql meta.function-call.identifier.sql
---                            ^^ meta.statement.reassign.sql - meta.function-call.identifier
---                              ^^^^^^^^^^^^^ meta.statement.reassign.sql meta.function-call.identifier.sql
---                                           ^^^ meta.statement.reassign.sql - meta.function-call.identifier
---                                              ^^^^^^^^^^^^ meta.statement.reassign.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call.identifier
 --                                                          ^ - meta.statement - meta.function-call.identifier
---                ^^^^^^^^^^^^ support.function.user.sql
---                              ^^^^^^^^^^^^ support.function.user.sql
---                                              ^^^^^^^^^^^^ support.function.user.sql
+--                ^^^^^^^^^^^^ variable.language.sql
+--                              ^^^^^^^^^^^^ variable.language.sql
+--                                              ^^^^^^^^^^^^ variable.language.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
 -- REASSIGN OWNED BY <old role> TO CURRENT_USER
 REASSIGN OWNED BY r TO CURRENT_USER;
 -- <- meta.statement.reassign.sql keyword.other.verb.sql - meta.function-call.identifier
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call.identifier
---                     ^^^^^^^^^^^^ meta.statement.reassign.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call.identifier
 --                                 ^ - meta.statement - meta.function-call.identifier
---                     ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- REASSIGN OWNED BY <old role> TO SESSION_USER
 REASSIGN OWNED BY r TO SESSION_USER;
 -- <- meta.statement.reassign.sql keyword.other.verb.sql - meta.function-call.identifier
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call.identifier
---                     ^^^^^^^^^^^^ meta.statement.reassign.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.function-call.identifier
 --                                 ^ - meta.statement - meta.function-call.identifier
---                     ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^^^^^^^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -37683,25 +37543,18 @@ SELECT JSON_OBJECT('a'::text : :x, 'b' : :y::int);
 -- SELECT USER , <function name> ( USER ) , USER AS <alias> , <table name> . <column name> ... WHERE <column name> = USER
 SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
 -- <- meta.statement.select.sql - meta.function-call
---^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---         ^^ meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --           ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
---            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
---             ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
---                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
---                  ^^ meta.statement.select.sql - meta.function-call - meta.group
---                    ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                                                       ^^^^ meta.statement.select.sql meta.function-call.identifier.sql
+--            ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                           ^ - meta.statement - meta.function-call
---     ^^^^ support.function.user.sql - meta.column-name
---             ^^^^ support.function.user.sql - meta.column-name
+--     ^^^^ variable.language.sql - meta.column-name
+--             ^^^^ variable.language.sql - meta.column-name
 --                            ^ meta.column-name.sql
 --                               ^ meta.table-name.sql - support.function
 --                                ^ punctuation.accessor.dot.sql - support.function
 --                                 ^^^^ meta.column-name.sql - support.function
---                                                       ^^^^ support.function.user.sql - meta.column-name
+--                                                       ^^^^ variable.language.sql - meta.column-name
 
 -- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
 SELECT * FROM t, s.t, c . s . t, "s"."t";

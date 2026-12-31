@@ -2428,8 +2428,7 @@ ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_
 --   AS <json duality select statement> WITH CASCADED CHECK OPTION
 ALTER ALGORITHM = MERGE DEFINER = CURRENT_USER JSON DUALITY VIEW cv AS
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function-call - meta.view
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view
---                                ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.identifier.sql - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^ variable.parameter.sql
@@ -2437,7 +2436,7 @@ ALTER ALGORITHM = MERGE DEFINER = CURRENT_USER JSON DUALITY VIEW cv AS
 --                ^^^^^ constant.language.sql
 --                      ^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
---                                ^^^^^^^^^^^^ support.function.user.sql
+--                                ^^^^^^^^^^^^ variable.language.sql
 --                                             ^^^^ keyword.other.noun.sql
 --                                                  ^^^^^^^ keyword.other.noun.sql
 --                                                          ^^^^ keyword.other.noun.sql
@@ -6446,9 +6445,7 @@ UNLOCK TABLES;
 --   AS <query expression>
 ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT a FROM t;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function-call - meta.view - meta.statement.select
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view - meta.statement.select
---                                    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.identifier.sql - meta.statement.select - meta.view
---                                                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view - meta.statement.select
 --                                                                      ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --                                                                                ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                                                                               ^ - meta.statement - meta.view
@@ -6458,7 +6455,7 @@ ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v A
 --                ^^^^^^^^^ constant.language.sql
 --                          ^^^^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
---                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                 ^^^ variable.parameter.sql
 --                                                     ^^^^^^^^ variable.parameter.sql
 --                                                              ^^^^^^^ constant.language.sql
@@ -6614,9 +6611,7 @@ ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEF
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
 --                          ^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
---                                       ^^^^^^^^^^ meta.statement.alter.sql - meta.view - meta.function-call
---                                                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.identifier.sql
---                                                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view - meta.function-call
 --                                                                                   ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --                                                                                             ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                                                                                     ^ - meta.statement - meta.view
@@ -6627,7 +6622,7 @@ ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEF
 --                          ^^^^^^^^^^^^ keyword.other.noun.sql
 --                                       ^^^^^^^ variable.parameter.sql
 --                                               ^ keyword.operator.assignment.sql
---                                                 ^^^^^^^^^^^^ support.function.user.sql
+--                                                 ^^^^^^^^^^^^ variable.language.sql
 --                                                              ^^^ variable.parameter.sql
 --                                                                  ^^^^^^^^ variable.parameter.sql
 --                                                                           ^^^^^^^ constant.language.sql
@@ -8052,14 +8047,13 @@ CREATE EVENT force ON SCHEDULE EVERY 1 DAY DO SELECT 1;
 -- CREATE <definer clause> AGGREGATE FUNCTION <function name>
 CREATE DEFINER = CURRENT_ROLE AGGREGATE FUNCTION foo
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function-call - meta.function
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.function
---               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.identifier.sql - meta.function
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.function
 --                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function-call - meta.function.identifier
 --                                               ^^^ meta.statement.create.sql meta.function.identifier.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^^^^^^^^^ support.function.user.sql
+--               ^^^^^^^^^^^^ variable.language.sql
 --                            ^^^^^^^^^ keyword.other.noun.sql
 --                                      ^^^^^^^^ keyword.other.noun.sql
 --                                               ^^^ entity.name.function.sql
@@ -10050,8 +10044,7 @@ CREATE PROCEDURE p(IN a INT) LANGUAGE JAVASCRIPT AS "console.log(""a"")";
 -- CREATE <definer clause> PROCEDURE <procedure name> ( ) <sql security clause> <routine body>
 CREATE DEFINER = CURRENT_USER PROCEDURE p() SQL SECURITY INVOKER SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.function-call
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function-call
---               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.identifier.sql - meta.function
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function-call
 --                            ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function-call
 --                                      ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
 --                                       ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
@@ -10061,7 +10054,7 @@ CREATE DEFINER = CURRENT_USER PROCEDURE p() SQL SECURITY INVOKER SELECT 1;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^^^^^^^^^ support.function.user.sql
+--               ^^^^^^^^^^^^ variable.language.sql
 --                            ^^^^^^^^^ keyword.other.noun.sql
 --                                      ^ entity.name.function.sql
 --                                       ^ punctuation.section.group.begin.sql
@@ -12046,14 +12039,12 @@ CREATE OR REPLACE ROLE wade WITH ADMIN lorinda@localhost
 CREATE ROLE role WITH ADMIN CURRENT_ROLE
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call
---                          ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.function-call.identifier.sql
---                                      ^ meta.statement.create.sql meta.role.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^ entity.name.role.sql
 --               ^^^^ keyword.other.sql
 --                    ^^^^^ variable.parameter.sql
---                          ^^^^^^^^^^^^ support.function.user.sql
+--                          ^^^^^^^^^^^^ variable.language.sql
 
 -- CREATE ROLE <role name> , <role name> , <role name>
 CREATE ROLE r1, 'r2'@'%', r3@localhost;
@@ -16124,15 +16115,14 @@ CREATE TRIGGER tr BEFORE INSERT ON t FOR EACH ROW SET NEW.a = 1;
 --   <transition variable assignment>
 CREATE DEFINER = CURRENT_USER TRIGGER trg BEFORE INSERT ON t FOR EACH ROW SET NEW.a = 1;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function-call - meta.trigger - meta.statement.set
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.trigger - meta.statement.set
---               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.identifier.sql - meta.trigger - meta.statement.set
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.trigger - meta.statement.set
 --                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.function-call - meta.statement.set
 --                                                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
 --                                                                                     ^ - meta.statement - meta.trigger
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^^^^^^^^^ support.function.user.sql
+--               ^^^^^^^^^^^^ variable.language.sql
 --                            ^^^^^^^ keyword.other.noun.sql
 --                                    ^^^ entity.name.struct.other.sql
 --                                        ^^^^^^ keyword.other.sql
@@ -16377,13 +16367,12 @@ CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW SET NEW.b = IF(NEW.a > OLD.a, 
 --   FOR EACH ROW FOLLOWS <trigger name> <trigger body> (split over lines)
 CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function-call - meta.trigger
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.trigger
---               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.identifier.sql - meta.trigger
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.trigger
 --                            ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.function-call
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^^^^^^^^^ support.function.user.sql
+--               ^^^^^^^^^^^^ variable.language.sql
 --                            ^^^^^^^ keyword.other.noun.sql
 --                                    ^ meta.database-name.sql
 --                                     ^ punctuation.accessor.dot.sql
@@ -17319,15 +17308,13 @@ MATERIALIZED
 -- ^^^^^^^^^ keyword.other.noun.sql
 DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
 -- <- meta.statement.create.sql variable.parameter.sql - meta.function-call - meta.view
--- ^^^^^^^ meta.statement.create.sql - meta.function-call - meta.view
---        ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.identifier.sql
---                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.view
 --                                          ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                                                    ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                            ^ - meta.statement - meta.view
 -- ^^^^ variable.parameter.sql
 --      ^ keyword.operator.assignment.sql
---        ^^^^^^^^^^^^ support.function.user.sql
+--        ^^^^^^^^^^^^ variable.language.sql
 --                     ^^^ variable.parameter.sql
 --                         ^^^^^^^^ variable.parameter.sql
 --                                  ^^^^^^^ constant.language.sql
@@ -28565,14 +28552,12 @@ SELECT CURRENT_ROLE_IN(/* c */ CURRENT_ROLE, order, r);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 -- ^^^^ meta.statement.select.sql - meta.function-call
 --     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
---                    ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call meta.group meta.function-call
---                             ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
---                                         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call meta.group meta.function-call
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call meta.group meta.function-call
 --                                                    ^ - meta.statement - meta.function-call - meta.group
 --     ^^^^^^^^^^^^^^^ support.function.sql
 --                    ^ punctuation.section.arguments.begin.sql
 --                     ^^^^^^^ comment.block.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.separator.arguments.sql
 --                                           ^^^^^ keyword.other.sql - meta.role-name
 --                                                ^ punctuation.separator.arguments.sql
@@ -31416,12 +31401,11 @@ SHOW GRANTS FOR role
 -- <show grants statement> ::= SHOW GRANTS FOR CURRENT_USER
 SHOW GRANTS FOR CURRENT_USER;
 -- <- meta.statement.show.sql keyword.other.verb.sql - meta.function-call
--- ^^^^^^^^^^^^^ meta.statement.show.sql - meta.function-call
---              ^^^^^^^^^^^^ meta.statement.show.sql meta.function-call.identifier.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql - meta.function-call
 --                          ^ - meta.statement - meta.function-call
 --   ^^^^^^ keyword.other.sql
 --          ^^^ keyword.other.sql
---              ^^^^^^^^^^^^ support.function.user.sql
+--              ^^^^^^^^^^^^ variable.language.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- <show grants statement> ::= SHOW GRANTS FOR CURRENT_USER ( )

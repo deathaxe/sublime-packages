@@ -326,11 +326,11 @@ EXEC sp_xml_preparedocument @idoc OUTPUT, @doc;
 
 -- <niladic user function> ::= CURRENT_USER | SESSION_USER | SYSTEM_USER | USER
     CURRENT_USER SESSION_USER SYSTEM_USER USER
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
---  ^^^^^^^^^^^^ support.function.user.sql
---               ^^^^^^^^^^^^ support.function.user.sql
---                            ^^^^^^^^^^^ support.function.user.sql
---                                        ^^^^ support.function.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--  ^^^^^^^^^^^^ variable.language.sql
+--               ^^^^^^^^^^^^ variable.language.sql
+--                            ^^^^^^^^^^^ variable.language.sql
+--                                        ^^^^ variable.language.sql
 
 -- <column reference> ::= [ [ [ [ <server name> . ] <database name> . ]
 --   [ <schema name> ] . ] <table name> . ] <column name>
@@ -30449,8 +30449,8 @@ RAISERROR (50001, 16, 1, N'abc');
 -- lines in between would end the function call)
 RAISERROR
     ('x', 16, 1);
--- <- meta.statement.raiserror.sql meta.function-call.identifier.sql - meta.group - meta.statement meta.statement
---^^ meta.statement.raiserror.sql meta.function-call.identifier.sql - meta.group - meta.statement meta.statement
+-- <- meta.statement.raiserror.sql - meta.group - meta.statement meta.statement
+--^^ meta.statement.raiserror.sql - meta.group - meta.statement meta.statement
 --  ^ meta.statement.raiserror.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.statement meta.statement
 --   ^^^ meta.statement.raiserror.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement meta.statement
 --      ^^^^^^^^ meta.statement.raiserror.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.statement meta.statement
@@ -36455,9 +36455,7 @@ SELECT CURRENT_TIMESTAMP, CURRENT_USER, TRANSLATE(a, 'x', 'y'), .5, 5., a || b F
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
 --     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                      ^^ meta.statement.select.sql - meta.function-call
---                        ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                                    ^^ meta.statement.select.sql - meta.function-call
+--                      ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
 --                                               ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
@@ -36469,7 +36467,7 @@ SELECT CURRENT_TIMESTAMP, CURRENT_USER, TRANSLATE(a, 'x', 'y'), .5, 5., a || b F
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^^^^^^^^^^^^ support.function.user.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.separator.sequence.sql
 --                                      ^^^^^^^^^ support.function.sql
 --                                               ^ punctuation.section.arguments.begin.sql

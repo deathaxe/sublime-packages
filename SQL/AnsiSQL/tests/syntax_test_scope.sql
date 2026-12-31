@@ -909,22 +909,22 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                          ^^ - meta.statement - meta.function-call
 --                                            ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --                                                           ^^ - meta.statement - meta.function-call
---                                                             ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
+--                                                             ^^^^^^^^^^^^^ - meta.statement
 --                                                                          ^^ - meta.statement - meta.function-call
---                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
+--                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^^^^^^^^^ support.function.scalar.sql
 --                 ^^^^^^^^^^^^ support.function.scalar.sql
 --                                ^^^^^^^^^ support.function.scalar.sql
 --                                            ^^^^^^^^^^^^^^ support.function.scalar.sql
---                                                             ^^^^^^^^^^^^ support.function.scalar.sql
---                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                                             ^^^^^^^^^^^^ variable.language.sql
+--                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.language.sql
     , CURRENT_TRANSFORM_GROUP_FOR_TYPE s.person , SYSTEM_USER
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.function-call
---                                                ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                                ^^^^^^^^^^^ - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.language.sql
 --                                     ^ meta.database-name.sql
 --                                       ^^^^^^ support.type.sql
---                                                ^^^^^^^^^^^ support.function.user.sql
+--                                                ^^^^^^^^^^^ variable.language.sql
 
 -- <fold> ::= UPPER ( <character value expression> ) ,
 --   <width bucket function> ::= WIDTH_BUCKET ( <operand> , <bound 1> , <bound 2> , <count> ) ,
@@ -1276,7 +1276,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0);
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
---                                     ^^^^^ constant.language.sql - meta.column-name
+--                                     ^^^^^ variable.language.sql - meta.column-name
 --                                           ^ keyword.operator.comparison.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.section.group.end.sql
@@ -1369,9 +1369,9 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE * 2 > f(VALUE));
 --                 ^^^^^^^^^^ keyword.other.noun.sql
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^ keyword.other.verb.sql
---                                     ^^^^^ constant.language.sql - meta.column-name
+--                                     ^^^^^ variable.language.sql - meta.column-name
 --                                           ^ keyword.operator.arithmetic.sql
---                                                   ^^^^^ constant.language.sql - meta.column-name
+--                                                   ^^^^^ variable.language.sql - meta.column-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER FUNCTION statements
@@ -3764,7 +3764,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0);
 --                 ^^^^^^^ storage.type.sql
 --                         ^^^^^ keyword.other.verb.sql
 --                               ^ punctuation.section.group.begin.sql
---                                ^^^^^ constant.language.sql - meta.column-name
+--                                ^^^^^ variable.language.sql - meta.column-name
 --                                      ^ keyword.operator.comparison.sql
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -3832,7 +3832,7 @@ CREATE DOMAIN d AS VARCHAR(10) CONSTRAINT c CHECK (VALUE <> '');
 --                                        ^ meta.constraint-name.sql
 --                                          ^^^^^ keyword.other.verb.sql
 --                                                ^ punctuation.section.group.begin.sql
---                                                 ^^^^^ constant.language.sql - meta.column-name
+--                                                 ^^^^^ variable.language.sql - meta.column-name
 --                                                       ^^ keyword.operator.comparison.sql
 --                                                          ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                           ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -3854,7 +3854,7 @@ CREATE DOMAIN d INTEGER DEFAULT 0 CHECK (VALUE > 0);
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^^^^^ keyword.other.verb.sql
 --                                      ^ punctuation.section.group.begin.sql
---                                       ^^^^^ constant.language.sql - meta.column-name
+--                                       ^^^^^ variable.language.sql - meta.column-name
 --                                             ^ keyword.operator.comparison.sql
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^ punctuation.section.group.end.sql
@@ -3887,16 +3887,16 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0 AND f(VALUE, a) < 5 OR NOT (VALUE IN
 --                                                                                     ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
 --                                                                                      ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
 --                                                                                       ^ - meta.statement - meta.domain - meta.group
---                                ^^^^^ constant.language.sql - meta.column-name
+--                                ^^^^^ variable.language.sql - meta.column-name
 --                                      ^ keyword.operator.comparison.sql
 --                                          ^^^ keyword.operator.logical.sql
 --                                              ^ support.function.sql
---                                                ^^^^^ constant.language.sql - meta.column-name
+--                                                ^^^^^ variable.language.sql - meta.column-name
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.column-name.sql
 --                                                              ^^ keyword.operator.logical.sql
 --                                                                 ^^^ keyword.operator.logical.sql
---                                                                      ^^^^^ constant.language.sql - meta.column-name
+--                                                                      ^^^^^ variable.language.sql - meta.column-name
 --                                                                            ^^ keyword.operator.comparison.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( CHAR_LENGTH ( VALUE ) ... POSITION ( ... IN VALUE ) ... CAST ( VALUE AS <data type> ) )
@@ -3918,12 +3918,12 @@ CREATE DOMAIN d AS integer CHECK (CHAR_LENGTH(VALUE) < 5 AND POSITION('a' IN VAL
 --                                                                                                          ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                                                                   ^ - meta.statement - meta.domain - meta.group
 --                                ^^^^^^^^^^^ support.function.sql
---                                            ^^^^^ constant.language.sql - meta.column-name
+--                                            ^^^^^ variable.language.sql - meta.column-name
 --                                                           ^^^^^^^^ support.function.sql
 --                                                                        ^^ keyword.other.sql
---                                                                           ^^^^^ constant.language.sql - meta.column-name
+--                                                                           ^^^^^ variable.language.sql - meta.column-name
 --                                                                                          ^^^^ support.function.sql
---                                                                                               ^^^^^ constant.language.sql - meta.column-name
+--                                                                                               ^^^^^ variable.language.sql - meta.column-name
 --                                                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                                                        ^ support.type.sql
 --                                                                                                           ^ keyword.operator.arithmetic.sql
@@ -3942,12 +3942,12 @@ CREATE DOMAIN d AS integer CHECK (CASE WHEN VALUE * 2 > 1 THEN VALUE < 9 END AND
 --                                                                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                                                         ^ - meta.statement - meta.domain - meta.group
 --                                ^^^^ keyword.control.conditional.case.sql
---                                          ^^^^^ constant.language.sql - meta.column-name
+--                                          ^^^^^ variable.language.sql - meta.column-name
 --                                                ^ keyword.operator.arithmetic.sql
---                                                             ^^^^^ constant.language.sql - meta.column-name
+--                                                             ^^^^^ variable.language.sql - meta.column-name
 --                                                                       ^^^ keyword.control.conditional.end.sql
---                                                                                   ^^^^^ constant.language.sql - meta.column-name
---                                                                                                  ^^^^^ constant.language.sql - meta.column-name
+--                                                                                   ^^^^^ variable.language.sql - meta.column-name
+--                                                                                                  ^^^^^ variable.language.sql - meta.column-name
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE IN ( <query expression> ) )
 CREATE DOMAIN d AS integer CHECK (VALUE IN (SELECT a FROM t)) DEFAULT 1;
@@ -3961,7 +3961,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE IN (SELECT a FROM t)) DEFAULT 1;
 --                                                          ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
 --                                                           ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                                                                     ^ - meta.statement - meta.domain
---                                ^^^^^ constant.language.sql - meta.column-name
+--                                ^^^^^ variable.language.sql - meta.column-name
 --                                          ^^^^^^ keyword.other.verb.sql
 --                                                 ^ meta.column-name.sql
 --                                                        ^ meta.table-name.sql
@@ -3984,7 +3984,7 @@ CREATE DOMAIN d AS integer CHECK (f(VALUE;
 --                                ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
 --                                 ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                       ^ - meta.statement - meta.domain - meta.group - meta.function-call
---                                  ^^^^^ constant.language.sql
+--                                  ^^^^^ variable.language.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( CASE VALUE (incomplete)
 CREATE DOMAIN d AS integer CHECK (CASE VALUE;
@@ -3993,7 +3993,7 @@ CREATE DOMAIN d AS integer CHECK (CASE VALUE;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                               ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql
 --                                          ^ - meta.statement - meta.domain - meta.group
---                                     ^^^^^ constant.language.sql
+--                                     ^^^^^ variable.language.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( <reserved word> (incomplete)
 CREATE DOMAIN d AS integer CHECK (WHERE f(WHERE VALUE));
@@ -4007,7 +4007,7 @@ CREATE DOMAIN d AS integer CHECK (WHERE f(WHERE VALUE));
 --                                                     ^ - meta.statement - meta.domain - meta.group
 --                                ^^^^^ keyword.other.sql
 --                                        ^^^^^ keyword.other.sql
---                                              ^^^^^ constant.language.sql
+--                                              ^^^^^ variable.language.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( ( VALUE ... ) <interval qualifier> ... CURRENT_TIMESTAMP ( <precision> ) )
 CREATE DOMAIN d AS u CHECK ((VALUE - a) DAY > b AND VALUE < CURRENT_TIMESTAMP(3));
@@ -4022,9 +4022,9 @@ CREATE DOMAIN d AS u CHECK ((VALUE - a) DAY > b AND VALUE < CURRENT_TIMESTAMP(3)
 --                                                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                               ^ - meta.statement - meta.domain - meta.group
 --                          ^ punctuation.section.group.begin.sql
---                           ^^^^^ constant.language.sql - meta.column-name
+--                           ^^^^^ variable.language.sql - meta.column-name
 --                                      ^^^ keyword.other.unit.sql
---                                                  ^^^^^ constant.language.sql - meta.column-name
+--                                                  ^^^^^ variable.language.sql - meta.column-name
 --                                                          ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( <schema name> . <function name> ( VALUE ) ... <schema name> . <reserved word> ( VALUE ) )
@@ -4041,9 +4041,9 @@ CREATE DOMAIN d AS u CHECK (s.f(VALUE) AND s.WHERE (VALUE));
 --                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                         ^ - meta.statement - meta.domain - meta.group
 --                            ^ variable.function.sql
---                              ^^^^^ constant.language.sql - meta.column-name
+--                              ^^^^^ variable.language.sql - meta.column-name
 --                                           ^^^^^ support.function.sql
---                                                  ^^^^^ constant.language.sql - meta.column-name
+--                                                  ^^^^^ variable.language.sql - meta.column-name
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE = ANY ( ... ) ... VALUE LIKE ( ... ) ... EXISTS ( ... ) )
 CREATE DOMAIN d AS u CHECK (VALUE = ANY (a) OR VALUE LIKE ('a%') OR EXISTS (SELECT 1));
@@ -4063,7 +4063,7 @@ CREATE DOMAIN d AS u CHECK (VALUE = ANY (a) OR VALUE LIKE ('a%') OR EXISTS (SELE
 --                                                                                   ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
 --                                                                                    ^ - meta.statement - meta.domain - meta.group
 --                                  ^^^ keyword.operator.comparison.sql
---                                             ^^^^^ constant.language.sql - meta.column-name
+--                                             ^^^^^ variable.language.sql - meta.column-name
 --                                                   ^^^^ keyword.operator.comparison.sql
 --                                                                  ^^^^^^ support.function.sql
 --                                                                          ^^^^^^ keyword.other.verb.sql
@@ -4089,10 +4089,10 @@ CREATE DOMAIN d AS date CHECK (EXTRACT(YEAR FROM VALUE) > 0 AND SUBSTRING(VALUE 
 --                                                                                                                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                                                                                ^ - meta.statement - meta.domain - meta.group
 --                                     ^^^^ keyword.other.unit.sql
---                                               ^^^^^ constant.language.sql
---                                                                        ^^^^^ constant.language.sql
+--                                               ^^^^^ variable.language.sql
+--                                                                        ^^^^^ variable.language.sql
 --                                                                                     ^^^ keyword.other.sql
---                                                                                                                  ^^^^^ constant.language.sql
+--                                                                                                                  ^^^^^ variable.language.sql
 --                                                                                                                       ^ punctuation.separator.arguments.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( CHAR_LENGTH ( VALUE <char length units clause> ) ... <named argument> ... EXTRACT ( <field> FROM VALUE , ... ) )
@@ -4111,13 +4111,13 @@ CREATE DOMAIN d AS u CHECK (CHAR_LENGTH(VALUE USING CHARACTERS) < f(a => VALUE) 
 --                                                                                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
 --                                                                                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                                                                  ^ - meta.statement - meta.domain - meta.group
---                                      ^^^^^ constant.language.sql
+--                                      ^^^^^ variable.language.sql
 --                                            ^^^^^ keyword.other.sql
 --                                                  ^^^^^^^^^^ keyword.other.unit.sql
 --                                                                  ^ variable.parameter.sql
 --                                                                    ^^ keyword.operator.assignment.sql
---                                                                       ^^^^^ constant.language.sql
---                                                                                                    ^^^^^ constant.language.sql
+--                                                                       ^^^^^ variable.language.sql
+--                                                                                                    ^^^^^ variable.language.sql
 --                                                                                                         ^ punctuation.separator.arguments.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( SUBSTRING_REGEX ( <XQuery pattern> FLAG <XQuery option flag> IN VALUE FROM <start position> USING <char length units> OCCURRENCE <regex occurrence> GROUP <regex capture group> ) ... OCCURRENCES_REGEX ( <XQuery pattern> IN VALUE ) ... )
@@ -4147,14 +4147,14 @@ CREATE DOMAIN d AS text CHECK (SUBSTRING_REGEX ('a+' FLAG 'i' IN VALUE FROM n US
 --                                                   ^^^^ keyword.other.sql
 --                                                         ^ storage.modifier.mode.regexp.sql
 --                                                            ^^ keyword.other.sql
---                                                               ^^^^^ constant.language.sql
+--                                                               ^^^^^ variable.language.sql
 --                                                                     ^^^^ keyword.other.sql
 --                                                                          ^ meta.column-name.sql
 --                                                                            ^^^^^ keyword.other.sql
 --                                                                                             ^^^^^^^^^^ keyword.other.sql
 --                                                                                                          ^^^^^ keyword.other.sql
 --                                                                                                                             ^^^^^^^^^^^^^^^^^ support.function.sql
---                                                                                                                                                       ^^^^^ constant.language.sql
+--                                                                                                                                                       ^^^^^ variable.language.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( POSITION_REGEX ( START <XQuery pattern> IN VALUE ) ... TRANSLATE_REGEX ( <XQuery pattern> IN VALUE WITH <XQuery replacement string> OCCURRENCE ALL ) ... )
 CREATE DOMAIN d AS text CHECK (POSITION_REGEX (START 'a' IN VALUE) = 1 AND TRANSLATE_REGEX ('a' IN VALUE WITH '$1' OCCURRENCE ALL) <> VALUE);
@@ -4176,13 +4176,13 @@ CREATE DOMAIN d AS text CHECK (POSITION_REGEX (START 'a' IN VALUE) = 1 AND TRANS
 --                                                                                                                                ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                                                                                          ^ - meta.statement - meta.domain - meta.group
 --                                             ^^^^^ keyword.other.sql
---                                                          ^^^^^ constant.language.sql
+--                                                          ^^^^^ variable.language.sql
 --                                                                         ^^^^^^^^^^^^^^^ support.function.sql
---                                                                                                 ^^^^^ constant.language.sql
+--                                                                                                 ^^^^^ variable.language.sql
 --                                                                                                       ^^^^ keyword.other.sql
 --                                                                                                             ^^ keyword.other.backref-and-recursion.regexp.sql
 --                                                                                                                            ^^^ keyword.other.sql
---                                                                                                                                    ^^^^^ constant.language.sql
+--                                                                                                                                    ^^^^^ variable.language.sql
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( POSITION_REGEX ( <XQuery pattern> IN VALUE , ... ) )
 CREATE DOMAIN d AS text CHECK (POSITION_REGEX ('a' IN VALUE, 1) = 1);
@@ -4196,7 +4196,7 @@ CREATE DOMAIN d AS text CHECK (POSITION_REGEX ('a' IN VALUE, 1) = 1);
 --                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
 --                                                                  ^ - meta.statement - meta.domain - meta.group
---                                                    ^^^^^ constant.language.sql
+--                                                    ^^^^^ variable.language.sql
 --                                                         ^ punctuation.separator.arguments.sql
 
 -- ----------------------------------------------------------------------------
@@ -8348,15 +8348,14 @@ CREATE ROLE r;
 CREATE ROLE r WITH ADMIN CURRENT_USER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 --^^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call
---                       ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call
 --                                   ^ - meta.statement - meta.role - meta.function-call
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ variable.parameter.sql
---                       ^^^^^^^^^^^^ support.function.user.sql
+--                       ^^^^^^^^^^^^ variable.language.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITH
@@ -10332,11 +10331,9 @@ CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
 -- <- meta.statement.create.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
---             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
---                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql
---                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                                  ^ - meta.statement - meta.table - meta.group
---                             ^^^^ support.function.user.sql - meta.column-name
+--                             ^^^^ variable.language.sql - meta.column-name
 --                                  ^^^ keyword.operator.logical.sql
 --                                            ^ variable.other.member.declaration.sql
 
@@ -12916,7 +12913,7 @@ EXECUTE STMT INTO SQL DESCRIPTOR DESCR USING SQL DESCRIPTOR DESCR;
 --   USING <general value specification>
 EXECUTE STMT INTO DESCRIPTOR what USING CURRENT_CATALOG;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call
 --                                                     ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
@@ -12924,20 +12921,20 @@ EXECUTE STMT INTO DESCRIPTOR what USING CURRENT_CATALOG;
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
---                                      ^^^^^^^^^^^^^^^ constant.language.sql
+--                                      ^^^^^^^^^^^^^^^ variable.language.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- EXECUTE <SQL statement name> USING <general value specification> [ , ... ]
 EXECUTE what USING value, session_user;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call
 --                                    ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^^ keyword.other.sql
---                 ^^^^^ constant.language.sql
+--                 ^^^^^ variable.language.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^^^^^^^^^^^^ constant.language.sql
+--                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
@@ -13000,14 +12997,14 @@ EXECUTE s INTO a, b.c USING d;
 -- EXECUTE <statement name> USING <host parameter name> INDICATOR <name> , USER
 EXECUTE s USING :a INDICATOR x, USER;
 -- <- meta.statement.execute.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call
 --                                  ^ - meta.statement
 --              ^ variable.parameter.sql punctuation.definition.variable.sql
 --               ^ variable.parameter.sql
 --                 ^^^^^^^^^ keyword.other.sql
 --                           ^ meta.other-name.sql
 --                            ^ punctuation.separator.sequence.sql
---                              ^^^^ constant.language.sql
+--                              ^^^^ variable.language.sql
 
 -- EXECUTE <statement name> INTO <name> INDICATOR <name> , <name> USING <name> INDICATOR <name> , <name>
 EXECUTE s INTO a INDICATOR b, c USING d INDICATOR e, f INDICATOR g;
@@ -13035,10 +13032,10 @@ EXECUTE s USING ?, c;
 -- EXECUTE <statement name> USING USER , VALUE , <other name>
 EXECUTE s USING USER, VALUE, c;
 -- <- meta.statement.execute.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call
 --                            ^ - meta.statement
---              ^^^^ constant.language.sql
---                    ^^^^^ constant.language.sql
+--              ^^^^ variable.language.sql
+--                    ^^^^^ variable.language.sql
 --                           ^ meta.other-name.sql
 
 -- EXECUTE <statement name> INTO <name> INDICATOR <host parameter name> , <name>
@@ -13059,7 +13056,7 @@ EXECUTE s USING CURRENT_TRANSFORM_GROUP_FOR_TYPE a.b, c;
 --                                                     ^ - meta.statement
 --      ^ meta.other-name.sql
 --        ^^^^^ keyword.other.sql
---              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.language.sql
 --                                               ^ meta.database-name.sql
 --                                                ^ punctuation.accessor.dot.sql
 --                                                 ^ support.type.sql
@@ -13128,6 +13125,48 @@ EXECUTE IMMEDIATE 'DELETE FROM t' ;
 --                                ^ - meta.statement
 --      ^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^^^^^^^^^ string.quoted.single.sql
+
+-- EXECUTE <SQL statement name> USING <general value specification> [ , ... ]
+--   (CURRENT_ROLE, CURRENT_USER, SESSION_USER, SYSTEM_USER, USER, ...)
+EXECUTE s USING CURRENT_ROLE, CURRENT_USER, SYSTEM_USER, USER, CURRENT_SCHEMA, CURRENT_CATALOG, CURRENT_PATH, CURRENT_DEFAULT_TRANSFORM_GROUP, VALUE;
+-- <- meta.statement.execute.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call.identifier
+--                                                                                                                                                  ^ - meta.statement
+--              ^^^^^^^^^^^^ variable.language.sql
+--                            ^^^^^^^^^^^^ variable.language.sql
+--                                          ^^^^^^^^^^^ variable.language.sql
+--                                                       ^^^^ variable.language.sql
+--                                                             ^^^^^^^^^^^^^^ variable.language.sql
+--                                                                             ^^^^^^^^^^^^^^^ variable.language.sql
+--                                                                                              ^^^^^^^^^^^^ variable.language.sql
+--                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.language.sql
+--                                                                                                                                             ^^^^^ variable.language.sql
+--                                                                                                                                                  ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> USING <datetime value function> [ , ... ]
+EXECUTE s USING CURRENT_TIMESTAMP(3), CURRENT_TIME;
+-- <- meta.statement.execute.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call.identifier
+--              ^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                               ^^^ meta.statement.execute.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                  ^^ meta.statement.execute.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                    ^^^^^^^^^^^^ meta.statement.execute.sql meta.function-call.identifier.sql
+--                                                ^ - meta.statement - meta.function-call.identifier
+--              ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                               ^ punctuation.section.arguments.begin.sql
+--                                 ^ punctuation.section.arguments.end.sql
+--                                    ^^^^^^^^^^^^ support.function.scalar.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> USING <general value specification> INDICATOR
+--   <indicator parameter>
+EXECUTE s USING CURRENT_SCHEMA INDICATOR :i;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                                         ^ - meta.statement
+--              ^^^^^^^^^^^^^^ variable.language.sql
+--                             ^^^^^^^^^ keyword.other.sql
+--                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- FETCH statements
@@ -13444,8 +13483,7 @@ GRANT r TO u WITH;
 -- GRANT <role name> TO <grantee> WITH ADMIN OPTION GRANTED BY <grantor>
 GRANT r TO u WITH ADMIN OPTION GRANTED BY CURRENT_USER;
 -- <- meta.statement.grant.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call
---                                        ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call
 --                                                    ^ - meta.statement - meta.function-call
 --           ^^^^ keyword.other.sql
 --                ^^^^^ keyword.other.sql
@@ -13653,8 +13691,7 @@ GRANT REFERENCES ON t TO u, PUBLIC;
 -- GRANT <role granted> , <role granted> TO <grantee> GRANTED BY <grantor>
 GRANT r1, r2 TO u GRANTED BY CURRENT_USER;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function-call
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call
---                           ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call
 --                                       ^ - meta.statement - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^ meta.role-name.sql
@@ -13664,7 +13701,7 @@ GRANT r1, r2 TO u GRANTED BY CURRENT_USER;
 --              ^ meta.role-name.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
---                           ^^^^^^^^^^^^ support.function.user.sql
+--                           ^^^^^^^^^^^^ variable.language.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- GRANT <role granted> TO <grantee> GRANTED BY <grantor> (split over lines)
@@ -13678,11 +13715,10 @@ GRANT r TO u GRANTED
 --           ^^^^^^^ keyword.other.sql
     BY CURRENT_USER;
 -- <- meta.statement.grant.sql - meta.function-call
---^^^^^ meta.statement.grant.sql - meta.function-call
---     ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call
 --                 ^ - meta.statement - meta.function-call
 --  ^^ keyword.other.sql
---     ^^^^^^^^^^^^ support.function.user.sql
+--     ^^^^^^^^^^^^ variable.language.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PRIVILEGES ON <table name> TO <grantee> WITH GRANT OPTION (split over lines)
@@ -13837,8 +13873,7 @@ DELETE FROM t2;
 -- GRANT <role name> GRANTED BY <grantor> (incomplete, TO missing)
 GRANT r GRANTED BY CURRENT_USER;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function-call.identifier
---^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call.identifier
---                 ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call.identifier
 --                             ^ - meta.statement - meta.function-call.identifier
 --    ^ meta.role-name.sql
 --      ^^^^^^^ keyword.other.sql - meta.role-name
@@ -14770,9 +14805,7 @@ REVOKE HIERARCHY OPTION FOR SELECT ON t FROM u CASCADE;
 -- REVOKE <role revoked> FROM <grantee> , <grantee> GRANTED BY <grantor> CASCADE
 REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 -- <- meta.statement.revoke.sql keyword.other.verb.sql - meta.function-call
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql - meta.function-call
---                              ^^^^^^^^^^^^^ meta.statement.revoke.sql meta.function-call.identifier.sql
---                                           ^^^^^^^ meta.statement.revoke.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql - meta.function-call
 --                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.role-name.sql
@@ -14782,7 +14815,7 @@ REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 --                ^^ meta.role-name.sql
 --                   ^^^^^^^ keyword.other.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^^^^^ support.function.user.sql
+--                              ^^^^^^^^^^^^ variable.language.sql
 --                                           ^^^^^^^ keyword.other.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -16776,27 +16809,19 @@ SELECT ARRAY[1, 2], ROW(1, 'a'), MULTISET[1, 2], CARDINALITY(arr), arr[1] FROM t
 -- <general value specification> ::= CURRENT_USER | SESSION_USER | CURRENT_ROLE | CURRENT_SCHEMA ...
 SELECT CURRENT_USER, SESSION_USER, CURRENT_ROLE, CURRENT_SCHEMA, CURRENT_DATE, LOCALTIMESTAMP;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
---^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                 ^^ meta.statement.select.sql - meta.function-call
---                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                               ^^ meta.statement.select.sql - meta.function-call
---                                 ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                                             ^^ meta.statement.select.sql - meta.function-call
---                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                                                             ^^ meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --                                                               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                                           ^^ meta.statement.select.sql - meta.function-call
 --                                                                             ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                                                           ^ - meta.statement - meta.function-call
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ support.function.user.sql
+--     ^^^^^^^^^^^^ variable.language.sql
 --                 ^ punctuation.separator.sequence.sql
---                   ^^^^^^^^^^^^ support.function.user.sql
+--                   ^^^^^^^^^^^^ variable.language.sql
 --                               ^ punctuation.separator.sequence.sql
---                                 ^^^^^^^^^^^^ support.function.user.sql
+--                                 ^^^^^^^^^^^^ variable.language.sql
 --                                             ^ punctuation.separator.sequence.sql
---                                               ^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                               ^^^^^^^^^^^^^^ variable.language.sql
 --                                                             ^ punctuation.separator.sequence.sql
 --                                                               ^^^^^^^^^^^^ support.function.scalar.sql
 --                                                                           ^ punctuation.separator.sequence.sql
@@ -23094,11 +23119,9 @@ SELECT * FROM t MATCH_RECOGNIZE (ORDER BY ts DESC ALL ROWS PER MATCH WITH UNMATC
 -- SELECT CURRENT_USER <comment> FROM <table name>
 SELECT CURRENT_USER -- who
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
---^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                  ^^^^^^ meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --                        ^ - meta.function-call
---     ^^^^^^^^^^^^ support.function.user.sql
+--     ^^^^^^^^^^^^ variable.language.sql
 --                  ^^^^^^^ comment.line.double-dash.sql
 FROM t;
 -- <- meta.statement.select.sql keyword.other.sql - meta.function-call
@@ -25572,25 +25595,18 @@ SELECT JSON_OBJECT('a' : JOIN), b;
 -- SELECT USER , <function name> ( USER ) , USER AS <alias> , <table name> . <column name> ... WHERE <column name> = USER
 SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
 -- <- meta.statement.select.sql - meta.function-call
---^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---         ^^ meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --           ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
---            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
---             ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
---                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
---                  ^^ meta.statement.select.sql - meta.function-call - meta.group
---                    ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                                                       ^^^^ meta.statement.select.sql meta.function-call.identifier.sql
+--            ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                           ^ - meta.statement - meta.function-call
---     ^^^^ support.function.user.sql - meta.column-name
---             ^^^^ support.function.user.sql - meta.column-name
+--     ^^^^ variable.language.sql - meta.column-name
+--             ^^^^ variable.language.sql - meta.column-name
 --                            ^ meta.column-name.sql
 --                               ^ meta.table-name.sql - support.function
 --                                ^ punctuation.accessor.dot.sql - support.function
 --                                 ^^^^ meta.column-name.sql - support.function
---                                                       ^^^^ support.function.user.sql - meta.column-name
+--                                                       ^^^^ variable.language.sql - meta.column-name
 
 -- <within group specification> ::= WITHIN GROUP ( <order by clause> )  (missing bracket)
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY a; SELECT 1;

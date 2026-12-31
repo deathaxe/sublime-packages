@@ -349,7 +349,7 @@ contexts:
 
   domain-check-operands:
     - match: \b(?i:value)\b
-      scope: constant.language.sql
+      scope: variable.language.sql
     - match: \(
       scope: punctuation.section.group.begin.sql
       push:
@@ -6301,6 +6301,9 @@ contexts:
     # <general value specification>s)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#datetime-value-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
+    # (values without brackets are no calls)
+    - match: \b{{session_values}}\b(?!\s*\()
+      scope: variable.language.sql
     - match: \b{{builtin_scalar_functions}}\b
       scope: meta.function-call.identifier.sql support.function.scalar.sql
       push: maybe-function-call-argument-list
@@ -6438,9 +6441,18 @@ contexts:
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regex-function-argument-list
 
+  built-in-scalar-function-call:
+    # see <general value specification>
+    - match: \b{{session_values}}\b(?!\s*\()
+      scope: variable.language.sql
+      pop: 1
+    - match: \b{{builtin_scalar_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
+      set: maybe-function-call-argument-list
+
   current-transform-group-functions:
     - match: \b(?i:current_transform_group_for_type)\b
-      scope: support.function.scalar.sql
+      scope: variable.language.sql
       push: expect-user-defined-type-name
 
   maybe-cast-argument-list:
@@ -6760,11 +6772,16 @@ contexts:
     - include: else-pop
 
   built-in-user-function-calls:
+    - match: \b{{builtin_user_functions}}\b(?!\s*\()
+      scope: variable.language.sql
     - match: \b{{builtin_user_functions}}\b
       scope: meta.function-call.identifier.sql support.function.user.sql
       push: maybe-function-call-argument-list
 
   built-in-user-function-call:
+    - match: \b{{builtin_user_functions}}\b(?!\s*\()
+      scope: variable.language.sql
+      pop: 1
     - match: \b{{builtin_user_functions}}\b
       scope: meta.function-call.identifier.sql support.function.user.sql
       set: maybe-function-call-argument-list
@@ -9821,10 +9838,13 @@ contexts:
     #   | VALUE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
     - match: \b(?i:current_transform_group_for_type)\b
-      scope: support.function.scalar.sql
+      scope: variable.language.sql
       set: expect-user-defined-type-name
-    - match: \b{{general_value_specification_constants}}\b
-      scope: constant.language.sql
+    # (general values are scoped like in expressions)
+    - include: built-in-scalar-function-call
+    - include: built-in-user-function-call
+    - match: \b(?i:value)\b
+      scope: variable.language.sql
       pop: 1
     - include: collation-for-clause
     - include: dynamic-parameter
@@ -12366,10 +12386,6 @@ variables:
 
   arithmetic_operators: '[-+/*]'
   concatenation_operator: \|\|
-  general_value_specification_constants: |-
-    (?xi: CURRENT_CATALOG | CURRENT_DEFAULT_TRANSFORM_GROUP | CURRENT_PATH
-    | CURRENT_ROLE | CURRENT_SCHEMA | CURRENT_USER | SESSION_USER | SYSTEM_USER
-    | USER | VALUE )
   # <interval qualifier> ::= <start field> TO <end field> | <single datetime field>
   # <start field>, <end field> ::= <primary datetime field> [ ( <precision> ) ]
   # <single datetime field> ::= <primary datetime field> [ ( <precision> [ , <scale> ] ) ]
@@ -12406,6 +12422,9 @@ variables:
     (?xi: current_(?: catalog | date | default_transform_group | path | schema
       | time(?:stamp)? )
     | localtime(?:stamp)? )
+  # values of the session, called by name (user ones: builtin_user_functions)
+  session_values: |-
+    (?xi: current_(?: catalog | default_transform_group | path | schema ) )
   builtin_user_functions: |-
     (?xi: current_role | (?: current_ | session_ | system_ )? user )
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
