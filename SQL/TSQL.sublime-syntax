@@ -8490,6 +8490,14 @@ contexts:
     - match: \b(?i:(?:try_)?parse)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-cast-argument-list
+    # <contains predicate>, <freetext predicate> ::= { CONTAINS | FREETEXT }
+    #   ( { <column name> | ( <column name list> ) | * } , <search condition>
+    #   [ , LANGUAGE <language term> ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/contains-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/freetext-transact-sql
+    - match: \b(?i:contains|freetext)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: tsql-maybe-table-function-argument-list
     # see <convert function>
     - match: \b(?i:convert)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.sql

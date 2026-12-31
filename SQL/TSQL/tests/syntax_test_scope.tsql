@@ -4,6 +4,26 @@
 -- Expressions
 -- ----------------------------------------------------------------------------
 
+-- { CONTAINS | FREETEXT } ( <full-text column> , <search string> , LANGUAGE <language term> )
+SELECT * FROM t WHERE CONTAINS((a, b), 'x', LANGUAGE 1033) AND FREETEXT(*, @v, language @l);
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--                    ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier - meta.group meta.group
+--                             ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                   ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                        ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                             ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                         ^ - meta.statement - meta.group - meta.function-call.arguments
+--                    ^^^^^^^^ support.function.sql
+--                                          ^^^^^^^^ variable.parameter.sql
+--                                                             ^^^^^^^^ support.function.sql
+--                                                                             ^^^^^^^^ variable.parameter.sql
+--                                                                                         ^ punctuation.terminator.statement.sql
+
 -- { PARSE | TRY_PARSE } ( <string value> AS <data type> [ USING <culture> ] )
 SELECT PARSE('1' AS int USING 'de-DE'), TRY_PARSE('2' AS money);
 -- <- meta.statement.select.sql - meta.function-call.identifier
