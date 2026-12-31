@@ -5745,6 +5745,23 @@ contexts:
     - meta_prepend: true
     - include: single-quoted-identifier-part
 
+  expect-table-name:
+    # <table name> . * of <multiple table delete statement>
+    # (the last name is no qualifier)
+    - meta_prepend: true
+    - match: (?={{identifier_part_for_lookahead}}{{identifier_accessor}}\s*\*)
+      set: [mysql-maybe-table-wildcard, mysql-last-table-name-meta, identifier-part]
+    - match: |-
+        (?x)
+        (?= {{identifier_part_for_lookahead}} {{identifier_accessor}}
+          \s* {{identifier_part_for_lookahead}} {{identifier_accessor}} \s* \* )
+      set:
+        - mysql-maybe-table-wildcard
+        - mysql-last-table-name-meta
+        - identifier-part
+        - schema-qualifier
+        - identifier-part
+
 ###[ IDENTIFIERS ]#############################################################
 
   inside-single-quoted-identifier-part:
@@ -5781,6 +5798,20 @@ contexts:
     - meta_include_prototype: false
     - include: mysql-name-wildcards
     - include: inside-single-quoted-identifier-part
+
+  mysql-last-table-name-meta:
+    # (unlike table-name-meta it takes no further parts)
+    - meta_include_prototype: false
+    - meta_content_scope: meta.table-name.sql
+    - include: immediately-pop
+
+  mysql-maybe-table-wildcard:
+    - match: \s*(\.)\s*(\*)
+      captures:
+        1: punctuation.accessor.dot.sql
+        2: constant.other.wildcard.asterisk.sql
+      pop: 1
+    - include: else-pop
 
   mysql-wildcard-identifier-part:
     # see <database name> of <grant on clause>
