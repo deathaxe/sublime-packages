@@ -353,7 +353,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-audit-specification-transact-sql
     # (only DROP ( is an action: DROP <object type> starts the next statement)
-    - match: \b(?i:add(?!\s+sensitivity\b)|drop(?=\s*\())\b
+    - match: \b(?i:add(?!\s+(?:counter|sensitivity|signature\s+to)\b)|drop(?=\s*\())\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-audit-action-group
     - include: pop-before-statement-end
@@ -1133,7 +1133,7 @@ contexts:
     # the next statement)
     - include: tsql-event-on-clauses
     - match: |-
-        \b(?xi: add (?! \s+ sensitivity \b ) | drop (?= \s+ (?: event | target ) \b (?! \s+ (?: notification | session ) \b ) ) )\b
+        \b(?xi: add (?! \s+ (?: counter | sensitivity | signature \s+ to ) \b ) | drop (?= \s+ (?: event | target ) \b (?! \s+ (?: notification | session ) \b ) ) )\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-event-session-object-keyword
     - include: comma-separators
@@ -3405,6 +3405,7 @@ contexts:
     - include: tsql-drop-rule
     - include: tsql-drop-security-policy
     - include: tsql-drop-sensitivity-classification
+    - include: tsql-signatures
     - include: tsql-drop-service
     - include: tsql-drop-statistics
     - include: tsql-drop-synonym
@@ -6748,12 +6749,6 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
-  with-statement:
-    # ADD SIGNATURE ... WITH { PASSWORD | SIGNATURE } = ... (a statement without rules)
-    - meta_prepend: true
-    - match: \b(?i:with)\b(?=\s+(?i:password|signature)\b)
-      scope: keyword.other.sql
-
   inside-with-clause:
     - meta_prepend: true
     # <other with clause> ::= <table hint clause> | WITH ( <option> [ , ... ] )
@@ -6767,9 +6762,6 @@ contexts:
         (?xi) (?= \b (?: drop_existing | fillfactor | ignore_dup_key | pad_index
         | sort_in_tempdb | statistics_norecompute ) \b )
       set: tsql-with-simple-option-list
-    # ADD SIGNATURE ... WITH { PASSWORD | SIGNATURE } = ... (a statement without rules)
-    - match: (?=\b(?i:password|signature)\b)
-      pop: 1
     # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
     - match: \b(?i:xmlnamespaces)\b
@@ -6832,6 +6824,7 @@ contexts:
 
   tsql-maybe-add-target:
     - include: tsql-add-sensitivity-classification
+    - include: tsql-signatures
     - include: else-pop
 
   tsql-add-sensitivity-classification:
@@ -6863,6 +6856,65 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.sensitivity-classification.sql
     - include: immediately-pop
+
+  tsql-signatures:
+    # <add signature statement> ::= ADD [ COUNTER ] SIGNATURE TO [ <class type> :: ]
+    #   <module name> BY <signature crypto> [ , ... ]
+    # <drop signature statement> ::= DROP [ COUNTER ] SIGNATURE FROM [ <class type> :: ]
+    #   <module name> BY <signature crypto> [ , ... ]
+    # <module name> ::= <other name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/add-signature-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-signature-transact-sql
+    - match: \b(?i:counter)\b
+      scope: keyword.other.noun.sql
+      set: tsql-maybe-signature-keyword
+    - match: \b(?i:signature)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-signature-statement
+
+  tsql-maybe-signature-keyword:
+    - match: \b(?i:signature)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-signature-statement
+    - include: else-pop
+
+  tsql-inside-signature-statement:
+    # <signature statement> ::= <add signature statement> | <drop signature statement>
+    # <signature crypto> ::= { CERTIFICATE <certificate name>
+    #     | ASYMMETRIC KEY <asymmetric key name> }
+    #   [ WITH { PASSWORD = <password> | SIGNATURE = <binary constant> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/add-signature-transact-sql
+    - match: \b(?i:from|to)\b
+      scope: keyword.other.sql
+      push: tsql-qualified-identifier
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+    - match: \b(?i:certificate)\b
+      scope: keyword.other.noun.sql
+      push: maybe-other-name
+    - match: \b(?i:(asymmetric)\s+(key))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+      push: maybe-other-name
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: tsql-maybe-signature-option
+    - include: comma-separators
+    - include: else-pop
+
+  tsql-maybe-signature-option:
+    - match: \b(?i:password|signature)\b
+      scope: variable.parameter.sql
+      set:
+        - tsql-maybe-signature-value
+        - maybe-equals-assignment-operator
+    - include: else-pop
+
+  tsql-maybe-signature-value:
+    - include: strings
+    - include: numbers
+    - include: else-pop
 
 ###[ ACCESS CONTROL STATEMENTS ]###############################################
 
@@ -10307,11 +10359,13 @@ variables:
       (?: ; | $ )
     | fetch )
   additional_statement_begin: |-
-    (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break
-    | bulk | checkpoint | continue | dbcc | declare | deny | else | end
-    | exec(?:ute)? | go | goto | if | kill | print | raiserror | readtext
-    | reconfigure | restore | return | revert | save | setuser | shutdown
-    | throw | updatetext | use | waitfor | while | writetext )
+    (?xi: add(?= \s+
+      (?: (?:counter\s+)?signature\s+to | sensitivity\s+classification )\b )
+    | backup | begin | break | bulk | checkpoint | continue | dbcc | declare
+    | deny | else | end | exec(?:ute)? | go | goto | if | kill | print
+    | raiserror | readtext | reconfigure | restore | return | revert | save
+    | setuser | shutdown | throw | updatetext | use | waitfor | while
+    | writetext )
   # (base without LIMIT, NATURAL and RETURNING: they are names)
   clause_begin: |-
     (?xi: cross | except | fetch | from | full | group | having | inner

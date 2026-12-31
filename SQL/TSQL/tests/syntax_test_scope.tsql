@@ -721,6 +721,83 @@ ADD SENSITIVITY;
 --             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ADD SIGNATURE statements
+-- ----------------------------------------------------------------------------
+
+-- ADD SIGNATURE TO <module name> BY CERTIFICATE <cert name> WITH PASSWORD = '<password>'
+ADD SIGNATURE TO p BY CERTIFICATE c WITH PASSWORD = 'x';
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql - meta.string
+--                                                  ^^^ meta.statement.add.sql meta.string.sql
+--                                                     ^ - meta.statement - meta.string
+--^ keyword.other.verb.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+--            ^^ keyword.other.sql
+--               ^ meta.table-name.sql
+--                 ^^ keyword.other.sql
+--                    ^^^^^^^^^^^ keyword.other.noun.sql
+--                                ^ meta.other-name.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^^^^^^^^ variable.parameter.sql
+--                                                ^ keyword.operator.assignment.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- ADD COUNTER SIGNATURE TO OBJECT :: <module name> BY <signature crypto> [ , ... ]
+ADD COUNTER SIGNATURE TO OBJECT::dbo.p BY CERTIFICATE c WITH SIGNATURE = 0x12, ASYMMETRIC KEY k;
+-- <- meta.statement.add.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql
+--                                                                                             ^ - meta.statement
+--  ^^^^^^^ keyword.other.noun.sql
+--                       ^^^^^^ keyword.other.noun.sql
+--                                   ^ meta.table-name.sql
+--                                                           ^^^^^^^^^ variable.parameter.sql
+--                                                                       ^^ constant.numeric.base.tsql
+--                                                                         ^^ constant.numeric.value.tsql
+--                                                                             ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                                        ^^^ keyword.other.noun.sql
+--                                                                                            ^ meta.other-name.sql
+
+-- ADD SIGNATURE (unterminated statements end before it)
+CREATE SERVER AUDIT SPECIFICATION s FOR SERVER AUDIT a ADD (LOGOUT_GROUP)
+-- <- meta.statement.create.sql - meta.audit
+--^^^^^ meta.statement.create.sql - meta.audit
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
+--                                                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+ADD SIGNATURE TO p BY CERTIFICATE c;
+-- <- meta.statement.add.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql
+--                                 ^ - meta.statement
+--^ keyword.other.verb.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ADD SIGNATURE (incomplete)
+ADD COUNTER;
+-- <- meta.statement.add.sql
+--^^^^^^^^^ meta.statement.add.sql
+--         ^ - meta.statement
+--  ^^^^^^^ keyword.other.noun.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- ADD SIGNATURE ... WITH (incomplete)
+ADD SIGNATURE TO p BY CERTIFICATE c WITH, CERTIFICATE d;
+-- <- meta.statement.add.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql
+--                                                     ^ - meta.statement
+--                                                    ^ meta.other-name.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- WRITETEXT (ends an unterminated statement)
+SELECT a FROM t
+WRITETEXT t.c @p 'x';
+-- <- meta.statement.writetext.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^ meta.statement.writetext.sql - meta.string
+--               ^^^ meta.statement.writetext.sql meta.string.sql
+--                  ^ - meta.statement - meta.string
+--^^^^^^^ keyword.other.verb.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER AGGREGATE statements
 -- ----------------------------------------------------------------------------
 
@@ -8498,6 +8575,14 @@ ALTER TABLE t ADD s xml column_set FOR all_sparse_columns;
 --                                 ^^^ keyword.other.sql
 --                                     ^^^^^^^^^^^^^^^^^^ storage.modifier.tsql
 --                                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD <column name> <data type> (a column named like the statement)
+ALTER TABLE t ADD signature int;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                             ^ - meta.statement - meta.table
+--                ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -24495,6 +24580,32 @@ DROP SERVICE s;
 --            ^ - meta.statement - meta.service
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^ meta.other-name.sql
+--            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SIGNATURE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP [ COUNTER ] SIGNATURE FROM <module name> BY <signature crypto> [ , ... ]
+DROP COUNTER SIGNATURE FROM p BY CERTIFICATE c, ASYMMETRIC KEY k;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                                                              ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^^^ keyword.other.noun.sql
+--                     ^^^^ keyword.other.sql
+--                          ^ meta.table-name.sql
+--                            ^^ keyword.other.sql
+--                                                             ^ meta.other-name.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- DROP SIGNATURE (incomplete)
+DROP SIGNATURE;
+-- <- meta.statement.drop.sql
+--^^^^^^^^^^^^ meta.statement.drop.sql
+--            ^ - meta.statement
+--   ^^^^^^^^^ keyword.other.noun.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -42003,21 +42114,6 @@ SELECT 1;
 -- <- meta.statement.select.sql - meta.statement.alter
 --^^^^^^ meta.statement.select.sql - meta.statement.alter
 --      ^ - meta.statement
-
--- ADD SIGNATURE ... WITH PASSWORD (no query name)
-ADD SIGNATURE TO p BY CERTIFICATE c WITH PASSWORD = 'x';
--- <- meta.statement.add.sql
---^^ meta.statement.add.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.string
---                                                  ^^^ meta.string.sql - meta.statement
---                                                     ^ - meta.statement - meta.string
---                                  ^^^^ keyword.other.sql
---                                       ^^^^^^^^ - meta.cte-table-name
-ADD SIGNATURE TO p BY CERTIFICATE c WITH SIGNATURE = 0x12;
--- <- meta.statement.add.sql
---^^ meta.statement.add.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
---                                       ^^^^^^^^^ - meta.cte-table-name
 
 -- CREATE VIEW ... WITH CHECK OPTION (one word per line)
 CREATE VIEW v AS SELECT 1 AS a WITH
