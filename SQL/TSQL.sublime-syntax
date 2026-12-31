@@ -1326,6 +1326,7 @@ contexts:
         - tsql-maybe-create-external-library
         - tsql-maybe-create-external-model
         - tsql-maybe-create-external-resource-pool
+        - tsql-maybe-create-external-stream
         - tsql-maybe-external-keyword
 
   tsql-maybe-create-external-data-source:
@@ -1434,6 +1435,30 @@ contexts:
   tsql-maybe-create-external-resource-pool-noun:
     - meta_content_scope: meta.resource-pool.sql
     - include: tsql-create-resource-pool
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-stream:
+    - match: \b(?i:external)\b
+      scope: meta.stream.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-stream-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-stream-noun:
+    # <create external stream statement> ::= CREATE EXTERNAL STREAM <external stream name>
+    #   [ ( <column definition> [ , ... ] ) ] WITH ( <with options> )
+    # <with options> ::= <option> [ , ... ]
+    # (options: generic option list)
+    # https://learn.microsoft.com/en-us/previous-versions/azure/azure-sql-edge/create-external-stream-transact-sql
+    - meta_content_scope: meta.stream.sql
+    - match: \b(?i:stream)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-stream-meta
+        - inside-create-common-statement
+        - maybe-column-declaration-list
+        - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-external
 
@@ -2980,6 +3005,13 @@ contexts:
       push: tsql-inside-update-statistics-with-clause
     - include: inside-create-common-statement
 
+###[ DDL CREATE STREAM STATEMENTS ]############################################
+
+  tsql-stream-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.stream.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE SYNONYM STATEMENTS ]###########################################
 
   tsql-create-synonym:
@@ -3946,6 +3978,7 @@ contexts:
         - tsql-maybe-drop-external-library
         - tsql-maybe-drop-external-model
         - tsql-maybe-drop-external-resource-pool
+        - tsql-maybe-drop-external-stream
         - tsql-maybe-external-keyword
 
   tsql-maybe-drop-external-data-source:
@@ -4053,6 +4086,25 @@ contexts:
   tsql-maybe-drop-external-resource-pool-noun:
     - meta_content_scope: meta.resource-pool.sql
     - include: tsql-drop-resource-pool
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-stream:
+    - match: \b(?i:external)\b
+      scope: meta.stream.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-stream-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-stream-noun:
+    # <drop external stream statement> ::= DROP EXTERNAL STREAM <external stream name>
+    # https://learn.microsoft.com/en-us/previous-versions/azure/azure-sql-edge/create-external-stream-transact-sql
+    - meta_content_scope: meta.stream.sql
+    - match: \b(?i:stream)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-stream-meta
+        - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-external
 
@@ -10490,7 +10542,8 @@ variables:
   # <column master key name>, <contract name>, <conversation priority name> ::= <other name>
   # <credential name>, <cryptographic provider name>, <data source name> ::= <other name>
   # <endpoint name>, <event notification name>, <event session name> ::= <other name>
-  # <external model name>, <file format name>, <fulltext catalog name> ::= <other name>
+  # <external model name>, <external stream name>, <file format name> ::= <other name>
+  # <fulltext catalog name> ::= <other name>
   # <linked server name>, <logical file name>, <message type name> ::= <other name>
   # <default name>, <diagnostics name> ::= <other name>
   # <partition function name>, <partition scheme name>, <pool name> ::= <other name>
