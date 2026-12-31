@@ -949,6 +949,16 @@ ALTER AUTHORIZATION ON SERVER ROLE::auditors TO sa;
 --                                           ^^ keyword.other.sql
 --                                              ^^ meta.role-name.sql
 
+-- ALTER AUTHORIZATION ON <class type> :: <name> TO SCHEMA OWNER
+ALTER AUTHORIZATION ON OBJECT::t TO SCHEMA OWNER;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                              ^ - meta.statement
+--                               ^^ keyword.other.sql
+--                                  ^^^^^^ keyword.other.sql
+--                                         ^^^^^ keyword.other.sql
+--                                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER AVAILABILITY GROUP statements
 -- ----------------------------------------------------------------------------

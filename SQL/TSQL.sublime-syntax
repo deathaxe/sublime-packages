@@ -4483,7 +4483,16 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-authorization-transact-sql
     - match: \b(?i:authorization)\b
       scope: keyword.other.sql
-      set: inside-grant-statement
+      set: tsql-inside-alter-authorization-statement
+
+  tsql-inside-alter-authorization-statement:
+    # see <alter authorization statement>: TO SCHEMA OWNER
+    - match: \b(?i:(to)\s+(schema)\s+(owner))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+        3: keyword.other.sql
+    - include: inside-grant-statement
 
   tsql-alter-target-prefixes:
     - match: (?=\b(?i:database)\b)
