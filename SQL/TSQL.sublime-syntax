@@ -25,6 +25,7 @@ contexts:
     - include: tsql-backup-statement
     - include: tsql-add-statement
     - include: tsql-rename-statement
+    - include: tsql-copy-statement
     - include: tsql-explain-statement
     - include: tsql-deny-statement
     - include: tsql-execute-statement
@@ -6500,6 +6501,29 @@ contexts:
     - include: tsql-alter-add-drop-keywords
     - include: inside-alter-common-statement
 
+###[ DML COPY STATEMENTS ]#####################################################
+
+  tsql-copy-statement:
+    # <copy statement> ::= COPY INTO <table name> [ ( <copy column> [ , ... ] ) ]
+    #   FROM <external location> [ , ... ] WITH ( <copy option> [ , ... ] )
+    #   [ <option clause> ]
+    # <copy column> ::= <column name> [ DEFAULT <value> ] [ <field number> ]
+    # <external location> ::= <string literal>
+    # <field number> ::= <unsigned integer>
+    # <copy option> ::= <option name> = <option value>
+    # <option value> ::= <literal> | ( <option name> = <literal> [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/copy-into-transact-sql
+    - match: \b(?i:copy)\b
+      scope: keyword.other.verb.sql
+      set: tsql-inside-copy-statement
+
+  tsql-inside-copy-statement:
+    # see <copy statement>
+    - meta_scope: meta.statement.copy.sql
+    - include: pop-before-statement-end
+    - include: dml-clauses
+    - include: expressions
+
 ###[ DML DELETE STATEMENTS ]###################################################
 
   maybe-delete-from-keyword:
@@ -10546,7 +10570,8 @@ variables:
     | intersect | join | left | offset | on | order | outer | right | union
     | where | window )
   line_statement_begin: |-
-    (?xi: deallocate \s+ (?: global \s+ )? @?{{line_name}} \s*
+    (?xi: copy \s+ into \b
+    | deallocate \s+ (?: global \s+ )? @?{{line_name}} \s*
       {{statement_terminator}}
     | explain \s+ (?: delete | insert | select | update
       | with (?: _recommendations \b | \b (?! \s* \( ) ) )

@@ -10638,6 +10638,76 @@ CONNECT TO 'srv' ;
 --              ^^ - meta.statement - meta.string
 
 -- ----------------------------------------------------------------------------
+-- COPY statements
+-- ----------------------------------------------------------------------------
+
+-- COPY INTO <table name> ( <copy column> [ , ... ] ) FROM <external location> [ , ... ] WITH ( ... ) <option clause>
+COPY INTO s.t (a DEFAULT 'x' 1, b 2) FROM 'u', 'v' WITH (FILE_TYPE = 'CSV', FIRSTROW = 2) OPTION (LABEL = 'l');
+-- <- meta.statement.copy.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.copy.sql - meta.group
+--            ^^^^^^^^^^^ meta.statement.copy.sql meta.group.sql - meta.string
+--                       ^^^ meta.statement.copy.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^ meta.statement.copy.sql meta.group.sql - meta.string
+--                                  ^^^^^^ meta.statement.copy.sql - meta.group - meta.string
+--                                        ^^^ meta.statement.copy.sql meta.string.sql
+--                                           ^^ meta.statement.copy.sql - meta.string
+--                                             ^^^ meta.statement.copy.sql meta.string.sql
+--                                                ^^^^^^ meta.statement.copy.sql - meta.string - meta.group
+--                                                      ^^^^^^^^^^^^^ meta.statement.copy.sql meta.group.sql - meta.string
+--                                                                   ^^^^^ meta.statement.copy.sql meta.group.sql meta.string.sql
+--                                                                        ^^^^^^^^^^^^^^^ meta.statement.copy.sql meta.group.sql - meta.string
+--                                                                                       ^^^^^^^^ meta.statement.copy.sql - meta.group
+--                                                                                               ^^^^^^^^^ meta.statement.copy.sql meta.group.sql - meta.string
+--                                                                                                        ^^^ meta.statement.copy.sql meta.group.sql meta.string.sql
+--                                                                                                           ^ meta.statement.copy.sql meta.group.sql - meta.string
+--                                                                                                            ^ - meta.statement - meta.group
+--^^ keyword.other.verb.sql
+--   ^^^^ keyword.other.sql
+--        ^ meta.database-name.sql
+--          ^ meta.table-name.sql
+--             ^ meta.column-name.sql
+--               ^^^^^^^ constant.language.default.sql
+--                                   ^^^^ keyword.other.sql
+--                                                 ^^^^ keyword.other.sql
+--                                                       ^^^^^^^^^ variable.parameter.sql
+--                                                                                        ^^^^^^ keyword.other.sql
+--                                                                                                            ^ punctuation.terminator.statement.sql
+
+-- COPY INTO (ends an unterminated statement)
+SELECT b FROM u
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+COPY INTO t FROM 'u';
+-- <- meta.statement.copy.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.string
+--               ^^^ meta.statement.copy.sql meta.string.sql
+--                  ^ - meta.statement - meta.string
+--^^ keyword.other.verb.sql
+--   ^^^^ keyword.other.sql
+
+-- COPY (incomplete)
+COPY INTO;
+-- <- meta.statement.copy.sql keyword.other.verb.sql
+--^^^^^^^ meta.statement.copy.sql
+--       ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^ keyword.other.sql
+--       ^ punctuation.terminator.statement.sql
+COPY;
+-- <- meta.statement.copy.sql keyword.other.verb.sql
+--^^ meta.statement.copy.sql
+--  ^ - meta.statement
+--^^ keyword.other.verb.sql
+--  ^ punctuation.terminator.statement.sql
+
+-- COPY is no reserved word: a column name elsewhere
+SELECT copy FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                ^ - meta.statement
+--     ^^^^ meta.column-name.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE AGGREGATE statements
 -- ----------------------------------------------------------------------------
 
