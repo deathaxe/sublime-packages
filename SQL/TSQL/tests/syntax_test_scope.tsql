@@ -19827,6 +19827,27 @@ CREATE TABLE t (c int) WITH (LEDGER = ON (LEDGER_VIEW = v), LEDGER = ON (LEDGER_
 --                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> AS CLONE OF <table name> [ AT '<point in time>' ]
+CREATE TABLE t AS CLONE OF dbo.u AT '2024-01-01T00:00:00';
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.string
+--                                  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.string.sql
+--                                                       ^ - meta.statement - meta.table - meta.string
+--                ^^^^^ keyword.other.sql
+--                      ^^ keyword.other.sql
+--                             ^ meta.table-name.sql
+--                               ^^ keyword.other.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> AS CLONE (incomplete)
+CREATE TABLE v AS CLONE OF;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                        ^ - meta.statement - meta.table
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

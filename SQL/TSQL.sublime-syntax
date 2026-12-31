@@ -2971,6 +2971,10 @@ contexts:
     - include: tsql-textimage-or-filestream-clauses
 
   create-query-expression:
+    # <create table as clone of statement> ::= CREATE TABLE <table name> AS CLONE OF
+    #   <table name> [ AT <point in time> ]
+    # <point in time> ::= <string literal>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-as-clone-of-transact-sql
     # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
     #   ( { <column definition> | <computed column definition> | <table constraint>
     #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
@@ -2981,6 +2985,13 @@ contexts:
     - match: \b(?i:filetable)\b
       scope: storage.modifier.tsql
       set: inside-create-table-statement
+    - match: \b(?i:(clone)\s+(of))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      set:
+        - tsql-maybe-clone-at-clause
+        - expect-table-name
     # <create graph table statement> ::= CREATE TABLE <table name>
     #   [ ( { <column definition> | <table constraint> | <table index> } [ , ... ] ) ]
     #   AS { NODE | EDGE } [ <on filegroup clause> ] [ WITH ( <option> [ , ... ] ) ]
@@ -2990,6 +3001,13 @@ contexts:
       set:
         - inside-create-table-statement
         - tsql-maybe-filegroup
+
+  tsql-maybe-clone-at-clause:
+    # see <create table as clone of statement>: AT <point in time>
+    - match: \b(?i:at)\b
+      scope: keyword.other.sql
+      set: maybe-single-string
+    - include: else-pop
 
   inside-create-table-with-clause:
     # <create table with clause> ::= WITH ( <option> [ , ... ] )
