@@ -13645,6 +13645,19 @@ DROP VIEW both, window;
 --        ^^^^ keyword.other.sql - meta.other-name
 --              ^^^^^^ keyword.other.sql - meta.other-name
 
+-- DROP VIEW <reserved word> . <view name> (a comment behind the word ends the name)
+DROP VIEW array/* c */.v;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                    ^^^ - meta.statement - meta.view
+--   ^^^^ keyword.other.noun.sql
+--        ^^^^^ keyword.other.sql - meta.other-name
+--             ^^^^^^^ comment.block.sql
+--                    ^ punctuation.accessor.dot.sql
+--                     ^ meta.column-name.sql
+--                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- EXECUTE statements
 -- ----------------------------------------------------------------------------

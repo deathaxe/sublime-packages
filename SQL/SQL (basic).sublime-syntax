@@ -10023,6 +10023,13 @@ contexts:
       scope: keyword.other.sql
       pop: 1
 
+  never-qualifier:
+    # (no qualifier either, but the name behind it stays one)
+    - match: \b({{never_names}})\s*(\.)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.accessor.dot.sql
+
   never-label:
     # (behind AS; PostgreSQL takes any word there)
     - match: \b{{never_labels}}\b(?!\s*\()
@@ -10042,16 +10049,23 @@ contexts:
 
   never-qualified-name:
     # (boundaries stay with the host, which takes their clauses)
+    # one rule for the name and the qualifier: the reserved word list is
+    # compiled once per host
     - include: pop-before-reserved-word
-    - include: never-qualifier
-    - include: never-name
+    - match: \b{{never_names}}\b
+      scope: keyword.other.sql
+      push: maybe-never-qualifier-accessor
 
-  never-qualifier:
-    # (no qualifier either, but the name behind it stays one)
-    - match: \b({{never_names}})\s*(\.)
+  maybe-never-qualifier-accessor:
+    # a word which is no name is no qualifier either, but the name behind it
+    # stays one; else it ends the name position (pop: 2)
+    - meta_include_prototype: false
+    - match: \s*(\.)
       captures:
-        1: keyword.other.sql
-        2: punctuation.accessor.dot.sql
+        1: punctuation.accessor.dot.sql
+      pop: 1
+    - match: ''
+      pop: 2
 
   never-qualified-variable-name:
     - include: pop-before-reserved-word
@@ -10274,9 +10288,7 @@ contexts:
       set: maybe-function-call-argument-list
     # (a word which is no name, though it starts no statement or clause: behind the calls,
     # as a function may have such a name)
-    - match: \b{{never_names}}\b
-      scope: keyword.other.sql
-      pop: 1
+    - include: never-name
     - match: (?={{identifier_part_for_lookahead}}\s*(?:{{member_accessors}}|\())
       set: qualified-column-name-or-function-call
     - match: (?=\S)
