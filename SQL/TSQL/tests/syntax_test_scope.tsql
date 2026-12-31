@@ -19764,6 +19764,45 @@ CREATE TABLE t (s xml COLUMN_SET FOR ALL_SPARSE_COLUMNS, c int);
 --                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
+-- ... WITH ( LEDGER = ON ( LEDGER_VIEW = <view name> ( <option> = <column name> [ , ... ] ) ) )
+CREATE TABLE t (c int) WITH (LEDGER = ON (LEDGER_VIEW = dbo.v (TRANSACTION_ID_COLUMN_NAME = a, OPERATION_TYPE_DESC_COLUMN_NAME = d), APPEND_ONLY = ON));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                       ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                                                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                                                                                     ^ - meta.statement - meta.table - meta.group
+--                                        ^^^^^^^^^^^ variable.parameter.sql
+--                                                          ^ meta.table-name.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                   ^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                                     ^ punctuation.terminator.statement.sql
+
+-- ... WITH ( LEDGER = ON ( LEDGER_VIEW = <view name> ) ) , LEDGER_VIEW without value
+CREATE TABLE t (c int) WITH (LEDGER = ON (LEDGER_VIEW = v), LEDGER = ON (LEDGER_VIEW), MAXDOP = 1);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                       ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                        ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                      ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                                ^ - meta.statement - meta.table - meta.group
+--                                                    ^ keyword.operator.assignment.sql
+--                                                      ^ meta.table-name.sql
+--                                                                                     ^^^^^^ variable.parameter.sql
+--                                                                                            ^ keyword.operator.assignment.sql
+--                                                                                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

@@ -9206,6 +9206,11 @@ contexts:
     - match: \b(?i:history_table)\b
       scope: variable.parameter.sql
       push: tsql-maybe-history-table-value
+    # <ledger view option> ::= LEDGER_VIEW = <view name> [ ( <option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - match: \b(?i:ledger_view)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-ledger-view-value
     # <truncate statement> ::= TRUNCATE TABLE <table name>
     #   [ WITH ( PARTITIONS ( { <expression> | <range> } [ , ... ] ) ) ]
     # <range> ::= <expression> [ TO <expression> ]
@@ -9297,6 +9302,12 @@ contexts:
     - include: literals-and-variables
     - include: reserved-words
     - include: index-names
+
+  tsql-maybe-ledger-view-value:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: expect-table-name
+    - include: else-pop
 
   tsql-maybe-on-failure-value:
     - match: \b(?i:continue|fail_operation|shutdown)\b
