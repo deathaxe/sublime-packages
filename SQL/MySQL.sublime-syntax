@@ -2970,6 +2970,32 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/programmatic-compound-statements-cursors/open
     - meta_prepend: true
     - include: cursor-argument-list
+    # OPEN <cursor name> USING <expression> [ , ... ] (MariaDB)
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      set: mysql-inside-cursor-source
+    # OPEN <cursor name> FOR { <dynamic sql> | <select statement> | PREPARE <statement name>
+    #   | LOCAL <variable name> } (MariaDB, sql_mode=ORACLE)
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-cursor-source
+
+  mysql-maybe-cursor-source:
+    - match: \b(?i:local)\b
+      scope: storage.modifier.mysql
+      set: expect-variable-name
+    - match: \b(?i:prepare)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+    - match: (?={{query_or_group_begin}})
+      set: maybe-cursor-query
+    - match: (?=\S)
+      set: mysql-inside-cursor-source
+
+  mysql-inside-cursor-source:
+    # <dynamic sql string> and the expressions of USING
+    - include: pop-before-statement-end
+    - include: expressions
 
 ###[ DECLARE STATEMENTS ]######################################################
 

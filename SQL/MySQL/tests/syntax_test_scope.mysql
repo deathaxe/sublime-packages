@@ -30128,6 +30128,74 @@ OPEN c/* c */;
 --   ^ meta.cursor-name.sql
 --    ^^ comment.block.sql
 
+-- OPEN <cursor name> USING <expression> [ , <expression> ] ... (MariaDB)
+OPEN c USING 1, @a;
+-- <- meta.statement.cursor.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                ^ - meta.statement
+--     ^^^^^ keyword.other.sql
+
+-- OPEN <cursor name> FOR <dynamic sql string> USING <expression> (MariaDB)
+OPEN c FOR 'SELECT ?' USING 1;
+-- <- meta.statement.cursor.sql - meta.string
+-- ^^^^^^^^ meta.statement.cursor.sql - meta.string
+--         ^^^^^^^^^^ meta.statement.cursor.sql meta.string.sql
+--                   ^^^^^^^^ meta.statement.cursor.sql - meta.string
+--                           ^ - meta.statement
+--     ^^^ keyword.other.sql
+--                    ^^^^^ keyword.other.sql
+
+-- OPEN <cursor name> FOR <select statement> (MariaDB)
+OPEN c FOR SELECT a FROM t;
+-- <- meta.statement.cursor.sql - meta.statement.select
+-- ^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.cursor.sql meta.statement.select.sql
+--                        ^ - meta.statement
+--     ^^^ keyword.other.sql
+--         ^^^^^^ keyword.other.verb.sql
+
+-- OPEN <cursor name> FOR PREPARE <statement name> (MariaDB)
+OPEN c FOR PREPARE s;
+-- <- meta.statement.cursor.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                  ^ - meta.statement
+--         ^^^^^^^ keyword.other.sql
+--                 ^ meta.other-name.sql
+
+-- OPEN <cursor name> FOR LOCAL <variable name> (MariaDB)
+OPEN c FOR LOCAL v;
+-- <- meta.statement.cursor.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                ^ - meta.statement
+--         ^^^^^ storage.modifier.mysql
+--               ^ variable.other.sql
+
+-- OPEN <cursor name> FOR (words on several lines)
+OPEN c
+-- <- meta.statement.cursor.sql
+-- ^^^ meta.statement.cursor.sql
+FOR
+@q;
+
+-- OPEN <cursor name> FOR (incomplete)
+OPEN c FOR;
+-- <- meta.statement.cursor.sql
+-- ^^^^^^^ meta.statement.cursor.sql
+--        ^ - meta.statement
+--     ^^^ keyword.other.sql
+--        ^ punctuation.terminator.statement.sql
+
+-- OPEN <cursor name> FOR <dynamic sql string> (unterminated: ends before the next statement)
+OPEN c FOR @q
+-- <- meta.statement.cursor.sql
+-- ^^^^^^^^^^ meta.statement.cursor.sql
+INSERT INTO t VALUES (1);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^ meta.statement.insert.sql meta.group.sql
+--                      ^ - meta.statement - meta.group
+-- ^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- OPTIMIZE statements
 -- ----------------------------------------------------------------------------
