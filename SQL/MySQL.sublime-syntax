@@ -6546,6 +6546,10 @@ variables:
     (?xi: cross | {{full_join_keyword}} | inner | left | natural | outer
     | right )
   only_keywords: (?!x)x
+  # (also LOCK IN SHARE MODE, see maybe-query-tail)
+  query_tail_begin: |-
+    (?xi: except | fetch | for \s+ {{locking_clause_keywords}} | intersect
+    | limit | lock \s+ in | offset | order | union )
   # clauses after a select list: words which are not reserved or may precede a bracket
   select_list_end: |-
     (?xi: except | for | from | having | intersect | into | procedure | union
