@@ -7877,6 +7877,9 @@ contexts:
     - include: else-pop
 
   maybe-table-timespec-type:
+    # (the range modifiers of BETWEEN precede the point in time)
+    - match: \b(?i:asymmetric|symmetric)\b
+      scope: keyword.operator.comparison.sql
     - match: \b(?i:timestamp|transaction)\b
       scope: storage.type.sql
       set: else-pop

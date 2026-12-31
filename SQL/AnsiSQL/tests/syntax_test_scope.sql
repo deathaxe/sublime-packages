@@ -21062,6 +21062,35 @@ SELECT * FROM h FOR SYSTEM_TIME BETWEEN TIMESTAMP '2024-01-01' AND TIMESTAMP '20
 --                                                                                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
+-- FOR SYSTEM_TIME BETWEEN { ASYMMETRIC | SYMMETRIC } <point in time 1> AND <point in time 2>
+--   <correlation name>
+SELECT * FROM h FOR SYSTEM_TIME BETWEEN SYMMETRIC '2024-01-01' AND CURRENT_TIMESTAMP x;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                            ^^^^^ meta.statement.select.sql - meta.string - meta.function-call.identifier
+--                                                                 ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
+--                                                                                   ^ meta.statement.select.sql - meta.function-call.identifier
+--                                                                                    ^ - meta.statement
+--                                      ^^^^^^^^^ keyword.operator.comparison.sql
+--                                                             ^^^ keyword.operator.comparison.sql
+--                                                                 ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                                                                   ^ meta.table-name.sql
+
+-- FOR SYSTEM_TIME BETWEEN ASYMMETRIC TIMESTAMP <point in time 1> AND <point in time 2>
+--   AS <correlation name>
+SELECT * FROM h FOR SYSTEM_TIME BETWEEN ASYMMETRIC TIMESTAMP '2024-01-01' AND :p AS x;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                           ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                                       ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                   ^ - meta.statement
+--                                      ^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                 ^^^^^^^^^ storage.type.sql
+--                                                                        ^^^ keyword.operator.comparison.sql
+--                                                                             ^ variable.parameter.sql
+--                                                                                  ^ meta.table-name.sql
+
 -- <query system time period specification> ::= FOR SYSTEM_TIME FROM <point in time 1>
 --   TO <point in time 2>
 SELECT * FROM h FOR SYSTEM_TIME FROM TIMESTAMP '2024-01-01' TO TIMESTAMP '2025-01-01';
