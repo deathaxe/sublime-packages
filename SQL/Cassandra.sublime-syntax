@@ -25,6 +25,7 @@ contexts:
     - include: use-statement
     - include: cql-describe-statement
     - include: cql-list-statement
+    - include: cql-add-identity-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -240,13 +241,75 @@ contexts:
     - meta_prepend: true
     - include: drop-materialized-view
     - include: drop-type
+    - include: cql-drop-identity
 
-###[ DML BATCH STATEMENTS ]####################################################
+###[ DDL IDENTITY STATEMENTS ]#################################################
+
+  cql-add-identity-statement:
+    # <add identity statement> ::= ADD IDENTITY [ IF NOT EXISTS ] <identity> TO ROLE <identity>
+    # <identity> ::= <identifier> | <string literal>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:add)\b(?=\s*(?:\b(?i:identity)\b|$))
+      scope: keyword.other.verb.sql
+      set:
+        - cql-add-meta
+        - pop-before-next-token
+        - cql-maybe-add-target
+
+  cql-add-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.add.sql
+    - include: immediately-pop
+
+  cql-maybe-add-target:
+    - match: \b(?i:identity)\b
+      scope: keyword.other.noun.sql
+      set:
+        - cql-identity-meta
+        - cql-maybe-identity-role-clause
+        - cql-maybe-identity
+        - maybe-if-exists-clause
+    - include: else-pop
+
+  cql-maybe-identity-role-clause:
+    # see <add identity statement>: TO ROLE <identity>
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: cql-maybe-identity-role
+    - include: else-pop
+
+  cql-maybe-identity-role:
+    - match: \b(?i:role)\b
+      scope: keyword.other.noun.sql
+      set: expect-role-name
+    - include: else-pop
 
   cql-batch-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.batch.sql
     - include: immediately-pop
+
+  cql-drop-identity:
+    # <drop identity statement> ::= DROP IDENTITY [ IF EXISTS ] <identity>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:identity)\b
+      scope: keyword.other.noun.sql
+      set:
+        - cql-identity-meta
+        - inside-drop-common-statement
+        - cql-maybe-identity
+        - maybe-if-exists-clause
+
+  cql-identity-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.identity.sql
+    - include: immediately-pop
+
+  cql-maybe-identity:
+    # see <identity>
+    - match: (?={{single_quote}})
+      set: maybe-single-string
+    - include: maybe-other-name
 
   cql-inside-batch-statement:
     # see <batch statement>; the modification statements are terminated inside, APPLY BATCH

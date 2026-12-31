@@ -1,6 +1,85 @@
 -- SYNTAX TEST "Packages/SQL/Cassandra.sublime-syntax"
 
 -- ----------------------------------------------------------------------------
+-- ADD IDENTITY statements
+-- ----------------------------------------------------------------------------
+
+-- ADD IDENTITY <identity> TO ROLE <role name>
+ADD IDENTITY 'spiffe://a' TO ROLE r;
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.identity
+--^^ meta.statement.add.sql - meta.identity
+--  ^^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--           ^^^^^^^^^^^^ meta.statement.add.sql meta.identity.sql meta.string.sql
+--                       ^^^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--                                 ^ - meta.statement - meta.identity
+--  ^^^^^^^^ keyword.other.noun.sql
+--                        ^^ keyword.other.sql
+--                           ^^^^ keyword.other.noun.sql
+--                                ^ meta.role-name.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ADD IDENTITY IF NOT EXISTS <identity> TO ROLE <role name>
+ADD IDENTITY IF NOT EXISTS i TO ROLE 'r' ;
+-- <- meta.statement.add.sql - meta.identity
+--^^ meta.statement.add.sql - meta.identity
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql meta.identity.sql
+--                                      ^ meta.statement.add.sql - meta.identity
+--                                       ^ - meta.statement
+--           ^^ keyword.control.conditional.if.sql
+--                         ^ meta.other-name.sql
+--                           ^^ keyword.other.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ADD IDENTITY <identity> TO ROLE
+ADD IDENTITY 'a' TO ROLE;
+-- <- meta.statement.add.sql - meta.identity
+--^^ meta.statement.add.sql - meta.identity
+--  ^^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--           ^^^ meta.statement.add.sql meta.identity.sql meta.string.sql
+--              ^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--                      ^ - meta.statement - meta.identity
+--                  ^^^^ keyword.other.noun.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- ADD IDENTITY <identity> TO
+ADD IDENTITY 'a' TO;
+-- <- meta.statement.add.sql - meta.identity
+--^^ meta.statement.add.sql - meta.identity
+--  ^^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--           ^^^ meta.statement.add.sql meta.identity.sql meta.string.sql
+--              ^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--                 ^ - meta.statement - meta.identity
+--               ^^ keyword.other.sql
+
+-- ADD IDENTITY
+ADD
+-- <- meta.statement.add.sql
+--^ meta.statement.add.sql
+IDENTITY;
+-- <- meta.statement.add.sql meta.identity.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.add.sql meta.identity.sql
+--      ^ - meta.statement - meta.identity
+
+-- ADD IDENTITY <identity> TO ROLE <role name> <comment>
+ADD IDENTITY 'a' TO ROLE r/* c */;
+-- <- meta.statement.add.sql - meta.identity
+--^^ meta.statement.add.sql - meta.identity
+--  ^^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--           ^^^ meta.statement.add.sql meta.identity.sql meta.string.sql
+--              ^^^^^^^^^^ meta.statement.add.sql meta.identity.sql - meta.string
+--                        ^^^^^^^^ - meta.statement - meta.identity
+--                        ^^ comment.block.sql punctuation.definition.comment.begin.sql
+
+-- ADD (incomplete)
+ADD
+-- <- meta.statement.add.sql
+--^ meta.statement.add.sql
+SELECT * FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.add
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.add
+--             ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- Comments
 -- ----------------------------------------------------------------------------
 
@@ -5195,6 +5274,47 @@ DROP FUNCTION IF EXISTS ks.f (int);
 --                            ^^^ storage.type.sql
 --                               ^ punctuation.section.group.end.sql
 --                                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP IDENTITY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP IDENTITY <identity>
+DROP IDENTITY 'spiffe://a';
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.identity
+--^^^ meta.statement.drop.sql - meta.identity
+--   ^^^^^^^^^ meta.statement.drop.sql meta.identity.sql - meta.string
+--            ^^^^^^^^^^^^ meta.statement.drop.sql meta.identity.sql meta.string.sql
+--                        ^ - meta.statement - meta.identity - meta.string
+--   ^^^^^^^^ keyword.other.noun.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- DROP IDENTITY IF EXISTS <identity>
+DROP IDENTITY IF EXISTS i;
+-- <- meta.statement.drop.sql - meta.identity
+--^^^ meta.statement.drop.sql - meta.identity
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.identity.sql
+--                       ^ - meta.statement - meta.identity
+--            ^^ keyword.control.conditional.if.sql
+--                      ^ meta.other-name.sql
+
+-- DROP IDENTITY
+DROP IDENTITY;
+-- <- meta.statement.drop.sql - meta.identity
+--^^^ meta.statement.drop.sql - meta.identity
+--   ^^^^^^^^ meta.statement.drop.sql meta.identity.sql
+--           ^ - meta.statement - meta.identity
+--   ^^^^^^^^ keyword.other.noun.sql
+--           ^ punctuation.terminator.statement.sql
+
+-- DROP IDENTITY <identity> (space before the terminator)
+DROP IDENTITY 'a' ;
+-- <- meta.statement.drop.sql - meta.identity
+--^^^ meta.statement.drop.sql - meta.identity
+--   ^^^^^^^^^ meta.statement.drop.sql meta.identity.sql - meta.string - meta.statement.add
+--            ^^^ meta.statement.drop.sql meta.identity.sql meta.string.sql - meta.statement.add
+--               ^ meta.statement.drop.sql meta.identity.sql - meta.string
+--                ^ - meta.statement - meta.identity
 
 -- ----------------------------------------------------------------------------
 -- DROP INDEX statements
