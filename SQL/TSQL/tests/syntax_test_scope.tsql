@@ -14587,6 +14587,45 @@ CREATE FUNCTION f (a int);
 --                 ^ variable.parameter.sql
 --                   ^^^ storage.type.sql
 
+-- CREATE FUNCTION <function name> () RETURNS <data type>
+--   WITH INLINE = { ON | OFF | AUTO } [ , <function option> ... ] ...
+CREATE FUNCTION f () RETURNS int WITH INLINE = OFF, ENCRYPTION AS BEGIN RETURN 1 END;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.return-value - meta.function.body
+--                                                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                                                  ^ meta.statement.create.sql meta.function.body.sql - meta.block
+--                                    ^^^^^^ variable.parameter.sql
+--                                           ^ keyword.operator.assignment.sql
+--                                             ^^^ constant.language.boolean.false.sql
+--                                                  ^^^^^^^^^^ storage.modifier.tsql
+GO
+-- <- keyword.control.flow.go.tsql
+
+-- CREATE FUNCTION <function name> () RETURNS <data type> WITH INLINE = AUTO ...
+CREATE FUNCTION g () RETURNS int WITH INLINE = AUTO AS BEGIN RETURN 1 END;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.return-value - meta.function.body
+--                                                     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                                       ^ meta.statement.create.sql meta.function.body.sql - meta.block
+--                                             ^^^^ constant.language.tsql
+
+-- GO (ends the body)
+GO
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------
