@@ -9029,21 +9029,6 @@ contexts:
         - tsql-maybe-with-group-assignment
     - include: comma-separators
 
-  tsql-maybe-option-value:
-    # <option name> <value>, e.g. SET RECOVERY FULL, ANSI_NULLS ON
-    - include: onoff-constants
-    - include: pop-before-statement-end
-    - include: pop-before-as
-    - include: tsql-pop-before-options-end
-    - match: '{{simple_identifier_begin}}'
-      set: [tsql-option-value-meta, inside-unquoted-identifier-part]
-    - include: else-pop
-
-  tsql-option-value-meta:
-    - meta_include_prototype: false
-    - meta_scope: constant.language.tsql
-    - include: immediately-pop
-
   tsql-maybe-with-group-assignment:
     - include: tsql-with-group
     # <remote data archive option> ::= REMOTE_DATA_ARCHIVE = { ON | OFF |
@@ -9063,9 +9048,16 @@ contexts:
   tsql-inside-with-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    # see <query hint>: MERGE JOIN | MERGE UNION (MERGE is a statement, too)
+    - match: (?=\b(?i:merge)\b\s*(?:$|--|/\*|(?i:join|union)\b))
+      push:
+        - tsql-maybe-option-value
+        - parameter-name-meta
+        - inside-unquoted-identifier-part
     - include: pop-before-statement-end
-    # <query hint> ::= ... | OPTIMIZE FOR ( <local variable> { UNKNOWN | = <literal> }
-    #   [ , ... ] ) | OPTIMIZE FOR UNKNOWN | ...
+    # <query hint> ::= { LOOP | MERGE | HASH } JOIN | { CONCAT | HASH | MERGE } UNION
+    #   | OPTIMIZE FOR ( <local variable> { UNKNOWN | = <literal> } [ , ... ] )
+    #   | OPTIMIZE FOR UNKNOWN | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query
     - match: \b(?i:optimize)\b
       scope: keyword.other.sql
@@ -9211,6 +9203,21 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
+
+  tsql-maybe-option-value:
+    # <option name> <value>, e.g. SET RECOVERY FULL, ANSI_NULLS ON
+    - include: onoff-constants
+    - include: pop-before-statement-end
+    - include: pop-before-as
+    - include: tsql-pop-before-options-end
+    - match: '{{simple_identifier_begin}}'
+      set: [tsql-option-value-meta, inside-unquoted-identifier-part]
+    - include: else-pop
+
+  tsql-option-value-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.language.tsql
+    - include: immediately-pop
 
   tsql-maybe-partition-column-group:
     # <table partition option> ::= PARTITION ( <column name> [ , ... ]

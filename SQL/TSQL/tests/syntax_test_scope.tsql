@@ -36805,6 +36805,31 @@ SELECT a FROM t OPTION (OPTIMIZE FOR (@a UNKNOWN));
 --                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- OPTION ( { LOOP | MERGE | HASH } JOIN , { CONCAT | HASH | MERGE } UNION , RECOMPILE )
+SELECT a FROM t OPTION (MERGE JOIN, MERGE UNION, RECOMPILE);
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                         ^ - meta.statement - meta.group
+--                      ^^^^^ variable.parameter.sql
+--                            ^^^^ constant.language.tsql
+--                                  ^^^^^ variable.parameter.sql
+--                                        ^^^^^ constant.language.tsql
+--                                               ^^^^^^^^^ storage.modifier.tsql
+--                                                        ^ punctuation.section.group.end.sql
+
+-- OPTION ( MERGE JOIN ) split over lines
+SELECT a FROM t OPTION (MERGE
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                     ^^^^^^ meta.statement.select.sql meta.group.sql
+--                      ^^^^^ variable.parameter.sql
+JOIN);
+-- <- meta.statement.select.sql meta.group.sql constant.language.tsql
+--^^^ meta.statement.select.sql meta.group.sql
+--   ^ - meta.statement - meta.group
+--^^ constant.language.tsql
+
 -- SELECT $IDENTITY , $ROWGUID , $PARTITION . <partition function name> ( <expression> )
 --   FROM <table name> ;
 SELECT $IDENTITY, $ROWGUID, $PARTITION.pf(a) FROM t;
