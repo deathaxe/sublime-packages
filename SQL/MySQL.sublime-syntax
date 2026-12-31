@@ -3115,6 +3115,12 @@ contexts:
       scope: storage.modifier.mysql
     - match: \b{{flush_options}}\b
       scope: keyword.other.sql
+    # (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/flush-commands/flush
+    - match: \b(?i:(query)\s+(cache))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
     - match: \b(?i:tables?)\b
       scope: keyword.other.noun.sql
       push: mysql-inside-flush-tables-statement
@@ -3529,7 +3535,15 @@ contexts:
 
   mysql-maybe-reset-target:
     # RESET PERSIST [ [ IF EXISTS ] <variable name> ] | RESET BINARY LOGS AND GTIDS
-    #   | RESET REPLICA
+    #   | RESET REPLICA | RESET QUERY CACHE | RESET MASTER
+    # (QUERY CACHE and MASTER are MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/reset
+    - match: \b(?i:(query)\s+(cache))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+    - match: \b(?i:master)\b
+      scope: keyword.other.sql
     - match: \b(?i:persist)\b
       scope: keyword.other.mysql
       set:

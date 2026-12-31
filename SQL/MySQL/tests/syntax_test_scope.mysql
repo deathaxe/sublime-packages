@@ -26710,6 +26710,15 @@ FLUSH LOCAL TABLES;
 --    ^^^^^ storage.modifier.mysql
 --                ^ punctuation.terminator.statement.sql
 
+-- FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ] QUERY CACHE (MariaDB)
+FLUSH LOCAL QUERY CACHE;
+-- <- meta.statement.flush.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.flush.sql
+--                     ^ - meta.statement
+--          ^^^^^ keyword.other.sql
+--                ^^^^^ keyword.other.sql
+--                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- FREE statements
 -- ----------------------------------------------------------------------------
@@ -30399,6 +30408,17 @@ RESET SLAVE ALL;
 --             ^ - meta.statement
 --          ^^^ keyword.other.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- RESET QUERY CACHE , MASTER [ TO <number> ] (MariaDB)
+RESET QUERY CACHE, MASTER TO 1;
+-- <- meta.statement.reset.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
+--                            ^ - meta.statement
+--    ^^^^^ keyword.other.sql
+--          ^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- RESTART statements
