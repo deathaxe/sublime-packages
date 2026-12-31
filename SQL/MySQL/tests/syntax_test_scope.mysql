@@ -801,10 +801,10 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 --  ^^^^^^^^^^ - meta.statement
 --  ^^^^^^^^^ keyword.control.loop.end.sql
 
--- END FOR (no MySQL keyword: MySQL has no FOR loop)
+-- END FOR (MariaDB)
     END FOR
---  ^^^ keyword.other.verb.end.sql
---  ^^^^^^^ - keyword.control.loop.end
+--  ^^^^^^^^^ - meta.statement
+--  ^^^^^^^ keyword.control.loop.end.sql
 
 -- CONTINUE (a <handler type> of DECLARE ... HANDLER, no MySQL statement: ITERATE continues loops)
     CONTINUE
@@ -17531,41 +17531,6 @@ CREATE DEFINER = CURRENT_ROLE PROCEDURE s (p int DEFAULT a) SELECT 1;
 --                                               ^^^^^^^ keyword.other.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 
--- FOR <record name> IN (<select statement>) DO <statement list> END FOR
-FOR r IN (SELECT 1) DO SELECT 1 END FOR;
--- <- keyword.other.sql - meta.statement - meta.group
--- ^^^^^^ - meta.statement - meta.group
---       ^ meta.group.sql - meta.statement
---        ^^^^^^^^ meta.group.sql meta.statement.select.sql
---                ^ meta.group.sql - meta.statement
---                 ^ - meta.statement - meta.group
---                  ^^^ meta.statement.do.sql - meta.statement.select
---                     ^^^^^^^^^ meta.statement.select.sql - meta.statement.do
---                              ^^^^^^^^ - meta.statement
---    ^^ keyword.operator.comparison.sql
---                  ^^ keyword.other.verb.sql
---                              ^^^ keyword.other.verb.end.sql
---                                  ^^^ keyword.other.sql
---                                     ^ punctuation.terminator.statement.sql
-
--- FOR <record name> IN (<select statement>) LOOP <statement list> END LOOP
-FOR r IN (SELECT 1) LOOP SELECT 1 END LOOP;
--- <- keyword.other.sql - meta.statement - meta.group
--- ^^^^^^ - meta.statement - meta.group
---       ^ meta.group.sql - meta.statement
---        ^^^^^^^^ meta.group.sql meta.statement.select.sql
---                ^ meta.group.sql - meta.statement
---                 ^ - meta.statement - meta.group
---                  ^^^^ meta.statement.loop.sql
---                      ^ - meta.statement
---                       ^^^^^^^^^ meta.statement.select.sql
---                                ^^^^^^^^^ - meta.statement
---    ^^ keyword.operator.comparison.sql
---                  ^^^^ keyword.control.loop.begin.sql
---                                ^^^ keyword.control.loop.end.sql
---                                    ^^^^ keyword.control.loop.end.sql
---                                        ^ punctuation.terminator.statement.sql
-
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -27019,6 +26984,118 @@ FLUSH LOCAL QUERY CACHE;
 -- FREE LOCATOR <locator reference> (ISO SQL only)
 FREE LOCATOR a ;
 -- <- - keyword.other.verb - meta.statement.free
+
+-- ----------------------------------------------------------------------------
+-- FOR statements
+-- ----------------------------------------------------------------------------
+
+-- FOR <variable name> IN <expression> .. <expression> DO <statement list> END FOR (MariaDB)
+FOR i IN 1 .. 10 DO SET a = i; END FOR;
+-- <- meta.statement.loop.for.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql
+--                 ^ - meta.statement
+--                  ^^^^^^^^^ meta.statement.set.sql
+--                           ^^^^^^^^^^ - meta.statement
+--  ^ variable.other.sql
+--    ^^ keyword.operator.comparison.sql
+--            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--               ^^ keyword.control.loop.begin.sql
+--                             ^^^ keyword.control.loop.end.sql
+--                                 ^^^ keyword.control.loop.end.sql
+
+-- FOR <variable name> IN REVERSE <expression> .. <expression> LOOP <statement list> END LOOP <label name> (MariaDB)
+lbl: FOR i IN REVERSE 10..1 LOOP SET x = i; END LOOP lbl;
+-- <- - meta.statement
+-- ^^ - meta.statement
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql
+--                              ^ - meta.statement
+--                               ^^^^^^^^^ meta.statement.set.sql
+--                                        ^^^^^^^^^^^^^^^ - meta.statement
+--            ^^^^^^^ storage.modifier.sql
+--                          ^^^^ keyword.control.loop.begin.sql
+--                                              ^^^^ keyword.control.loop.end.sql
+--                                                   ^^^ meta.label-name.sql
+
+-- FOR <record name> IN <cursor name> ( <expression> , ... ) DO <statement list> END FOR (MariaDB)
+FOR r IN c (1, 2) DO SET x = r.a; END FOR;
+-- <- meta.statement.loop.for.sql - meta.function-call.identifier
+-- ^^^^^^ meta.statement.loop.for.sql - meta.function-call.identifier
+--       ^^ meta.statement.loop.for.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^^^^ meta.statement.loop.for.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--               ^^^ meta.statement.loop.for.sql - meta.group - meta.function-call.arguments
+--                  ^ - meta.statement
+--                   ^^^^^^^^^^^ meta.statement.set.sql
+--                              ^^^^^^^^^^ - meta.statement
+--       ^ support.function.sql
+--                ^^ keyword.control.loop.begin.sql
+
+-- FOR <record name> IN ( <select statement> ) DO <statement list> END FOR (MariaDB)
+FOR r IN (SELECT 1) DO SELECT 1; END FOR;
+-- <- meta.statement.loop.for.sql - meta.group
+-- ^^^^^^ meta.statement.loop.for.sql - meta.group
+--       ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--        ^^^^^^^^ meta.statement.loop.for.sql meta.group.sql meta.statement.select.sql
+--                ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--                 ^^^ meta.statement.loop.for.sql - meta.group
+--                    ^ - meta.statement
+--                     ^^^^^^^^ meta.statement.select.sql
+--                             ^^^^^^^^^^ - meta.statement
+--        ^^^^^^ keyword.other.verb.sql
+--                  ^^ keyword.control.loop.begin.sql
+
+-- FOR <record name> IN ( <select statement> ) LOOP <statement list> END LOOP (MariaDB)
+FOR r IN (SELECT 1) LOOP SELECT 1; END LOOP;
+-- <- meta.statement.loop.for.sql - meta.group
+-- ^^^^^^ meta.statement.loop.for.sql - meta.group
+--       ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--        ^^^^^^^^ meta.statement.loop.for.sql meta.group.sql meta.statement.select.sql
+--                ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--                 ^^^^^ meta.statement.loop.for.sql - meta.group
+--                      ^ - meta.statement
+--                       ^^^^^^^^ meta.statement.select.sql
+--                               ^^^^^^^^^^^ - meta.statement
+--                  ^^^^ keyword.control.loop.begin.sql
+--                                     ^^^^ keyword.control.loop.end.sql
+
+-- FOR (words on several lines)
+FOR
+i
+-- <- meta.statement.loop.for.sql
+IN
+-- <- meta.statement.loop.for.sql
+1 .. 2
+-- <- meta.statement.loop.for.sql
+-- ^^^ meta.statement.loop.for.sql
+DO
+-- <- meta.statement.loop.for.sql
+END FOR;
+
+-- FOR (incomplete)
+FOR;
+-- <- meta.statement.loop.for.sql
+-- ^ - meta.statement
+-- ^ punctuation.terminator.statement.sql
+
+-- FOR <variable name> IN (incomplete: ends before the next statement)
+FOR i IN
+-- <- meta.statement.loop.for.sql
+-- ^^^^^ meta.statement.loop.for.sql
+SELECT 1;
+-- <- meta.statement.loop.for.sql meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.loop.for.sql meta.statement.select.sql
+--      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+
+-- WHILE <search condition> LOOP <statement list> END LOOP (MariaDB, sql_mode=ORACLE)
+WHILE i < 9 LOOP SET i = i + 1; END LOOP;
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql
+-- ^^^^^^^^^^^^^ meta.statement.loop.while.sql
+--              ^ - meta.statement
+--               ^^^^^^^^^^^^^ meta.statement.set.sql
+--                            ^^^^^^^^^^^ - meta.statement
+-- ^^ keyword.control.loop.sql
+--          ^^^^ keyword.control.loop.begin.sql
+--                                  ^^^^ keyword.control.loop.end.sql
 
 -- ----------------------------------------------------------------------------
 -- GET statements

@@ -3984,6 +3984,52 @@ contexts:
     - meta_scope: meta.statement.conditional.else.sql
     - include: immediately-pop
 
+  for-in-statement:
+    # used by MySQL and PostgreSQL
+    # <integer for loop> ::= FOR <variable name> IN [ REVERSE ] <expression> .. <expression>
+    #   [ BY <expression> ] <loop body>
+    # <query for loop> ::= FOR <variable name> [ , ... ]
+    #   IN { <query expression> | <dml statement> | <cursor name> [ <cursor argument list> ]
+    #   } <loop body>
+    # <execute for loop> ::= FOR <variable name> [ , ... ]
+    #   IN EXECUTE <expression> [ USING <expression> [ , ... ] ] <loop body>
+    # <loop body> ::= { LOOP | DO } <statement list> END { LOOP | FOR } [ <label name> ]
+    # (BY, the statements other than queries: PostgreSQL; DO and cursor names: MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/for
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
+    - match: \b{{for_loop_begin}}
+      scope: keyword.control.loop.sql
+      set:
+        - for-statement-meta
+        - maybe-loop-body-keyword
+        - maybe-for-loop-in-clause
+        - fetch-target-list
+
+  for-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.for.sql
+    - include: immediately-pop
+
+  maybe-for-loop-in-clause:
+    # see <integer for loop>, <query for loop>
+    # (behind a bracket either the query or the range continues)
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      set:
+        - for-loop-range
+        - maybe-cursor-query
+    - include: else-pop
+
+  for-loop-range:
+    # see <integer for loop>: [ REVERSE ] <expression> .. <expression>
+    - match: \b(?i:reverse)\b
+      scope: storage.modifier.sql
+    - match: \.\.
+      scope: keyword.operator.sql
+    - include: pop-before-reserved-word-except-call
+    - include: expressions
+
   if-statement:
     # used by AnsiSQL, MySQL and PostgreSQL
     # <if statement> ::= IF <search condition> <if statement then clause>
@@ -4299,11 +4345,6 @@ contexts:
     # ELSE of CASE expressions
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.sql
-
-  for-statement-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.loop.for.sql
-    - include: immediately-pop
 
   if-keywords:
     # used by Cassandra
@@ -12852,6 +12893,7 @@ variables:
   parameter_modes: |-
     (?xi: in | inout | out )
   # END <loop keyword> of the loops a dialect has
+  for_loop_begin: (?i:for)\b
   psm_end_loop_keywords: |-
     (?xi: for | loop | repeat | while )
   psm_labeled_statements: |-

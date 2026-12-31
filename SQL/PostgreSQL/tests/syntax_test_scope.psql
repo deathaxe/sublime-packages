@@ -13780,7 +13780,7 @@ BEGIN
 --^^^ keyword.control.loop.sql
 --    ^ variable.other.sql
 --      ^^ keyword.operator.comparison.sql
---         ^^^^^^^ storage.modifier.psql
+--         ^^^^^^^ storage.modifier.sql
 --                       ^^ keyword.other.sql
 --                            ^^^^ keyword.control.loop.begin.sql
     FOR a, b IN SELECT x, y FROM t LOOP
@@ -26849,7 +26849,7 @@ FOR i IN (a + 1)..10 LOOP
 --       ^^^^^^^ meta.statement.loop.for.sql meta.group.sql
 --              ^^^^^^^^^ meta.statement.loop.for.sql - meta.group
 --        ^ meta.column-name.sql
---              ^^ keyword.operator.psql
+--              ^^ keyword.operator.sql
 --                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                   ^^^^ keyword.control.loop.begin.sql
 END LOOP;
@@ -26865,7 +26865,7 @@ FOR i IN 1..10 LOOP
 --  ^ variable.other.sql
 --    ^^ keyword.operator.comparison.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---        ^^ keyword.operator.psql
+--        ^^ keyword.operator.sql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^^^^ keyword.control.loop.begin.sql
 END LOOP;
@@ -26882,9 +26882,9 @@ FOR i IN REVERSE 10..1 BY 2 LOOP
 --^ keyword.control.loop.sql
 --  ^ variable.other.sql
 --    ^^ keyword.operator.comparison.sql
---       ^^^^^^^ storage.modifier.psql
+--       ^^^^^^^ storage.modifier.sql
 --               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                 ^^ keyword.operator.psql
+--                 ^^ keyword.operator.sql
 --                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^^ keyword.other.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql

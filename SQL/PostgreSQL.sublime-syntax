@@ -3769,7 +3769,7 @@ contexts:
     - meta_prepend: true
     - include: pgsql-assert-statement
     - include: pgsql-exit-statement
-    - include: pgsql-for-statement
+    - include: for-in-statement
     - include: pgsql-foreach-statement
     - include: pgsql-raise-statement
     - include: case-statement
@@ -3864,6 +3864,12 @@ contexts:
     - match: '{{double_quote}}'
       pop: 1
 
+  for-loop-range:
+    # see <integer for loop>: [ BY <expression> ]
+    - meta_prepend: true
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+
   pgsql-assert-statement:
     # <assert statement> ::= ASSERT <expression> [ , <expression> ]
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-ASSERT
@@ -3906,44 +3912,6 @@ contexts:
       scope: keyword.control.conditional.when.sql
       pop: 1
     - include: else-pop
-
-  pgsql-for-statement:
-    # <integer for loop> ::= [ << <label name> >> ] FOR <variable name> IN [ REVERSE ] <expression>
-    #   .. <expression> [ BY <expression> ] LOOP <statement list> END LOOP [ <label name> ]
-    # <query for loop> ::= [ << <label name> >> ] FOR <variable name> [ , ... ]
-    #   IN { <query expression> | <dml statement> | <explain statement> }
-    #   LOOP <statement list> END LOOP [ <label name> ]
-    # <execute for loop> ::= [ << <label name> >> ] FOR <variable name> [ , ... ]
-    #   IN EXECUTE <expression> [ USING <expression> [ , ... ] ]
-    #   LOOP <statement list> END LOOP [ <label name> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
-    - match: \b(?i:for)\b
-      scope: keyword.control.loop.sql
-      set:
-        - for-statement-meta
-        - maybe-loop-body-keyword
-        - pgsql-maybe-for-loop-in-clause
-        - fetch-target-list
-
-  pgsql-maybe-for-loop-in-clause:
-    # (any command returning rows, as for cursors: data change statements with RETURNING,
-    # EXPLAIN; behind a bracket either the query or the range continues)
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-      set:
-        - pgsql-for-loop-range
-        - maybe-cursor-query
-    - include: else-pop
-
-  pgsql-for-loop-range:
-    # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]
-    - match: \b(?i:reverse)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-    - include: pop-before-reserved-word-except-call
-    - include: expressions
 
   pgsql-foreach-statement:
     # <foreach statement> ::= [ << <label name> >> ] FOREACH <variable name> [ , ... ]

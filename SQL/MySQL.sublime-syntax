@@ -2947,6 +2947,7 @@ contexts:
     - meta_prepend: true
     - include: statement-labels
     - include: case-statement
+    - include: for-in-statement
     - include: if-statement
     - include: leave-statement
     - include: mysql-goto-statement
@@ -2962,6 +2963,13 @@ contexts:
     - match: \b(?i:goto)\b
       scope: keyword.control.flow.sql
       set: inside-leave-statement
+
+  maybe-loop-body-keyword:
+    # (LOOP ends the header of FOR and WHILE statements: MariaDB, sql_mode=ORACLE)
+    - meta_prepend: true
+    - match: \b(?i:loop)\b
+      scope: keyword.control.loop.begin.sql
+      pop: 1
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
@@ -6984,8 +6992,9 @@ variables:
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
   # no FOR loop
+  for_loop_begin: (?i:for(?=\s*(?:$|{{statement_terminator}}|{{simple_identifier}}\s+in\b)))
   psm_end_loop_keywords: |-
-    (?xi: loop | repeat | while )
+    (?xi: for | loop | repeat | while )
   # (MERGE: base)
   routine_body_begin: |-
     (?xi: begin | call | case | close | declare | delete | fetch | if | insert
