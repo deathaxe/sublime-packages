@@ -8801,6 +8801,29 @@ ALTER VIEW dbo.v (a, b) AS SELECT 1, 2;
 --                         ^^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER MATERIALIZED VIEW <view name> { REBUILD | DISABLE }
+ALTER MATERIALIZED VIEW s.v REBUILD;
+-- <- meta.statement.alter.sql - meta.view
+--^^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
+--                ^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--                 ^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
+--                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--                                 ^ - meta.statement - meta.view
+--    ^^^^^^^^^^^^ keyword.other.noun.sql
+--                        ^ meta.other-name.sql
+--                          ^^^^^^^ keyword.other.verb.sql
+--                                 ^ punctuation.terminator.statement.sql
+ALTER MATERIALIZED VIEW v DISABLE;
+-- <- meta.statement.alter.sql - meta.view
+--^^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
+--                ^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--                 ^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
+--                     ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--                               ^ - meta.statement - meta.view
+--                        ^^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER WORKLOAD CLASSIFIER statements
 -- ----------------------------------------------------------------------------
@@ -20779,6 +20802,25 @@ CREATE VIEW check.v AS SELECT 1;
 --          ^^^^^ keyword.other.sql - meta.database-name
 --               ^ punctuation.accessor.dot.sql
 --                ^ entity.name.struct.other.sql
+
+-- CREATE MATERIALIZED VIEW <view name> WITH ( DISTRIBUTION = HASH ( <column name> ) ) AS <select statement>
+CREATE MATERIALIZED VIEW s.v WITH (DISTRIBUTION = HASH(c)) AS SELECT c FROM t;
+-- <- meta.statement.create.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group
+--                                ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.function-call.identifier
+--                                                ^^^^ meta.statement.create.sql meta.view.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                    ^^^ meta.statement.create.sql meta.view.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                       ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.function-call.arguments
+--                                                        ^^^^ meta.statement.create.sql meta.view.sql - meta.group - meta.statement.select
+--                                                            ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                                                           ^ - meta.statement - meta.view
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.other.noun.sql
+--                         ^ entity.name.struct.other.sql
+--                                 ^^^^^^^^^^^^ variable.parameter.sql
+--                                                         ^^ keyword.operator.assignment.as.sql
+--                                                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE WORKLOAD CLASSIFIER statements
