@@ -1747,6 +1747,43 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:ignore|low_priority|quick)\b
       scope: storage.modifier.mysql
+    # <delete history statement> ::= DELETE HISTORY FROM <table name>
+    #   [ PARTITION ( <partition name> [ , ... ] ) ]
+    #   [ BEFORE SYSTEM_TIME [ TIMESTAMP | TRANSACTION ] <expression> ]
+    # (MariaDB system versioned tables; HISTORY else is a table name)
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/delete
+    - match: \b(?i:history)(?=\s+(?i:from)\b|\s*$)
+      scope: keyword.other.noun.sql
+      # leaves the DELETE FROM statement
+      pop: 3
+      push:
+        - mysql-inside-delete-history-statement
+        - expect-table-name
+        - maybe-delete-from-keyword
+
+  mysql-inside-delete-history-statement:
+    # see <delete history statement>
+    - meta_scope: meta.statement.delete.sql
+    - include: mysql-insert-partition-clauses
+    - match: \b(?i:before)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-system-time-keyword
+    - include: pop-before-statement-end
+    - include: expressions
+
+  mysql-maybe-system-time-keyword:
+    # see <delete history statement>: SYSTEM_TIME
+    - match: \b(?i:system_time)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-system-time-unit-keyword
+    - include: else-pop
+
+  mysql-maybe-system-time-unit-keyword:
+    # see <delete history statement>: TIMESTAMP | TRANSACTION
+    - match: \b(?i:timestamp|transaction)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
 

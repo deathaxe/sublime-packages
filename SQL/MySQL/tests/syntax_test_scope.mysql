@@ -24367,6 +24367,63 @@ DELETE t FROM t LIMIT 1;
 --              ^^^^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- DELETE HISTORY FROM <table name> (MariaDB)
+DELETE HISTORY FROM t;
+-- <- meta.statement.delete.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                   ^ - meta.statement
+--     ^^^^^^^ keyword.other.noun.sql
+--             ^^^^ keyword.other.sql
+--                  ^ meta.table-name.sql
+--                   ^ punctuation.terminator.statement.sql
+--             ^^^^^^ - meta.statement meta.statement
+
+-- DELETE HISTORY FROM <table name> PARTITION ( <partition name> )
+--   BEFORE SYSTEM_TIME TIMESTAMP <expression> (MariaDB)
+DELETE HISTORY FROM t PARTITION (p) BEFORE SYSTEM_TIME TIMESTAMP '2000-01-01';
+-- <- meta.statement.delete.sql - meta.group.partitions
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.group.partitions
+--                              ^^^ meta.statement.delete.sql meta.group.partitions.sql
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.string - meta.group.partitions
+--                                                               ^^^^^^^^^^^^ meta.statement.delete.sql meta.string.sql
+--                                                                           ^ - meta.statement - meta.string
+--                                  ^^^^^^ keyword.other.sql
+--                                         ^^^^^^^^^^^ keyword.other.sql
+--                                                     ^^^^^^^^^ keyword.other.sql
+--                                                                           ^ punctuation.terminator.statement.sql
+
+-- DELETE HISTORY FROM <table name> BEFORE SYSTEM_TIME TRANSACTION <expression> (MariaDB)
+DELETE HISTORY FROM t BEFORE SYSTEM_TIME TRANSACTION 100;
+-- <- meta.statement.delete.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                                                      ^ - meta.statement
+--                           ^^^^^^^^^^^ keyword.other.sql
+--                                       ^^^^^^^^^^^ keyword.other.sql
+--                                                   ^^^ constant.numeric.value.sql
+
+-- DELETE FROM <table name> (HISTORY is a name)
+DELETE history WHERE a = 1;
+-- <- meta.statement.delete.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                        ^ - meta.statement
+--     ^^^^^^^ - keyword
+
+-- DELETE HISTORY (split over lines, BEFORE incomplete)
+DELETE HISTORY FROM t BEFORE;
+-- <- meta.statement.delete.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                          ^ - meta.statement
+--                    ^^^^^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- DELETE HISTORY FROM <table name> BEFORE SYSTEM_TIME (incomplete)
+DELETE HISTORY FROM t BEFORE SYSTEM_TIME;
+-- <- meta.statement.delete.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                                      ^ - meta.statement
+--                           ^^^^^^^^^^^ keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DELIMITER statements
 -- ----------------------------------------------------------------------------
