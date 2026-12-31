@@ -21252,6 +21252,23 @@ DISCARD TEMP;
 --      ^^^^ keyword.other.sql
 --          ^ punctuation.terminator.statement.sql
 
+-- DISCARD
+DISCARD;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql
+--^^^^^ meta.statement.maintenance.sql
+--     ^ - meta.statement
+--     ^ punctuation.terminator.statement.sql
+
+-- DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP } (split over lines)
+DISCARD
+-- <- meta.statement.maintenance.sql
+--^^^^^ meta.statement.maintenance.sql
+PLANS;
+-- <- meta.statement.maintenance.sql keyword.other.sql
+--^^^ meta.statement.maintenance.sql
+--   ^ - meta.statement
+--   ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DO statements
 -- ----------------------------------------------------------------------------

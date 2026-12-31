@@ -4464,13 +4464,13 @@ contexts:
         - pgsql-maybe-maintenance-option-list
     # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
-    - match: \b(?i:(discard)\s+(all|plans|sequences|temp(?:orary)?))\b
-      captures:
-        1: keyword.other.verb.sql
-        2: keyword.other.sql
+    # (DISCARD can be a name)
+    - match: \b(?i:discard)\b(?=\s*(?:\b(?i:all|plans|sequences|temp(?:orary)?)\b|;|$))
+      scope: keyword.other.verb.sql
       set:
         - pgsql-maintenance-meta
         - pop-before-next-token
+        - pgsql-maybe-discard-target
 
   pgsql-inside-maintenance-statement:
     # <maintenance statement> ::= <vacuum statement> | <analyze statement> | <cluster statement>
@@ -4542,6 +4542,13 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.maintenance.sql
     - include: immediately-pop
+
+  pgsql-maybe-discard-target:
+    # see <discard statement>
+    - match: \b(?i:all|plans|sequences|temp(?:orary)?)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   pgsql-maybe-maintenance-option-list:
     # <maintenance options> ::= ( <option name> [ <expression> ] [ , ... ] )
