@@ -21873,6 +21873,23 @@ VALUES (1) ORDER BY 1 FOR READ ONLY;
 --                    ^^^ keyword.other.sql
 --                        ^^^^ keyword.other.sql
 
+-- <cursor specification> ::= ( <query expression body> ) FOR UPDATE
+(TABLE t) FOR UPDATE;
+-- <- meta.group.sql - meta.statement
+--^^^^^^^ meta.group.sql - meta.statement
+--       ^^^^^^^^^^^^ - meta.statement - meta.group
+--        ^^^ keyword.other.sql
+--            ^^^^^^ keyword.other.sql
+
+-- <cursor specification> ::= ( <query specification> ) FOR READ ONLY (split over lines)
+(SELECT 1)
+-- <- meta.group.sql - meta.statement
+--^^^^^^^ meta.group.sql meta.statement.select.sql
+--       ^ meta.group.sql - meta.statement
+FOR READ ONLY;
+--^^^^^^^^^^^ - meta.statement
+--^ keyword.other.sql
+
 -- <query expression body> ::= <query specification> UNION <table value constructor>
 --   <fetch first clause>
 SELECT 1 UNION VALUES (2) FETCH FIRST ROW ONLY;

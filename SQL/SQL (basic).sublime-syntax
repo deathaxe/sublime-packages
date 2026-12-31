@@ -12566,7 +12566,8 @@ variables:
     (?x: (?= \( | \b{{subquery_begin}}\b ) )
   # see maybe-query-tail
   query_tail_begin: |-
-    (?xi: except | fetch | intersect | limit | offset | order | union )
+    (?xi: except | fetch | for \s+ {{locking_clause_keywords}} | intersect
+    | limit | offset | order | union )
   # DML RETURNING (the one of JSON functions stays)
   returning_keywords: (?i:returning)
   set_operators: |-

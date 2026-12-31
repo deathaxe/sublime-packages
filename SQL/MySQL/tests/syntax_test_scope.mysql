@@ -18014,6 +18014,18 @@ DECLARE EXIT HANDLER FOR analyze SELECT 1;
 --                                       ^ - meta.statement
 --                       ^^^^^^^ keyword.other.sql
 
+-- DECLARE <cursor name> CURSOR FOR ( <query expression> ) FOR UPDATE
+DECLARE c CURSOR FOR (SELECT 1) FOR UPDATE;
+-- <- meta.statement.declare.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                   ^ meta.statement.declare.sql meta.group.sql - meta.statement.select
+--                    ^^^^^^^^ meta.statement.declare.sql meta.group.sql meta.statement.select.sql
+--                            ^ meta.statement.declare.sql meta.group.sql - meta.statement.select
+--                             ^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                                        ^ - meta.statement
+--                              ^^^ keyword.other.sql
+--                                  ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
