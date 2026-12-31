@@ -1655,6 +1655,15 @@ contexts:
     - include: inside-create-index-statement
 
   tsql-maybe-using-xml-index-keyword:
+    # <create spatial index statement> ::= CREATE SPATIAL INDEX <index name> ON <table name>
+    #   ( <column name> ) [ USING <tessellation> ] [ WITH ( <option> [ , ... ] ) ]
+    #   [ ON { <filegroup name> | "default" } ]
+    # <tessellation> ::= GEOMETRY_GRID | GEOGRAPHY_GRID | GEOMETRY_AUTO_GRID
+    #   | GEOGRAPHY_AUTO_GRID
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-spatial-index-transact-sql
+    - match: \b(?i:geo(?:graphy|metry)_(?:auto_)?grid)\b
+      scope: constant.language.tsql
+      pop: 1
     - match: \b(?i:xml)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:index)\b

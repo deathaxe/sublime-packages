@@ -15517,6 +15517,30 @@ INDEX
 x;
 -- <- meta.statement.create.sql meta.index.sql
 
+-- CREATE SPATIAL INDEX <index name> ON <table name> ( <column name> )
+--   USING { GEOMETRY_GRID | GEOGRAPHY_GRID | GEOMETRY_AUTO_GRID | GEOGRAPHY_AUTO_GRID }
+CREATE SPATIAL INDEX i ON t (c) USING GEOMETRY_GRID WITH (BOUNDING_BOX = (0, 0, 1, 1));
+-- <- meta.statement.create.sql - meta.index
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--             ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                          ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                                       ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.group meta.group
+--                                                                       ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.group.sql
+--                                                                                   ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.group meta.group
+--                                                                                    ^ - meta.statement - meta.index - meta.group
+--                                    ^^^^^^^^^^^^^ constant.language.tsql
+--                                                                                    ^ punctuation.terminator.statement.sql
+CREATE SPATIAL INDEX i ON t (c) USING geography_auto_grid;
+-- <- meta.statement.create.sql - meta.index
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--             ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                          ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                                       ^ - meta.statement - meta.index
+--                                    ^^^^^^^^^^^^^^^^^^^ constant.language.tsql
+--                                                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
 -- ----------------------------------------------------------------------------
