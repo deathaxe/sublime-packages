@@ -21634,6 +21634,39 @@ CREATE TABLE t (CHECK (a)) SELECT;
 --              ^^^^^ keyword.other.verb.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> [ GENERATED ALWAYS ] AS
+--   ( <expression> ) PERSISTENT ) (MariaDB)
+CREATE TABLE t (b INT GENERATED ALWAYS AS (a) PERSISTENT, c INT AS (a) PERSISTENT);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                        ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                           ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                    ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                ^ - meta.statement - meta.table - meta.group
+--                                            ^^^^^^^^^^ storage.modifier.sql
+--                                                                     ^^^^^^^^^^ storage.modifier.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> { WITH | WITHOUT } SYSTEM
+--   VERSIONING REF_SYSTEM_ID = <value> ) (MariaDB)
+CREATE TABLE t (a INT WITHOUT SYSTEM VERSIONING, b INT WITH SYSTEM VERSIONING, c INT REF_SYSTEM_ID = 1);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                                                     ^ - meta.statement - meta.table - meta.group
+--                    ^^^^^^^ keyword.other.sql
+--                            ^^^^^^ storage.modifier.sql
+--                                   ^^^^^^^^^^ storage.modifier.sql
+--                                                     ^^^^ keyword.other.sql
+--                                                          ^^^^^^ storage.modifier.sql
+--                                                                 ^^^^^^^^^^ storage.modifier.sql
+--                                                                                   ^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

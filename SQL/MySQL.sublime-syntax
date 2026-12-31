@@ -4463,8 +4463,19 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:fulltext)\b
       scope: keyword.other.sql
-    - match: \b(?i:invisible|visible)\b
+    - match: \b(?i:invisible|persistent|visible)\b
       scope: storage.modifier.sql
+    # (MariaDB system versioned tables: of single columns)
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
+    - match: \b(?i:(with(?:out)?)\s+(system)\s+(versioning))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+        3: storage.modifier.sql
+    # (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - match: \b(?i:ref_system_id)\b
+      scope: variable.parameter.sql
     - include: mysql-comment-keywords
 
   maybe-foreign-key-name:
