@@ -133,7 +133,7 @@ contexts:
     - match: \b(?i:duality|json|relational)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: mysql-maybe-create-duality-view
-    - match: \b(?i:fulltext)\b
+    - match: \b(?i:fulltext|vector)\b
       scope: meta.index.sql keyword.other.noun.sql
       set: maybe-create-index
     # SPATIAL INDEX | SPATIAL REFERENCE SYSTEM
@@ -1297,6 +1297,10 @@ contexts:
       scope: keyword.other.sql
       set: mysql-maybe-alter-table-add-foreign-key-keyword
     - match: \b(?i:fulltext|spatial)\b
+      scope: keyword.other.noun.sql
+      set: mysql-alter-table-add-index-kind
+    # <vector index> (MariaDB; VECTOR is no reserved word)
+    - match: \b(?i:vector)(?=\s+(?i:index|key)\b)
       scope: keyword.other.noun.sql
       set: mysql-alter-table-add-index-kind
     - match: \b(?i:unique)\b
@@ -4511,6 +4515,10 @@ contexts:
     - match: \b(?i:unique)\b
       scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
+    # <vector index> (MariaDB; VECTOR is no reserved word)
+    - match: \b(?i:vector)(?=\s+(?i:index|key)\b)
+      scope: keyword.other.noun.sql
+      set: mysql-alter-table-add-index-kind
     - match: \b{{ddl_target_index_modifiers}}\b
       scope: keyword.other.noun.sql
       set: mysql-alter-table-add-index-kind
@@ -5040,6 +5048,7 @@ contexts:
     #   | COMMENT <string literal> | { VISIBLE | INVISIBLE } | [ NOT ] IGNORED
     #   | CLUSTERING = { YES | NO } | ENGINE_ATTRIBUTE [ = ] <string literal>
     #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | M [ = ] <unsigned integer> | DISTANCE [ = ] { EUCLIDEAN | COSINE }
     #   | ADAPTIVE_HASH_INDEX [ = ] { DEFAULT | YES | NO } | COMPLETE_FIELDS [ = ] <unsigned integer>
     #   | BYTES_FROM_INCOMPLETE_FIELD [ = ] <unsigned integer>
     #   | FOR_EQUAL_HASH_POINT_TO_LAST_RECORD [ = ] { DEFAULT | YES | NO }
@@ -5053,6 +5062,11 @@ contexts:
       scope: variable.parameter.sql
     - match: \b(?i:ignored|invisible|visible)\b
       scope: storage.modifier.sql
+    # (of vector indexes, MariaDB)
+    - match: \b(?i:distance|m)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:cosine|euclidean)\b
+      scope: constant.language.sql
     - include: equals-assignment-operators
 
   mysql-index-parser-options:
