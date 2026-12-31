@@ -6703,6 +6703,14 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
+  inside-row-limiting-with-clause:
+    # <row limiting with clause> ::= ... | WITH APPROXIMATE (vector search)
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:approximate)\b
+      scope: storage.modifier.tsql
+      pop: 1
+
 ###[ DML WITH CLAUSES ]########################################################
 
   with-statement:
