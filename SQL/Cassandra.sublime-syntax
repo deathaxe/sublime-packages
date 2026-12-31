@@ -767,11 +767,13 @@ contexts:
   cql-list-statement:
     # <list roles statement> ::= LIST ROLES [ OF <role name> ] [ NORECURSIVE ]
     # <list users statement> ::= LIST USERS
+    # <list superusers statement> ::= LIST SUPERUSERS
     # <list permissions statement> ::= LIST <permissions> [ ON <resource> ]
     #   [ OF <role name> [ NORECURSIVE ] ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-roles-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-users-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-permissions-statement
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
     # (LIST is no reserved word: a column may be named list)
     - match: \b(?i:list)\b{{list_statement_lookahead}}
       scope: keyword.other.verb.sql
@@ -780,7 +782,7 @@ contexts:
         - cql-inside-list-statement
 
   cql-inside-list-statement:
-    - match: \b(?i:roles|users)\b
+    - match: \b(?i:roles|superusers|users)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:of)\b
       scope: keyword.other.sql
@@ -1343,8 +1345,9 @@ variables:
     (?xi: authorize | modify | permissions? | select_masked | unmask )
   list_statement_lookahead: |-
     (?xi: (?= \s+ (?: all | alter | create | delete | describe | drop | execute
-      | insert | references | roles | select | trigger | truncate | under
-      | update | usage | users | {{additional_privilege_keywords}} )\b ) )
+      | insert | references | roles | select | superusers | trigger | truncate
+      | under | update | usage | users
+      | {{additional_privilege_keywords}} )\b ) )
 
 ###[ DATA DEFINITION ]#########################################################
 

@@ -6426,6 +6426,14 @@ LIST ALL PERMISSIONS OF;
 --                   ^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- LIST SUPERUSERS
+LIST SUPERUSERS;
+-- <- meta.statement.list.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.list.sql
+--             ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.noun.sql
+--             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- PIPE statements
 -- ----------------------------------------------------------------------------
