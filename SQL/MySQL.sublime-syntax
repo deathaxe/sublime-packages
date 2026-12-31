@@ -3753,7 +3753,7 @@ contexts:
     # <check table statement> ::= CHECK TABLE <table name> [ , ... ] [ <check option> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/check-table.html
     # (CHECK ( <search condition> ) is a constraint)
-    - match: \b(?i:check)\b(?=\s+(?i:tables?)\b|\s*$)
+    - match: \b(?i:check)\b(?=\s+(?i:tables?|view)\b|\s*$)
       scope: keyword.other.verb.sql
       set:
         - mysql-inside-check-statement
@@ -3795,6 +3795,18 @@ contexts:
     #   | DROP HISTOGRAM ON <column name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/analyze-table.html
     - meta_scope: meta.statement.analyze.sql
+    # <persistent statistics option> ::= PERSISTENT FOR { ALL
+    #   | COLUMNS { ALL | ( [ <column name> [ , ... ] ] ) }
+    #     INDEXES { ALL | ( [ <index name> [ , ... ] ] ) } }
+    # (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/table-statements/analyze-table
+    - match: \b(?i:persistent)\b
+      scope: keyword.other.sql
+    - match: \b(?i:columns)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:indexes)\b
+      scope: keyword.other.noun.sql
+      push: mysql-maybe-index-name-list
     - match: \b(?i:drop|update)\b(?=\s+(?i:histogram)\b|\s*$)
       scope: keyword.other.verb.sql
       push: mysql-maybe-histogram-keyword
@@ -3848,7 +3860,11 @@ contexts:
     # <repair option> ::= QUICK | EXTENDED | USE_FRM
     # https://dev.mysql.com/doc/refman/26.10/en/repair-table.html
     - meta_scope: meta.statement.repair.sql
-    - match: \b(?i:extended|quick|use_frm)\b
+    # <repair view statement> ::= REPAIR [ NO_WRITE_TO_BINLOG | LOCAL ] VIEW <view name>
+    #   [ , ... ] [ FOR UPGRADE | FROM MYSQL ]
+    # (MariaDB, as is FORCE)
+    # https://mariadb.com/docs/server/reference/sql-statements/table-statements/repair-view
+    - match: \b(?i:extended|for|force|from|mysql|quick|upgrade|use_frm)\b
       scope: storage.modifier.mysql
     - include: pop-before-statement-end
 
@@ -3856,7 +3872,8 @@ contexts:
     # [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , ... ]
     - match: \b(?i:local|no_write_to_binlog)\b
       scope: storage.modifier.mysql
-    - match: \b(?i:tables?)\b
+    # (VIEW: CHECK and REPAIR VIEW of MariaDB)
+    - match: \b(?i:tables?|view)\b
       scope: keyword.other.noun.sql
       set:
         - maybe-table-name-sequence

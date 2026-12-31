@@ -11613,6 +11613,41 @@ ANALYZE TABLE t UPDATE HISTOGRAM ON c MANUAL UPDATE;
 --                                    ^^^^^^ storage.modifier.mysql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- ANALYZE TABLE <table name> PERSISTENT FOR COLUMNS ( <column name> [ , ... ] )
+--   INDEXES ( [ <index name> [ , ... ] ] ) (MariaDB)
+ANALYZE TABLE t PERSISTENT FOR COLUMNS (a, b) INDEXES (i, j);
+-- <- meta.statement.analyze.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql - meta.group
+--                                     ^^^^^^ meta.statement.analyze.sql meta.group.sql
+--                                           ^^^^^^^^^ meta.statement.analyze.sql - meta.group
+--                                                    ^^^^^^ meta.statement.analyze.sql meta.group.sql
+--                                                          ^ - meta.statement - meta.group
+--              ^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql
+--                             ^^^^^^^ keyword.other.noun.sql
+--                                      ^ meta.column-name.sql
+--                                            ^^^^^^^ keyword.other.noun.sql
+--                                                     ^ meta.index-name.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
+-- ANALYZE TABLE <table name> PERSISTENT FOR ALL (MariaDB)
+ANALYZE TABLE t PERSISTENT FOR ALL;
+-- <- meta.statement.analyze.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                                ^ - meta.statement
+--              ^^^^^^^^^^ keyword.other.sql
+--                             ^^^ constant.language.sql
+
+-- ANALYZE TABLE <table name> PERSISTENT FOR COLUMNS ALL INDEXES ( ) (MariaDB)
+ANALYZE TABLE t PERSISTENT FOR COLUMNS ALL INDEXES ();
+-- <- meta.statement.analyze.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql - meta.group
+--                                                 ^^ meta.statement.analyze.sql meta.group.sql
+--                                                   ^ - meta.statement - meta.group
+--                             ^^^^^^^ keyword.other.noun.sql
+--                                     ^^^ constant.language.sql
+--                                         ^^^^^^^ keyword.other.noun.sql
+
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
@@ -12351,6 +12386,18 @@ CHECK TABLE;
 -- ^^^^^^^^ meta.statement.check.sql
 --         ^ - meta.statement
 --         ^ punctuation.terminator.statement.sql
+
+-- CHECK VIEW <view name> [ , <view name> ] [ FOR UPGRADE ] (MariaDB)
+CHECK VIEW v, w FOR UPGRADE;
+-- <- meta.statement.check.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.check.sql
+--                         ^ - meta.statement
+--    ^^^^ keyword.other.noun.sql
+--         ^ meta.table-name.sql
+--            ^ meta.table-name.sql
+--              ^^^ storage.modifier.mysql
+--                  ^^^^^^^ storage.modifier.mysql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CHECKSUM statements
@@ -29931,6 +29978,33 @@ REPAIR NO_WRITE_TO_BINLOG TABLE t;
 --                               ^ - meta.statement
 --     ^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
 --                               ^ punctuation.terminator.statement.sql
+
+-- REPAIR [ NO_WRITE_TO_BINLOG | LOCAL ] VIEW <view name> [ , <view name> ]
+--   [ FOR UPGRADE | FROM MYSQL ] (MariaDB)
+REPAIR LOCAL VIEW v, w FROM MYSQL;
+-- <- meta.statement.repair.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.repair.sql
+--                               ^ - meta.statement
+--           ^^^^ keyword.other.noun.sql
+--                ^ meta.table-name.sql
+--                     ^^^^ storage.modifier.mysql
+--                          ^^^^^ storage.modifier.mysql
+--                               ^ punctuation.terminator.statement.sql
+
+-- REPAIR VIEW <view name> FOR UPGRADE (MariaDB)
+REPAIR VIEW v FOR UPGRADE;
+-- <- meta.statement.repair.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.repair.sql
+--                       ^ - meta.statement
+--            ^^^ storage.modifier.mysql
+--                ^^^^^^^ storage.modifier.mysql
+
+-- REPAIR TABLE <table name> [ QUICK ] [ EXTENDED ] [ USE_FRM ] [ FORCE ] (MariaDB)
+REPAIR TABLE t QUICK FORCE;
+-- <- meta.statement.repair.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.repair.sql
+--                        ^ - meta.statement
+--                   ^^^^^ storage.modifier.mysql
 
 -- ----------------------------------------------------------------------------
 -- REPLACE statements
