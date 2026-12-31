@@ -4157,6 +4157,55 @@ CREATE TABLE t (k int, a int, b int, PRIMARY KEY (k, a, b)) WITH CLUSTERING ORDE
 --                                                                                                 ^ punctuation.section.group.end.sql
 --                                                                                                  ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> LIKE <table name>
+CREATE TABLE a LIKE b;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                   ^ - meta.statement - meta.table
+--             ^^^^ keyword.other.sql
+--                  ^ meta.table-name.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE IF NOT EXISTS <table name> LIKE <table name>
+--   WITH INDEXES AND COMMENTS AND SECURITY LABELS AND <option>
+CREATE TABLE IF NOT EXISTS k.a LIKE k.b WITH INDEXES AND COMMENTS AND SECURITY LABELS AND comment = 'x';
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.string
+--                                                                                                  ^^^ meta.statement.create.sql meta.table.sql meta.string.sql
+--                                                                                                     ^ - meta.statement - meta.table - meta.string
+--                             ^^^^ keyword.other.sql
+--                                  ^ meta.database-name.sql
+--                                    ^ meta.table-name.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^^^^^^^ keyword.other.sql
+--                                                   ^^^ keyword.operator.logical.sql
+--                                                       ^^^^^^^^ keyword.other.sql
+--                                                                    ^^^^^^^^ keyword.other.sql
+--                                                                             ^^^^^^ keyword.other.sql
+--                                                                                        ^^^^^^^ variable.parameter.sql
+--                                                                                                ^ keyword.operator.assignment.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> LIKE
+CREATE TABLE a LIKE;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                 ^ - meta.statement - meta.table
+--             ^^^^ keyword.other.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> LIKE <table name> WITH
+CREATE TABLE a LIKE b WITH;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                        ^ - meta.statement - meta.table
+--                    ^^^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------

@@ -147,6 +147,31 @@ contexts:
     - meta_prepend: true
     - include: cql-with-option-list
 
+  maybe-create-table-element-list:
+    # <create table like statement> ::= CREATE TABLE [ IF NOT EXISTS ] <table name>
+    #   LIKE <table name> [ <like with clause> ]
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - meta_prepend: true
+    - match: \b(?i:like)\b
+      scope: keyword.other.sql
+      set:
+        - cql-maybe-like-with-clause
+        - expect-table-name
+
+  cql-maybe-like-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set: cql-inside-like-with-clause
+    - include: else-pop
+
+  cql-inside-like-with-clause:
+    # <like with clause> ::= WITH <like option> [ AND <like option> ] ...
+    # <like option> ::= INDEXES | COMMENTS | SECURITY LABELS | <option>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:comments|indexes|labels|security)\b(?!\s*=)
+      scope: keyword.other.sql
+    - include: cql-inside-with-clause
+
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   inside-create-trigger-statement:
