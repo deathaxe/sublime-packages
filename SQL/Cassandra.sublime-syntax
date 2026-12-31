@@ -505,6 +505,9 @@ contexts:
 
   inside-select-statement:
     - meta_prepend: true
+    # see <select statement>: [ WITH <options> ]
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - include: cql-option-list-with-clauses
     # <ordering clause> ::= <column name> [ ASC | DESC ] [ , ... ]
     #   | <column name> ANN OF <list literal>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#ordering-clause
@@ -1395,7 +1398,7 @@ variables:
   set_operators: (?!x)x
   # CQL has no correlation names: words following a table name in a SELECT statement
   table_alias_end: |-
-    (?xi: allow | per | primary | using )
+    (?xi: allow | per | primary | using | with )
   window_keywords: (?!x)x
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################

@@ -7855,6 +7855,49 @@ SELECT * FROM t ORDER BY v ANN OF [1.0, 2.0] DESC, a ASC;
 --                                                   ^^^ keyword.other.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> WITH <option>
+SELECT * FROM t WITH a = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^ - meta.statement
+--              ^^^^ keyword.other.sql
+--                   ^ variable.parameter.sql
+--                     ^ keyword.operator.assignment.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <where clause> ORDER BY <ordering clause>
+--   LIMIT <integer> ALLOW FILTERING WITH <option> AND <option>
+SELECT * FROM t WHERE k = 1 ORDER BY c DESC LIMIT 1 ALLOW FILTERING WITH ann_options = {'k': 1} AND b = 2;
+-- <- meta.statement.select.sql - meta.braces
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--                                                                                     ^ meta.statement.select.sql meta.braces.cql - meta.string
+--                                                                                      ^^^ meta.statement.select.sql meta.braces.cql meta.string.sql
+--                                                                                         ^^^^ meta.statement.select.sql meta.braces.cql - meta.string
+--                                                                                             ^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--                                                                                                       ^ - meta.statement
+--                                                                  ^^^^ keyword.other.sql
+--                                                                       ^^^^^^^^^^^ variable.parameter.sql
+--                                                                                   ^ keyword.operator.assignment.sql
+--                                                                                              ^^^ keyword.operator.logical.sql
+--                                                                                                  ^ variable.parameter.sql
+--                                                                                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <where clause> WITH <option>
+SELECT * FROM t WHERE k = 1 WITH a = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--                          ^^^^ keyword.other.sql
+--                               ^ variable.parameter.sql
+
+-- SELECT * FROM <table name> WITH
+SELECT * FROM t WITH;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                  ^ - meta.statement
+--              ^^^^ keyword.other.sql
+--                  ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
