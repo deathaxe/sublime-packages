@@ -69,6 +69,8 @@ contexts:
     - include: update-statement
 
   query-statement:
+    # <query primary> where a statement or a bracket begins; ANSI and PostgreSQL add
+    # explicit-table. Only <query specification> is a statement of its own.
     - include: select-statement
     - include: values-clause
     - include: with-clause
@@ -2638,7 +2640,8 @@ contexts:
     #   [ <result offset clause> ] [ <fetch first clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
     - include: pop-before-query-end
-    # (behind a bracketed query; SELECT statements take the next SELECT themselves)
+    # (behind a bracketed query, VALUES or TABLE; SELECT statements take the next SELECT
+    # themselves)
     - include: select-statements
     - include: dml-clauses
     - include: expressions
@@ -2886,7 +2889,10 @@ contexts:
     - match: \b(?i:values)\b
       scope: keyword.other.verb.sql
       pop: 1
-    - include: maybe-table-name-clause
+    - match: \b(?i:table)\b(?!\s*\()
+      scope: keyword.other.noun.sql
+      set: expect-table-name
+    - include: else-pop
 
   maybe-set-quantifier-keyword:
     # see <query expression body>: [ ALL | DISTINCT ]
@@ -9673,13 +9679,22 @@ contexts:
 
 ###[ TABLE CLAUSES ]###########################################################
 
+  explicit-table:
+    # <explicit table> ::= TABLE <table name>
+    # (a <query primary>: the <query expression> goes on behind it)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
+    - match: \b(?i:table)\b(?!\s*\()
+      scope: keyword.other.noun.sql
+      set:
+        - inside-query-expression
+        - expect-table-name
+
   maybe-table-name-clause:
     - include: table-name-clause
     - include: else-pop
 
   table-name-clause:
-    # <explicit table> ::= TABLE <table name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
+    # TABLE <table name> of other statements (see <explicit table> for the one of queries)
     - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
       set: expect-table-name

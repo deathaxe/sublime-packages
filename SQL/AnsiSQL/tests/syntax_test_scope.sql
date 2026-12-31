@@ -11452,6 +11452,15 @@ CREATE VIEW check.v AS SELECT 1;
 --               ^ punctuation.accessor.dot.sql
 --                ^ entity.name.struct.other.sql
 
+-- CREATE VIEW <table name> AS <explicit table> <fetch first clause>
+CREATE VIEW v AS TABLE t FETCH FIRST ROW ONLY;
+-- <- meta.statement.create.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                                           ^ - meta.statement - meta.view
+--               ^^^^^ keyword.other.noun.sql
+--                       ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -11797,6 +11806,16 @@ DECLARE EXIT HANDLER FOR abs SELECT 1;
 --                           ^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                   ^ - meta.statement
 --                       ^^^ keyword.other.sql
+
+-- <declare cursor> ::= DECLARE <cursor name> CURSOR FOR <explicit table> <order by clause>
+--   <updatability clause>
+DECLARE c CURSOR FOR TABLE t ORDER BY a FOR UPDATE;
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                                ^ - meta.statement
+--                   ^^^^^ keyword.other.noun.sql
+--                                      ^^^ keyword.other.sql
+--                                          ^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
@@ -21823,6 +21842,13 @@ TABLE t ORDER BY a OFFSET 1 ROW FETCH FIRST 2 ROWS ONLY;
 --                 ^^^^^^ keyword.other.sql
 --                              ^^^^^ keyword.other.sql
 --                                                 ^^^^ storage.modifier.sql
+
+-- <cursor specification> ::= <explicit table> <updatability clause>
+TABLE t FOR UPDATE OF a;
+--^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--      ^^^ keyword.other.sql
+--          ^^^^^^ keyword.other.sql
+--                 ^^ keyword.other.sql
 
 -- <query expression body> ::= <explicit table> UNION <explicit table> EXCEPT
 --   <table value constructor> <fetch first clause>

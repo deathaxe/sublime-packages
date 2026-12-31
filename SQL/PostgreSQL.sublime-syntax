@@ -16,7 +16,7 @@ contexts:
 
   query-statement:
     - meta_append: true
-    - include: table-name-clause
+    - include: explicit-table
 
   other-statement:
     - meta_prepend: true
