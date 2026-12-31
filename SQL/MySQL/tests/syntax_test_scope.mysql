@@ -26221,7 +26221,7 @@ EXECUTE LOCAL s USING a;
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                     ^ - meta.statement
 --      ^^^^^ storage.modifier.mysql
---            ^ meta.other-name.sql
+--            ^ variable.other.sql
 --              ^^^^^ keyword.other.sql
 
 -- EXECUTE LOCAL <statement name> (ends an unterminated statement)
@@ -30217,7 +30217,7 @@ PREPARE LOCAL s FROM 'x';
 --                   ^^^ meta.statement.prepare.sql meta.string.sql
 --                      ^ - meta.statement - meta.string
 --      ^^^^^ storage.modifier.mysql
---            ^ entity.name.function.statement.sql
+--            ^ variable.other.sql
 --              ^^^^ keyword.other.sql
 
 -- PREPARE LOCAL <statement name> FROM <preparable statement> (ends an unterminated statement)

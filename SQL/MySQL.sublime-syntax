@@ -3194,6 +3194,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:local)\b(?!\s*(?:{{statement_terminator}}|(?i:using)\b))
       scope: storage.modifier.mysql
+      set: expect-variable-name
 
   prepare-target:
     # PREPARE LOCAL <statement name> takes the name from a variable (MariaDB)
@@ -3201,6 +3202,9 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:local)\b(?!\s*(?:{{statement_terminator}}|(?i:from)\b))
       scope: storage.modifier.mysql
+      set:
+        - inside-prepare-statement
+        - expect-variable-name
 
 ###[ FLUSH STATEMENTS ]########################################################
 
