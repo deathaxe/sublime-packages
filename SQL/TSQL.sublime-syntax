@@ -63,6 +63,7 @@ contexts:
     - include: tsql-create-credential
     - include: tsql-create-cryptographic-provider
     - include: tsql-create-default
+    - include: tsql-create-diagnostics-session
     - include: tsql-create-endpoint
     - include: tsql-create-event
     - include: tsql-create-external
@@ -933,6 +934,37 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: inside-expression-statement
+    - include: inside-create-common-statement
+
+###[ DDL CREATE DIAGNOSTICS SESSION STATEMENTS ]###############################
+
+  tsql-create-diagnostics-session:
+    - match: \b(?i:diagnostics)\b
+      scope: meta.diagnostics-session.sql keyword.other.noun.sql
+      set: tsql-maybe-create-diagnostics-session-keyword
+
+  tsql-maybe-create-diagnostics-session-keyword:
+    # <create diagnostics session statement> ::= CREATE DIAGNOSTICS SESSION <diagnostics name>
+    #   AS <session xml>
+    # https://learn.microsoft.com/en-us/previous-versions/sql/t-sql/language-elements/create-diagnostics-session-transact-sql
+    - meta_content_scope: meta.diagnostics-session.sql
+    - match: \b(?i:session)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-diagnostics-session-meta
+        - tsql-inside-create-diagnostics-session-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-diagnostics-session-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.diagnostics-session.sql
+    - include: immediately-pop
+
+  tsql-inside-create-diagnostics-session-statement:
+    # see <create diagnostics session statement>: AS <session xml>
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
     - include: inside-create-common-statement
 
 ###[ DDL CREATE ENDPOINT STATEMENTS ]##########################################
@@ -2037,6 +2069,7 @@ contexts:
     # <parameters>, <parser version>, <password>, <path>, <property set guid> ::= <string literal>
     # <provider string>, <query>, <resource manager location>, <rootpath> ::= <string literal>
     # <algorithm name>, <certificate subject name>, <element name> ::= <string literal>
+    # <session xml> ::= <string literal>
     # <identity name> ::= <string literal>
     # <key store provider name>, <provider name>, <root name> ::= <string literal>
     # <schema component>, <secret>, <security account>, <serde method> ::= <string literal>
@@ -3404,6 +3437,7 @@ contexts:
     - include: tsql-drop-credential
     - include: tsql-drop-cryptographic-provider
     - include: tsql-drop-default
+    - include: tsql-drop-diagnostics-session
     - include: tsql-drop-endpoint
     - include: tsql-drop-event
     - include: tsql-drop-external
@@ -3804,6 +3838,24 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP DIAGNOSTICS SESSION STATEMENTS ]#################################
+
+  tsql-drop-diagnostics-session:
+    - match: \b(?i:diagnostics)\b
+      scope: meta.diagnostics-session.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-diagnostics-session-keyword
+
+  tsql-maybe-drop-diagnostics-session-keyword:
+    # <drop diagnostics session statement> ::= DROP DIAGNOSTICS SESSION <diagnostics name>
+    # https://learn.microsoft.com/en-us/previous-versions/sql/t-sql/language-elements/create-diagnostics-session-transact-sql
+    - meta_content_scope: meta.diagnostics-session.sql
+    - match: \b(?i:session)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-diagnostics-session-meta
+        - maybe-other-name
+    - include: else-pop
 
 ###[ DDL DROP ENDPOINT STATEMENTS ]############################################
 
@@ -10440,7 +10492,7 @@ variables:
   # <endpoint name>, <event notification name>, <event session name> ::= <other name>
   # <external model name>, <file format name>, <fulltext catalog name> ::= <other name>
   # <linked server name>, <logical file name>, <message type name> ::= <other name>
-  # <default name> ::= <other name>
+  # <default name>, <diagnostics name> ::= <other name>
   # <partition function name>, <partition scheme name>, <pool name> ::= <other name>
   # <queue name>, <remote service binding name>, <route name> ::= <other name>
   # <schema collection name>, <search property list name> ::= <other name>

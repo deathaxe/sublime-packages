@@ -12848,6 +12848,65 @@ CREATE DOMAIN d AS int;
 --            ^ - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- CREATE DIAGNOSTICS SESSION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DIAGNOSTICS SESSION <diagnostics name> AS <session xml>
+CREATE DIAGNOSTICS SESSION d AS N'<Session></Session>';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.diagnostics-session
+--^^^^^ meta.statement.create.sql - meta.diagnostics-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.diagnostics-session.sql - meta.string
+--                              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.diagnostics-session.sql meta.string.sql
+--                                                    ^ - meta.statement - meta.diagnostics-session - meta.string
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                 ^^^^^^^ keyword.other.noun.sql
+--                         ^ entity.name.struct.other.sql
+--                           ^^ keyword.operator.assignment.as.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- CREATE DIAGNOSTICS SESSION <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql
+--^^^^ meta.statement.create.sql
+DIAGNOSTICS
+-- <- meta.statement.create.sql meta.diagnostics-session.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.statement.create.sql meta.diagnostics-session.sql
+--^^^^^^^^^ keyword.other.noun.sql
+SESSION
+-- <- meta.statement.create.sql meta.diagnostics-session.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.diagnostics-session.sql
+--^^^^^ keyword.other.noun.sql
+d
+-- <- meta.statement.create.sql meta.diagnostics-session.sql
+AS
+'x';
+-- <- meta.statement.create.sql meta.diagnostics-session.sql meta.string.sql
+--^ meta.statement.create.sql meta.diagnostics-session.sql meta.string.sql
+-- ^ - meta.statement - meta.diagnostics-session - meta.string
+
+-- CREATE DIAGNOSTICS (incomplete)
+CREATE DIAGNOSTICS;
+-- <- meta.statement.create.sql - meta.diagnostics-session
+--^^^^^ meta.statement.create.sql - meta.diagnostics-session
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.diagnostics-session.sql
+--                ^ - meta.statement - meta.diagnostics-session
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- CREATE DIAGNOSTICS SESSION <name> AS (incomplete: ends before the next statement)
+CREATE DIAGNOSTICS SESSION d AS
+-- <- meta.statement.create.sql - meta.diagnostics-session
+--^^^^^ meta.statement.create.sql - meta.diagnostics-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.diagnostics-session.sql
+--                           ^^ keyword.operator.assignment.as.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ENDPOINT statements
 -- ----------------------------------------------------------------------------
 
@@ -23728,6 +23787,54 @@ DROP DOMAIN d;
 --   ^^^^^^^^^ - meta.statement - meta.domain
 --   ^^^^^^ - keyword.other
 --          ^ - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP DIAGNOSTICS SESSION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DIAGNOSTICS SESSION <diagnostics name>
+DROP DIAGNOSTICS SESSION d;
+-- <- meta.statement.drop.sql - meta.diagnostics-session
+--^^^ meta.statement.drop.sql - meta.diagnostics-session
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.diagnostics-session.sql
+--                        ^ - meta.statement - meta.diagnostics-session
+--   ^^^^^^^^^^^ keyword.other.noun.sql
+--               ^^^^^^^ keyword.other.noun.sql
+--                       ^ meta.other-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- DROP DIAGNOSTICS SESSION <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql
+--^^ meta.statement.drop.sql
+DIAGNOSTICS
+-- <- meta.statement.drop.sql meta.diagnostics-session.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.statement.drop.sql meta.diagnostics-session.sql
+--^^^^^^^^^ keyword.other.noun.sql
+SESSION
+-- <- meta.statement.drop.sql meta.diagnostics-session.sql keyword.other.noun.sql
+--^^^^^ meta.statement.drop.sql meta.diagnostics-session.sql
+--^^^^^ keyword.other.noun.sql
+d;
+-- <- meta.statement.drop.sql meta.diagnostics-session.sql
+
+-- DROP DIAGNOSTICS SESSION <name> (a comment behind the name is no part of it)
+DROP DIAGNOSTICS SESSION d/* c */;
+-- <- meta.statement.drop.sql - meta.diagnostics-session
+--^^^ meta.statement.drop.sql - meta.diagnostics-session
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.diagnostics-session.sql
+--                        ^^^^^^^ meta.statement.drop.sql - meta.diagnostics-session
+--                               ^ - meta.statement - meta.diagnostics-session
+--                       ^ meta.other-name.sql
+
+-- DROP DIAGNOSTICS (incomplete)
+DROP DIAGNOSTICS;
+-- <- meta.statement.drop.sql - meta.diagnostics-session
+--^^^ meta.statement.drop.sql - meta.diagnostics-session
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.diagnostics-session.sql
+--              ^ - meta.statement - meta.diagnostics-session
+--   ^^^^^^^^^^^ keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ENDPOINT statements
