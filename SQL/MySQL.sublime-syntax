@@ -2941,11 +2941,19 @@ contexts:
     - include: case-statement
     - include: if-statement
     - include: leave-statement
+    - include: mysql-goto-statement
     - include: loop-statement
     - include: repeat-statement
     - include: signal-statement
     - include: while-statement
     - include: psm-control-statement
+
+  mysql-goto-statement:
+    # <goto statement> ::= GOTO <statement label> (MariaDB, sql_mode=ORACLE)
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/goto
+    - match: \b(?i:goto)\b
+      scope: keyword.control.flow.sql
+      set: inside-leave-statement
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
@@ -6855,8 +6863,8 @@ variables:
     | (?: binlog | help ) \s+ {{single_quote}} | cache \s+ index \b
     | call \s+ {{line_name}} \s* (?: \( | {{statement_terminator}} )
     | clone \s+ (?: instance | local ) \b
-    | (?: close | execute | iterate | leave | open | savepoint | signal | use )
-      \s+ {{line_name}} \s* {{statement_terminator}}
+    | (?: close | execute | goto | iterate | leave | open | savepoint | signal
+      | use ) \s+ {{line_name}} \s* {{statement_terminator}}
     | deny \s+ (?: all | alter | create | delete | drop | execute | insert
       | select | update ) \b
     | execute \s+ (?: (?: immediate | local ) \b | {{line_name}} \s+ using \b )

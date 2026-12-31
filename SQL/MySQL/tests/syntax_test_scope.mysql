@@ -27034,6 +27034,57 @@ GET x y;
 --     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- GOTO statements
+-- ----------------------------------------------------------------------------
+
+-- GOTO <statement label> (MariaDB)
+GOTO lbl;
+-- ^ keyword.control.flow.sql
+--   ^^^ meta.label-name.sql
+--      ^ punctuation.terminator.statement.sql
+
+-- GOTO <statement label> (ends an unterminated statement)
+SELECT 1
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+GOTO lbl;
+-- ^ keyword.control.flow.sql
+
+-- GOTO <statement label> (words on several lines)
+GOTO
+-- ^ keyword.control.flow.sql
+lbl;
+
+-- GOTO <statement label> (in a procedure)
+CREATE PROCEDURE p() BEGIN IF 1 THEN GOTO lbl; END IF; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                   ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if
+--                         ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if
+--                                                        ^ - meta.statement - meta.block - meta.function.body
+--                                   ^^^^ keyword.control.flow.sql
+
+-- GOTO (incomplete)
+GOTO;
+-- ^ keyword.control.flow.sql
+--  ^ punctuation.terminator.statement.sql
+
+-- GOTO is no reserved word: a column name
+SELECT a FROM t WHERE b = 1 AND
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+goto = 1;
+-- <- meta.statement.select.sql meta.column-name.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+-- ^ meta.column-name.sql
+
+-- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------
 
