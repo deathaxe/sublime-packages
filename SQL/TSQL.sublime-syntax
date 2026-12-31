@@ -3058,10 +3058,12 @@ contexts:
     # <create type statement> ::= CREATE TYPE [ <schema name> . ] <user-defined type name>
     #   { FROM <data type> [ ( <precision> [ , <scale> ] ) ] [ NULL | NOT NULL ]
     #   | AS TABLE ( { <column definition> | <computed column definition> | <table index> }
-    #   [ , ... ] ) }
+    #   [ , ... ] )
+    #   | EXTERNAL NAME <assembly name> [ . <class name> ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
     - meta_prepend: true
     - include: tsql-from-keywords
+    - include: tsql-external-name-clauses
 
 ###[ DDL CREATE USER STATEMENTS ]##############################################
 

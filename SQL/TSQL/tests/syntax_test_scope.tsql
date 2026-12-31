@@ -20251,6 +20251,23 @@ CREATE TYPE class FROM int;
 --                     ^^^ storage.type.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- CREATE TYPE <type name> EXTERNAL NAME <assembly name> [ . <class name> ]
+CREATE TYPE s.t EXTERNAL NAME a.[c];
+-- <- meta.statement.create.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                                 ^ - meta.statement - meta.type
+--              ^^^^^^^^ keyword.other.tsql
+--                       ^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
+CREATE TYPE s.u EXTERNAL;
+-- <- meta.statement.create.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                      ^ - meta.statement - meta.type
+--              ^^^^^^^^ keyword.other.tsql
+--                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE USER statements
 -- ----------------------------------------------------------------------------
