@@ -4,6 +4,30 @@
 -- Expressions
 -- ----------------------------------------------------------------------------
 
+-- { PARSE | TRY_PARSE } ( <string value> AS <data type> [ USING <culture> ] )
+SELECT PARSE('1' AS int USING 'de-DE'), TRY_PARSE('2' AS money);
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--              ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                   ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                             ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^ support.function.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^^^ storage.type.sql
+--                      ^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^ support.function.sql
+--                                                       ^^^^^ storage.type.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
 -- <joined table>: JOIN <table name> AS (incomplete, no <table alias>)
 -- Test incomplete table alias assignment
 JOIN items AS WHERE

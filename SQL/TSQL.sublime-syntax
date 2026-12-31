@@ -8483,6 +8483,13 @@ contexts:
     - match: \b(?i:try_cast)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-cast-argument-list
+    # <parse function> ::= { PARSE | TRY_PARSE }
+    #   ( <expression> AS <data type> [ USING <culture> ] )
+    # <culture> ::= <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/parse-transact-sql
+    - match: \b(?i:(?:try_)?parse)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: maybe-cast-argument-list
     # see <convert function>
     - match: \b(?i:convert)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.sql
@@ -8499,6 +8506,12 @@ contexts:
     - match: \b(?i:getdate)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.sql
       push: maybe-function-call-argument-list
+
+  inside-cast-argument-list:
+    # see <parse function>: USING <culture>
+    - meta_prepend: true
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
 
   tsql-maybe-convert-argument-list:
     - meta_include_prototype: false
