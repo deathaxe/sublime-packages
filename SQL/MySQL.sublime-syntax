@@ -2596,6 +2596,7 @@ contexts:
     #     [ WITH GRANT OPTION ] [ AS <role name> [ WITH ROLE ... ] ]
     #   | PROXY ON <role name> TO <role name> [ , ... ] [ WITH GRANT OPTION ]
     #   | <role name> [ , ... ] TO <role name> [ , ... ] [ WITH ADMIN OPTION ]
+    # (MariaDB also takes a <tls requirement> behind the grantees of privileges)
     # <object type> ::= TABLE | FUNCTION | PROCEDURE | PACKAGE | LIBRARY
     # <privilege level> ::= * | *.* | <database name> .* | <database name> . <table name>
     #   | <table name> | <database name> . <routine name>
@@ -2606,6 +2607,7 @@ contexts:
     - match: (?=\*)
       push: [other-name-meta, schema-qualified-identifier]
     - include: grant-as-clauses
+    - include: mysql-user-tls-options
 
   mysql-maybe-ignore-unknown-user-keyword:
     - match: \b(?i:unknown)\b

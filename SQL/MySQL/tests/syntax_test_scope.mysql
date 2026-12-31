@@ -27812,8 +27812,33 @@ GRANT ALL ON * TO CURRENT_ROLE REQUIRE SSL;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                        ^ - meta.statement
 --                ^^^^^^^^^^^^ variable.language.sql
---                                     ^^^ keyword.other.sql
+--                                     ^^^ storage.modifier.mysql
 --                                        ^ punctuation.terminator.statement.sql
+
+-- GRANT <priv type> ON <privilege level> TO <role name> REQUIRE <tls option> [ [ AND ] <tls option> ] ...
+GRANT SELECT ON d.* TO u REQUIRE SSL AND ISSUER 'i' AND SUBJECT 's' CIPHER 'c' WITH GRANT OPTION;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                                              ^ - meta.statement
+--                       ^^^^^^^ keyword.other.sql
+--                               ^^^ storage.modifier.mysql
+--                                   ^^^ keyword.operator.logical.sql
+--                                       ^^^^^^ variable.parameter.sql
+--                                                      ^^^^^^^ variable.parameter.sql
+--                                                                  ^^^^^^ variable.parameter.sql
+--                                                                             ^^^^ keyword.other.sql
+
+-- GRANT <priv type> ON <privilege level> TO <role name> REQUIRE { X509 | NONE }
+GRANT SELECT ON d.* TO u REQUIRE X509;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                   ^ - meta.statement
+--                               ^^^^ storage.modifier.mysql
+GRANT SELECT ON d.* TO u REQUIRE NONE;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                   ^ - meta.statement
+--                               ^^^^ constant.language.null.sql
 
 -- ----------------------------------------------------------------------------
 -- HANDLER statements
