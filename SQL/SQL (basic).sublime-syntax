@@ -3038,7 +3038,7 @@ contexts:
     - include: else-pop
 
   explain-meta:
-    # used by MySQL and PostgreSQL
+    # used by MySQL, PostgreSQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.statement.explain.sql
     - include: immediately-pop

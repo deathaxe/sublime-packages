@@ -7820,12 +7820,18 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - explain-meta
-        - tsql-maybe-explain-modifier
+        - tsql-maybe-explain-target
 
-  tsql-maybe-explain-modifier:
+  tsql-maybe-explain-target:
+    # see <explain statement>: SELECT, INSERT, UPDATE, DELETE and CREATE TABLE AS SELECT
     - match: \b(?i:with_recommendations)\b
       scope: storage.modifier.tsql
-      pop: 1
+    - include: create-statement
+    - include: delete-statement
+    - include: insert-statement
+    - include: select-statement
+    - include: update-statement
+    - include: with-clause
     - include: else-pop
 
   tsql-print-statement:
