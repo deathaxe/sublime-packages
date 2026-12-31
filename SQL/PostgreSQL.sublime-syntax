@@ -464,15 +464,15 @@ contexts:
 
 ###[ DDL CREATE DOMAIN STATEMENTS ]############################################
 
-  domain-check-operands:
+  domain-check-function-call:
     # (the first argument of a function with patterns may be VALUE)
     - meta_prepend: true
-    - match: \b(?i:substring)(?=\s*\()
+    - match: \b(?i:substring)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-domain-check-substring-argument-list
-    - match: \b{{regexp_third_flags_functions}}(?=\s*\()
+      set: pgsql-maybe-domain-check-substring-argument-list
+    - match: \b{{regexp_third_flags_functions}}\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-domain-check-regexp-argument-list
+      set: pgsql-maybe-domain-check-regexp-argument-list
 
 ###[ DDL CREATE EVENT TRIGGER STATEMENTS ]#####################################
 

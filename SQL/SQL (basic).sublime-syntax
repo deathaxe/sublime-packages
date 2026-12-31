@@ -361,20 +361,6 @@ contexts:
       scope: keyword.control.conditional.case.sql
       push: inside-domain-check-case-expression
     - include: expressions-except-calls
-    - match: \b(?i:{{special_argument_functions}}|cast|treat)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-domain-check-argument-list
-    # (functions with clauses need domain variants of their argument lists)
-    - match: \b(?i:extract)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-domain-check-extract-argument-list
-    - match: \b{{json_functions}}(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-domain-check-json-argument-list
-    - match: \b{{regex_functions}}(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-domain-check-regex-argument-list
-    # (the remaining ones keep their argument lists, VALUE is a name there)
     - include: built-in-scalar-function-calls
     # see <routine invocation>
     - match: '{{literal_call_lookahead}}'
@@ -390,6 +376,20 @@ contexts:
   domain-check-function-call:
     # a built-in function keeps its argument list, another one may take VALUE
     - meta_include_prototype: false
+    - match: \b(?i:{{special_argument_functions}}|cast|treat)\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-domain-check-argument-list
+    # (functions with clauses need domain variants of their argument lists)
+    - match: \b(?i:extract)\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-domain-check-extract-argument-list
+    - match: \b{{json_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-domain-check-json-argument-list
+    - match: \b{{regex_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-domain-check-regex-argument-list
+    # (the remaining ones keep their argument lists, VALUE is a name there)
     - include: built-in-bracketed-function-call
     - match: (?={{simple_identifier}}\s*\()
       set: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
@@ -413,10 +413,6 @@ contexts:
     - include: named-arguments
     - include: domain-check-operands
     - include: expressions
-
-  inside-domain-check-case-expression:
-    - include: domain-check-operands
-    - include: inside-case-expression
 
   maybe-domain-check-extract-argument-list:
     - meta_content_scope: meta.function-call.identifier.sql
@@ -465,6 +461,10 @@ contexts:
     - include: regex-argument-keywords
     - include: domain-check-operands
     - include: expressions
+
+  inside-domain-check-case-expression:
+    - include: domain-check-operands
+    - include: inside-case-expression
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
@@ -6386,6 +6386,10 @@ contexts:
     - include: else-pop
 
   built-in-bracketed-function-call:
+    # (without brackets these are values, see built-in-user-function-calls)
+    - match: \b{{builtin_user_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.user.sql
+      set: maybe-function-call-argument-list
     # see <cast specification>
     # <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
     # <subtype operand> ::= <expression>
@@ -6869,9 +6873,6 @@ contexts:
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b(?!\s*\()
       scope: variable.language.sql
-    - match: \b{{builtin_user_functions}}\b
-      scope: meta.function-call.identifier.sql support.function.user.sql
-      push: maybe-function-call-argument-list
 
   built-in-user-function-call:
     - match: \b{{builtin_user_functions}}\b(?!\s*\()
