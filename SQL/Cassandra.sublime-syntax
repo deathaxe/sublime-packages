@@ -350,7 +350,7 @@ contexts:
   inside-alter-table-statement:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
     # <alter table instruction> ::= ADD [ IF NOT EXISTS ] <column definition> [ , ... ]
-    #   | DROP [ IF EXISTS ] <column name> [ , ... ]
+    #   | DROP [ IF EXISTS ] <column name> [ , ... ] [ USING TIMESTAMP <unsigned integer> ]
     #   | RENAME [ IF EXISTS ] <column name> TO <column name>
     #     [ AND <column name> TO <column name> ... ]
     #   | ALTER [ IF EXISTS ] <column name> <alter column action>
@@ -359,6 +359,7 @@ contexts:
     - meta_prepend: true
     - include: cql-option-list-with-clauses
     - include: alter-rename-clause
+    - include: cql-update-parameter-clauses
 
   alter-column-action:
     # <alter column action> ::= <column mask> | DROP MASKED

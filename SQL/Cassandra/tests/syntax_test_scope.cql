@@ -889,6 +889,37 @@ ALTER TABLE t DROP compact;
 --                 ^^^^^^^ meta.column-name.sql - storage
 --                        ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DROP <column name> USING TIMESTAMP <integer>
+ALTER TABLE t DROP c USING TIMESTAMP 1;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                    ^ - meta.statement - meta.table
+--                   ^^^^^ keyword.other.sql
+--                         ^^^^^^^^^ variable.parameter.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP ( <column name> , <column name> ) USING
+--   TIMESTAMP
+ALTER TABLE t DROP (a, b) USING TIMESTAMP;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                 ^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                       ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                       ^ - meta.statement - meta.table
+--                              ^^^^^^^^^ variable.parameter.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP <column name> USING
+ALTER TABLE t DROP c USING;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                        ^ - meta.statement - meta.table
+--                   ^^^^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
