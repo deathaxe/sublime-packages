@@ -5291,6 +5291,7 @@ contexts:
     #   [ DATA DIRECTORY [ = ] <string literal> ] [ INDEX DIRECTORY [ = ] <string literal> ]
     #   [ MAX_ROWS [ = ] <unsigned integer> ] [ MIN_ROWS [ = ] <unsigned integer> ]
     #   [ TABLESPACE [ = ] <tablespace name> ] [ ( <subpartition definition> [ , ... ] ) ]
+    # (MariaDB system-versioned tables: PARTITION <partition name> { HISTORY | CURRENT })
     # <subpartition definition> ::= SUBPARTITION <partition name>
     #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
@@ -5303,6 +5304,8 @@ contexts:
         - expect-partition-creation-name
         - mysql-maybe-partition
     # partition parameters
+    - match: \b(?i:current|history)\b
+      scope: storage.modifier.mysql
     - include: mysql-values
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql
@@ -5367,7 +5370,8 @@ contexts:
     #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] )
     #     | RANGE { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
     #     | LIST { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
-    #     | SYSTEM_TIME [ INTERVAL <interval> | LIMIT <unsigned integer> ] }
+    #     | SYSTEM_TIME [ INTERVAL <interval> [ STARTS <expression> ] [ AUTO ]
+    #       | LIMIT <unsigned integer> [ AUTO ] ] }
     #   [ PARTITIONS <unsigned integer> ]
     #   [ SUBPARTITION BY { [ LINEAR ] HASH ( <expression> )
     #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] ) }
@@ -5379,8 +5383,10 @@ contexts:
     - match: \b(?i:(?:sub)?partition)\b
       scope: keyword.other.noun.sql
       push: maybe-by-keyword
-    - match: \b(?i:limit|(?:sub)?partitions|system_time)\b
+    - match: \b(?i:limit|starts|(?:sub)?partitions|system_time)\b
       scope: keyword.other.sql
+    - match: \b(?i:auto)\b
+      scope: storage.modifier.mysql
     - match: \b(?i:columns)\b
       scope: keyword.other.sql
       push: maybe-column-name-list

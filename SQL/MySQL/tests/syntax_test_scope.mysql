@@ -21964,6 +21964,33 @@ CREATE TABLE t (v VECTOR(3), VECTOR INDEX (v) M=8 DISTANCE=cosine, VECTOR KEY k 
 --                                                                                   ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                          ^^^ storage.type.sql
 
+-- CREATE TABLE ... PARTITION BY SYSTEM_TIME INTERVAL <interval> STARTS <timestamp> AUTO PARTITIONS <unsigned integer> (MariaDB)
+CREATE TABLE t (a INT) PARTITION BY SYSTEM_TIME INTERVAL 1 MONTH STARTS '2000-01-01' AUTO PARTITIONS 4;
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group - meta.string
+--                                                                      ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.string.sql
+--                                                                                  ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.string
+--                                                                                                    ^ - meta.statement - meta.table
+--                                  ^^^^^^^^^^^ keyword.other.sql
+--                                                               ^^^^^^ keyword.other.sql
+--                                                                                   ^^^^ storage.modifier.mysql
+--                                                                                        ^^^^^^^^^^ keyword.other.sql
+
+-- CREATE TABLE ... PARTITION BY SYSTEM_TIME LIMIT <unsigned integer> ( PARTITION <partition name> HISTORY , PARTITION <partition name> CURRENT ) (MariaDB)
+CREATE TABLE t (a INT) PARTITION BY SYSTEM_TIME LIMIT 9 (PARTITION p0 HISTORY, PARTITION pc CURRENT);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
+--                                                                                                  ^ - meta.statement - meta.table - meta.group.partitions
+--                                                                    ^^^^^^^ storage.modifier.mysql
+--                                                                                          ^^^^^^^ storage.modifier.mysql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
