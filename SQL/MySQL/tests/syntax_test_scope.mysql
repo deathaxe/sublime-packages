@@ -40576,6 +40576,168 @@ SHOW WARNINGS LIMIT 1 OFFSET o;
 --                    ^^^^^^ keyword.other.sql
 --                            ^ punctuation.terminator.statement.sql
 
+-- SHOW AUTHORS (MariaDB)
+SHOW AUTHORS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^ meta.statement.show.sql
+--          ^ - meta.statement
+--   ^^^^^^^ keyword.other.sql
+
+-- SHOW CONTRIBUTORS (MariaDB)
+SHOW CONTRIBUTORS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^ meta.statement.show.sql
+--               ^ - meta.statement
+--   ^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW LOCALES (MariaDB)
+SHOW LOCALES;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^ meta.statement.show.sql
+--          ^ - meta.statement
+--   ^^^^^^^ keyword.other.sql
+
+-- SHOW QUERY_RESPONSE_TIME (MariaDB)
+SHOW QUERY_RESPONSE_TIME;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                      ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW CLIENT_STATISTICS (MariaDB)
+SHOW CLIENT_STATISTICS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                    ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW INDEX_STATISTICS (MariaDB)
+SHOW INDEX_STATISTICS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                   ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW TABLE_STATISTICS (MariaDB)
+SHOW TABLE_STATISTICS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                   ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW USER_STATISTICS (MariaDB)
+SHOW USER_STATISTICS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                  ^ - meta.statement
+--   ^^^^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW WSREP_MEMBERSHIP (MariaDB)
+SHOW WSREP_MEMBERSHIP;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                   ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW WSREP_STATUS (MariaDB)
+SHOW WSREP_STATUS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^ meta.statement.show.sql
+--               ^ - meta.statement
+--   ^^^^^^^^^^^^ keyword.other.sql
+
+-- SHOW MASTER STATUS (MariaDB)
+SHOW MASTER STATUS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                ^ - meta.statement
+--   ^^^^^^ keyword.other.sql
+--          ^^^^^^ keyword.other.sql
+
+-- SHOW SLAVE <connection name> STATUS (MariaDB)
+SHOW SLAVE 'c' STATUS;
+-- <- meta.statement.show.sql - meta.string
+-- ^^^^^^^^ meta.statement.show.sql - meta.string
+--         ^^^ meta.statement.show.sql meta.string.sql
+--            ^^^^^^^ meta.statement.show.sql - meta.string
+--                   ^ - meta.statement
+--   ^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.sql
+
+-- SHOW ALL SLAVES STATUS (MariaDB)
+SHOW ALL SLAVES STATUS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                    ^ - meta.statement
+--   ^^^ storage.modifier.mysql
+--       ^^^^^^ keyword.other.sql
+
+-- SHOW SLAVE HOSTS (MariaDB)
+SHOW SLAVE HOSTS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^ meta.statement.show.sql
+--              ^ - meta.statement
+--         ^^^^^ keyword.other.sql
+
+-- SHOW PACKAGE STATUS LIKE <string literal> (MariaDB)
+SHOW PACKAGE STATUS LIKE 'x';
+-- <- meta.statement.show.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql - meta.string
+--                       ^^^ meta.statement.show.sql meta.string.like.sql
+--                          ^ - meta.statement - meta.string
+--   ^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.operator.comparison.sql
+
+-- SHOW PACKAGE BODY STATUS (MariaDB)
+SHOW PACKAGE BODY STATUS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                      ^ - meta.statement
+--           ^^^^ keyword.other.noun.sql
+--                ^^^^^^ keyword.other.sql
+
+-- SHOW PLUGINS SONAME WHERE <expression> (MariaDB)
+SHOW PLUGINS SONAME WHERE a = 1;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                             ^ - meta.statement
+--           ^^^^^^ keyword.other.sql
+--                        ^ meta.column-name.sql
+
+-- SHOW CREATE PACKAGE <package name> (MariaDB)
+SHOW CREATE PACKAGE d.p;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                     ^ - meta.statement
+--          ^^^^^^^ keyword.other.noun.sql
+--                    ^ meta.other-name.sql
+
+-- SHOW CREATE PACKAGE BODY <package name> (MariaDB)
+SHOW CREATE PACKAGE BODY p;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                        ^ - meta.statement
+--                  ^^^^ keyword.other.noun.sql
+--                       ^ meta.other-name.sql
+
+-- SHOW CREATE PACKAGE <package name> (a package named body)
+SHOW CREATE PACKAGE body;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                      ^ - meta.statement
+--                  ^^^^ meta.other-name.sql
+
+-- SHOW CREATE PACKAGE BODY (words on several lines)
+SHOW CREATE PACKAGE
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.show.sql
+BODY
+-- <- meta.statement.show.sql keyword.other.noun.sql
+-- ^ meta.statement.show.sql
+-- ^ keyword.other.noun.sql
+p;
+-- <- meta.statement.show.sql
+
 -- ----------------------------------------------------------------------------
 -- SHUTDOWN statements
 -- ----------------------------------------------------------------------------

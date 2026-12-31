@@ -3736,7 +3736,7 @@ contexts:
     - match: \b(?i:profile)\b
       scope: keyword.other.sql
       set: mysql-maybe-profile-type-list
-    - match: \b(?i:extended|full|global|session)\b
+    - match: \b(?i:all|extended|full|global|session)\b
       scope: storage.modifier.mysql
     # <show columns statement> ::= SHOW [ EXTENDED ] [ FULL ] { COLUMNS | FIELDS }
     #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ <like or where> ]
@@ -3828,9 +3828,24 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-masking-policy.html
     - match: \b(?i:masking)\b
       scope: keyword.other.noun.sql
+    # <show create package statement> ::= SHOW CREATE PACKAGE [ BODY ] <package name> (MariaDB)
+    # <package name> ::= <other name>
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-create-package
+    - match: \b(?i:package)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-other-name
+        - mysql-maybe-package-body-keyword
     - match: '{{simple_identifier}}'
       scope: keyword.other.noun.sql
       set: maybe-other-name
+
+  mysql-maybe-package-body-keyword:
+    # (no terminator and no dot behind it: a package may be named body)
+    - match: \b(?i:body)\b(?!\s*(?:\.|{{statement_terminator}}))
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
   mysql-show-create-user:
     # <show create user statement> ::= SHOW CREATE USER <role name>
@@ -6776,13 +6791,16 @@ variables:
     (?xi: all | block | context | cpu | faults | io | ipc | memory | page
     | source | swaps | switches )
   show_object_targets: |-
-    (?xi: character | charset | collation | databases | engines | event
-    | events | function | library | plugins | procedure | schemas | set
-    | storage | table | tables | triggers )
+    (?xi: body | character | charset | collation | databases | engines | event
+    | events | function | library | package | plugins | procedure | schemas
+    | set | storage | table | tables | triggers )
   show_targets: |-
-    (?xi: binary | binlog | errors | log | logs | mutex | open | privileges
-    | processlist | profiles | relay | relaylog | replica | replicas | status
-    | variables | warnings )
+    (?xi: authors | binary | binlog | client_statistics | contributors | errors
+    | hosts | index_statistics | locales | log | logs | master | mutex | open
+    | privileges | processlist | profiles | query_response_time | relay
+    | relaylog | replica | replicas | slave | slaves | soname | status
+    | table_statistics | user_statistics | variables | warnings
+    | wsrep_membership | wsrep_status )
 
 ###[ QUERIES ]#################################################################
 
