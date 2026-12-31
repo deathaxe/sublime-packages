@@ -1211,6 +1211,221 @@ SELECT CAST(format AS int) FROM t;
 --          ^^^^^^ meta.column-name.sql - keyword
 --                               ^ punctuation.terminator.statement.sql
 
+-- SELECT ROW_NUMBER(BEGIN_PARTITION)
+SELECT ROW_NUMBER(BEGIN_PARTITION);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--               ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^^^^^^^^^^^ keyword.other.sql
+--                                ^ punctuation.terminator.statement.sql
+
+-- SELECT ROW_NUMBER(BEGIN_FRAME)
+SELECT ROW_NUMBER(BEGIN_FRAME);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--               ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                            ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^^^^^^^ keyword.other.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- SELECT ROW_NUMBER(CURRENT_ROW)
+SELECT ROW_NUMBER(CURRENT_ROW);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--               ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                            ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^^^^^^^ keyword.other.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- SELECT ROW_NUMBER(FRAME_ROW)
+SELECT ROW_NUMBER(FRAME_ROW);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--               ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                          ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^^^^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- SELECT ROW_NUMBER(END_FRAME)
+SELECT ROW_NUMBER(END_FRAME);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--               ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                          ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^^^^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- SELECT ROW_NUMBER(END_PARTITION)
+SELECT ROW_NUMBER(END_PARTITION);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--               ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                              ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^^^^^^^^^ keyword.other.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- SELECT VALUE_OF(COLLATION FOR(<unsigned literal>.SPECIFICTYPE) AT
+-- BEGIN_PARTITION, COLLATION FOR(<unsigned literal>.SPECIFICTYPE))
+SELECT VALUE_OF(a AT BEGIN_PARTITION, a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                      ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^^^^ support.function.sql
+--                ^^ keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT OCCURRENCES_REGEX(COLLATION FOR(<unsigned literal>.SPECIFICTYPE)
+-- FLAG COLLATION FOR(<unsigned literal>.SPECIFICTYPE) IN <regex subject
+-- string> FROM COLLATION FOR(<unsigned literal>.SPECIFICTYPE) USING
+-- CHARACTERS)
+SELECT OCCURRENCES_REGEX(a FLAG a IN 'x' FROM a USING CHARACTERS);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                               ^ - meta.statement - meta.group - meta.function-call.arguments
+--                         ^^^^ keyword.other.sql
+--                                       ^^^^ keyword.other.sql
+--                                              ^^^^^ keyword.other.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- SELECT EXTRACT (TIMEZONE_MINUTE FROM COLLATION FOR (<unsigned
+-- literal>.SPECIFICTYPE) AT TIME ZONE COLLATION FOR (<unsigned
+-- literal>.SPECIFICTYPE))
+SELECT EXTRACT (TIMEZONE_MINUTE FROM a AT TIME ZONE a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                    ^ - meta.statement - meta.group - meta.function-call.arguments
+--              ^^^^^^^^^^^^^^^ keyword.other.unit.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT (<json path literal> <> <json path literal>) IS UNKNOWN
+SELECT ('x' <> 'x') IS UNKNOWN;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^ meta.statement.select.sql meta.group.sql - meta.string
+--      ^^^ meta.statement.select.sql meta.group.sql meta.string.sql
+--         ^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--             ^^^ meta.statement.select.sql meta.group.sql meta.string.sql
+--                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                 ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                            ^ - meta.statement
+--                  ^^ keyword.operator.comparison.sql
+--                     ^^^^^^^ constant.language.boolean.unknown.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- SELECT ARRAY_MAX_CARDINALITY (COLLATION FOR (<unsigned
+-- literal>.SPECIFICTYPE))
+SELECT ARRAY_MAX_CARDINALITY (a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                              ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- SELECT MOD (COLLATION FOR (<unsigned literal>.SPECIFICTYPE), COLLATION
+-- FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT MOD (a, a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--               ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^ support.function.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- SELECT POSITION_REGEX (COLLATION FOR (<unsigned literal>.SPECIFICTYPE)
+-- FLAG COLLATION FOR (<unsigned literal>.SPECIFICTYPE) IN <regex subject
+-- string> FROM COLLATION FOR (<unsigned literal>.SPECIFICTYPE) USING
+-- CHARACTERS OCCURRENCE COLLATION FOR (<unsigned literal>.SPECIFICTYPE)
+-- GROUP COLLATION FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT POSITION_REGEX (a FLAG a IN 'x' FROM a USING CHARACTERS OCCURRENCE a GROUP a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                    ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                  ^ - meta.statement - meta.group - meta.function-call.arguments
+--                                     ^^^^ keyword.other.sql
+--                                            ^^^^^ keyword.other.sql
+--                                                             ^^^^^^^^^^ keyword.other.sql
+--                                                                          ^^^^^ keyword.other.sql
+--                                                                                  ^ punctuation.terminator.statement.sql
+
+-- SELECT <notation as in the grammar comments of the syntaxes: keyword,
+-- <name>, [ optional ], { a | b }, function> [ , ... ]
+SELECT CEIL(a), CEILING(a), CLASSIFIER(), EXP(a), FIRST_VALUE(a), LAST_VALUE(a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--            ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--              ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                        ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                    ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                      ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                        ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                              ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                              ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                                ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                             ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^ support.function.sql
+--              ^^^^^^^ support.function.sql
+--                          ^^^^^^^^^^ support.function.sql
+--                                        ^^^ support.function.sql
+--                                                ^^^^^^^^^^^ support.function.sql
+--                                                                ^^^^^^^^^^ support.function.sql
+--                                                                             ^ punctuation.terminator.statement.sql
+
+-- SELECT <notation as in the grammar comments of the syntaxes: keyword,
+-- <name>, [ optional ], { a | b }, function> [ , ... ]
+SELECT FLOOR(a), LOG(a, a), MATCH_NUMBER(), NTILE(a), POWER(a, a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--             ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--               ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                        ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                          ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                      ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                        ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                          ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                  ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                    ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                               ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^ support.function.sql
+--               ^^^ support.function.sql
+--                          ^^^^^^^^^^^^ support.function.sql
+--                                          ^^^^^ support.function.sql
+--                                                    ^^^^^ support.function.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -2723,6 +2938,80 @@ ALTER TYPE t DROP;
 --           ^^^^ keyword.other.verb.sql
 --               ^ punctuation.terminator.statement.sql
 
+-- ALTER TYPE <schema resolved user defined type name> ADD METHOD <method
+-- name> (TABLE PASS THROUGH WITH SET SEMANTICS PRUNE ON EMPTY) RETURNS
+-- CHARACTER
+ALTER TYPE int ADD METHOD m (TABLE PASS THROUGH WITH SET SEMANTICS PRUNE ON EMPTY) RETURNS CHARACTER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                 ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.function.identifier
+--                        ^ meta.statement.alter.sql meta.type.sql meta.function.identifier.sql
+--                         ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql
+--                                                                                ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                                                 ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.return-value.sql
+--                                                                                                  ^ - meta.statement - meta.type - meta.function.return-value
+--                                 ^^^^ keyword.other.sql
+--                                      ^^^^^^^ keyword.other.sql
+--                                                   ^^^ keyword.other.sql
+--                                                       ^^^^^^^^^ keyword.other.sql
+--                                                                 ^^^^^ keyword.other.sql
+--                                                                       ^^ keyword.other.sql
+--                                                                          ^^^^^ keyword.other.sql
+--                                                                                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER TYPE <schema resolved user defined type name> ADD METHOD <method
+-- name> (NATIONAL CHARACTER VARYING (<unsigned integer>) DEFAULT COLLATION
+-- FOR (<unsigned literal>.SPECIFICTYPE), NATIONAL CHAR VARYING (<unsigned
+-- integer>)) RETURNS CHARACTER
+ALTER TYPE int ADD METHOD m (NATIONAL CHARACTER VARYING (1) DEFAULT a, NATIONAL CHAR VARYING (1)) RETURNS CHARACTER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                 ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.function.identifier
+--                        ^ meta.statement.alter.sql meta.type.sql meta.function.identifier.sql
+--                         ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql - meta.parens
+--                                                      ^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql meta.parens.sql
+--                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql - meta.parens
+--                                                                                           ^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql meta.parens.sql
+--                                                                                              ^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql - meta.parens
+--                                                                                               ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                                                                ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.return-value.sql
+--                                                                                                                 ^ - meta.statement - meta.type - meta.function.return-value
+--                           ^^^^^^^^ storage.type.sql
+--                                    ^^^^^^^^^ storage.type.sql
+--                                              ^^^^^^^ storage.type.sql
+--                                                                     ^^^^^^^^ storage.type.sql
+--                                                                              ^^^^ storage.type.sql
+--                                                                                   ^^^^^^^ storage.type.sql
+--                                                                                                        ^^^^^^^^^ storage.type.sql
+--                                                                                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER TYPE <schema resolved user defined type name> ADD METHOD <method
+-- name> (TABLE NO PASS THROUGH WITH ROW SEMANTICS DEFAULT COLLATION FOR
+-- (<unsigned literal>.SPECIFICTYPE), NATIONAL CHARACTER) RETURNS CHARACTER
+ALTER TYPE int ADD METHOD m (TABLE NO PASS THROUGH WITH ROW SEMANTICS DEFAULT a, NATIONAL CHARACTER) RETURNS CHARACTER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                 ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.function.identifier
+--                        ^ meta.statement.alter.sql meta.type.sql meta.function.identifier.sql
+--                         ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql
+--                                                                                                  ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                                                                   ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.return-value.sql
+--                                                                                                                    ^ - meta.statement - meta.type - meta.function.return-value
+--                                    ^^^^ keyword.other.sql
+--                                         ^^^^^^^ keyword.other.sql
+--                                                      ^^^ keyword.other.sql
+--                                                          ^^^^^^^^^ keyword.other.sql
+--                                                                               ^^^^^^^^ storage.type.sql
+--                                                                                        ^^^^^^^^^ storage.type.sql
+--                                                                                                           ^^^^^^^^^ storage.type.sql
+--                                                                                                                    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
 -- ----------------------------------------------------------------------------
@@ -3361,6 +3650,26 @@ CONNECT TO .5E1 USER u;
 --         ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.separator.decimal.sql
 --              ^^^^ keyword.other.noun.sql
+
+-- ----------------------------------------------------------------------------
+-- COPY DESCRIPTOR statements
+-- ----------------------------------------------------------------------------
+
+-- COPY <source descriptor name> VALUE <literal> (NAME) TO <target
+-- descriptor name> VALUE <literal>
+COPY d VALUE 'x' (NAME) TO d VALUE 'x';
+-- <- meta.statement.copy.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^ meta.statement.copy.sql - meta.string
+--           ^^^ meta.statement.copy.sql meta.string.sql
+--              ^ meta.statement.copy.sql - meta.string - meta.group
+--               ^^^^^^ meta.statement.copy.sql meta.group.sql
+--                     ^^^^^^^^^^^^ meta.statement.copy.sql - meta.group - meta.string
+--                                 ^^^ meta.statement.copy.sql meta.string.sql
+--                                    ^ - meta.statement - meta.string
+--     ^^^^^ keyword.other.sql
+--                      ^^ keyword.other.sql
+--                           ^^^^^ keyword.other.sql
+--                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- COPY DESCRRIPTOR statements
@@ -13981,6 +14290,19 @@ GRANT abs TO b;
 --            ^ - meta.statement
 --    ^^^ keyword.other.sql
 
+-- GRANT SELECT ON <object name> TO PUBLIC WITH HIERARCHY OPTION GRANTED BY
+-- CURRENT_USER
+GRANT SELECT ON o TO PUBLIC WITH HIERARCHY OPTION GRANTED BY CURRENT_USER;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                       ^ - meta.statement
+--                          ^^^^ keyword.other.sql
+--                               ^^^^^^^^^ keyword.other.sql
+--                                         ^^^^^^ keyword.other.sql
+--                                                ^^^^^^^ keyword.other.sql
+--                                                        ^^ keyword.other.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- HOLD statements
 -- ----------------------------------------------------------------------------
@@ -14916,6 +15238,16 @@ REVOKE SELECT ON t FROM u
 SELECT c FROM t2;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.revoke
+
+-- REVOKE SELECT ON <object name> FROM PUBLIC GRANTED BY CURRENT_USER
+-- CASCADE
+REVOKE SELECT ON o FROM PUBLIC GRANTED BY CURRENT_USER CASCADE;
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                                            ^ - meta.statement
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^^ keyword.other.sql
+--                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements
@@ -26313,6 +26645,109 @@ VALUES (1) UNION SELECT 2;
 --               ^^^^^^^^ meta.statement.select.sql
 --                       ^ - meta.statement
 --         ^^^^^ keyword.other.sql
+
+-- SELECT COLLATION FOR (<unsigned literal>.SPECIFICTYPE).* AS (<column
+-- name>)
+SELECT a.* AS (c);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^ meta.statement.select.sql meta.group.sql
+--               ^ - meta.statement - meta.group
+--         ^^ keyword.operator.assignment.as.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- SELECT CAST (COLLATION FOR (<unsigned literal>.SPECIFICTYPE) AS <domain
+-- name> FORMAT <character string literal>)
+SELECT CAST (a AS d FORMAT 'x');
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                             ^ - meta.statement - meta.group - meta.function-call.arguments
+--                  ^^^^^^ keyword.other.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- SELECT LOG10 (COLLATION FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT LOG10 (a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--              ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^ support.function.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- SELECT CAST (NULL AS DESCRIPTOR)
+SELECT CAST (NULL AS DESCRIPTOR);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                              ^ - meta.statement - meta.group - meta.function-call.arguments
+--           ^^^^ constant.language.null.sql
+--                ^^ keyword.operator.assignment.as.sql
+--                   ^^^^^^^^^^ support.type.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- SELECT <json table path name> OUTER (<json table path name> UNION <json
+-- table path name> UNION <json table path name>)
+SELECT p OUTER (p UNION p UNION p);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--       ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--             ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                ^ - meta.statement - meta.group - meta.function-call.arguments
+--                ^^^^^ keyword.other.sql
+--                        ^^^^^ keyword.other.sql
+--                                ^ punctuation.terminator.statement.sql
+
+-- SELECT LN (COLLATION FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT LN (a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^ support.function.sql
+--           ^ punctuation.terminator.statement.sql
+
+-- SELECT TRANSLATE_REGEX (COLLATION FOR (<unsigned literal>.SPECIFICTYPE)
+-- FLAG COLLATION FOR (<unsigned literal>.SPECIFICTYPE) IN <regex subject
+-- string> FROM COLLATION FOR (<unsigned literal>.SPECIFICTYPE) USING
+-- CHARACTERS OCCURRENCE COLLATION FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT TRANSLATE_REGEX (a FLAG a IN 'x' FROM a USING CHARACTERS OCCURRENCE a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                           ^ - meta.statement - meta.group - meta.function-call.arguments
+--                        ^^^^ keyword.other.sql
+--                                             ^^^^^ keyword.other.sql
+--                                                                           ^ punctuation.terminator.statement.sql
+
+-- SELECT RUNNING FIRST (COLLATION FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT RUNNING FIRST (a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^^^ keyword.other.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- SELECT SQRT (COLLATION FOR (<unsigned literal>.SPECIFICTYPE))
+SELECT SQRT (a);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--             ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^ support.function.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
