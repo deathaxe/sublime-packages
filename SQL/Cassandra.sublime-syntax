@@ -370,6 +370,15 @@ contexts:
     - include: cql-column-masks
     - include: cql-column-constraints
 
+  inside-alter-table-drop-action:
+    # see <alter table instruction>: DROP COMPACT STORAGE
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    # (a column may be named compact)
+    - meta_prepend: true
+    - match: \b(?i:compact)\b(?=\s*(?:\b(?i:storage)\b|$))
+      scope: storage.modifier.cql
+      set: cql-maybe-compact-storage-keyword
+
   maybe-further-add-action-list:
     # see <alter table instruction>
     - meta_prepend: true

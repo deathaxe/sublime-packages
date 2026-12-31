@@ -858,6 +858,37 @@ ALTER TABLE t ALTER c TYPE;
 --                    ^^^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DROP COMPACT STORAGE
+ALTER TABLE t DROP COMPACT STORAGE;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                ^ - meta.statement - meta.table
+--            ^^^^ keyword.other.verb.sql
+--                 ^^^^^^^ storage.modifier.cql
+--                         ^^^^^^^ storage.modifier.cql
+--                                ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP COMPACT STORAGE
+ALTER TABLE t DROP COMPACT
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                 ^^^^^^^ storage.modifier.cql
+STORAGE;
+-- <- meta.statement.alter.sql meta.table.sql storage.modifier.cql
+--^^^^^ meta.statement.alter.sql meta.table.sql
+--     ^ - meta.statement - meta.table
+
+-- ALTER TABLE <table name> DROP <column name>
+ALTER TABLE t DROP compact;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                        ^ - meta.statement - meta.table
+--                 ^^^^^^^ meta.column-name.sql - storage
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
