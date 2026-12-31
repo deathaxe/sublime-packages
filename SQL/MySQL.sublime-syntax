@@ -236,7 +236,7 @@ contexts:
     - include: mysql-index-clustering-options
     - include: mysql-index-lock-options
     - include: mysql-index-parser-options
-    - include: mysql-index-wait-options
+    - include: mysql-wait-options
     - include: mysql-index-other-options
     - include: index-methods
 
@@ -788,7 +788,7 @@ contexts:
     - include: on-table-name-clauses
     - include: mysql-index-algorithm-options
     - include: mysql-index-lock-options
-    - include: mysql-index-wait-options
+    - include: mysql-wait-options
     - include: equals-assignment-operators
     - include: constants
     - include: numbers
@@ -853,6 +853,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/drop-table.html
     - meta_prepend: true
     - include: table-name-separators
+    - include: mysql-wait-options
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
@@ -1233,7 +1234,7 @@ contexts:
     # table options
     - include: mysql-index-algorithm-options
     - include: mysql-index-lock-options
-    - include: mysql-index-wait-options
+    - include: mysql-wait-options
     - include: mysql-partition-options
     - include: mysql-table-options
     # expressions (statements end before the base context's alter-columns)
@@ -2337,6 +2338,16 @@ contexts:
     - include: dml-clauses
     - include: expressions
 
+###[ DML TRUNCATE STATEMENTS ]#################################################
+
+  inside-truncate-statement:
+    # <truncate table statement> ::= TRUNCATE [ TABLE ] <table name> [ <wait option> ]
+    # (<wait option> is MariaDB)
+    # https://dev.mysql.com/doc/refman/26.10/en/truncate-table.html
+    # https://mariadb.com/docs/server/reference/sql-statements/table-statements/truncate-table
+    - meta_prepend: true
+    - include: mysql-wait-options
+
 ###[ DML UPDATE STATEMENTS ]###################################################
 
   dml-update:
@@ -3203,6 +3214,7 @@ contexts:
       scope: constant.language.lock-type.mysql
     - match: \b(?i:local|low_priority)\b
       scope: storage.modifier.mysql
+    - include: mysql-wait-options
     - include: else-pop
 
   mysql-maybe-instance-for-backup-keyword:
@@ -3234,15 +3246,18 @@ contexts:
         - mysql-maybe-rename-target
 
   mysql-maybe-rename-target:
-    # <rename table statement> ::= RENAME TABLE <table name> TO <table name>
-    #   [ , <table name> TO <table name> ] ...
+    # <rename table statement> ::= RENAME { TABLE | TABLES } [ IF EXISTS ] <table name>
+    #   [ <wait option> ] TO <table name> [ , <table name> [ <wait option> ] TO <table name> ] ...
+    # (IF EXISTS and <wait option> are MariaDB)
     # https://dev.mysql.com/doc/refman/26.10/en/rename-table.html
-    - match: \b(?i:table)\b
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/rename-table
+    - match: \b(?i:tables?)\b
       scope: keyword.other.noun.sql
       set:
         - mysql-maybe-rename-table-list
         - mysql-maybe-rename-table-to
         - expect-table-name
+        - maybe-if-exists-clause
     # <rename user statement> ::= RENAME USER <role name> TO <role name>
     #   [ , <role name> TO <role name> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
@@ -3267,6 +3282,7 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-table-name
+    - include: mysql-wait-options
     - include: else-pop
 
   mysql-maybe-rename-user-list:
@@ -3780,6 +3796,7 @@ contexts:
     # <optimize statement> ::= <optimize table statement>
     # https://dev.mysql.com/doc/refman/26.10/en/optimize-table.html
     - meta_scope: meta.statement.optimize.sql
+    - include: mysql-wait-options
     - include: pop-before-statement-end
 
   mysql-inside-repair-statement:
@@ -4991,11 +5008,19 @@ contexts:
       set: maybe-other-name
     - include: else-pop
 
-  mysql-index-wait-options:
+  mysql-wait-options:
     # <wait option> ::= WAIT <unsigned integer> | NOWAIT
     # https://mariadb.com/docs/server/reference/sql-statements/transactions/wait-and-nowait
-    - match: \b(?i:nowait|wait)\b
+    - match: \b(?i:nowait)\b
       scope: storage.modifier.mysql
+    - match: \b(?i:wait)\b
+      scope: storage.modifier.mysql
+      push: mysql-maybe-wait-timeout
+
+  mysql-maybe-wait-timeout:
+    # see <wait option>
+    - include: number
+    - include: else-pop
 
 ###[ PARTITION EXPRESSIONS ]###################################################
 

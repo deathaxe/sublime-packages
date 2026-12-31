@@ -25455,6 +25455,27 @@ DROP TABLE t CASCADE; DROP TABLE t RESTRICT;
 --                                 ^^^^^^^^ keyword.other.sql
 --                                         ^ punctuation.terminator.statement.sql
 
+-- DROP TEMPORARY TABLE IF EXISTS <table name> , <table name> WAIT <n> RESTRICT
+DROP TEMPORARY TABLE IF EXISTS t, u WAIT 2 RESTRICT;
+-- <- meta.statement.drop.sql - meta.table
+-- ^^^^^^^^^^^^ meta.statement.drop.sql - meta.table
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                                         ^^^^^^^^ meta.statement.drop.sql - meta.table
+--                                                 ^ - meta.statement
+--                                  ^^^^ storage.modifier.mysql
+--                                       ^ constant.numeric.value.sql
+--                                         ^^^^^^^^ keyword.other.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
+-- DROP TABLE <table name> NOWAIT (MariaDB)
+DROP TABLE t NOWAIT;
+-- <- meta.statement.drop.sql - meta.table
+-- ^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                 ^ - meta.statement - meta.table
+--           ^^^^^^ storage.modifier.mysql
+--                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -29367,6 +29388,31 @@ UNLOCK TABLE;
 --     ^^^^^ keyword.other.noun.sql
 --          ^ punctuation.terminator.statement.sql
 
+-- LOCK TABLES <table name> <lock type> WAIT <n> (MariaDB)
+LOCK TABLES wait READ LOCAL WAIT 3;
+-- <- meta.statement.lock.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                                ^ - meta.statement
+--          ^^^^ meta.table-name.sql
+--                          ^^^^ storage.modifier.mysql
+--                               ^ constant.numeric.value.sql
+--                                ^ punctuation.terminator.statement.sql
+
+-- LOCK TABLES <table name> <lock type> NOWAIT (MariaDB)
+LOCK TABLES t WRITE NOWAIT;
+-- <- meta.statement.lock.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                        ^ - meta.statement
+--                  ^^^^^^ storage.modifier.mysql
+
+-- LOCK TABLES <table name> <lock type> WAIT (incomplete)
+LOCK TABLES t WRITE WAIT;
+-- <- meta.statement.lock.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                      ^ - meta.statement
+--                  ^^^^ storage.modifier.mysql
+--                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- LOCK TABLES statements
 -- ----------------------------------------------------------------------------
@@ -29440,6 +29486,15 @@ OPTIMIZE NO_WRITE_TO_BINLOG
 --         ^ - meta.statement
 --  ^^^^^ keyword.other.noun.sql
 --         ^ punctuation.terminator.statement.sql
+
+-- OPTIMIZE TABLE <table name> WAIT <n> (MariaDB)
+OPTIMIZE TABLE t WAIT 3;
+-- <- meta.statement.optimize.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.optimize.sql
+--                     ^ - meta.statement
+--               ^^^^ storage.modifier.mysql
+--                    ^ constant.numeric.value.sql
+--                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- PIPE statements
@@ -29634,6 +29689,21 @@ RENAME USER u TO u, u TO u;
 --            ^^ keyword.other.sql
 --                    ^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
+
+-- RENAME TABLES IF EXISTS <table name> WAIT <n> TO <table name> ,
+--   <table name> NOWAIT TO <table name> (MariaDB)
+RENAME TABLES IF EXISTS t WAIT 1 TO u, v NOWAIT TO wait;
+-- <- meta.statement.rename.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.rename.sql
+--                                                     ^ - meta.statement
+--     ^^^^^^ keyword.other.noun.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ support.function.sql
+--                        ^^^^ storage.modifier.mysql
+--                               ^^ keyword.other.sql
+--                                       ^^^^^^ storage.modifier.mysql
+--                                                 ^^^^ meta.table-name.sql
+--                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- REPAIR statements
@@ -40295,6 +40365,22 @@ TRUNCATE t1;
 -- ^^^^^ keyword.other.verb.sql
 --       ^^ meta.table-name.sql
 --         ^ punctuation.terminator.statement.sql
+
+-- TRUNCATE TABLE <table name> WAIT <n> (MariaDB)
+TRUNCATE TABLE t WAIT 5;
+-- <- meta.statement.truncate.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.truncate.sql
+--                     ^ - meta.statement
+--               ^^^^ storage.modifier.mysql
+--                    ^ constant.numeric.value.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- TRUNCATE <table name> NOWAIT (MariaDB)
+TRUNCATE t NOWAIT;
+-- <- meta.statement.truncate.sql
+-- ^^^^^^^^^^^^^^ meta.statement.truncate.sql
+--               ^ - meta.statement
+--         ^^^^^^ storage.modifier.mysql
 
 -- ----------------------------------------------------------------------------
 -- UNINSTALL statements
