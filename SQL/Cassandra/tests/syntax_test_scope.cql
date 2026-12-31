@@ -80,6 +80,104 @@ SELECT * FROM t;
 --             ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- COMMENT statements
+-- ----------------------------------------------------------------------------
+
+-- COMMENT ON KEYSPACE <keyspace name> IS <string literal>
+COMMENT ON KEYSPACE ks IS 'text';
+-- <- meta.statement.comment.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
+--                        ^^^^^^ meta.statement.comment.sql meta.string.sql
+--                              ^ - meta.statement - meta.string
+--      ^^ keyword.other.sql
+--         ^^^^^^^^ keyword.other.noun.sql
+--                  ^^ meta.database-name.sql
+--                     ^^ keyword.operator.assignment.is.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- COMMENT ON TABLE <table name> IS NULL
+COMMENT ON TABLE ks.t IS NULL;
+-- <- meta.statement.comment.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                           ^ - meta.statement
+--         ^^^^^ keyword.other.noun.sql
+--               ^^ meta.database-name.sql
+--                  ^ meta.table-name.sql
+--                       ^^^^ constant.language.null.sql
+
+-- COMMENT ON COLUMNFAMILY <table name> IS <string literal>
+COMMENT ON COLUMNFAMILY t IS 'text';
+-- <- meta.statement.comment.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
+--                           ^^^^^^ meta.statement.comment.sql meta.string.sql
+--                                 ^ - meta.statement - meta.string
+--         ^^^^^^^^^^^^ keyword.other.noun.sql
+--                      ^ meta.table-name.sql
+
+-- COMMENT ON COLUMN <table name> . <column name> IS <string literal>
+COMMENT ON COLUMN ks.t.c IS 'text';
+-- <- meta.statement.comment.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
+--                          ^^^^^^ meta.statement.comment.sql meta.string.sql
+--                                ^ - meta.statement - meta.string
+--         ^^^^^^ keyword.other.noun.sql
+--                   ^ meta.table-name.sql
+--                     ^ meta.column-name.sql
+
+-- COMMENT ON TYPE <udt name> IS <string literal>
+COMMENT ON TYPE ks.ty IS 'text';
+-- <- meta.statement.comment.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
+--                       ^^^^^^ meta.statement.comment.sql meta.string.sql
+--                             ^ - meta.statement - meta.string
+--         ^^^^ keyword.other.noun.sql
+--              ^^ meta.database-name.sql
+--                 ^^ meta.other-name.sql
+
+-- COMMENT ON FIELD <udt name> . <field name> IS <string literal>
+COMMENT ON FIELD ty.f IS 'text';
+-- <- meta.statement.comment.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
+--                       ^^^^^^ meta.statement.comment.sql meta.string.sql
+--                             ^ - meta.statement - meta.string
+--         ^^^^^ keyword.other.noun.sql
+--                  ^ meta.column-name.sql
+
+-- COMMENT ON KEYSPACE <keyspace name> IS
+COMMENT ON KEYSPACE ks IS;
+-- <- meta.statement.comment.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                       ^ - meta.statement
+--                     ^^ keyword.operator.assignment.is.sql
+
+-- COMMENT ON KEYSPACE
+COMMENT ON KEYSPACE;
+-- <- meta.statement.comment.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                 ^ - meta.statement
+--         ^^^^^^^^ keyword.other.noun.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- COMMENT ON
+COMMENT ON;
+-- <- meta.statement.comment.sql keyword.other.verb.sql
+--^^^^^^^^ meta.statement.comment.sql
+--        ^ - meta.statement
+--      ^^ keyword.other.sql
+--        ^ punctuation.terminator.statement.sql
+
+-- COMMENT ON FIELD <udt name> . <field name> IS NULL
+COMMENT ON FIELD ks.ty.f IS NULL;
+-- <- meta.statement.comment.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                              ^ - meta.statement
+--               ^^ meta.database-name.sql
+--                     ^ meta.column-name.sql
+--                       ^^ keyword.operator.assignment.is.sql
+--                          ^^^^ constant.language.null.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- Comments
 -- ----------------------------------------------------------------------------
 

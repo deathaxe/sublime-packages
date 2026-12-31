@@ -2399,6 +2399,43 @@ contexts:
         - maybe-if-exists-clause
     - include: else-pop
 
+###[ DDL COMMENT STATEMENTS ]##################################################
+
+  comment-statement:
+    # used by Cassandra and PostgreSQL
+    # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
+    # https://www.postgresql.org/docs/current/sql-comment.html
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:comment)\b
+      scope: keyword.other.verb.sql
+      set:
+        - inside-comment-statement
+        - maybe-comment-target
+        - maybe-comment-on-keyword
+
+  inside-comment-statement:
+    - meta_scope: meta.statement.comment.sql
+    - include: pop-before-statement-end
+    - include: expressions
+
+  maybe-comment-on-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-comment-target:
+    # <comment target> ::= COLUMN <table name> . <column name> | ...
+    # (dialects prepend their objects)
+    # https://www.postgresql.org/docs/current/sql-comment.html
+    - match: \b(?i:is)\b
+      scope: keyword.operator.assignment.is.sql
+      pop: 1
+    - match: \b(?i:column)\b
+      scope: keyword.other.noun.sql
+      push: expect-column-name
+    - include: else-pop
+
 ###[ DML DELETE STATEMENTS ]###################################################
 
   delete-statement:

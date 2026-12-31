@@ -20,7 +20,7 @@ contexts:
 
   other-statement:
     - meta_prepend: true
-    - include: pgsql-comment-statement
+    - include: comment-statement
     - include: pgsql-copy-statement
     - include: pgsql-do-statement
     - include: pgsql-explain-statement
@@ -3438,38 +3438,18 @@ contexts:
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
-  pgsql-comment-statement:
-    # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
-    # https://www.postgresql.org/docs/current/sql-comment.html
-    - match: \b(?i:comment)\b
-      scope: keyword.other.verb.sql
-      set:
-        - pgsql-inside-comment-statement
-        - pgsql-maybe-comment-target
-        - pgsql-maybe-on-keyword
-
-  pgsql-inside-comment-statement:
-    - meta_scope: meta.statement.comment.sql
-    - include: pop-before-statement-end
-    - include: expressions
-
-  pgsql-maybe-comment-target:
+  maybe-comment-target:
     # <comment target> ::= <object designator> | COLUMN <table name> . <column name>
     #   | CONSTRAINT <constraint name> ON [ DOMAIN ] { <table name> | <domain name> }
     #   | EXTENSION <object name> | { POLICY | RULE | TRIGGER } <object name> ON <table name>
     # https://www.postgresql.org/docs/current/sql-comment.html
-    # final comment value
-    - match: \b(?i:is)\b
-      scope: keyword.operator.assignment.is.sql
-      set: maybe-single-string
+    # (SECURITY LABEL ON has the same targets)
+    - meta_prepend: true
     # some lazy to match target modifiers
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: pgsql-constraint-target-type
     # targets
-    - match: \b(?i:column)\b
-      scope: keyword.other.noun.sql
-      push: expect-column-name
     - match: \b(?i:extension)\b
       scope: keyword.other.noun.sql
       push: pgsql-expect-extension-name
@@ -3477,7 +3457,6 @@ contexts:
       scope: keyword.other.noun.sql
       push: expect-constraint-name
     - include: pgsql-object-designators
-    - include: else-pop
 
   pgsql-constraint-target-type:
     - meta_include_prototype: false
@@ -4715,8 +4694,8 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - pgsql-inside-security-label-statement
-        - pgsql-maybe-comment-target
-        - pgsql-maybe-on-keyword
+        - maybe-comment-target
+        - maybe-comment-on-keyword
         - pgsql-maybe-security-provider-clause
         - pgsql-maybe-label-keyword
 

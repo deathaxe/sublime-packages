@@ -26,6 +26,7 @@ contexts:
     - include: cql-describe-statement
     - include: cql-list-statement
     - include: cql-add-identity-statement
+    - include: comment-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -243,6 +244,172 @@ contexts:
     - include: drop-type
     - include: cql-drop-identity
 
+###[ DDL DROP FUNCTION STATEMENTS ]############################################
+
+  inside-function-signature:
+    # <arguments signature> ::= <data type> [ , ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-function-statement
+    # (the reserved word SET starts no statement if followed by the element type of a set)
+    - meta_prepend: true
+    - match: (?=\b(?i:set)\s*<)
+      push: function-signature-item
+
+###[ DDL ALTER STATEMENTS ]####################################################
+
+  maybe-alter-target:
+    - meta_prepend: true
+    - include: cql-alter-user
+    - include: cql-alter-view
+    - include: alter-role
+    - include: alter-type
+
+  cql-inside-alter-with-options-statement:
+    - include: cql-option-list-with-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER ROLE STATEMENTS ]###############################################
+
+  inside-alter-role-statement:
+    # <alter role statement> ::= ALTER ROLE [ IF EXISTS ] <role name> WITH <role options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
+    - meta_prepend: true
+    - include: cql-option-list-with-clauses
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  inside-alter-schema-statement:
+    # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
+    - meta_prepend: true
+    - include: cql-option-list-with-clauses
+
+###[ DDL ALTER TABLE STATEMENTS ]##############################################
+
+  inside-alter-table-statement:
+    # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
+    # <alter table instruction> ::= ADD [ IF NOT EXISTS ] <column definition> [ , ... ]
+    #   | DROP [ IF EXISTS ] <column name> [ , ... ] [ USING TIMESTAMP <unsigned integer> ]
+    #   | RENAME [ IF EXISTS ] <column name> TO <column name>
+    #     [ AND <column name> TO <column name> ... ]
+    #   | ALTER [ IF EXISTS ] <column name> <alter column action>
+    #   | WITH <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
+    - meta_prepend: true
+    - include: cql-option-list-with-clauses
+    - include: alter-rename-clause
+    - include: cql-update-parameter-clauses
+
+  alter-column-action:
+    # <alter column action> ::= <column mask> | DROP MASKED
+    #   | <column constraints> | DROP CHECK | TYPE <data type>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - meta_prepend: true
+    - include: alter-column-type-clauses
+    - include: cql-column-masks
+    - include: cql-column-constraints
+
+  inside-alter-table-drop-action:
+    # see <alter table instruction>: DROP COMPACT STORAGE
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    # (a column may be named compact)
+    - meta_prepend: true
+    - match: \b(?i:compact)\b(?=\s*(?:\b(?i:storage)\b|$))
+      scope: storage.modifier.cql
+      set: cql-maybe-compact-storage-keyword
+
+  maybe-further-add-action-list:
+    # see <alter table instruction>
+    - meta_prepend: true
+    - include: further-add-actions
+
+###[ DDL ALTER TYPE STATEMENTS ]###############################################
+
+  inside-alter-type-statement:
+    # <alter type statement> ::= ALTER TYPE
+    #   [ IF EXISTS ] <user-defined type name> <alter type modification>
+    # <alter type modification> ::= ADD [ IF NOT EXISTS ] <field definition>
+    #   | RENAME [ IF EXISTS ] <identifier> TO <identifier> [ AND <identifier> TO <identifier> ... ]
+    #   | ALTER <field name> TYPE <data type>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - meta_prepend: true
+    # (ALTER <object type> starts a new statement)
+    - match: \b(?i:alter{{alter_clause_lookahead}})\b
+      scope: keyword.other.verb.sql
+      push:
+        - cql-maybe-field-type-clause
+        - expect-column-name
+    - match: \b(?i:add)\b
+      scope: keyword.other.verb.sql
+      push:
+        - expect-type
+        - expect-column-declaration-name
+        - maybe-if-exists-clause
+    - include: alter-rename-clause
+
+  cql-maybe-field-type-clause:
+    # see <alter type modification>: ALTER <field name> TYPE <data type>
+    - include: alter-column-type-clauses
+    - include: else-pop
+
+###[ DDL ALTER USER STATEMENTS ]###############################################
+
+  cql-alter-user:
+    # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
+    #   [ WITH [ HASHED ] PASSWORD <string literal> ] [ <user option> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
+    - match: \b(?i:user)\b
+      scope: keyword.other.noun.sql
+      set:
+        - role-meta
+        - cql-maybe-user-option-list
+        - expect-role-name
+        - maybe-if-exists-clause
+
+###[ DDL ALTER VIEW STATEMENTS ]###############################################
+
+  cql-alter-view:
+    # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
+    #   WITH <table options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: cql-maybe-alter-materialized-view
+    - match: \b(?i:view)\b
+      scope: keyword.other.noun.sql
+      set:
+        - view-meta
+        - cql-inside-alter-with-options-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+
+  cql-maybe-alter-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: cql-alter-view
+    - include: else-pop
+
+###[ DDL COMMENT STATEMENTS ]##################################################
+
+  maybe-comment-target:
+    # <comment target> ::= KEYSPACE <keyspace name> | { TABLE | COLUMNFAMILY } <table name>
+    #   | COLUMN <table name> . <column name> | TYPE <user-defined type name>
+    #   | FIELD <user-defined type name> . <field name>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - meta_prepend: true
+    - match: \b(?i:keyspace)\b
+      scope: keyword.other.noun.sql
+      push: expect-database-name
+    - match: \b(?i:columnfamily|table)\b
+      scope: keyword.other.noun.sql
+      push: expect-table-name
+    - match: \b(?i:type)\b
+      scope: keyword.other.noun.sql
+      push: maybe-other-name
+    - match: \b(?i:field)\b
+      scope: keyword.other.noun.sql
+      push: expect-column-name
+
 ###[ DDL IDENTITY STATEMENTS ]#################################################
 
   cql-add-identity-statement:
@@ -398,151 +565,6 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.statement.transaction.sql
     - include: immediately-pop
-
-###[ DDL DROP FUNCTION STATEMENTS ]############################################
-
-  inside-function-signature:
-    # <arguments signature> ::= <data type> [ , ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-function-statement
-    # (the reserved word SET starts no statement if followed by the element type of a set)
-    - meta_prepend: true
-    - match: (?=\b(?i:set)\s*<)
-      push: function-signature-item
-
-###[ DDL ALTER STATEMENTS ]####################################################
-
-  maybe-alter-target:
-    - meta_prepend: true
-    - include: cql-alter-user
-    - include: cql-alter-view
-    - include: alter-role
-    - include: alter-type
-
-  cql-inside-alter-with-options-statement:
-    - include: cql-option-list-with-clauses
-    - include: inside-alter-common-statement
-
-###[ DDL ALTER ROLE STATEMENTS ]###############################################
-
-  inside-alter-role-statement:
-    # <alter role statement> ::= ALTER ROLE [ IF EXISTS ] <role name> WITH <role options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
-    - meta_prepend: true
-    - include: cql-option-list-with-clauses
-
-###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
-
-  inside-alter-schema-statement:
-    # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
-    - meta_prepend: true
-    - include: cql-option-list-with-clauses
-
-###[ DDL ALTER TABLE STATEMENTS ]##############################################
-
-  inside-alter-table-statement:
-    # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
-    # <alter table instruction> ::= ADD [ IF NOT EXISTS ] <column definition> [ , ... ]
-    #   | DROP [ IF EXISTS ] <column name> [ , ... ] [ USING TIMESTAMP <unsigned integer> ]
-    #   | RENAME [ IF EXISTS ] <column name> TO <column name>
-    #     [ AND <column name> TO <column name> ... ]
-    #   | ALTER [ IF EXISTS ] <column name> <alter column action>
-    #   | WITH <options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
-    - meta_prepend: true
-    - include: cql-option-list-with-clauses
-    - include: alter-rename-clause
-    - include: cql-update-parameter-clauses
-
-  alter-column-action:
-    # <alter column action> ::= <column mask> | DROP MASKED
-    #   | <column constraints> | DROP CHECK | TYPE <data type>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
-    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
-    - meta_prepend: true
-    - include: alter-column-type-clauses
-    - include: cql-column-masks
-    - include: cql-column-constraints
-
-  inside-alter-table-drop-action:
-    # see <alter table instruction>: DROP COMPACT STORAGE
-    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
-    # (a column may be named compact)
-    - meta_prepend: true
-    - match: \b(?i:compact)\b(?=\s*(?:\b(?i:storage)\b|$))
-      scope: storage.modifier.cql
-      set: cql-maybe-compact-storage-keyword
-
-  maybe-further-add-action-list:
-    # see <alter table instruction>
-    - meta_prepend: true
-    - include: further-add-actions
-
-###[ DDL ALTER TYPE STATEMENTS ]###############################################
-
-  inside-alter-type-statement:
-    # <alter type statement> ::= ALTER TYPE
-    #   [ IF EXISTS ] <user-defined type name> <alter type modification>
-    # <alter type modification> ::= ADD [ IF NOT EXISTS ] <field definition>
-    #   | RENAME [ IF EXISTS ] <identifier> TO <identifier> [ AND <identifier> TO <identifier> ... ]
-    #   | ALTER <field name> TYPE <data type>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
-    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
-    - meta_prepend: true
-    # (ALTER <object type> starts a new statement)
-    - match: \b(?i:alter{{alter_clause_lookahead}})\b
-      scope: keyword.other.verb.sql
-      push:
-        - cql-maybe-field-type-clause
-        - expect-column-name
-    - match: \b(?i:add)\b
-      scope: keyword.other.verb.sql
-      push:
-        - expect-type
-        - expect-column-declaration-name
-        - maybe-if-exists-clause
-    - include: alter-rename-clause
-
-  cql-maybe-field-type-clause:
-    # see <alter type modification>: ALTER <field name> TYPE <data type>
-    - include: alter-column-type-clauses
-    - include: else-pop
-
-###[ DDL ALTER USER STATEMENTS ]###############################################
-
-  cql-alter-user:
-    # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
-    #   [ WITH [ HASHED ] PASSWORD <string literal> ] [ <user option> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
-    - match: \b(?i:user)\b
-      scope: keyword.other.noun.sql
-      set:
-        - role-meta
-        - cql-maybe-user-option-list
-        - expect-role-name
-        - maybe-if-exists-clause
-
-###[ DDL ALTER VIEW STATEMENTS ]###############################################
-
-  cql-alter-view:
-    # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
-    #   WITH <table options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: cql-maybe-alter-materialized-view
-    - match: \b(?i:view)\b
-      scope: keyword.other.noun.sql
-      set:
-        - view-meta
-        - cql-inside-alter-with-options-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-
-  cql-maybe-alter-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: cql-alter-view
-    - include: else-pop
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
