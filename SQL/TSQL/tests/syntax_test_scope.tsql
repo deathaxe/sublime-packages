@@ -39977,6 +39977,27 @@ UPDATE only SET a = 1;
 --     ^^^^ meta.table-name.sql
 --          ^^^ keyword.other.verb.sql
 
+-- UPDATE <table name> SET <column name> . WRITE ( <expression> , @ <offset> , @ <length> )
+--   | <udt column name> . <method name> ( <argument> [ , ... ] )
+UPDATE a SET c.WRITE (@v, 0, 1), dbo.d.modify('x'), e.f = g(1);
+-- <- meta.statement.update.sql - meta.function-call.identifier
+--^^^^^^^^^^^ meta.statement.update.sql - meta.function-call.identifier
+--           ^^^^^^^^ meta.statement.update.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^^^^^^^^ meta.statement.update.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                             ^^ meta.statement.update.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                               ^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                           ^ meta.statement.update.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                            ^^^ meta.statement.update.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                               ^ meta.statement.update.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                ^^^^^^^^ meta.statement.update.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                        ^ meta.statement.update.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                         ^^^ meta.statement.update.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                            ^ - meta.statement - meta.group - meta.function-call.arguments
+--             ^^^^^ variable.function.sql
+--                                     ^^^^^^ variable.function.sql
+--                                                    ^ meta.column-name.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- UPDATE STATISTICS statements
 -- ----------------------------------------------------------------------------

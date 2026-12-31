@@ -6567,8 +6567,14 @@ contexts:
   set-clause-target-variable:
     # <set clause> ::= ... | <local variable> = <expression>
     #   | <local variable> = <column name> = <expression>
+    #   | <column name> . WRITE ( <expression> , <offset> , <length> )
+    #   | <udt column name> . <method name> ( <argument> [ , ... ] )
+    # <udt column name> ::= <column name>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
+    # a method call is no target: the value takes it
+    - match: (?=(?:{{identifier_part_for_lookahead}}\s*\.\s*)+{{identifier_part_for_lookahead}}\s*\()
+      pop: 1
     - match: (?=@)
       set:
         - tsql-maybe-set-clause-variable-column-target
