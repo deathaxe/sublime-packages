@@ -20382,6 +20382,14 @@ EXPLAIN VALUES (1);
 --                ^ - meta.statement - meta.group
 --^^^^^ keyword.other.verb.sql
 
+-- EXPLAIN <explicit table>
+EXPLAIN TABLE t;
+-- <- meta.statement.explain.sql
+--^^^^^^^^^^^^^ meta.statement.explain.sql
+--             ^ - meta.statement
+--      ^^^^^ keyword.other.noun.sql
+--            ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- FOR statements
 -- ----------------------------------------------------------------------------

@@ -3536,6 +3536,7 @@ contexts:
     - include: create-statement
     # DML
     - include: delete-statement
+    - include: explicit-table
     - include: insert-statement
     - include: merge-statement
     - include: select-statement
