@@ -28672,6 +28672,48 @@ ROLLBACK;
 --^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.kill
 --      ^ - meta.statement
 
+-- KILL STATS JOB <job id>
+KILL STATS JOB 1;
+-- <- meta.statement.kill.sql
+--^^^^^^^^^^^^^^ meta.statement.kill.sql
+--              ^ - meta.statement
+--   ^^^^^ keyword.other.noun.sql
+--         ^^^ keyword.other.noun.sql
+--             ^ constant.numeric.value.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- KILL QUERY NOTIFICATION SUBSCRIPTION { ALL | <subscription id> }
+KILL QUERY NOTIFICATION SUBSCRIPTION ALL;
+-- <- meta.statement.kill.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                                      ^ - meta.statement
+--   ^^^^^ keyword.other.noun.sql
+--         ^^^^^^^^^^^^ keyword.other.noun.sql
+--                      ^^^^^^^^^^^^ keyword.other.noun.sql
+--                                   ^^^ keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql
+
+-- KILL STATS JOB <job id>
+KILL STATS JOB 1;
+-- <- meta.statement.kill.sql
+--^^^^^^^^^^^^^^ meta.statement.kill.sql
+--              ^ - meta.statement
+--   ^^^^^ keyword.other.noun.sql
+--         ^^^ keyword.other.noun.sql
+--             ^ constant.numeric.value.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- KILL QUERY NOTIFICATION SUBSCRIPTION { ALL | <subscription id> }
+KILL QUERY NOTIFICATION SUBSCRIPTION ALL;
+-- <- meta.statement.kill.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                                      ^ - meta.statement
+--   ^^^^^ keyword.other.noun.sql
+--         ^^^^^^^^^^^^ keyword.other.noun.sql
+--                      ^^^^^^^^^^^^ keyword.other.noun.sql
+--                                   ^^^ keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------

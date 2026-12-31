@@ -6937,10 +6937,14 @@ contexts:
         - tsql-inside-admin-statement
         - tsql-maybe-dbcc-command
     # <kill statement> ::= KILL { <session id> | <unit of work id> }
-    #   [ <kill with clause> ]
-    # <session id> ::= <unsigned integer>
+    #     [ <kill with clause> ]
+    #   | KILL STATS JOB <job id>
+    #   | KILL QUERY NOTIFICATION SUBSCRIPTION { ALL | <subscription id> }
+    # <session id>, <job id>, <subscription id> ::= <unsigned integer>
     # <unit of work id> ::= <string literal>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-stats-job-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-query-notification-subscription-transact-sql
     - match: \b(?i:kill)\b
       scope: keyword.other.verb.sql
       set:
@@ -7001,8 +7005,19 @@ contexts:
     - include: tsql-with-simple-option-list
 
   tsql-inside-kill-statement:
-    # [ <argument> ] [ WITH <option> [ , ... ] ]
+    # see <kill statement>
     - include: pop-before-statement-end
+    - match: \b(?i:(stats)\s+(job))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+    - match: \b(?i:(query)\s+(notification)\s+(subscription))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: tsql-inside-kill-with-clause
