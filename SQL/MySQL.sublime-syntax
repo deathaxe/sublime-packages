@@ -70,6 +70,7 @@ contexts:
     - include: mysql-create-event
     - include: mysql-create-library
     - include: mysql-create-masking-policy
+    - include: mysql-create-package
     - include: mysql-create-resource-group
     - include: mysql-create-server
     - include: mysql-create-tablespace
@@ -119,6 +120,7 @@ contexts:
     # AGGREGATE FUNCTION
     - include: ddl-target-modifiers
     - include: mysql-create-event
+    - include: mysql-create-package
     - include: create-function
     # <create trigger statement> ::= CREATE [ <definer clause> ] TRIGGER [ IF NOT EXISTS ]
     #   <trigger name> <trigger time> <trigger event> ON <table name> FOR EACH ROW
@@ -335,6 +337,58 @@ contexts:
     - include: reserved-words
     - match: '{{declaration_begin}}'
       push: expect-parameter-name
+
+###[ DDL CREATE PACKAGE STATEMENTS ]###########################################
+
+  mysql-create-package:
+    # <create package statement> ::= CREATE [ OR REPLACE ] [ <definer clause> ] PACKAGE
+    #   [ IF NOT EXISTS ] <package name> [ <package characteristic> ... ] [ { AS | IS } ]
+    #   [ <package element> ; ... ] END [ <package name> ]
+    # <create package body statement> ::= CREATE [ OR REPLACE ] [ <definer clause> ]
+    #   PACKAGE BODY [ IF NOT EXISTS ] <package name> [ <package characteristic> ... ]
+    #   [ { AS | IS } ] <package element> ; ... [ BEGIN <statement list> ] END [ <package name> ]
+    # <package characteristic> ::= COMMENT <string literal> | SQL SECURITY { DEFINER | INVOKER }
+    # <package element> ::= <schema routine> | <statement>
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-package
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-package-body
+    - match: \b(?i:package)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-package-meta
+        - mysql-inside-create-package-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+        - mysql-maybe-package-body-keyword
+
+  mysql-inside-create-package-statement:
+    - include: mysql-comment-keywords
+    - include: sql-security-clauses
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-inside-package-body
+    - match: \b(?i:is)\b
+      scope: keyword.other.sql
+      set: mysql-inside-package-body
+    - match: (?=\b(?i:begin|declare|end|function|procedure)\b)
+      set: mysql-inside-package-body
+    - include: else-pop
+
+  mysql-inside-package-body:
+    # (END closes the package, BEGIN opens no block of its own)
+    - meta_scope: meta.block.sql
+    - include: compound-statement-end
+    - include: statement-terminators
+    - match: (?=\b{{ddl_target_routine}}\b)
+      push: maybe-create-function
+    - match: \b(?i:begin)\b
+      scope: keyword.other.verb.sql
+    - match: (?=\S)
+      push: compound-statement-list-item
+
+  mysql-package-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.package.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE RESOURCE GROUP STATEMENTS ]####################################
 
@@ -733,6 +787,7 @@ contexts:
     - include: mysql-drop-event
     - include: mysql-drop-library
     - include: mysql-drop-masking-policy
+    - include: mysql-drop-package
     - include: mysql-drop-resource-group
     - include: drop-server
     - include: mysql-alter-or-drop-tablespace
@@ -822,6 +877,21 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP PACKAGE STATEMENTS ]#############################################
+
+  mysql-drop-package:
+    # <drop package statement> ::= DROP PACKAGE [ BODY ] [ IF EXISTS ] <package name>
+    # see <package name>
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/drop/drop-package
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/drop/drop-package-body
+    - match: \b(?i:package)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-package-meta
+        - maybe-other-name
+        - maybe-if-exists-clause
+        - mysql-maybe-package-body-keyword
 
 ###[ DDL DROP RESOURCE GROUP STATEMENTS ]######################################
 

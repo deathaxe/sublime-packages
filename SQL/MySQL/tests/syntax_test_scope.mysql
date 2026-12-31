@@ -15212,6 +15212,168 @@ CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
 --     ^^^^^^^^ - keyword.other
 
 -- ----------------------------------------------------------------------------
+-- CREATE PACKAGE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE OR REPLACE PACKAGE <package name> <package element> ; ... END (MariaDB)
+CREATE OR REPLACE PACKAGE p
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.package
+--                ^^^^^^^^^ meta.statement.create.sql meta.package.sql
+--                ^^^^^^^ keyword.other.noun.sql
+--                        ^ entity.name.struct.other.sql
+  FUNCTION f(a INT) RETURNS INT;
+-- <- meta.statement.create.sql meta.package.sql - meta.block - meta.function
+-- ^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--         ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--          ^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.return-value.sql
+--                             ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.function.return-value
+-- ^^^^^^^ keyword.other.noun.sql
+--         ^ entity.name.function.sql
+  PROCEDURE g(a INT);
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--          ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--           ^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.group - meta.function.parameters
+-- ^^^^^^^^ keyword.other.noun.sql
+--          ^ entity.name.function.sql
+END;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql
+-- ^ - meta.statement - meta.package - meta.block
+-- ^ punctuation.terminator.statement.sql
+
+-- CREATE PACKAGE IF NOT EXISTS <db name> . <package name> COMMENT <string literal> SQL SECURITY INVOKER AS <package element> ; ... END <package name> (MariaDB)
+CREATE DEFINER = CURRENT_USER PACKAGE IF NOT EXISTS d.p COMMENT 'x' SQL SECURITY INVOKER AS
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.package
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql - meta.string
+--                                                              ^^^ meta.statement.create.sql meta.package.sql meta.string.sql
+--                                                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql - meta.string - meta.block
+--                                                                                       ^^ meta.statement.create.sql meta.package.sql meta.block.sql
+--                            ^^^^^^^ keyword.other.noun.sql
+--                                                      ^^^^^^^ variable.parameter.sql
+--                                                                      ^^^^^^^^ variable.parameter.sql
+--                                                                                       ^^ keyword.operator.assignment.as.sql
+  PROCEDURE g;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--          ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql
+--           ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.function.identifier
+-- ^^^^^^^^ keyword.other.noun.sql
+END p;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql
+-- ^^ meta.statement.create.sql meta.package.sql - meta.block
+--   ^ - meta.statement - meta.package
+--  ^ meta.label-name.sql
+
+-- CREATE PACKAGE BODY <package name> <variable declaration> ; <routine definition> ... BEGIN <statement list> END (MariaDB)
+CREATE PACKAGE BODY p
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^ meta.statement.create.sql - meta.package
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql
+--     ^^^^^^^ keyword.other.noun.sql
+--             ^^^^ keyword.other.noun.sql
+  DECLARE a INT DEFAULT 1;
+-- <- meta.statement.create.sql meta.package.sql - meta.block - meta.statement.declare
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.statement.declare.sql
+--                       ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.statement.declare
+-- ^^^^^^ keyword.declaration.sql
+  PROCEDURE g() INSERT INTO t VALUES (a);
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--          ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--           ^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--             ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.group - meta.statement.insert - meta.function.parameters - meta.function.body
+--              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.statement.insert.sql - meta.group
+--                                   ^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.statement.insert.sql meta.group.sql
+--                                      ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.group - meta.statement.insert - meta.function.body
+-- ^^^^^^^^ keyword.other.noun.sql
+--              ^^^^^^ keyword.other.verb.sql
+  FUNCTION f() RETURNS INT
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--         ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--          ^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--            ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--             ^^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.return-value.sql
+-- ^^^^^^^ keyword.other.noun.sql
+  BEGIN
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql meta.function.return-value.sql - meta.function.body
+-- ^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql - meta.function.return-value
+    RETURN a;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql
+-- ^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql
+  END;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql
+-- ^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql
+--   ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.function.body
+-- ^^ keyword.other.verb.end.sql
+  BEGIN
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql
+-- ^^^^ meta.statement.create.sql meta.package.sql meta.block.sql
+-- ^^^^ keyword.other.verb.sql
+    SET a = 2;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.statement.set
+-- ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.statement.set
+--  ^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.statement.set.sql
+--           ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.statement.set
+--  ^^^ keyword.other.verb.sql
+END;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql
+-- ^ - meta.statement - meta.package - meta.block
+
+-- CREATE PACKAGE BODY <package name> IS <routine definition> ... END (MariaDB, sql_mode=ORACLE)
+CREATE PACKAGE BODY p IS
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^ meta.statement.create.sql - meta.package
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql - meta.block
+--                    ^^ meta.statement.create.sql meta.package.sql meta.block.sql
+--                    ^^ keyword.other.sql
+  PROCEDURE g AS BEGIN SELECT 1; END;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--          ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql
+--           ^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier - meta.function.body
+--               ^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                             ^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                                  ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.function.body
+END
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql
+
+-- CREATE PACKAGE (incomplete: ends at the terminator)
+CREATE PACKAGE p;
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^ meta.statement.create.sql - meta.package
+--     ^^^^^^^^^ meta.statement.create.sql meta.package.sql
+--              ^ - meta.statement - meta.package
+--     ^^^^^^^ keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- CREATE PACKAGE <package name> (incomplete: a package named body)
+CREATE PACKAGE BODY;
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^ meta.statement.create.sql - meta.package
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql
+--                 ^ - meta.statement - meta.package
+--             ^^^^ entity.name.struct.other.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- CREATE PACKAGE <package name> (unterminated: ends before the next statement)
+CREATE PACKAGE p
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^ meta.statement.create.sql - meta.package
+--     ^^^^^^^^^ meta.statement.create.sql meta.package.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
 -- ----------------------------------------------------------------------------
 
@@ -25734,6 +25896,60 @@ POLICY
 -- ^^^ meta.statement.drop.sql meta.policy.sql
 x;
 -- <- meta.statement.drop.sql meta.policy.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP PACKAGE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PACKAGE <package name> (MariaDB)
+DROP PACKAGE p;
+-- <- meta.statement.drop.sql - meta.package
+-- ^^ meta.statement.drop.sql - meta.package
+--   ^^^^^^^^^ meta.statement.drop.sql meta.package.sql
+--            ^ - meta.statement - meta.package
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^ meta.other-name.sql
+
+-- DROP PACKAGE BODY IF EXISTS <db name> . <package name> (MariaDB)
+DROP PACKAGE BODY IF EXISTS d.p;
+-- <- meta.statement.drop.sql - meta.package
+-- ^^ meta.statement.drop.sql - meta.package
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.package.sql
+--                             ^ - meta.statement - meta.package
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^ keyword.other.noun.sql
+--                ^^ keyword.control.conditional.if.sql
+--                            ^ meta.other-name.sql
+
+-- DROP PACKAGE <package name> (a package named body, split over lines)
+DROP
+-- <- meta.statement.drop.sql
+-- ^ meta.statement.drop.sql
+PACKAGE
+-- <- meta.statement.drop.sql meta.package.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.drop.sql meta.package.sql
+-- ^^^^ keyword.other.noun.sql
+body;
+-- <- meta.statement.drop.sql meta.package.sql meta.other-name.sql
+-- ^ meta.statement.drop.sql meta.package.sql
+--  ^ - meta.statement - meta.package
+-- ^ meta.other-name.sql
+
+-- ALTER TABLE <table name> DROP <column name> (a column named package)
+ALTER TABLE t DROP package;
+-- <- meta.statement.alter.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                        ^ - meta.statement - meta.table
+--                 ^^^^^^^ meta.column-name.sql
+
+-- DROP PACKAGE <package name> (followed by a comment)
+DROP PACKAGE p/* c */;
+-- <- meta.statement.drop.sql - meta.package
+-- ^^ meta.statement.drop.sql - meta.package
+--   ^^^^^^^^^ meta.statement.drop.sql meta.package.sql
+--            ^^^^^^^ meta.statement.drop.sql - meta.package
+--                   ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- DROP PROCEDURE statements
