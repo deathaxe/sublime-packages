@@ -10126,6 +10126,19 @@ ALTER TABLE t CONVERT TABLE t TO PARTITION p WITHOUT VALIDATION, EXCHANGE PARTIT
 --                                                                                                 ^^^^ keyword.other.sql
 --                                                                                                                ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ALTER INDEX <index name> [ NOT ] IGNORED (MariaDB)
+ALTER TABLE t ALTER INDEX i NOT IGNORED, ALTER KEY j IGNORED;
+-- <- meta.statement.alter.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                          ^ - meta.statement - meta.table
+--                          ^^^ keyword.operator.logical.sql
+--                              ^^^^^^^ storage.modifier.sql
+--                                             ^^^ keyword.other.noun.sql
+--                                                 ^ meta.index-name.sql
+--                                                   ^^^^^^^ storage.modifier.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -14452,6 +14465,18 @@ CREATE INDEX i ON t ((a), (a)) KEY_BLOCK_SIZE (a) ALGORITHM DEFAULT;
 --                                                                 ^ - meta.statement - meta.index
 --                                                          ^^^^^^^ constant.language.default.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE INDEX <index name> ON <table name> ( <column name> )
+--   ADAPTIVE_HASH_INDEX [=] NO (MariaDB)
+CREATE INDEX i ON t (a) ADAPTIVE_HASH_INDEX = NO;
+-- <- meta.statement.create.sql - meta.index
+-- ^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                              ^ - meta.statement - meta.index
+--                      ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE JSON RELATIONAL DUALITY VIEW statements
@@ -21666,6 +21691,24 @@ CREATE TABLE t (a INT WITHOUT SYSTEM VERSIONING, b INT WITH SYSTEM VERSIONING, c
 --                                                                 ^^^^^^^^^^ storage.modifier.sql
 --                                                                                   ^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( KEY <index name> ( <column name> )
+--   ADAPTIVE_HASH_INDEX [=] { DEFAULT | YES | NO } COMPLETE_FIELDS [=] <number>
+--   BYTES_FROM_INCOMPLETE_FIELD [=] <number>
+--   FOR_EQUAL_HASH_POINT_TO_LAST_RECORD [=] { DEFAULT | YES | NO } ) (MariaDB)
+CREATE TABLE t (KEY k (a) ADAPTIVE_HASH_INDEX=YES COMPLETE_FIELDS 1 BYTES_FROM_INCOMPLETE_FIELD=2 FOR_EQUAL_HASH_POINT_TO_LAST_RECORD DEFAULT);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                                                                            ^ - meta.statement - meta.table - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements

@@ -1377,7 +1377,7 @@ contexts:
 
   mysql-alter-table-alter-target:
     # see <alter option>: ALTER [ COLUMN ] <column name> <alter column action>
-    #   | ALTER INDEX <index name> { VISIBLE | INVISIBLE }
+    #   | ALTER INDEX <index name> { VISIBLE | INVISIBLE | [ NOT ] IGNORED }
     #   | ALTER { CHECK | CONSTRAINT } <constraint name> [ NOT ] ENFORCED
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_include_prototype: false
@@ -1389,12 +1389,15 @@ contexts:
     - include: inside-alter-table-alter-action
 
   mysql-alter-table-alter-index:
-    - match: \b(?i:index)\b
+    - match: \b(?i:index|key)\b
       scope: keyword.other.noun.sql
       set: [mysql-maybe-index-visibility, expect-index-name]
 
   mysql-maybe-index-visibility:
-    - match: \b(?i:invisible|visible)\b
+    # ([NOT] IGNORED is MariaDB)
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+    - match: \b(?i:ignored|invisible|visible)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
@@ -5037,7 +5040,15 @@ contexts:
     #   | COMMENT <string literal> | { VISIBLE | INVISIBLE } | [ NOT ] IGNORED
     #   | CLUSTERING = { YES | NO } | ENGINE_ATTRIBUTE [ = ] <string literal>
     #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | ADAPTIVE_HASH_INDEX [ = ] { DEFAULT | YES | NO } | COMPLETE_FIELDS [ = ] <unsigned integer>
+    #   | BYTES_FROM_INCOMPLETE_FIELD [ = ] <unsigned integer>
+    #   | FOR_EQUAL_HASH_POINT_TO_LAST_RECORD [ = ] { DEFAULT | YES | NO }
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - match: |-
+        (?xi)\b(?: adaptive_hash_index | bytes_from_incomplete_field | complete_fields
+        | for_equal_hash_point_to_last_record )\b
+      scope: variable.parameter.sql
     - match: \b(?i:key_block_size|(?:secondary_)?engine_attribute)\b
       scope: variable.parameter.sql
     - match: \b(?i:ignored|invisible|visible)\b
