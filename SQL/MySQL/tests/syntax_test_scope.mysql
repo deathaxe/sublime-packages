@@ -41344,6 +41344,33 @@ TRUNCATE t NOWAIT;
 --               ^ - meta.statement
 --         ^^^^^^ storage.modifier.mysql
 
+-- TRUNCATE TABLE <table name> DROP STORAGE (MariaDB)
+TRUNCATE TABLE t DROP STORAGE;
+-- <- meta.statement.truncate.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.truncate.sql
+--                           ^ - meta.statement
+--               ^^^^ keyword.other.verb.sql
+--                    ^^^^^^^ keyword.other.noun.sql
+
+-- TRUNCATE <table name> WAIT <n> REUSE STORAGE (MariaDB)
+TRUNCATE t WAIT 1 REUSE STORAGE;
+-- <- meta.statement.truncate.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.truncate.sql
+--                             ^ - meta.statement
+--                ^^^^^ keyword.other.verb.sql
+--                      ^^^^^^^ keyword.other.noun.sql
+
+-- TRUNCATE <table name> (unterminated: a following DROP statement is no part of it)
+TRUNCATE t
+-- <- meta.statement.truncate.sql
+-- ^^^^^^^ meta.statement.truncate.sql
+DROP TABLE u;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table
+-- ^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql
+--          ^ - meta.statement - meta.table
+-- ^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- UNINSTALL statements
 -- ----------------------------------------------------------------------------

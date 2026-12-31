@@ -2397,6 +2397,11 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/table-statements/truncate-table
     - meta_prepend: true
     - include: mysql-wait-options
+    # { DROP | REUSE } STORAGE (MariaDB, sql_mode=ORACLE)
+    - match: \b(?i:(drop|reuse)\s+(storage))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 
