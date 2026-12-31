@@ -421,6 +421,16 @@ ALTER ROLE IF EXISTS r WITH LOGIN = true;
 --                                  ^^^^ constant.language.boolean.true.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- ALTER ROLE <role name> WITH GENERATED PASSWORD
+ALTER ROLE r WITH GENERATED PASSWORD;
+-- <- meta.statement.alter.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                                  ^ - meta.statement - meta.role
+--                ^^^^^^^^^ storage.modifier.cql
+--                          ^^^^^^^^ storage.modifier.cql
+--                                  ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -1161,6 +1171,15 @@ ALTER USER u WITH;
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
 --               ^ punctuation.terminator.statement.sql
+
+-- ALTER USER <role name> WITH GENERATED
+ALTER USER u WITH GENERATED;
+-- <- meta.statement.alter.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                         ^ - meta.statement - meta.role
+--                ^^^^^^^^^ storage.modifier.cql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- BATCH statements
@@ -3128,6 +3147,51 @@ CREATE ROLE r WITH ACCESS TO DATACENTERS {'dc1'} AND ACCESS FROM CIDRS {'c1'};
 --                                                                          ^ punctuation.section.braces.end.sql
 --                                                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE GENERATED ROLE
+CREATE GENERATED ROLE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--               ^^^^ meta.statement.create.sql meta.role.sql
+--                   ^ - meta.statement - meta.role
+--     ^^^^^^^^^ storage.modifier.cql
+--               ^^^^ keyword.other.noun.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- CREATE GENERATED ROLE IF NOT EXISTS WITH <role option> AND GENERATED PASSWORD
+CREATE GENERATED ROLE IF NOT EXISTS WITH LOGIN = true AND GENERATED PASSWORD;
+-- <- meta.statement.create.sql - meta.role
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                                                          ^ - meta.statement - meta.role
+--     ^^^^^^^^^ storage.modifier.cql
+--                                  ^^^^ keyword.other.sql - meta.role-name
+--                                       ^^^^^ variable.parameter.sql
+--                                                        ^^^^^^^^^ storage.modifier.cql
+--                                                                  ^^^^^^^^ storage.modifier.cql
+--                                                                          ^ punctuation.terminator.statement.sql
+
+-- CREATE ROLE <role name> WITH GENERATED PASSWORD
+CREATE ROLE r WITH GENERATED
+-- <- meta.statement.create.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                 ^^^^^^^^^ storage.modifier.cql
+PASSWORD AND LOGIN = true;
+-- <- meta.statement.create.sql meta.role.sql storage.modifier.cql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                       ^ - meta.statement - meta.role
+--       ^^^ keyword.operator.logical.sql
+--           ^^^^^ variable.parameter.sql
+
+-- CREATE ROLE <role name> WITH GENERATED
+CREATE ROLE r WITH GENERATED;
+-- <- meta.statement.create.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                          ^ - meta.statement - meta.role
+--                 ^^^^^^^^^ storage.modifier.cql
+--                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -4391,6 +4455,17 @@ CREATE USER u WITH PASSWORD;
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ variable.parameter.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- CREATE USER <role name> WITH GENERATED PASSWORD SUPERUSER
+CREATE USER u WITH GENERATED PASSWORD SUPERUSER;
+-- <- meta.statement.create.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                             ^ - meta.statement - meta.role
+--                 ^^^^^^^^^ storage.modifier.cql
+--                           ^^^^^^^^ storage.modifier.cql
+--                                    ^^^^^^^^^ storage.modifier.cql
+--                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements

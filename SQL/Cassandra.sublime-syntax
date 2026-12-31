@@ -43,6 +43,9 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-function-statement
     - meta_prepend: true
+    # see <create role statement>: CREATE [ GENERATED ] ROLE
+    - match: \b(?i:generated)\b
+      scope: storage.modifier.cql
     - match: \b(?i:custom)\b
       scope: meta.index.sql keyword.other.noun.sql
       set: maybe-create-index
@@ -100,9 +103,10 @@ contexts:
 
   inside-create-role-with-clause:
     # <create role with clause> ::= WITH <role options>
-    # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name>
+    # <create role statement> ::= CREATE [ GENERATED ] ROLE [ IF NOT EXISTS ] [ <role name> ]
     #   [ <create role with clause> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
     - meta_prepend: true
     - include: cql-with-option-list
 
@@ -197,8 +201,9 @@ contexts:
     - include: else-pop
 
   cql-inside-user-options-with-clause:
-    # WITH [ HASHED ] PASSWORD <string literal>
+    # WITH [ HASHED ] PASSWORD <string literal> | GENERATED PASSWORD
     - include: cql-hashed-password-modifiers
+    - include: cql-generated-password-modifiers
     - match: \b(?i:password)\b
       scope: variable.parameter.sql
       set: maybe-single-string
@@ -1080,6 +1085,7 @@ contexts:
         - cql-maybe-option-value
         - maybe-equals-assignment-operator
     - include: cql-hashed-password-modifiers
+    - include: cql-generated-password-modifiers
     - match: \b(?i:access)\b
       scope: variable.parameter.sql
       push: cql-maybe-role-access-keyword
@@ -1099,6 +1105,19 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
     - match: \b(?i:clustering)\b
       scope: storage.modifier.cql
+
+  cql-generated-password-modifiers:
+    # see <role option>: GENERATED PASSWORD
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:generated)\b
+      scope: storage.modifier.cql
+      push: cql-maybe-generated-password-keyword
+
+  cql-maybe-generated-password-keyword:
+    - match: \b(?i:password)\b
+      scope: storage.modifier.cql
+      pop: 1
+    - include: else-pop
 
   cql-hashed-password-modifiers:
     - match: \b(?i:hashed)\b
@@ -1178,6 +1197,12 @@ contexts:
     - include: expect-type
 
 ###[ OBJECTS ]#################################################################
+
+  expect-role-name-declaration:
+    # see <create role statement>: the role name is optional
+    - meta_prepend: true
+    - match: (?=\b(?i:with)\b)
+      pop: 1
 
   role-names:
     # <role name> ::= <identifier> | <string literal>
