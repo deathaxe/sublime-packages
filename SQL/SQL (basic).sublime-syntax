@@ -3566,8 +3566,8 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: expect-column-name
-    # any other bracket starts the query following the <with clause>
-    - match: (?=\(|\b(?i:table)\b)
+    # a bracket or a <query primary> starts the query following the <with clause>
+    - match: (?=\(|\b{{subquery_begin}}\b)
       pop: 1
     - include: pop-before-reserved-word
     - match: ','
