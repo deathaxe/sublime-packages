@@ -29115,6 +29115,15 @@ KILL QUERY NOTIFICATION SUBSCRIPTION ALL;
 --                                   ^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- KILL UOW <unit of work id> ;
+KILL UOW 'x';
+-- <- meta.statement.kill.sql - meta.string
+--^^^^^^^ meta.statement.kill.sql - meta.string
+--       ^^^ meta.statement.kill.sql meta.string.sql
+--          ^ - meta.statement - meta.string
+--   ^^^ keyword.other.noun.sql
+--          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------

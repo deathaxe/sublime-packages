@@ -7128,6 +7128,8 @@ contexts:
         3: keyword.other.noun.sql
     - match: \b(?i:all)\b
       scope: keyword.other.sql
+    - match: \b(?i:uow)\b
+      scope: keyword.other.noun.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: tsql-inside-kill-with-clause
