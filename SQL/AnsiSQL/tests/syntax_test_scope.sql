@@ -26839,6 +26839,42 @@ SELECT SQRT (a);
 --     ^^^^ support.function.sql
 --             ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM JSON_TABLE_PRIMITIVE ( <item> , <path> COLUMNS ( <column name>
+--   FOR CHAINING , <column name> <data type> PATH <path> ) ERROR ON ERROR )
+--   <correlation name>
+SELECT * FROM JSON_TABLE_PRIMITIVE(j, '$' COLUMNS (s FOR CHAINING, a INT PATH '$') ERROR ON ERROR) AS r;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                       ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                                ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                                                                     ^ - meta.statement
+--            ^^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                 ^ variable.other.member.declaration.sql
+--                                                   ^^^ keyword.other.sql
+--                                                       ^^^^^^^^ keyword.other.sql
+--                                                                       ^^^^ keyword.other.sql
+--                                                                                 ^^^^^ keyword.other.sql
+--                                                                                       ^^ keyword.other.sql
+--                                                                                                    ^ meta.table-name.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM JSON_TABLE_PRIMITIVE (
+SELECT * FROM JSON_TABLE_PRIMITIVE(;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                 ^ - meta.statement - meta.group - meta.function-call.arguments
+--            ^^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

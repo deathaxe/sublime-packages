@@ -1197,6 +1197,14 @@ contexts:
     #   | <merge statement> | <update statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-change-delta-table
     - meta_prepend: true
+    # <JSON table primitive> ::= JSON_TABLE_PRIMITIVE ( <JSON API common syntax>
+    #   COLUMNS ( <JSON table column definition> [ , ... ] ) { ERROR | EMPTY } ON ERROR )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-primitive
+    - match: \b(?i:json_table_primitive)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set:
+        - maybe-table-alias
+        - maybe-json-function-argument-list
     - match: \b(?i:(final|new|old)\s+(table))\b
       captures:
         1: keyword.other.sql
@@ -1290,6 +1298,17 @@ contexts:
   maybe-as-table-name-clause:
     - include: as-table-name-clause
     - include: else-pop
+
+###[ JSON CLAUSES ]############################################################
+
+  inside-json-table-column-definition:
+    - meta_prepend: true
+    # <JSON table primitive chaining column> ::= <column name> FOR CHAINING
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-primitive-chaining-column
+    - match: \b(?i:(for)\s+(chaining))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
 
 ###[ OBJECTS ]#################################################################
 
