@@ -4,6 +4,105 @@
 -- Expressions
 -- ----------------------------------------------------------------------------
 
+-- <ai function> with <ai error behavior>
+SELECT AI_SUMMARIZE(t NULL ON ERROR), AI_TRANSLATE(t, 'de' DEFAULT 'x' ON ERROR) FROM u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                 ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                  ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                    ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                    ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                              ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                                                     ^ - meta.statement
+--     ^^^^^^^^^^^^ support.function.tsql
+--                    ^^^^ constant.language.null.sql
+--                         ^^ keyword.other.sql
+--                            ^^^^^ keyword.other.sql
+--                                    ^^^^^^^^^^^^ support.function.tsql
+--                                                                     ^^ keyword.other.sql
+--                                                                        ^^^^^ keyword.other.sql
+SELECT AI_CLASSIFY(t, 'a', 'b' ERROR ON ERROR), AI_EXTRACT(t, 'c'), AI_FIX_GRAMMAR(t) FROM u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                       ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                            ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                            ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                        ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                                  ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                   ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                                                          ^ - meta.statement
+--     ^^^^^^^^^^^ support.function.tsql
+--                             ^^^^^ keyword.other.sql
+--                                   ^^ keyword.other.sql
+--                                      ^^^^^ keyword.other.sql
+--                                              ^^^^^^^^^^ support.function.tsql
+--                                                                  ^^^^^^^^^^^^^^ support.function.tsql
+SELECT AI_ANALYZE_SENTIMENT(t), AI_GENERATE_RESPONSE('p', t) FROM u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                            ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                              ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                                 ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^ support.function.tsql
+--                              ^^^^^^^^^^^^^^^^^^^^ support.function.tsql
+SELECT AI_GENERATE_EMBEDDINGS(c USE MODEL m PARAMETERS p), AI_GENERATE_EMBEDDINGS(c USE MODEL m) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                       ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                                               ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                              ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                                                                     ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^^^ support.function.tsql
+--                              ^^^ keyword.other.sql
+--                                  ^^^^^ keyword.other.sql
+--                                        ^ meta.other-name.sql
+--                                          ^^^^^^^^^^ keyword.other.sql
+--                                                     ^ meta.column-name.sql
+SELECT AI_SUMMARIZE (t) FROM u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                     ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                            ^ - meta.statement
+--                  ^ punctuation.section.arguments.begin.sql
+SELECT ai_summarize, AI_EXTRACT(a USE MODEL, b), AI_TRANSLATE(t ON;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--                   ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                             ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                             ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                           ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^^^^^^^^ meta.column-name.sql
+--                                ^^^ keyword.other.sql
+--                                           ^ meta.column-name.sql
+--                                                                ^ punctuation.terminator.statement.sql
+
 -- SELECT TOP ( <expression> ) WITH APPROXIMATE <select list> ...
 SELECT TOP (5) WITH APPROXIMATE approximate FROM t;
 -- <- meta.statement.select.sql - meta.group

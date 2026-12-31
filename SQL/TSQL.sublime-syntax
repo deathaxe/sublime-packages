@@ -8715,6 +8715,28 @@ contexts:
     - match: \b(?i:convert)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.sql
       push: tsql-maybe-convert-argument-list
+    # <ai function> ::= AI_ANALYZE_SENTIMENT ( <text> [ <ai error behavior> ] )
+    #   | AI_CLASSIFY ( <text> , <class> , <class> [ , ... ] [ <ai error behavior> ] )
+    #   | AI_EXTRACT ( <text> , <class> , <class> [ , ... ] [ <ai error behavior> ] )
+    #   | AI_FIX_GRAMMAR ( <text> [ <ai error behavior> ] )
+    #   | AI_GENERATE_EMBEDDINGS ( <source> USE MODEL <external model name>
+    #     [ PARAMETERS <request body parameters> ] )
+    #   | AI_GENERATE_RESPONSE ( <prompt> [ , <prompt data> ] [ <ai error behavior> ] )
+    #   | AI_SUMMARIZE ( <text> [ <ai error behavior> ] )
+    #   | AI_TRANSLATE ( <text> , <lang code> [ <ai error behavior> ] )
+    # <ai error behavior> ::= { NULL | ERROR | DEFAULT <value> } ON ERROR
+    # <text> ::= <expression>
+    # <class> ::= <expression>
+    # <source> ::= <expression>
+    # <prompt> ::= <expression>
+    # <prompt data> ::= <expression>
+    # <lang code> ::= <expression>
+    # <request body parameters> ::= <expression>
+    # <value> ::= <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-functions-transact-sql
+    - match: \b{{tsql_ai_functions}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.tsql
+      push: tsql-maybe-ai-function-argument-list
     # <date and time function> ::=
     #   { DATEADD | DATEDIFF | DATEDIFF_BIG | DATENAME | DATEPART | DATETRUNC | DATE_BUCKET }
     #     ( <datepart> , <expression> [ , ... ] )
@@ -9251,6 +9273,32 @@ contexts:
     - match: \b(?i:pivot|unpivot)\b
       scope: keyword.other.tsql
       push: [maybe-table-alias, maybe-group]
+
+  tsql-maybe-ai-function-argument-list:
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set: tsql-inside-ai-function-argument-list
+    - include: else-pop
+
+  tsql-inside-ai-function-argument-list:
+    # see <ai function>
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - match: \b(?i:(use)\s+(model))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push:
+        - tsql-maybe-model-parameters-keyword
+        - maybe-other-name
+    - include: json-behavior-clauses
+    - include: inside-function-call-argument-list
+
+  tsql-maybe-model-parameters-keyword:
+    - match: \b(?i:parameters)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   tsql-temporary-table-creation-name:
     - match: \#{1,2}
@@ -10302,6 +10350,10 @@ variables:
   # https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql
   pattern_functions: |-
     (?xi: coalesce | concat(?:_ws)? | isnull | lower | upper )
+  tsql_ai_functions: |-
+    (?xi: ai_analyze_sentiment | ai_classify | ai_extract | ai_fix_grammar
+    | ai_generate_embeddings | ai_generate_response | ai_summarize
+    | ai_translate )
   table_valued_functions: |-
     (?xi: ai_generate_chunks | changetable | containstable | freetexttable
     | generate_series | openquery | string_split | vector_search )
