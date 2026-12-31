@@ -441,17 +441,17 @@ contexts:
 
   tsql-inside-audit-to-clause:
     # <audit to clause> ::= TO
-    #   { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
-    #   | EXTERNAL_MONITOR }
+    #   { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG
+    #   | URL [ ( <option> [ , ... ] ) ] | EXTERNAL_MONITOR }
     # <file option> ::= FILEPATH = <os file path>
     #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
     #   | MAX_ROLLOVER_FILES = { <unsigned integer> | UNLIMITED } | MAX_FILES = <unsigned integer>
     #   | RESERVE_DISK_SPACE = { ON | OFF }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
-    - match: \b(?i:file)\b
+    - match: \b(?i:file|url)\b
       scope: constant.language.tsql
       set: tsql-maybe-with-group
-    - match: \b(?i:application_log|external_monitor|security_log|url)\b
+    - match: \b(?i:application_log|external_monitor|security_log)\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop

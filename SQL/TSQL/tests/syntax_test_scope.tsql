@@ -5701,6 +5701,20 @@ SELECT 2;
 --^^^^^^ meta.statement.select.sql - meta.audit
 --      ^ - meta.statement
 
+-- ALTER SERVER AUDIT <audit name> TO URL ( <option> [ , ... ] )
+ALTER SERVER AUDIT a TO URL (PATH = 'x', RETENTION_DAYS = 1);
+-- <- meta.statement.alter.sql - meta.audit
+--^^^^ meta.statement.alter.sql - meta.audit
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.group
+--                          ^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql - meta.string
+--                                  ^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql meta.string.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql - meta.string
+--                                                          ^ - meta.statement - meta.audit - meta.group
+--                      ^^^ constant.language.tsql
+--                           ^^^^ variable.parameter.sql
+--                                       ^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------
