@@ -8340,6 +8340,12 @@ contexts:
     - include: tsql-index-definitions
     - match: \b(?i:filestream|persisted|rowguidcol|sparse)\b
       scope: storage.modifier.tsql
+    # see <column definition>: <column name> xml COLUMN_SET FOR ALL_SPARSE_COLUMNS
+    - match: \b(?i:(column_set)\s+(for)\s+(all_sparse_columns))\b
+      captures:
+        1: storage.modifier.tsql
+        2: keyword.other.sql
+        3: storage.modifier.tsql
     # <generated always clause> ::= GENERATED ALWAYS AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER }
     #   { START | END } [ HIDDEN ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql

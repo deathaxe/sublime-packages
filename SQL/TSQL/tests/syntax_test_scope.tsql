@@ -8488,6 +8488,17 @@ SELECT 1;
 --^^^^^^ meta.statement.select.sql - meta.statement.alter
 --      ^ - meta.statement
 
+-- ALTER TABLE <table name> ADD <column name> xml COLUMN_SET FOR ALL_SPARSE_COLUMNS
+ALTER TABLE t ADD s xml column_set FOR all_sparse_columns;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                       ^ - meta.statement - meta.table
+--                      ^^^^^^^^^^ storage.modifier.tsql
+--                                 ^^^ keyword.other.sql
+--                                     ^^^^^^^^^^^^^^^^^^ storage.modifier.tsql
+--                                                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -19739,6 +19750,19 @@ CREATE TABLE t (a int) ON primary;
 --                    ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                               ^ - meta.statement - meta.table
 --                        ^^^^^^^ meta.filegroup-name.tsql
+
+-- CREATE TABLE <table name> ( <column name> xml COLUMN_SET FOR ALL_SPARSE_COLUMNS )
+CREATE TABLE t (s xml COLUMN_SET FOR ALL_SPARSE_COLUMNS, c int);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                             ^ - meta.statement - meta.table - meta.group
+--                    ^^^^^^^^^^ storage.modifier.tsql
+--                               ^^^ keyword.other.sql
+--                                   ^^^^^^^^^^^^^^^^^^ storage.modifier.tsql
+--                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
