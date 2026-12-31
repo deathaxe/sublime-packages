@@ -24741,6 +24741,95 @@ DELIMITER ;
 -- ^^^^^^^^ meta.statement.delimiter.sql
 
 -- ----------------------------------------------------------------------------
+-- DENY statements
+-- ----------------------------------------------------------------------------
+
+-- DENY <privilege type> ( <column name> ) , <privilege type> ON <privilege level> TO <role name> , <role name>
+DENY SELECT (a), INSERT ON d.t TO u, r;
+-- <- meta.statement.deny.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^ meta.statement.deny.sql - meta.group
+--          ^^^ meta.statement.deny.sql meta.group.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql - meta.group
+--                                    ^ - meta.statement
+-- ^ keyword.other.verb.sql
+--   ^^^^^^ keyword.other.verb.sql
+--           ^ meta.column-name.sql
+--               ^^^^^^ keyword.other.verb.sql
+--                      ^^ keyword.other.sql
+--                           ^ meta.table-name.sql
+--                             ^^ keyword.other.sql
+--                                ^ meta.role-name.sql
+--                                   ^ meta.role-name.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- DENY <privilege type> ON <privilege level> TO <role name> REQUIRE SSL WITH GRANT OPTION
+DENY SHUTDOWN ON *.* TO opsuser@localhost REQUIRE SSL WITH GRANT OPTION;
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+--                                                                     ^ - meta.statement
+-- ^ keyword.other.verb.sql
+--                                                    ^^^^ keyword.other.sql
+--                                                               ^^^^^^ keyword.other.sql
+
+-- DENY <privilege type> ON FUNCTION <routine name> TO <role name> (one word per line)
+DENY
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+-- ^ meta.statement.deny.sql
+-- ^ keyword.other.verb.sql
+EXECUTE
+-- <- meta.statement.deny.sql
+-- ^^^^ meta.statement.deny.sql
+ON
+-- <- meta.statement.deny.sql
+FUNCTION
+-- <- meta.statement.deny.sql
+-- ^^^^^ meta.statement.deny.sql
+f
+-- <- meta.statement.deny.sql
+TO
+-- <- meta.statement.deny.sql
+u;
+-- <- meta.statement.deny.sql
+
+-- DENY (ends an unterminated statement)
+SELECT 1
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+DENY SELECT ON d.* TO u;
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+--                     ^ - meta.statement
+-- ^ keyword.other.verb.sql
+
+-- DENY UPDATE ON <privilege level> TO <role name> (ends an unterminated statement)
+SELECT 1
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+DENY UPDATE ON d.* TO u;
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+--                     ^ - meta.statement
+-- ^ keyword.other.verb.sql
+
+-- DENY is no reserved word: a column name at the start of a line
+SELECT a FROM t WHERE b = 1 AND
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+deny = 1;
+-- <- meta.statement.select.sql meta.column-name.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+-- ^ meta.column-name.sql
+
+-- DENY (incomplete)
+DENY;
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+-- ^ meta.statement.deny.sql
+--  ^ - meta.statement
+-- ^ keyword.other.verb.sql
+--  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DESCRIBE statements
 -- ----------------------------------------------------------------------------
 
@@ -30720,6 +30809,45 @@ REVOKE r FROM CURRENT_ROLE;
 --                        ^ - meta.statement
 --            ^^^^^^^^^^^^ variable.language.sql
 --                        ^ punctuation.terminator.statement.sql
+
+-- REVOKE DENY <privilege type> ON <privilege level> FROM <role name>
+REVOKE DENY SELECT ON d.t FROM u;
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                              ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.sql
+--          ^^^^^^ keyword.other.verb.sql
+--                        ^^^^ keyword.other.sql
+--                             ^ meta.role-name.sql
+
+-- REVOKE <role name> FROM <role name> (a role named deny)
+REVOKE deny FROM u;
+-- <- meta.statement.revoke.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                ^ - meta.statement
+--     ^^^^ meta.role-name.sql
+
+-- REVOKE <role name> , <role name> FROM <role name> (a role named deny)
+REVOKE deny, r FROM u;
+-- <- meta.statement.revoke.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                   ^ - meta.statement
+--     ^^^^ meta.role-name.sql
+
+-- REVOKE DENY (words on several lines)
+REVOKE
+-- <- meta.statement.revoke.sql
+-- ^^^ meta.statement.revoke.sql
+DENY
+-- <- meta.statement.revoke.sql keyword.other.sql
+-- ^ meta.statement.revoke.sql
+-- ^ keyword.other.sql
+SELECT ON d.* FROM u;
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                  ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements
