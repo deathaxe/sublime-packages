@@ -6536,6 +6536,7 @@ variables:
   join_type_keywords: |-
     (?xi: cross | {{full_join_keyword}} | inner | left | natural | outer
     | right )
+  only_keywords: (?!x)x
   # clauses after a select list: words which are not reserved or may precede a bracket
   select_list_end: |-
     (?xi: except | for | from | having | intersect | into | procedure | union

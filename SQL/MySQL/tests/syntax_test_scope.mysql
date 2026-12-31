@@ -30322,6 +30322,14 @@ SELECT 1 FROM t RIGHT OUTER JOIN u ON 1;
 --                    ^^^^^ keyword.other.sql
 --                          ^^^^ keyword.other.sql
 
+-- SELECT <select list> FROM <table name> : ONLY is a name
+SELECT * FROM only WHERE a = 1;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                            ^ - meta.statement
+--            ^^^^ meta.table-name.sql
+--                 ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -32827,6 +32835,14 @@ UPDATE t SET (between, between.a) = (1, 2);
 --            ^^^^^^^ keyword.other.sql
 --                     ^^^^^^^ keyword.other.sql
 --                             ^ meta.column-name.sql
+
+-- UPDATE <table name> SET : ONLY is a name
+UPDATE only SET a = 1;
+-- <- meta.statement.update.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                   ^ - meta.statement
+--     ^^^^ meta.table-name.sql
+--          ^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- USE statements

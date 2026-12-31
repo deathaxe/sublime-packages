@@ -6849,6 +6849,14 @@ SELECT cross, except, fetch, having, inner, intersect, join, natural, outer, ret
 --                                                                                      ^^^^^ meta.column-name.sql
 --                                                                                             ^^^^^^ meta.column-name.sql
 
+-- SELECT <select list> FROM <table name> : ONLY is a name
+SELECT * FROM only WHERE a = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                            ^ - meta.statement
+--            ^^^^ meta.table-name.sql
+--                 ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
@@ -7277,3 +7285,11 @@ UPDATE t SET (allow, allow.a) = (1, 2);
 --            ^^^^^ keyword.other.sql
 --                   ^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
+
+-- UPDATE <table name> SET : ONLY is a name
+UPDATE only SET a = 1;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                   ^ - meta.statement
+--     ^^^^ meta.table-name.sql
+--          ^^^ keyword.other.verb.sql

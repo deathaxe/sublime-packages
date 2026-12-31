@@ -10083,6 +10083,7 @@ variables:
     | tablock | tablockx | updlock | xlock )
   # (TOP, OFFSET … FETCH)
   limit_keywords: (?!x)x
+  only_keywords: (?!x)x
   # words of multi-word option names followed by further name words
   option_name_heads: |-
     (?xi: active | affinity | buffer | cluster | diagnostics | failover | for

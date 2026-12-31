@@ -7581,7 +7581,7 @@ contexts:
       scope: keyword.other.sql
     # <only specification> ::= ONLY ( <table name> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
-    - match: \b(?i:only)\b
+    - match: \b{{only_keywords}}\b
       scope: storage.modifier.sql
       set:
         - maybe-after-table-name
@@ -9584,10 +9584,10 @@ contexts:
 
   expect-target-table-name:
     # <target table> ::= <table name> | ONLY ( <table name> )
-    # (ONLY without parentheses is PostgreSQL)
+    # (ONLY without parentheses is PostgreSQL; MySQL, T-SQL and CQL lack ONLY)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
     - meta_include_prototype: false
-    - match: \b(?i:only)\b
+    - match: \b{{only_keywords}}\b
       scope: storage.modifier.sql
       set: inside-only-table-name-clause
     - include: expect-table-name
@@ -12525,6 +12525,8 @@ variables:
     (?xi: empty | first | last | match | matches | next | past | per | row
     | rows | skip | to )
   offset_keywords: (?i:offset)
+  # ONLY ( <table name> ) of table references and target tables
+  only_keywords: (?i:only)
   # a query or a bracket, which may hold one
   query_or_group_begin: |-
     (?x: (?= \( | \b{{subquery_begin}}\b ) )

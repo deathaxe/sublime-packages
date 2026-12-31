@@ -1340,6 +1340,7 @@ variables:
   fetch_clause_keywords: (?!x)x
   filter_keywords: (?i:where)
   offset_keywords: (?!x)x
+  only_keywords: (?!x)x
   returning_keywords: (?!x)x
   set_operators: (?!x)x
   # CQL has no correlation names: words following a table name in a SELECT statement
