@@ -17915,7 +17915,7 @@ CREATE OR REPLACE ROLE wade WITH ADMIN lorinda@localhost
 --                ^^^^ keyword.other.noun.sql
 --                     ^^^^ entity.name.role.sql
 --                          ^^^^ keyword.other.sql
---                               ^^^^^ variable.parameter.sql
+--                               ^^^^^ keyword.other.sql
 --                                     ^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                            ^ punctuation.accessor.at.sql
 
@@ -17927,7 +17927,7 @@ CREATE ROLE role WITH ADMIN CURRENT_ROLE
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^ entity.name.role.sql
 --               ^^^^ keyword.other.sql
---                    ^^^^^ variable.parameter.sql
+--                    ^^^^^ keyword.other.sql
 --                          ^^^^^^^^^^^^ variable.language.sql
 
 -- CREATE ROLE <role name> , <role name> , <role name>

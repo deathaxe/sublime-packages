@@ -9176,7 +9176,7 @@ CREATE ROLE r WITH ADMIN CURRENT_USER;
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^ variable.parameter.sql
+--                 ^^^^^ keyword.other.sql
 --                       ^^^^^^^^^^^^ variable.language.sql
 --                                   ^ punctuation.terminator.statement.sql
 

@@ -635,7 +635,7 @@ contexts:
     # see <role definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     - match: \b(?i:admin)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: expect-role-name
     - include: else-pop
 
