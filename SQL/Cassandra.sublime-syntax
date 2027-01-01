@@ -260,13 +260,9 @@ contexts:
   maybe-alter-target:
     - meta_prepend: true
     - include: cql-alter-user
-    - include: cql-alter-view
+    - include: alter-materialized-view
     - include: alter-role
     - include: alter-type
-
-  cql-inside-alter-with-options-statement:
-    - include: cql-option-list-with-clauses
-    - include: inside-alter-common-statement
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
@@ -370,25 +366,13 @@ contexts:
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
-  cql-alter-view:
+  inside-alter-view-statement:
+    - meta_prepend: true
+    # <alter view statement> ::= <alter materialized view statement>
     # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
     #   WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: cql-maybe-alter-materialized-view
-    - match: \b(?i:view)\b
-      scope: keyword.other.noun.sql
-      set:
-        - view-meta
-        - cql-inside-alter-with-options-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-
-  cql-maybe-alter-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: cql-alter-view
-    - include: else-pop
+    - include: cql-option-list-with-clauses
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 

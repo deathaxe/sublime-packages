@@ -2218,7 +2218,7 @@ contexts:
     - include: pgsql-alter-tablespace
     - include: pgsql-alter-text-search
     - include: pgsql-alter-trigger
-    - include: pgsql-alter-view
+    - include: alter-view
     - include: alter-domain
     - include: alter-function
     - include: alter-index
@@ -2234,9 +2234,7 @@ contexts:
         - pgsql-maybe-alter-foreign-data-wrapper-type
         - pgsql-maybe-alter-foreign-table
         - pgsql-maybe-foreign-keyword
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: pgsql-maybe-alter-materialized-view
+    - include: alter-materialized-view
     - match: \b(?i:text)\b
       scope: meta.text-search.sql keyword.other.noun.sql
       set: pgsql-maybe-alter-text-search
@@ -2271,11 +2269,6 @@ contexts:
     - include: alter-table
     - match: (?=\S)
       fail: pgsql-alter-foreign
-
-  pgsql-maybe-alter-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: pgsql-alter-view
-    - include: else-pop
 
   pgsql-maybe-alter-procedural-language:
     - meta_content_scope: meta.language.sql
@@ -3394,7 +3387,8 @@ contexts:
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
-  pgsql-alter-view:
+  inside-alter-view-statement:
+    - meta_prepend: true
     # <alter view statement> ::= ALTER [ MATERIALIZED ] VIEW [ IF EXISTS ] <view name>
     #   { ALTER [ COLUMN ] <column name> { SET DEFAULT <expression> | DROP DEFAULT }
     #   | OWNER TO <role name> | RENAME [ [ COLUMN ] <column name> ] TO <view name>
@@ -3402,15 +3396,6 @@ contexts:
     #   | RESET ( <option name> [ , ... ] ) | ... }
     # https://www.postgresql.org/docs/current/sql-alterview.html
     # https://www.postgresql.org/docs/current/sql-altermaterializedview.html
-    - match: \b(?i:view)\b
-      scope: keyword.other.noun.sql
-      set:
-        - view-meta
-        - pgsql-inside-alter-view-statement
-        - maybe-other-name
-        - pgsql-maybe-alter-view-if-exists-clause
-
-  pgsql-inside-alter-view-statement:
     # <alter materialized view action> ::= <alter column definition> | <cluster on clause>
     #   | <alter set action> | <reset clause> | <owner to clause>
     # (a comma separated list; also <depends on extension clause>)
@@ -3419,12 +3404,10 @@ contexts:
     - include: pgsql-cluster-on-clauses
     - include: pgsql-depends-on-extension-clauses
     - include: comma-separators
-    - include: inside-alter-common-statement
 
-  pgsql-maybe-alter-view-if-exists-clause:
-    - meta_include_prototype: false
+  maybe-alter-view-if-exists-clause:
+    - meta_prepend: true
     - include: pgsql-all-in-tablespace-clause
-    - include: maybe-if-exists-clause
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 

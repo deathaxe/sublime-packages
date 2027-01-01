@@ -9009,10 +9009,7 @@ ALTER VIEW dbo.v (a, b) AS SELECT 1, 2;
 ALTER MATERIALIZED VIEW s.v REBUILD;
 -- <- meta.statement.alter.sql - meta.view
 --^^^^ meta.statement.alter.sql - meta.view
---    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
---                ^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
---                 ^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
---                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
 --                                 ^ - meta.statement - meta.view
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
 --                        ^ meta.other-name.sql
@@ -9021,12 +9018,23 @@ ALTER MATERIALIZED VIEW s.v REBUILD;
 ALTER MATERIALIZED VIEW v DISABLE;
 -- <- meta.statement.alter.sql - meta.view
 --^^^^ meta.statement.alter.sql - meta.view
---    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
---                ^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
---                 ^^^^ meta.statement.alter.sql meta.view.sql meta.view.sql
---                     ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
 --                               ^ - meta.statement - meta.view
 --                        ^^^^^^^ keyword.other.verb.sql
+
+-- ALTER MATERIALIZED VIEW <view name> { REBUILD | DISABLE } (split over lines)
+ALTER MATERIALIZED
+-- <- meta.statement.alter.sql - meta.view
+--^^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--    ^^^^^^^^^^^^ keyword.other.noun.sql
+VIEW v REBUILD;
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql - meta.view meta.view
+--^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.view meta.view
+--            ^ - meta.statement - meta.view
+--   ^ meta.other-name.sql
+--     ^^^^^^^ keyword.other.verb.sql
+--            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER WORKLOAD CLASSIFIER statements

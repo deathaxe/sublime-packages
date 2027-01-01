@@ -4581,7 +4581,8 @@ contexts:
     - include: tsql-alter-security-policy
     - include: tsql-alter-service
     - include: tsql-alter-trigger
-    - include: tsql-alter-view
+    - include: alter-materialized-view
+    - include: alter-view
     - include: tsql-alter-workload
     - include: tsql-alter-xml-schema-collection
     - include: tsql-partition-object
@@ -6532,26 +6533,14 @@ contexts:
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
-  tsql-alter-view:
+  inside-alter-view-statement:
+    # (ALTER VIEW takes the definition of CREATE VIEW)
     # see <alter materialized view statement>
-    - match: \b(?i:(materialized)\s+(view))\b
-      captures:
-        1: meta.view.sql keyword.other.noun.sql
-        2: meta.view.sql keyword.other.noun.sql
-      set:
-        - view-meta
-        - inside-create-view-statement
-        - maybe-other-name
     # <alter view statement> ::= ALTER VIEW [ <schema name> . ] <view name>
     #   [ ( <column name> [ , ... ] ) ] [ WITH <view attribute> [ , ... ] ]
     #   AS <select statement> [ WITH CHECK OPTION ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-view-transact-sql
-    - match: \b(?i:view)\b
-      scope: keyword.other.noun.sql
-      set:
-        - view-meta
-        - inside-create-view-statement
-        - maybe-other-name
+    - include: inside-create-view-statement
 
 ###[ DDL ALTER WORKLOAD STATEMENTS ]###########################################
 

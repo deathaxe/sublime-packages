@@ -11423,6 +11423,20 @@ ALTER MATERIALIZED VIEW v AS SELECT 1;
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- ALTER MATERIALIZED SQL SECURITY INVOKER VIEW <view name> AS <query expression>
+ALTER MATERIALIZED SQL SECURITY INVOKER VIEW v AS SELECT 1;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
+--                                      ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                                                ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
+--                                                        ^ - meta.statement - meta.view
+--    ^^^^^^^^^^^^ keyword.other.noun.sql
+--                 ^^^ variable.parameter.sql
+--                                      ^^^^ keyword.other.noun.sql
+--                                           ^ meta.other-name.sql
+
 -- ALTER MATERIALIZED (incomplete)
 ALTER MATERIALIZED;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
@@ -23662,6 +23676,20 @@ CREATE MATERIALIZED DEFINER = u@h VIEW v AS SELECT 1;
 --                                          ^^^^^^ keyword.other.verb.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE MATERIALIZED SQL SECURITY INVOKER VIEW <view name> AS <query expression>
+CREATE MATERIALIZED SQL SECURITY INVOKER VIEW v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+--                                       ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                                 ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                                         ^ - meta.statement - meta.view
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^ variable.parameter.sql
+--                                       ^^^^ keyword.other.noun.sql
+--                                            ^ entity.name.struct.other.sql
 
 -- CREATE OR REPLACE ALGORITHM = MERGE MATERIALIZED DEFINER = <user> SQL SECURITY INVOKER VIEW <view name> AS <query expression>
 CREATE OR REPLACE ALGORITHM = MERGE

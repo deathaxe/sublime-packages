@@ -1423,7 +1423,7 @@ contexts:
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
   create-materialized-view:
-    # used by Cassandra and PostgreSQL
+    # used by Cassandra, MySQL, PostgreSQL and T-SQL
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: maybe-create-materialized-view
@@ -2409,6 +2409,40 @@ contexts:
         - expect-column-name
         - maybe-if-exists-clause
     - include: else-pop
+
+###[ DDL ALTER VIEW STATEMENTS ]###############################################
+
+  # (ANSI has no ALTER VIEW statement, dialects include these)
+  alter-materialized-view:
+    # used by Cassandra, MySQL, PostgreSQL and T-SQL
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: maybe-alter-materialized-view
+
+  maybe-alter-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: alter-view
+    - include: else-pop
+
+  alter-view:
+    - match: \b(?i:view)\b
+      scope: keyword.other.noun.sql
+      set:
+        - view-meta
+        - inside-alter-view-statement
+        - maybe-other-name
+        - maybe-alter-view-if-exists-clause
+
+  inside-alter-view-statement:
+    # <alter view statement> ::= ALTER VIEW <view name> ...
+    # (no ANSI statement, dialects add their actions)
+    # https://www.postgresql.org/docs/current/sql-alterview.html
+    - include: inside-alter-common-statement
+
+  maybe-alter-view-if-exists-clause:
+    # hook for the clauses of dialects in place of the name
+    - meta_include_prototype: false
+    - include: maybe-if-exists-clause
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 

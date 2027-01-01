@@ -96,9 +96,7 @@ contexts:
       set:
         - mysql-maybe-create-view-definer
         - mysql-maybe-algorithm-assignment
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: mysql-maybe-create-materialized-view
+    - include: create-materialized-view
     # <definer clause> ::= DEFINER = <role name>
     #   (precedes PROCEDURE | FUNCTION | TRIGGER | EVENT | [ JSON [ RELATIONAL ] DUALITY ] VIEW)
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
@@ -734,6 +732,12 @@ contexts:
 
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
+  maybe-create-materialized-view:
+    - meta_prepend: true
+    # [ <definer clause> ] [ <sql security clause> ] may follow MATERIALIZED
+    - include: mysql-create-view-definer
+    - include: mysql-create-view-security
+
   inside-create-view-statement:
     - meta_prepend: true
     - include: mysql-view-column-lists
@@ -749,29 +753,28 @@ contexts:
         - maybe-table-element
 
   mysql-maybe-create-view-definer:
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: mysql-maybe-create-materialized-view
+    - include: create-materialized-view
+    - include: mysql-create-view-definer
+    - include: mysql-maybe-create-view-security
+
+  mysql-create-view-definer:
     - match: \b(?i:definer)\b
       scope: variable.parameter.sql
       set:
         - mysql-maybe-create-view-security
         - mysql-maybe-user-assignment
-    - include: mysql-maybe-create-view-security
-
-  mysql-maybe-create-materialized-view:
-    # [ <definer clause> ] [ <sql security clause> ] may follow MATERIALIZED
-    - meta_content_scope: meta.view.sql
-    - include: mysql-maybe-create-view-definer
 
   mysql-maybe-create-view-security:
+    - include: mysql-create-view-security
+    - include: mysql-maybe-create-view
+
+  mysql-create-view-security:
     # see <sql security clause>
     - match: \b(?i:sql)\b
       scope: variable.parameter.sql
       set:
         - mysql-maybe-create-view
         - maybe-sql-security-keyword
-    - include: mysql-maybe-create-view
 
   mysql-maybe-create-view:
     - include: mysql-create-target-prefixes
@@ -942,7 +945,7 @@ contexts:
     - include: mysql-alter-server
     - include: mysql-alter-or-drop-tablespace
     - include: mysql-alter-user
-    - include: mysql-alter-view
+    - include: alter-view
     - include: alter-function
     - include: alter-sequence
 
@@ -958,7 +961,7 @@ contexts:
     - meta_content_scope: meta.view.sql
     - match: \b(?i:duality|relational)\b
       scope: keyword.other.noun.sql
-    - include: mysql-alter-view
+    - include: alter-view
     - include: else-pop
 
   mysql-maybe-undo-tablespace:
@@ -983,9 +986,7 @@ contexts:
       set:
         - mysql-maybe-alter-view-definer
         - mysql-maybe-algorithm-assignment
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: mysql-maybe-alter-materialized-view
+    - include: alter-materialized-view
     # see <definer clause>, <alter event statement>, <alter view statement>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     - match: \b(?i:definer)\b
@@ -993,39 +994,34 @@ contexts:
       set:
         - mysql-maybe-alter-definer-target
         - mysql-maybe-user-assignment
-    - match: \b(?i:sql)\b
-      scope: variable.parameter.sql
-      set:
-        - mysql-maybe-alter-view
-        - maybe-sql-security-keyword
+    - include: mysql-alter-view-security
 
   mysql-maybe-alter-definer-target:
     - include: mysql-alter-event
     - include: mysql-maybe-alter-view-security
 
   mysql-maybe-alter-view-definer:
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: mysql-maybe-alter-materialized-view
+    - include: alter-materialized-view
+    - include: mysql-alter-view-definer
+    - include: mysql-maybe-alter-view-security
+
+  mysql-alter-view-definer:
     - match: \b(?i:definer)\b
       scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view-security
         - mysql-maybe-user-assignment
-    - include: mysql-maybe-alter-view-security
-
-  mysql-maybe-alter-materialized-view:
-    # see <alter view statement>: MATERIALIZED [ <definer clause> ] [ <sql security clause> ]
-    - meta_content_scope: meta.view.sql
-    - include: mysql-maybe-alter-view-definer
 
   mysql-maybe-alter-view-security:
+    - include: mysql-alter-view-security
+    - include: mysql-maybe-alter-view
+
+  mysql-alter-view-security:
     - match: \b(?i:sql)\b
       scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view
         - maybe-sql-security-keyword
-    - include: mysql-maybe-alter-view
 
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
 
@@ -1783,26 +1779,22 @@ contexts:
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
+  maybe-alter-materialized-view:
+    - meta_prepend: true
+    # [ <definer clause> ] [ <sql security clause> ] may follow MATERIALIZED
+    - include: mysql-alter-view-definer
+    - include: mysql-alter-view-security
+
+  inside-alter-view-statement:
+    - meta_prepend: true
+    - include: mysql-view-column-lists
+    - include: as-subquery-clause
+
   mysql-maybe-alter-view:
     - include: mysql-alter-target-prefixes
     - include: ddl-target-modifiers
-    - include: mysql-alter-view
+    - include: alter-view
     - include: else-pop
-
-  mysql-alter-view:
-    # see <alter view statement>, <alter json duality view statement>
-    - match: \b(?i:view)\b
-      scope: keyword.other.noun.sql
-      set:
-        - view-meta
-        - mysql-inside-alter-view-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-
-  mysql-inside-alter-view-statement:
-    - include: mysql-view-column-lists
-    - include: as-subquery-clause
-    - include: inside-alter-common-statement
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
