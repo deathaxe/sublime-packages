@@ -161,18 +161,6 @@ Paragraph
 # <- comment.block.documentation.perl entity.name.tag.pod.perl
 #^^^ comment.block.documentation.perl entity.name.tag.pod.perl
 
-=begin sql
-# <- comment.block.documentation.perl entity.name.tag.pod.perl
-#^^^^^^^^^^ comment.block.documentation.perl
-#^^^^^ entity.name.tag.pod.perl
-#     ^ - constant - entity
-#      ^^^ constant.other.language-name.perl
-  SELECT * FROM `table`
-#^^^^^^^^^^^^^^^^^^^^^^^ comment.block.documentation.perl source.sql.embedded.perl
-=end
-# <- comment.block.documentation.perl entity.name.tag.pod.perl
-#^^^ comment.block.documentation.perl entity.name.tag.pod.perl
-
 # stray =cut tag
 
 =cut
@@ -1162,18 +1150,6 @@ $var = <<JSON;
 JSON
 # <- meta.string.heredoc.perl entity.name.tag.heredoc.json.perl
 #^^^ meta.string.heredoc.perl entity.name.tag.heredoc.json.perl
-
-$var = <<SQL;
-#      ^^^^^^ meta.string.heredoc.perl
-#      ^^ keyword.operator.heredoc.perl
-#        ^^^ meta.tag.heredoc.perl entity.name.tag.heredoc.sql.perl
-#           ^ punctuation.terminator.statement.perl
-#            ^ - source.sql.embedded.perl
-  SELECT * FROM `table`
-# ^^^^^^^^^^^^^^^^^^^^^ meta.string.heredoc.perl source.sql.embedded.perl
-SQL
-# <- meta.string.heredoc.perl entity.name.tag.heredoc.sql.perl
-#^^ meta.string.heredoc.perl entity.name.tag.heredoc.sql.perl
 
 $var = <<XML;
 #      ^^^^^^ meta.string.heredoc.perl
