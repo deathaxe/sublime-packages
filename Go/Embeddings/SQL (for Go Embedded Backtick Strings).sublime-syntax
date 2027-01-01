@@ -24,3 +24,11 @@ contexts:
   string-prototype:
     - meta_prepend: true
     - include: scope:source.go#match-raw-string-content
+
+variables:
+
+  # a Go template action or a format verb may stand for a name, braces of
+  # actions are no SQL braces
+  brace_start: \{(?!\{)
+  interpolation_start: |-
+    (?x: \{\{ | %(?:\[\d+\])?[bcdeEfFgGoOpqsTtUvwxX] )

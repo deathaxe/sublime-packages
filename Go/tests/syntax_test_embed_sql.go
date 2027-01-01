@@ -128,6 +128,14 @@ q = `SELECT '%s', '{{.a}}' FROM [%s] /* {{.b}} */`
 //                               ^^ constant.other.placeholder.go
 //                                      ^^^^^^ comment.block.sql meta.interpolation.go
 
+// verbs and actions as names of T-SQL column definitions
+//language=t-sql
+q = `CREATE TABLE {{.t}} (%s int, {{.c}} int)`
+//                ^^^^^^ meta.interpolation.go
+//                        ^^ meta.column-name.sql constant.other.placeholder.go
+//                           ^^^ storage.type.sql
+//                                ^^^^^^ meta.column-name.sql meta.interpolation.go
+
 // ----------------------------------------------------------------------------
 // Templates
 // ----------------------------------------------------------------------------
@@ -176,3 +184,19 @@ require.Equal(t, 1, db.QueryInt(env, `SELECT count(*) FROM s.{{.table}} ORDER BY
 //                                                                                         ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
 //                                                                                          ^ punctuation.section.parens.end.go - invalid
 //                                                                                           ^ punctuation.section.parens.end.go - invalid
+
+// an action starting a table name
+//language=sql
+q = `SELECT count(*) FROM {{.t}} WHERE a = 1`
+//                        ^^^^^^ meta.table-name.sql meta.interpolation.go
+//language=sql
+q = `DROP TABLE IF EXISTS {{.t}}`
+//                        ^^^^^^ meta.table-name.sql meta.interpolation.go
+
+// verbs and actions as names of column definitions
+//language=sql
+q = `CREATE TABLE {{.t}} (%s int, {{.c}} int)`
+//                        ^^ meta.column-name.sql constant.other.placeholder.go
+//                           ^^^ storage.type.sql
+//                                ^^^^^^ meta.column-name.sql meta.interpolation.go
+//                                       ^^^ storage.type.sql
