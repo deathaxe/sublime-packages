@@ -10,29 +10,42 @@ contexts:
 
   prototype:
     - meta_prepend: true
-    - include: Ruby.sublime-syntax#escaped-char
+    - include: sql-escaped-char
     - include: Ruby.sublime-syntax#sql-placeholder
     - include: Ruby.sublime-syntax#embedded-ruby
 
   comment-prototype:
     - meta_prepend: true
-    - include: Ruby.sublime-syntax#escaped-char
+    - include: sql-escaped-char
     - include: Ruby.sublime-syntax#sql-placeholder
     - include: Ruby.sublime-syntax#embedded-ruby
 
   identifier-prototype:
     - meta_prepend: true
-    - include: Ruby.sublime-syntax#escaped-char
+    - include: sql-escaped-char
     - include: Ruby.sublime-syntax#sql-placeholder
     - include: Ruby.sublime-syntax#embedded-ruby
 
   string-prototype:
     - meta_prepend: true
-    - include: Ruby.sublime-syntax#escaped-char
+    - include: sql-escaped-char
     - include: Ruby.sublime-syntax#sql-placeholder
     - include: Ruby.sublime-syntax#interpolated-ruby
 
+  sql-escaped-char:
+    # an escaped backslash of SQL; a lone one is left to SQL, which may escape
+    # a quote or a token of a regular expression with it
+    - match: (?:\\\\){2}|\\\\(?=#[{$@])
+      scope: constant.character.escape.ruby
+    - match: (?:\\(?:[MC]-|c)){1,2}[^\\]
+      scope: constant.character.escape.ruby
+    - match: \\(?:u\{[\h ]*\}|u\h{4}|x\h{1,2}|[0-7]{1,3}|[^\\'"])
+      scope: constant.character.escape.ruby
+
 variables:
+  # the host may escape quotes
+  double_quote: \\?"
+  single_quote: \\?'
   # an SQL backslash is escaped by the host, too
   backslash: \\\\
   # an interpolation or a placeholder may stand for a name

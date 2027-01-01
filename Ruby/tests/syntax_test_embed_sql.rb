@@ -114,3 +114,51 @@ q = <<~SQL
 #             ^^^^^ meta.table.sql keyword.other
 #                                     ^^ constant.character.escape.ruby
 SQL
+
+# a backslash of the SQL, doubled for Ruby, escapes a quote of the SQL
+q = <<~SQL
+  SELECT E'b\\'c', 'd\\', x FROM t
+#        ^^^^^^^^ meta.string.sql
+#                ^^ - meta.string.sql
+#                  ^^^^^ meta.string.sql
+#                       ^^^^^^^^^^ - meta.string.sql
+#           ^^^ constant.character.escape.sql
+#                         ^ meta.column-name.sql
+#                           ^^^^ keyword.other.sql
+SQL
+
+# escapes of a regular expression of the SQL
+q = <<~SQL
+  SELECT a FROM t WHERE a ~ '\\(\\d+' AND b = 1
+#                            ^^^ constant.character.escape
+#                               ^^^ keyword.control.character-class
+#                                     ^^^ keyword.operator.logical.sql
+SQL
+
+# a backslash of the SQL ahead of an interpolation
+q = <<~SQL
+  SELECT a FROM t WHERE b = 'c\\#{d}' AND e = 1
+#                             ^^ constant.character.escape.ruby
+#                               ^^^^ meta.interpolation.ruby
+#                                     ^^^ keyword.operator.logical.sql
+SQL
+
+# an escaped quote is a quote of the SQL, as Ruby removes the backslash
+q = <<~SQL
+  SELECT \'x\', e FROM t
+#        ^^^^^ meta.string.sql
+#             ^^^^^^^^^^ - meta.string.sql
+#        ^^ punctuation.definition.string.begin.sql
+#           ^^ punctuation.definition.string.end.sql
+#                 ^^^^ keyword.other.sql
+SQL
+
+# escaped double quotes and control characters
+q = <<~SQL
+  SELECT \"a\", '\C-\M-x' FROM t
+#        ^^^^^ meta.column-name.sql
+#        ^^ punctuation.definition.identifier.begin.sql
+#           ^^ punctuation.definition.identifier.end.sql
+#                ^^^^^^^ constant.character.escape.ruby
+#                         ^^^^ keyword.other.sql
+SQL
