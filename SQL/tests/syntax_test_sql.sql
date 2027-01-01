@@ -1,0 +1,16 @@
+-- SYNTAX TEST "Packages/SQL/SQL.sublime-syntax"
+
+-- the default SQL syntax is PostgreSQL
+SELECT "a"::text, $1 FROM t WHERE b = $$c$$;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--     ^^^ meta.column-name.sql
+--        ^^ keyword.operator
+--          ^^^^ storage.type.sql
+--                ^^ variable.parameter
+--                                    ^^^^^ string.quoted.dollar.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+
+-- a number sign is an operator, not a comment
+SELECT a # b FROM t;
+--       ^ keyword.operator - comment
+--           ^^^^ keyword.other.sql

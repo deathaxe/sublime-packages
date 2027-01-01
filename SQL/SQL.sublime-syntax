@@ -4,7 +4,7 @@ name: SQL
 scope: source.sql
 version: 2
 
-extends: Packages/SQL/MySQL.sublime-syntax
+extends: Packages/SQL/PostgreSQL.sublime-syntax
 
 file_extensions:
   - sql

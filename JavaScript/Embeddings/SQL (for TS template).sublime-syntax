@@ -45,19 +45,6 @@ contexts:
     - include: template-escapes
     - include: template-backtick-escapes
 
-  backtick-quoted-identifier-part:
-    - match: \\\`
-      scope: punctuation.definition.identifier.begin.sql
-      set: inside-backtick-quoted-identifier-part
-
-  inside-backtick-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \\\`
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
   template-escapes:
     # the host removes the backslash of an escaped quote: it is a quote of SQL
     - match: \\\n
@@ -76,7 +63,7 @@ contexts:
       pop: 1
 
 variables:
-  # the host may escape quotes; backticks of quoted identifiers have to be
+  # the host may escape quotes; backticks have to be
   backtick_quote: \\`
   double_quote: \\?"
   single_quote: \\?'
