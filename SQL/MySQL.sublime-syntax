@@ -6552,6 +6552,14 @@ contexts:
     - match: (?={{double_quote}})
       pop: 1
 
+  maybe-regexp-group-kind:
+    # (?> atomic group (ICU, PCRE2) | (?| branch reset (PCRE2)
+    # https://mariadb.com/docs/server/reference/sql-functions/string-functions/regular-expressions-functions/pcre
+    - meta_prepend: true
+    - match: \?[>|]
+      scope: constant.other.assertion.regexp.sql
+      pop: 1
+
 ###[ LITERAL STRINGS ]#########################################################
 
   strings:

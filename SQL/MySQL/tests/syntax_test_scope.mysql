@@ -37018,6 +37018,29 @@ SELECT a REGEXP '(?i:d)(?-i)';
 --                ^^^ storage.modifier.mode.regexp.sql
 --                      ^^^ storage.modifier.mode.regexp.sql
 
+-- <pattern>: atomic group (ICU, PCRE2) and branch reset (PCRE2)
+SELECT a REGEXP '(?>b)(?|c)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                         ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^ - meta.statement - meta.string
+--                ^^ constant.other.assertion.regexp.sql
+--                     ^^ constant.other.assertion.regexp.sql
+
+-- <pattern>: a group has one kind only
+SELECT a REGEXP '(?>?|b)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                      ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                       ^ - meta.statement - meta.string
+--                ^^ constant.other.assertion.regexp.sql
+--                  ^ keyword.operator.quantifier.regexp.sql
+--                   ^ keyword.operator.alternation.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
