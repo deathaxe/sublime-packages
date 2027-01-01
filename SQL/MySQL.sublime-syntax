@@ -5599,6 +5599,12 @@ contexts:
         2: keyword.other.mysql
       push: inside-next-value-expression
 
+  predicates:
+    - meta_append: true
+    - include: mysql-member-of-predicates
+    - include: mysql-regexp-predicates
+    - include: mysql-sounds-like-predicates
+
   mysql-odbc-escapes:
     # <odbc escape> ::= { <identifier> <expression> }, among them { d | t | ts <string literal> }
     # https://dev.mysql.com/doc/refman/26.10/en/expressions.html
@@ -5852,6 +5858,22 @@ contexts:
       scope: keyword.other.sql
       push: expect-character-set-name
 
+###[ COMPARISON PREDICATES ]###################################################
+
+  comparison-predicates:
+    - meta_prepend: true
+    # <null-safe equal operator> ::= '<=>'
+    # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#operator_equal-to
+    - match: <=>
+      scope: keyword.operator.comparison.sql
+
+  comparison-predicate:
+    # see <null-safe equal operator>
+    - meta_prepend: true
+    - match: <=>
+      scope: keyword.operator.comparison.sql
+      pop: 1
+
 ###[ LIKE PREDICATES ]#########################################################
 
   like-any-escape-strings:
@@ -5995,6 +6017,47 @@ contexts:
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
 
+###[ MEMBER PREDICATES ]#######################################################
+
+  mysql-member-of-predicates:
+    # <member of predicate> ::= <expression> MEMBER OF ( <json array> )
+    # <json array> ::= <expression>
+    # (MEMBER is no reserved word: a column name unless OF follows; OF may be on a later line)
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_member-of
+    - match: \b(?i:member)\b
+      branch_point: mysql-member-of-predicate
+      branch:
+        - mysql-member-of-predicate
+        - mysql-column-name-meta
+
+  mysql-member-of-predicate:
+    - meta_include_prototype: false
+    - meta_scope: keyword.operator.comparison.sql
+    - match: ''
+      set: mysql-inside-member-of-predicate
+
+  mysql-inside-member-of-predicate:
+    # see <member of predicate>
+    - match: \b(?i:of)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - match: (?=\S)
+      fail: mysql-member-of-predicate
+
+  mysql-column-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.column-name.sql
+    - include: immediately-pop
+
+###[ REGEXP PREDICATES ]#######################################################
+
+  mysql-regexp-predicates:
+    # <regexp predicate> ::= <expression> [ NOT ] { REGEXP | RLIKE } <pattern>
+    # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#operator_regexp
+    - match: \b(?i:regexp|rlike)\b
+      scope: keyword.operator.comparison.sql
+      push: maybe-regexp-string
+
 ###[ SIMILAR PREDICATES ]######################################################
 
   maybe-similar-string:
@@ -6003,6 +6066,32 @@ contexts:
     - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: mysql-inside-double-quoted-string
+
+###[ SOUNDS LIKE PREDICATES ]##################################################
+
+  mysql-sounds-like-predicates:
+    # <sounds like predicate> ::= <expression> SOUNDS LIKE <expression>
+    # (SOUNDS is no reserved word: a column name unless LIKE follows; LIKE may be on a later line)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#operator_sounds-like
+    - match: \b(?i:sounds)\b
+      branch_point: mysql-sounds-like-predicate
+      branch:
+        - mysql-sounds-like-predicate
+        - mysql-column-name-meta
+
+  mysql-sounds-like-predicate:
+    - meta_include_prototype: false
+    - meta_scope: keyword.operator.comparison.sql
+    - match: ''
+      set: mysql-inside-sounds-like-predicate
+
+  mysql-inside-sounds-like-predicate:
+    # see <sounds like predicate>
+    - match: \b(?i:like)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - match: (?=\S)
+      fail: mysql-sounds-like-predicate
 
 ###[ VALUES ]##################################################################
 
@@ -6538,10 +6627,6 @@ contexts:
     - meta_prepend: true
     # see <assignment operator>
     - include: colon-equals-assignment-operators
-    # <null-safe equal operator> ::= '<=>'
-    # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#operator_equal-to
-    - match: <=>
-      scope: keyword.operator.comparison.sql
     # <logical not operator> ::= !
     # https://dev.mysql.com/doc/refman/26.10/en/logical-operators.html#operator_not
     - match: \!(?!=)
@@ -6559,66 +6644,9 @@ contexts:
     - match: \b(?i:div|mod(?!\())\b
       scope: keyword.operator.arithmetic.sql
     - include: modulo-operators
-    # <regexp predicate> ::= <expression> [ NOT ] { REGEXP | RLIKE } <pattern>
-    # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#operator_regexp
-    - match: \b(?i:regexp|rlike)\b
-      scope: keyword.operator.comparison.sql
-      push: maybe-regexp-string
-    # <member of operator> ::= <expression> MEMBER OF ( <json array> )
-    # <json array> ::= <expression>
-    # (MEMBER is no reserved word: a column name unless OF follows; OF may be on a later line)
-    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_member-of
-    - match: \b(?i:member)\b
-      branch_point: mysql-member-of-operator
-      branch:
-        - mysql-member-of-operator
-        - mysql-column-name-meta
-    # <sounds like predicate> ::= <expression> SOUNDS LIKE <expression>
-    # (SOUNDS is no reserved word: a column name unless LIKE follows; LIKE may be on a later line)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#operator_sounds-like
-    - match: \b(?i:sounds)\b
-      branch_point: mysql-sounds-like-operator
-      branch:
-        - mysql-sounds-like-operator
-        - mysql-column-name-meta
-
-  mysql-column-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.column-name.sql
-    - include: immediately-pop
-
-  mysql-member-of-operator:
-    - meta_include_prototype: false
-    - meta_scope: keyword.operator.comparison.sql
-    - match: ''
-      set: mysql-inside-member-of-operator
-
-  mysql-inside-member-of-operator:
-    - match: \b(?i:of)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - match: (?=\S)
-      fail: mysql-member-of-operator
-
-  mysql-sounds-like-operator:
-    - meta_include_prototype: false
-    - meta_scope: keyword.operator.comparison.sql
-    - match: ''
-      set: mysql-inside-sounds-like-operator
-
-  mysql-inside-sounds-like-operator:
-    - match: \b(?i:like)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - match: (?=\S)
-      fail: mysql-sounds-like-operator
 
   maybe-operator:
-    # see <null-safe equal operator>
     - meta_prepend: true
-    - match: <=>
-      scope: keyword.operator.comparison.sql
-      pop: 1
     # <json column path> ::= <column name> { -> | ->> } <json path>
     # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
     # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path

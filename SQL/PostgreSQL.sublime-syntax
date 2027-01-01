@@ -5467,6 +5467,13 @@ contexts:
     - meta_prepend: true
     - include: pgsql-range-operators
 
+  predicates:
+    - meta_append: true
+    - include: pgsql-like-operator-predicates
+    # (behind LIKE operators, whose prefix they share)
+    - include: pgsql-regexp-operator-predicates
+    - include: pgsql-null-predicates
+
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   built-in-scalar-function-calls:
@@ -5703,6 +5710,16 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+###[ COMPARISON PREDICATES ]###################################################
+
+  comparison-predicates:
+    - meta_append: true
+    # <pattern comparison operator> ::= '~<~' | '~<=~' | '~>=~' | '~>~'
+    # (and ~= of geometric types: no regular expressions)
+    # https://www.postgresql.org/docs/current/indexes-opclass.html
+    - match: ~(?:[<>]=?~|=)
+      scope: keyword.operator.comparison.sql
 
 ###[ IS PREDICATES ]###########################################################
 
@@ -6000,6 +6017,31 @@ contexts:
     - include: brackets-end
     - include: pgsql-range-operators
     - include: expressions
+
+  pgsql-like-operator-predicates:
+    # <like operator> ::= <expression> { ~~ | ~~* | !~~ | !~~* } <pattern>
+    # (LIKE, ILIKE, NOT LIKE and NOT ILIKE, without ESCAPE clause)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    - match: '!?~~\*?'
+      scope: keyword.operator.comparison.sql
+      push: maybe-like-string
+
+###[ NULL PREDICATES ]#########################################################
+
+  pgsql-null-predicates:
+    # <null test> ::= <expression> ISNULL | <expression> NOTNULL
+    # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
+    - match: \b(?i:isnull|notnull)\b
+      scope: keyword.operator.comparison.psql
+
+###[ REGEXP PREDICATES ]#######################################################
+
+  pgsql-regexp-operator-predicates:
+    # <posix regex match> ::= <string literal> { ~ | ~* | !~ | !~* } <pattern>
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
+    - match: '!?~\*?'
+      scope: keyword.operator.comparison.sql
+      push: maybe-regexp-string
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -6888,19 +6930,12 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
     - match: '{{other_operators}}'
       scope: keyword.operator.psql
-    # (before the regex operators, whose prefix they share)
-    - include: pgsql-like-operators
-    - include: pgsql-regex-operators
     # <exponentiation operator> ::= ^
     # https://www.postgresql.org/docs/current/functions-math.html#FUNCTIONS-MATH-OP-TABLE
     - match: \^
       scope: keyword.operator.arithmetic.sql
     - include: modulo-operators
     - include: bitwise-operators
-    # <null test> ::= <expression> ISNULL | <expression> NOTNULL
-    # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
-    - match: \b(?i:isnull|notnull)\b
-      scope: keyword.operator.comparison.psql
     # integer FOR loop range: <expression> .. <expression> (see <integer for loop>)
     - match: \.\.
       scope: keyword.operator.psql
@@ -6916,26 +6951,6 @@ contexts:
     - match: '::'
       scope: keyword.operator.cast.psql
       push: expect-type
-
-  pgsql-like-operators:
-    # <like operator> ::= <expression> { ~~ | ~~* | !~~ | !~~* } <pattern>
-    # (LIKE, ILIKE, NOT LIKE and NOT ILIKE, without ESCAPE clause)
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
-    - match: '!?~~\*?'
-      scope: keyword.operator.comparison.sql
-      push: maybe-like-string
-
-  pgsql-regex-operators:
-    # <pattern comparison operator> ::= '~<~' | '~<=~' | '~>=~' | '~>~'
-    # (and ~= of geometric types: no regular expressions)
-    # https://www.postgresql.org/docs/current/indexes-opclass.html
-    - match: ~(?:[<>]=?~|=)
-      scope: keyword.operator.comparison.sql
-    # <posix regex match> ::= <string literal> { ~ | ~* | !~ | !~* } <pattern>
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-    - match: '!?~\*?'
-      scope: keyword.operator.comparison.sql
-      push: maybe-regexp-string
 
   maybe-operator:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
@@ -7307,6 +7322,9 @@ variables:
   # <operator characters> end before comments and placeholders of hosts;
   # more than one character ending with + or - need one of ~ ! @ # % ^ & | ` ?
   # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
+  # (~ is a regular expression match: see pgsql-regexp-operator-predicates)
+  bitwise_operators: |-
+    (?x: << | >> | [&^] | \|(?!\|) )
   operator_break: (?!{{operator_char}}*{{operator_last_char}})
   operator_char: (?:(?!--|/\*|{{interpolation_start}})[-+*/<>=~!@#%^&|`?])
   operator_chars: |-

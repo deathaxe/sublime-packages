@@ -7624,6 +7624,7 @@ contexts:
     - include: groups
     - include: comma-separators
     - include: operators
+    - include: predicates
     - include: aggregate-filter-clauses
     - include: case-expressions
     - include: collate-clauses
@@ -7631,6 +7632,7 @@ contexts:
     - include: column-alias-clauses
     - include: constraint-clauses
     - include: interval-literals
+    - include: regexp-predicates
     - include: like-predicates
     - include: similar-predicates
     - include: literals-and-variables
@@ -7754,6 +7756,18 @@ contexts:
       scope: keyword.other.sql
       set: maybe-other-name
     - include: else-pop
+
+  predicates:
+    # see <predicate> at expressions; beside `operators` wherever predicates follow an operand
+    # (those taking a pattern are included on their own: LIKE, LIKE_REGEX, SIMILAR TO)
+    - include: comparison-predicates
+    - include: between-predicates
+    - include: exists-predicates
+    - include: in-predicates
+    - include: is-predicates
+    - include: match-predicates
+    - include: overlaps-predicates
+    - include: unique-predicates
 
   time-zone-expressions:
     # used by ANSI SQL, PostgreSQL and T-SQL
@@ -8882,11 +8896,76 @@ contexts:
       set: inside-query-expression
     - include: maybe-after-group
 
+###[ BETWEEN PREDICATES ]######################################################
+
+  between-predicates:
+    # <between predicate> ::= <expression> <between predicate part 2>
+    # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
+    #   <expression> AND <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate-part-2
+    - match: \b(?i:between)\b
+      scope: keyword.operator.comparison.sql
+      push: inside-between-predicate
+
+  inside-between-predicate:
+    # see <between predicate part 2>: the lower bound ends at its AND
+    - match: \b(?i:asymmetric|symmetric)\b
+      scope: keyword.operator.comparison.sql
+    - match: \b(?i:and)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    # (a BETWEEN missing its AND ends with its statement)
+    - include: pop-before-reserved-word-except-call
+    - include: expressions
+
+###[ COMPARISON PREDICATES ]###################################################
+
+  comparison-predicates:
+    # <comparison predicate> ::= <expression> <comp op> <expression>
+    # <comp op> ::= = | '<>' | '<' | '>' | '<=' | '>='
+    # (!= is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#comparison-predicate
+    - match: '[!<>]=|<>|<|>|{{equal_operators}}'
+      scope: keyword.operator.comparison.sql
+      push: maybe-quantifier
+
+  comparison-predicate:
+    # see <comparison predicate>
+    # (<< and >> are no comparisons but <bit operator>s)
+    - match: '[!<>]=|<>|<(?!<)|>(?!>)|{{equal_operators}}'
+      scope: keyword.operator.comparison.sql
+      set: maybe-quantifier
+
+  maybe-quantifier:
+    # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <query expression group>
+    # <quantifier> ::= <all> | <some>
+    # <all> ::= ALL
+    # <some> ::= SOME | ANY
+    # (elsewhere ANY and SOME are aggregate functions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate-part-2
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantifier
+    - match: \b{{quantifiers}}\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
 ###[ EXISTS PREDICATES ]#######################################################
 
-  exists-keywords:
+  exists-predicates:
+    # <exists predicate> ::= EXISTS <query expression group>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
     - match: \b(?i:exists)\b
       scope: support.function.sql
+
+###[ IN PREDICATES ]###########################################################
+
+  in-predicates:
+    # <in predicate> ::= <expression> [ NOT ] IN <in predicate value>
+    # <in predicate value> ::= <query expression group> | ( <expression> [ , ... ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
 
 ###[ IS PREDICATES ]###########################################################
 
@@ -9012,14 +9091,6 @@ contexts:
 
   like-predicates:
     # <escape character> ::= <expression>
-    # <regex like predicate part 2> ::=
-    #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2
-    - match: \b(?i:like_regex)\b
-      scope: keyword.operator.comparison.sql
-      push:
-        - maybe-xquery-option-flag-clause
-        - maybe-xquery-regexp-string
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern>
     #   [ ESCAPE <escape character> ]
     # <pattern> ::= <expression>
@@ -9483,19 +9554,6 @@ contexts:
       fail: like-predicates
     - include: else-pop
 
-  maybe-xquery-option-flag-clause:
-    # see <regex like predicate part 2>: FLAG <XQuery option flag>
-    - match: \b(?i:flag)\b
-      scope: keyword.other.sql
-      set: maybe-regexp-flags
-    - include: else-pop
-
-  maybe-xquery-regexp-string:
-    # see <regex like predicate part 2>: <XQuery pattern>
-    # (other kinds of string literals are no patterns to look into)
-    - include: regexp-string
-    - include: maybe-single-string
-
   pattern-operators:
     # (the <pattern> of other predicates may go on with an operator, too)
     - include: pattern-operand-suffixes
@@ -9528,6 +9586,58 @@ contexts:
     - match: (?=\+)
       pop: 1
     - include: maybe-operator
+
+###[ MATCH PREDICATES ]########################################################
+
+  match-predicates:
+    # <match predicate part 2> ::= MATCH [ UNIQUE ]
+    #   [ SIMPLE | PARTIAL | FULL ] <query expression group>
+    # UNIQUE and MATCH predicates take a table subquery
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
+    # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
+    - match: |-
+        (?xi)\bmatch
+        (?= \s+ (?: full | partial | simple | unique ) \b | \s* \( \s* {{subquery_begin}} \b )
+      scope: keyword.operator.comparison.sql
+      push: maybe-match-predicate-keyword
+
+  maybe-match-predicate-keyword:
+    - match: \b(?i:full|partial|simple|unique)\b
+      scope: keyword.operator.comparison.sql
+    - include: else-pop
+
+###[ OVERLAPS PREDICATES ]#####################################################
+
+  overlaps-predicates:
+    # <overlaps predicate part 2> ::= OVERLAPS <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
+    - match: \b(?i:overlaps)\b
+      scope: keyword.operator.comparison.sql
+
+###[ REGEXP PREDICATES ]#######################################################
+
+  regexp-predicates:
+    # <regex like predicate part 2> ::=
+    #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2
+    - match: \b(?i:like_regex)\b
+      scope: keyword.operator.comparison.sql
+      push:
+        - maybe-xquery-option-flag-clause
+        - maybe-xquery-regexp-string
+
+  maybe-xquery-option-flag-clause:
+    # see <regex like predicate part 2>: FLAG <XQuery option flag>
+    - match: \b(?i:flag)\b
+      scope: keyword.other.sql
+      set: maybe-regexp-flags
+    - include: else-pop
+
+  maybe-xquery-regexp-string:
+    # see <regex like predicate part 2>: <XQuery pattern>
+    # (other kinds of string literals are no patterns to look into)
+    - include: regexp-string
+    - include: maybe-single-string
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -9967,6 +10077,14 @@ contexts:
     - match: (?=\b(?i:escape)\b)
       fail: similar-patterns
     - include: else-pop
+
+###[ UNIQUE PREDICATES ]#######################################################
+
+  unique-predicates:
+    # <unique predicate> ::= UNIQUE <query expression group>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
+    - match: \b(?i:unique)\b
+      scope: support.function.sql
 
 ###[ VALUES ]##################################################################
 
@@ -12072,25 +12190,20 @@ contexts:
   expression-operator:
     # one operator
     - include: operators
+    - include: predicates
     - include: immediately-pop
 
   operators:
-    # <comp op> ::= = | '<>' | '<' | '>' | '<=' | '>='
     # <concatenation> ::= <expression> '||' <expression>
     # <numeric value expression> ::= <term> | <numeric value expression> + <term>
     #   | <numeric value expression> - <term>
     # <term> ::= <factor> | <term> * <factor> | <term> / <factor>
     # <factor> ::= [ <sign> ] <expression>
-    # (!= is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#comparison-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#concatenation
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#numeric-value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#term
     - match: '{{concatenation_operator}}'
       scope: keyword.operator.concatenation.sql
-    - match: '[!<>]=|<>|<|>|{{equal_operators}}'
-      scope: keyword.operator.comparison.sql
-      push: maybe-quantifier
     - match: '{{arithmetic_operators}}'
       scope: keyword.operator.arithmetic.sql
     - include: logical-operators
@@ -12102,68 +12215,18 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/bit-functions.html
     # https://www.postgresql.org/docs/current/functions-bitstring.html
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/bitwise-operators-transact-sql
-    - match: <<|>>|[&^~]|\|(?!\|)
+    - match: '{{bitwise_operators}}'
       scope: keyword.operator.bitwise.sql
 
   logical-operators:
-    # <exists predicate> ::= EXISTS <query expression group>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
-    - include: exists-keywords
-    - include: is-predicates
-    # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
-    #   <expression> AND <expression>
     # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
     # <boolean term> ::= <boolean factor> | <boolean term> AND <boolean factor>
     # <boolean factor> ::= [ NOT ] <boolean test>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate-part-2
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-term
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-factor
-    - match: \b(?i:between)\b
-      scope: keyword.operator.comparison.sql
-      push: inside-between-predicate
     - match: \b{{logical_operator_keywords}}\b
       scope: keyword.operator.logical.sql
-    # <in predicate> ::= <expression> [ NOT ] IN <in predicate value>
-    # <in predicate value> ::= <query expression group> | ( <expression> [ , ... ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
-    # <overlaps predicate part 2> ::= OVERLAPS <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
-    - match: \b(?i:in|overlaps)\b
-      scope: keyword.operator.comparison.sql
-    # <match predicate part 2> ::= MATCH [ UNIQUE ]
-    #   [ SIMPLE | PARTIAL | FULL ] <query expression group>
-    # UNIQUE and MATCH predicates take a table subquery
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
-    # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
-    - match: |-
-        (?xi)\bmatch
-        (?= \s+ (?: full | partial | simple | unique ) \b | \s* \( \s* {{subquery_begin}} \b )
-      scope: keyword.operator.comparison.sql
-      push: maybe-match-predicate-keyword
-    # <unique predicate> ::= UNIQUE <query expression group>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
-    - match: \b(?i:unique)\b
-      scope: support.function.sql
-
-  inside-between-predicate:
-    # <between predicate> ::= <expression> <between predicate part 2>
-    # see <between predicate part 2>: the lower bound ends at its AND
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
-    - match: \b(?i:asymmetric|symmetric)\b
-      scope: keyword.operator.comparison.sql
-    - match: \b(?i:and)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    # (a BETWEEN missing its AND ends with its statement)
-    - include: pop-before-reserved-word-except-call
-    - include: expressions
-
-  maybe-match-predicate-keyword:
-    - match: \b(?i:full|partial|simple|unique)\b
-      scope: keyword.operator.comparison.sql
-    - include: else-pop
 
   modulo-operators:
     # used by MySQL and T-SQL
@@ -12194,10 +12257,7 @@ contexts:
     - match: '=>'
       scope: keyword.operator.assignment.sql
       pop: 1
-    # (<< and >> are no comparisons but <bit operator>s: popped by else-pop)
-    - match: '[!<>]=|<>|<(?!<)|>(?!>)|{{equal_operators}}'
-      scope: keyword.operator.comparison.sql
-      set: maybe-quantifier
+    - include: comparison-predicate
     - match: '{{arithmetic_operators}}'
       scope: keyword.operator.arithmetic.sql
       pop: 1
@@ -12218,19 +12278,6 @@ contexts:
   equals-assignment-operators:
     - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
-
-  maybe-quantifier:
-    # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <query expression group>
-    # <quantifier> ::= <all> | <some>
-    # <all> ::= ALL
-    # <some> ::= SOME | ANY
-    # (elsewhere ANY and SOME are aggregate functions)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate-part-2
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantifier
-    - match: \b{{quantifiers}}\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
 
   maybe-sign:
     # <sign> ::= + | -
@@ -12606,6 +12653,8 @@ variables:
 ###[ EXPRESSIONS ]#############################################################
 
   arithmetic_operators: '[-+/*]'
+  bitwise_operators: |-
+    (?x: << | >> | [&^~] | \|(?!\|) )
   concatenation_operator: \|\|
   # <interval qualifier> ::= <start field> TO <end field> | <single datetime field>
   # <start field>, <end field> ::= <primary datetime field> [ ( <precision> ) ]

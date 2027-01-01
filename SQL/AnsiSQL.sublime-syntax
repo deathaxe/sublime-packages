@@ -1281,6 +1281,11 @@ contexts:
     - include: table-value-constructors
     - include: time-zone-expressions
 
+  predicates:
+    - meta_append: true
+    - include: member-predicates
+    - include: period-predicates
+
   new-specifications:
     # <new specification> ::= NEW <user-defined type name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
@@ -1428,6 +1433,32 @@ contexts:
     - meta_prepend: true
     - include: like-unicode-strings
 
+###[ MEMBER PREDICATES ]#######################################################
+
+  member-predicates:
+    # <member predicate part 2> ::= [ NOT ] MEMBER [ OF ] <multiset value expression>
+    # <submultiset predicate part 2> ::= [ NOT ] SUBMULTISET [ OF ] <multiset value expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#member-predicate-part-2
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#submultiset-predicate-part-2
+    - match: \b(?i:member|submultiset)\b
+      scope: keyword.operator.comparison.sql
+      push: maybe-predicate-of-keyword
+
+###[ PERIOD PREDICATES ]#######################################################
+
+  period-predicates:
+    # <period predicate> ::= <period predicand> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
+    #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand>
+    # <period predicand> ::= <period reference>
+    #   | PERIOD ( <period start value> , <period end value> )
+    # <period reference> ::= <identifier chain>
+    # <period start value>, <period end value> ::= <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
+    # (OVERLAPS is an <overlaps predicate>, too)
+    - match: \b(?i:contains|equals|immediately|precedes|succeeds)\b
+      scope: keyword.operator.comparison.sql
+
 ###[ SIMILAR PREDICATES ]######################################################
 
   maybe-similar-string-unknown-escape:
@@ -1469,7 +1500,6 @@ contexts:
   operators:
     - meta_prepend: true
     - include: multiset-operators
-    - include: period-predicates
 
   multiset-operators:
     # <multiset value expression> ::= <multiset term>
@@ -1486,31 +1516,12 @@ contexts:
         1: keyword.operator.set.sql
         2: keyword.operator.set.sql
       push: maybe-multiset-set-quantifier
-    # <member predicate part 2> ::= [ NOT ] MEMBER [ OF ] <multiset value expression>
-    # <submultiset predicate part 2> ::= [ NOT ] SUBMULTISET [ OF ] <multiset value expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#member-predicate-part-2
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#submultiset-predicate-part-2
-    - match: \b(?i:member|submultiset)\b
-      scope: keyword.operator.comparison.sql
-      push: maybe-predicate-of-keyword
 
   maybe-multiset-set-quantifier:
     - match: \b(?i:all|distinct)\b
       scope: keyword.operator.set.sql
       pop: 1
     - include: else-pop
-
-  period-predicates:
-    # <period predicate> ::= <period predicand> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
-    #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand>
-    # <period predicand> ::= <period reference>
-    #   | PERIOD ( <period start value> , <period end value> )
-    # <period reference> ::= <identifier chain>
-    # <period start value>, <period end value> ::= <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
-    - match: \b(?i:contains|equals|immediately|overlaps|precedes|succeeds)\b
-      scope: keyword.operator.comparison.sql
 
   maybe-operator:
     # <array element reference> ::= <expression>

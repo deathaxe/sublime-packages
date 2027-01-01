@@ -1216,6 +1216,10 @@ contexts:
     - meta_scope: meta.mapping.key.cql
     - include: immediately-pop
 
+  predicates:
+    - meta_append: true
+    - include: cql-contains-predicates
+
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   built-in-bracketed-scalar-function-call:
@@ -1237,6 +1241,21 @@ contexts:
     - match: '{{type_hint_begin}}'
       scope: punctuation.section.group.begin.sql
       push: [inside-group, expect-type]
+
+###[ CONTAINS PREDICATES ]#####################################################
+
+  cql-contains-predicates:
+    # <operator> ::= = | != | '<' | '>' | '<=' | '>=' | IN | CONTAINS | CONTAINS KEY
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
+    - match: \b(?i:contains)\b
+      scope: keyword.operator.comparison.sql
+      push: cql-maybe-contains-key-keyword
+
+  cql-maybe-contains-key-keyword:
+    - match: \b(?i:key)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
 
 ###[ LIKE PREDICATES ]#########################################################
 
@@ -1379,22 +1398,6 @@ contexts:
     - meta_prepend: true
     # see <string literal>
     - include: dollar-quoted-string
-
-###[ OPERATORS ]###############################################################
-
-  logical-operators:
-    - meta_append: true
-    # <operator> ::= = | != | '<' | '>' | '<=' | '>=' | IN | CONTAINS | CONTAINS KEY
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
-    - match: \b(?i:contains)\b
-      scope: keyword.operator.comparison.sql
-      push: cql-maybe-contains-key-keyword
-
-  cql-maybe-contains-key-keyword:
-    - match: \b(?i:key)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
 
 ###[ VARIABLES ]###############################################################
 

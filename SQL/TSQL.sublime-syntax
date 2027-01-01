@@ -7389,7 +7389,7 @@ contexts:
 
   tsql-expect-condition-operand:
     # an operand of the <expression> of IF | WHILE
-    - include: exists-keywords
+    - include: exists-predicates
     - include: not-operators
     - include: sign-operators
     - include: group
