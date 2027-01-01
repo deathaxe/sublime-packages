@@ -63,9 +63,9 @@ conn.execute(u'SELECT * FROM foobar')
 #              ^ keyword.other.verb.sql
 
 # In this example, the Python string is raw, so the \b should be a SQL escape
-conn.execute(r"SELECT * FROM foobar WHERE baz = '\b")
+conn.execute(r"SELECT * FROM foobar WHERE baz = E'\b'")
 #              ^ meta.string.python keyword.other.verb.sql
-#                                                 ^ constant.character.escape.sql
+#                                                  ^ constant.character.escape.sql
 
 # This tests to ensure the Python placeholder will be highlighted even in a raw SQL string
 conn.execute(r'SELECT * FROM foobar WHERE %s')
@@ -78,10 +78,10 @@ conn.execute(r"SELECT * FROM foobar")
 conn.execute(r'SELECT * FROM foobar')
 #              ^ keyword.other.verb.sql
 
-conn.execute(r"""SELECT * FROM foobar WHERE %s and foo = '\t'""")
+conn.execute(r"""SELECT * FROM foobar WHERE %s and foo = E'\t'""")
 #                 ^ keyword.other.verb.sql
 #                                            ^ constant.other.placeholder.python
-#                                                          ^ constant.character.escape.sql
+#                                                           ^ constant.character.escape.sql
 
 # Capital R prevents all syntax embedding
 conn.execute(R'SELECT * FROM foobar')
