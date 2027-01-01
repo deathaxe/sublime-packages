@@ -641,6 +641,21 @@ SELECT PATINDEX('%{a}%', x) FROM t WHERE y LIKE '{b}%';
 --                ^^^ constant.other.placeholder.test
 --                                               ^^^ constant.other.placeholder.test
 
+-- <pattern>: placeholders in quoted literals
+SELECT REGEXP_LIKE(a, '\Q{x}--') FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                       ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.literal.regexp.sql
+--                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                              ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                     ^ - meta.statement
+--                       ^^^ constant.other.placeholder.test
+--                          ^^ - comment
+
 -- <regular expression function> with placeholders and comment markers
 SELECT REGEXP_LIKE(a, '{x}({y}[{z}])', '{f}') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

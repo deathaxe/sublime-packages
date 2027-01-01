@@ -11604,11 +11604,24 @@ contexts:
   regexp-double-backslash-escapes:
     # used by MySQL and PostgreSQL
     # '\\d': the string literal reads \\ as the backslash of the regular expression
+    - match: (?:{{backslash}}){2}{{regexp_quote_begin}}
+      scope: keyword.control.regexp.sql
+      push: inside-regexp-double-backslash-quoted-literal
     - match: (?:{{backslash}}){2}{{regexp_anchor_escapes}}
       scope: keyword.control.anchor.regexp.sql
     - match: (?:{{backslash}}){2}{{regexp_backref_escapes}}
       scope: keyword.other.backref-and-recursion.regexp.sql
     - include: regexp-set-double-backslash-escapes
+
+  inside-regexp-double-backslash-quoted-literal:
+    # '\\Q <characters> [ \\E ]' (see inside-regexp-quoted-literal)
+    - meta_include_prototype: false
+    - meta_content_scope: meta.literal.regexp.sql
+    - match: (?:{{backslash}}){2}E
+      scope: keyword.control.regexp.sql
+      pop: 1
+    - include: string-prototype
+    - include: pop-before-pattern-end
 
   regexp-escape-string-sets:
     - match: (\[)(\^)?\]?
@@ -11734,11 +11747,24 @@ contexts:
 
   regexp-escapes:
     # (dialects define the escapes by variables)
+    - match: '{{backslash}}{{regexp_quote_begin}}'
+      scope: keyword.control.regexp.sql
+      push: inside-regexp-quoted-literal
     - match: '{{backslash}}{{regexp_anchor_escapes}}'
       scope: keyword.control.anchor.regexp.sql
     - match: '{{backslash}}{{regexp_backref_escapes}}'
       scope: keyword.other.backref-and-recursion.regexp.sql
     - include: regexp-set-escapes
+
+  inside-regexp-quoted-literal:
+    # \Q <characters> [ \E ]
+    - meta_include_prototype: false
+    - meta_content_scope: meta.literal.regexp.sql
+    - match: '{{backslash}}E'
+      scope: keyword.control.regexp.sql
+      pop: 1
+    - include: string-prototype
+    - include: pop-before-pattern-end
 
   regexp-groups:
     - match: \(
@@ -12761,6 +12787,8 @@ variables:
   regexp_flags: '[imqsx]'
   # <XQuery replacement string>
   # https://www.w3.org/TR/xpath-functions-31/#func-replace
+  # the letter opening quoted literals (PCRE2, ICU and RE2: Q)
+  regexp_quote_begin: (?!x)x
   regexp_replacement_backref: \$\d+
   regexp_replacement_escape: '{{backslash}}(?:{{backslash}}|\$)'
   # see regexp-function-calls

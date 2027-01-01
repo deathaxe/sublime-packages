@@ -810,6 +810,24 @@ SELECT a REGEXP '{x}({y}|[{z}](--))', b RLIKE "{v}({w}[{u}](--))" FROM t;
 --                                                 ^^^ constant.other.placeholder.test
 --                                                     ^^^ constant.other.placeholder.test
 
+-- <pattern>: placeholders in quoted literals
+SELECT a REGEXP '\\Q{x}/**/', b REGEXP "\\Q{y}/**/" FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--                  ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.literal.regexp.sql
+--                         ^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--                          ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                     ^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--                                         ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.literal.regexp.sql
+--                                                ^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--                                                 ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                        ^ - meta.statement
+--                  ^^^ constant.other.placeholder.test
+--                     ^^^^ - comment
+--                                         ^^^ constant.other.placeholder.test
+--                                            ^^^^ - comment
+
 -- <match type> with placeholders
 SELECT REGEXP_LIKE(a, 'x', '{f}'), REGEXP_LIKE(a, 'y', "{g}") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

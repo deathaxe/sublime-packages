@@ -10497,6 +10497,7 @@ variables:
     (?x: [dswDSW] | [pP] (?: \{\^?\w+\} | [A-Z] ) )
   regexp_flags: '[cims]'
   # https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-replace-transact-sql
+  regexp_quote_begin: Q
   regexp_replacement_backref: '{{backslash}}[1-9&]'
   regexp_replacement_escape: (?:{{backslash}}){2}
   regexp_third_flags_functions: |-

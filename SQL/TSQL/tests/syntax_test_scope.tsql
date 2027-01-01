@@ -39015,6 +39015,32 @@ SELECT REGEXP_LIKE(a, '(?i:b)(?x)# c+') FROM t;
 --                               ^^^ - comment
 --                                  ^ keyword.operator.quantifier.regexp.sql
 
+-- <pattern>: \Q <quoted literal> \E (RE2)
+SELECT REGEXP_LIKE(a, '\Qb+(''\E+'), REGEXP_LIKE(a, '\Q(') FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                       ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.literal.regexp.sql - meta.group.regexp
+--                            ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal
+--                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                 ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                   ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                              ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.literal.regexp.sql - meta.group.regexp
+--                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                        ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.string
+--                                                               ^ - meta.statement
+--                     ^^ keyword.control.regexp.sql
+--                       ^^^ - keyword
+--                          ^^ constant.character.escape.sql
+--                            ^^ keyword.control.regexp.sql
+--                              ^ keyword.operator.quantifier.regexp.sql
+--                               ^ punctuation.definition.string.end.sql
+
 -- SELECT <expression> <bitwise operator> <expression> , ...
 SELECT a & b | c ^ ~d, e << 1 >> 2;
 -- <- meta.statement.select.sql
