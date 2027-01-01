@@ -27,3 +27,9 @@ contexts:
   string-prototype:
     - meta_prepend: true
     - include: HTML (Rails).sublime-syntax#rails-interpolations
+
+  maybe-operator:
+    # (which skips the prototype) an ERB tag is no operator
+    - meta_prepend: true
+    - match: (?=<%)
+      pop: 1
