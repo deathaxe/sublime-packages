@@ -90,6 +90,13 @@ var sql = sql`SELECT a FROM t WHERE a ~ '\\(\\d+' AND b = 1`
 /*                                                ^^^ keyword.operator.logical.sql */
 /*                                                         ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
 
+/* a backslash of the SQL ahead of an interpolation */
+var sql = sql`SELECT a FROM t WHERE b = 'c\\${d}' AND e = 1`
+/*                                        ^^ constant.character.escape.js */
+/*                                          ^^^^ meta.interpolation.js */
+/*                                                ^^^ keyword.operator.logical.sql */
+/*                                                         ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
 /* ---------------------------------------------------------------------------- */
 /* Interpolation */
 /* ---------------------------------------------------------------------------- */
