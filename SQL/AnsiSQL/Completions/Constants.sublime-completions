@@ -131,11 +131,6 @@
 			"details": "Unicode normal form KD (compatibility decomposition)"
 		},
 		{
-			"trigger": "NULL",
-			"kind": ["variable", "c", "Constant"],
-			"details": "No value"
-		},
-		{
 			"trigger": "SECOND",
 			"kind": ["variable", "u", "Date/Time Unit"],
 			"details": "Second field, with optional fraction precision"

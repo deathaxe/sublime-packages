@@ -1,0 +1,10 @@
+{
+	"scope": "source.sql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "NULL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "No value"
+		}
+	]
+}

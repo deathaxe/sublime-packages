@@ -33,16 +33,6 @@
 			"details": "aggregate function"
 		},
 		{
-			"trigger": "ALL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "all rows or values; all privileges"
-		},
-		{
-			"trigger": "ALTER",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "change the definition of an object"
-		},
-		{
 			"trigger": "ALTER DEFAULT PRIVILEGES",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "privileges of objects created later"
@@ -68,11 +58,6 @@
 			"details": "collect statistics about tables for the planner"
 		},
 		{
-			"trigger": "AND",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "logical conjunction"
-		},
-		{
 			"trigger": "AND CHAIN",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "start a new transaction with the same characteristics"
@@ -91,11 +76,6 @@
 			"trigger": "ARRAY",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "array constructor or array type"
-		},
-		{
-			"trigger": "AS",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "alias, or the body of a definition"
 		},
 		{
 			"trigger": "ASC",
@@ -138,16 +118,6 @@
 			"details": "move a cursor backward"
 		},
 		{
-			"trigger": "BEGIN",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "start a transaction block or a block of statements"
-		},
-		{
-			"trigger": "BETWEEN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "within a range of values"
-		},
-		{
 			"trigger": "BETWEEN SYMMETRIC",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "within a range given in any order"
@@ -166,11 +136,6 @@
 			"trigger": "BREADTH",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "SEARCH BREADTH FIRST"
-		},
-		{
-			"trigger": "BY",
-			"kind": ["keyword", "m", "Modifier"],
-			"details": "part of GROUP BY, ORDER BY and more"
 		},
 		{
 			"trigger": "CALL",
@@ -258,11 +223,6 @@
 			"details": "set the comment of an object"
 		},
 		{
-			"trigger": "COMMIT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "make the changes of the transaction permanent"
-		},
-		{
 			"trigger": "COMMIT PREPARED",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "commit a transaction of two-phase commit"
@@ -328,11 +288,6 @@
 			"details": "copy data between a table and a file or stream"
 		},
 		{
-			"trigger": "CREATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "create a new object"
-		},
-		{
 			"trigger": "CREATE OR REPLACE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "create an object or redefine an existing one"
@@ -393,11 +348,6 @@
 			"details": "declare a cursor, or the variables of a PL/pgSQL block"
 		},
 		{
-			"trigger": "DEFAULT",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "default value of a column, parameter or setting"
-		},
-		{
 			"trigger": "DEFAULT PRIVILEGES",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "privileges of future objects"
@@ -421,11 +371,6 @@
 			"trigger": "DEFERRED",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "check at the end of the transaction"
-		},
-		{
-			"trigger": "DELETE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "remove rows of a table"
 		},
 		{
 			"trigger": "DELETE FROM",
@@ -508,11 +453,6 @@
 			"details": "data type with constraints"
 		},
 		{
-			"trigger": "DROP",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "remove an object"
-		},
-		{
 			"trigger": "DROP OWNED",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "drop objects owned by a role"
@@ -521,11 +461,6 @@
 			"trigger": "DROP TABLE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "remove a table"
-		},
-		{
-			"trigger": "ELSE",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "branch taken if no condition matches"
 		},
 		{
 			"trigger": "ELSEIF",
@@ -678,11 +613,6 @@
 			"details": "move a cursor forward"
 		},
 		{
-			"trigger": "FROM",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "source tables of a query, or of a command"
-		},
-		{
 			"trigger": "FULL JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "outer join keeping unmatched rows of both sides"
@@ -703,19 +633,9 @@
 			"details": "optional word before TEMPORARY (deprecated)"
 		},
 		{
-			"trigger": "GRANT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "give privileges or role membership"
-		},
-		{
 			"trigger": "GROUP",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "role (obsolete spelling)"
-		},
-		{
-			"trigger": "GROUP BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "group rows of equal values"
 		},
 		{
 			"trigger": "GROUP BY ALL",
@@ -768,11 +688,6 @@
 			"details": "create foreign tables from a foreign server"
 		},
 		{
-			"trigger": "IN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "member of a list or subquery"
-		},
-		{
 			"trigger": "INDEX",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "index of a table"
@@ -793,11 +708,6 @@
 			"details": "cursor ignores later changes"
 		},
 		{
-			"trigger": "INSERT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "add rows to a table"
-		},
-		{
 			"trigger": "INSERT INTO",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "add rows to a table"
@@ -806,11 +716,6 @@
 			"trigger": "INTERSECT",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "rows returned by both queries"
-		},
-		{
-			"trigger": "INTO",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "target table or variables"
 		},
 		{
 			"trigger": "IS",
@@ -863,11 +768,6 @@
 			"details": "equality treating NULL as a value"
 		},
 		{
-			"trigger": "IS NOT NULL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "true unless the value is NULL"
-		},
-		{
 			"trigger": "IS NULL",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "true if the value is NULL"
@@ -896,11 +796,6 @@
 			"trigger": "JOIN LATERAL",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "join a subquery which may refer to preceding tables"
-		},
-		{
-			"trigger": "KEY",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "primary or foreign key"
 		},
 		{
 			"trigger": "KEYS",
@@ -951,11 +846,6 @@
 			"trigger": "LEVEL",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "isolation level"
-		},
-		{
-			"trigger": "LIKE",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "pattern match with % and _"
 		},
 		{
 			"trigger": "LIMIT",
@@ -1073,11 +963,6 @@
 			"details": "IS NORMALIZED"
 		},
 		{
-			"trigger": "NOT",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "logical negation"
-		},
-		{
 			"trigger": "NOT DEFERRABLE",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "constraint checked immediately"
@@ -1086,11 +971,6 @@
 			"trigger": "NOT EXISTS",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "true if the subquery returns no row"
-		},
-		{
-			"trigger": "NOT IN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "not member of a list or subquery"
 		},
 		{
 			"trigger": "NOTHING",
@@ -1138,11 +1018,6 @@
 			"details": "number of rows to skip"
 		},
 		{
-			"trigger": "ON",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "join condition or target object"
-		},
-		{
 			"trigger": "ON CONFLICT",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "what to do with a conflicting row"
@@ -1183,19 +1058,9 @@
 			"details": "GRANT or ADMIN option"
 		},
 		{
-			"trigger": "OR",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "logical disjunction"
-		},
-		{
 			"trigger": "OR REPLACE",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "redefine an existing object"
-		},
-		{
-			"trigger": "ORDER BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "sort the rows"
 		},
 		{
 			"trigger": "ORDINALITY",
@@ -1428,11 +1293,6 @@
 			"details": "values of the affected rows"
 		},
 		{
-			"trigger": "REVOKE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "remove privileges or role membership"
-		},
-		{
 			"trigger": "RIGHT JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "outer join keeping all rows of the right side"
@@ -1523,11 +1383,6 @@
 			"details": "apply a security label to an object"
 		},
 		{
-			"trigger": "SELECT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "retrieve rows of tables or views"
-		},
-		{
 			"trigger": "SEQUENCE",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "number generator"
@@ -1546,11 +1401,6 @@
 			"trigger": "SESSION",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "for the whole session"
-		},
-		{
-			"trigger": "SET",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "change a run-time parameter; assignments of UPDATE"
 		},
 		{
 			"trigger": "SET CONSTRAINTS",
@@ -1733,11 +1583,6 @@
 			"details": "template of text search dictionaries"
 		},
 		{
-			"trigger": "THEN",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "result or statements of a matching branch"
-		},
-		{
 			"trigger": "TIES",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "rows equal in the sort order"
@@ -1758,11 +1603,6 @@
 			"details": "trim the end"
 		},
 		{
-			"trigger": "TRANSACTION",
-			"kind": ["keyword", "n", "Object Type"],
-			"details": "transaction"
-		},
-		{
 			"trigger": "TRANSFORM",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "conversion between a type and a language"
@@ -1776,11 +1616,6 @@
 			"trigger": "TRUNCATE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "empty tables quickly"
-		},
-		{
-			"trigger": "TRUNCATE TABLE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "empty a table quickly"
 		},
 		{
 			"trigger": "TRUSTED",
@@ -1828,11 +1663,6 @@
 			"details": "table without write-ahead logging"
 		},
 		{
-			"trigger": "UPDATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "change rows of a table"
-		},
-		{
 			"trigger": "USER",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "role which may log in"
@@ -1841,11 +1671,6 @@
 			"trigger": "USER MAPPING",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "credentials of a user for a foreign server"
-		},
-		{
-			"trigger": "USING",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "join columns, access method or conversion expression"
 		},
 		{
 			"trigger": "UTF8",
@@ -1861,11 +1686,6 @@
 			"trigger": "VALUE",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "JSON value, or BY VALUE"
-		},
-		{
-			"trigger": "VALUES",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "produce rows from value lists"
 		},
 		{
 			"trigger": "VARIADIC",
@@ -1908,11 +1728,6 @@
 			"details": "MERGE action for source rows without match"
 		},
 		{
-			"trigger": "WHERE",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "filter rows"
-		},
-		{
 			"trigger": "WHERE CURRENT OF",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "affect the row a cursor is positioned on"
@@ -1921,11 +1736,6 @@
 			"trigger": "WINDOW",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "named window definitions"
-		},
-		{
-			"trigger": "WITH",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "common table expressions, or options"
 		},
 		{
 			"trigger": "WITH HOLD",

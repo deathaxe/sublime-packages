@@ -650,11 +650,6 @@
 			"details": "Keep the column out of the secondary engine"
 		},
 		{
-			"trigger": "NULL",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Column accepts NULL"
-		},
-		{
 			"trigger": "ON UPDATE CURRENT_TIMESTAMP",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Set the current time on every update"

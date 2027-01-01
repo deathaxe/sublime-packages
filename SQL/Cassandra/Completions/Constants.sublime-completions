@@ -17,11 +17,6 @@
 			"details": "Not a number (float, double)"
 		},
 		{
-			"trigger": "NULL",
-			"kind": ["variable", "c", "Constant"],
-			"details": "No value"
-		},
-		{
 			"trigger": "TRUE",
 			"kind": ["variable", "c", "Constant"],
 			"details": "Boolean true"

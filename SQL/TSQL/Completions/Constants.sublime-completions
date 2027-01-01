@@ -27,11 +27,6 @@
 			"details": "case sensitive, accent sensitive collation"
 		},
 		{
-			"trigger": "NULL",
-			"kind": ["variable", "c", "Constant"],
-			"details": "unknown or missing value"
-		},
-		{
 			"trigger": "OFF",
 			"kind": ["variable", "c", "Constant"],
 			"details": "disable an option"

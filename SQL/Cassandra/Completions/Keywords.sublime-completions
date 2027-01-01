@@ -8,24 +8,9 @@
 			"details": "Map a client certificate identity to a role (mTLS)"
 		},
 		{
-			"trigger": "ALL",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "All permissions, resources, datacenters or CIDR groups"
-		},
-		{
 			"trigger": "ALLOW FILTERING",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Permit a query which may scan data it does not return"
-		},
-		{
-			"trigger": "ALTER",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Change a schema object or role"
-		},
-		{
-			"trigger": "AND",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Both relations or options"
 		},
 		{
 			"trigger": "APPLY",
@@ -38,11 +23,6 @@
 			"details": "End of a batch, executing its statements"
 		},
 		{
-			"trigger": "AS",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Alias of a selector, source code of a function, query of a view"
-		},
-		{
 			"trigger": "ASC",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Ascending order"
@@ -51,11 +31,6 @@
 			"trigger": "BATCH",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Group of modification statements"
-		},
-		{
-			"trigger": "BEGIN",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Start a batch or transaction"
 		},
 		{
 			"trigger": "BEGIN BATCH",
@@ -76,16 +51,6 @@
 			"trigger": "BEGIN UNLOGGED BATCH",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Start a batch without batch log (no atomicity)"
-		},
-		{
-			"trigger": "BETWEEN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value within a range, bounds included (BETWEEN x AND y)"
-		},
-		{
-			"trigger": "BY",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Part of ORDER BY, GROUP BY, CLUSTERING ORDER BY"
 		},
 		{
 			"trigger": "COMMENT ON COLUMN",
@@ -118,11 +83,6 @@
 			"details": "Describe a user-defined type"
 		},
 		{
-			"trigger": "COMMIT",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Part of COMMIT TRANSACTION"
-		},
-		{
 			"trigger": "COMMIT TRANSACTION",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "End of a transaction, applying its changes"
@@ -143,24 +103,9 @@
 			"details": "Batch of counter updates"
 		},
 		{
-			"trigger": "CREATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Create a schema object or role"
-		},
-		{
 			"trigger": "CREATE OR REPLACE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Create or replace a function or aggregate"
-		},
-		{
-			"trigger": "DEFAULT",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "MASKED WITH DEFAULT, INSERT JSON ... DEFAULT NULL | UNSET"
-		},
-		{
-			"trigger": "DELETE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Delete rows or single columns/elements of a partition"
 		},
 		{
 			"trigger": "DESC",
@@ -173,20 +118,10 @@
 			"details": "Show schema objects as CQL statements"
 		},
 		{
-			"trigger": "DROP",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Remove a schema object, role or column"
-		},
-		{
 			"trigger": "DROP IDENTITY",
 			"kind": ["keyword", "s", "Statement"],
 			"annotation": "5.0",
 			"details": "Remove a client certificate identity"
-		},
-		{
-			"trigger": "ELSE",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Statements run if no condition of a transaction IF holds"
 		},
 		{
 			"trigger": "ELSE IF",
@@ -199,24 +134,9 @@
 			"details": "End of a transaction IF"
 		},
 		{
-			"trigger": "FROM",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Table to read from or delete from; role to revoke from"
-		},
-		{
 			"trigger": "FUNCTIONS",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "All user-defined functions"
-		},
-		{
-			"trigger": "GRANT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Give a permission or role to a role"
-		},
-		{
-			"trigger": "GROUP BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Group rows by primary key columns, in key order"
 		},
 		{
 			"trigger": "IF",
@@ -234,34 +154,9 @@
 			"details": "Only if the object or row does not exist yet"
 		},
 		{
-			"trigger": "IN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value is one of a list"
-		},
-		{
-			"trigger": "INSERT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Write a row (upsert)"
-		},
-		{
 			"trigger": "INSERT INTO",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Write a row, overwriting an existing one (upsert)"
-		},
-		{
-			"trigger": "INTO",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Target table of an INSERT"
-		},
-		{
-			"trigger": "IS NOT NULL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Column has a value (materialized view WHERE clause)"
-		},
-		{
-			"trigger": "KEY",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Part of PRIMARY KEY and CONTAINS KEY"
 		},
 		{
 			"trigger": "KEYSPACES",
@@ -273,11 +168,6 @@
 			"kind": ["keyword", "s", "Statement"],
 			"annotation": "6.0",
 			"details": "Read one row into a variable within a transaction"
-		},
-		{
-			"trigger": "LIKE",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Pattern match on SASI-indexed columns, % is the wildcard"
 		},
 		{
 			"trigger": "LIMIT",
@@ -312,11 +202,6 @@
 			"details": "Show roles which may log in"
 		},
 		{
-			"trigger": "NOT",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Negation, part of IF NOT EXISTS and NOT NULL"
-		},
-		{
 			"trigger": "NOT CONTAINS",
 			"kind": ["keyword", "o", "Operator"],
 			"annotation": "6.0",
@@ -329,20 +214,9 @@
 			"details": "Map does not hold the key"
 		},
 		{
-			"trigger": "NOT IN",
-			"kind": ["keyword", "o", "Operator"],
-			"annotation": "6.0",
-			"details": "Value is none of a list"
-		},
-		{
 			"trigger": "OF",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Role of LIST, vector of ANN OF"
-		},
-		{
-			"trigger": "ON",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Table of an index or trigger, resource of a permission"
 		},
 		{
 			"trigger": "OPTIONS",
@@ -350,19 +224,9 @@
 			"details": "Map of options of a custom authenticator"
 		},
 		{
-			"trigger": "OR",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Part of CREATE OR REPLACE (CQL has no boolean OR)"
-		},
-		{
 			"trigger": "ORDER",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Part of ORDER BY"
-		},
-		{
-			"trigger": "ORDER BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Sort by clustering columns or vector similarity (ANN OF)"
 		},
 		{
 			"trigger": "PRIMARY",
@@ -373,11 +237,6 @@
 			"trigger": "PRIMARY KEY",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Partition key and clustering columns of a table or view"
-		},
-		{
-			"trigger": "REVOKE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Take a permission or role from a role"
 		},
 		{
 			"trigger": "ROLES",
@@ -422,16 +281,6 @@
 			"details": "Attach a security label to a user-defined type"
 		},
 		{
-			"trigger": "SELECT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Read rows of one table"
-		},
-		{
-			"trigger": "SET",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Assignments of an UPDATE"
-		},
-		{
 			"trigger": "SUPERUSERS",
 			"kind": ["keyword", "n", "Object Type"],
 			"annotation": "6.0",
@@ -443,19 +292,9 @@
 			"details": "Names of all tables"
 		},
 		{
-			"trigger": "THEN",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Statements of a transaction IF"
-		},
-		{
 			"trigger": "TO",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Grantee, new name or target"
-		},
-		{
-			"trigger": "TRANSACTION",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Accord transaction"
 		},
 		{
 			"trigger": "TRUNCATE",
@@ -463,19 +302,9 @@
 			"details": "Remove all data of a table"
 		},
 		{
-			"trigger": "TRUNCATE TABLE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Remove all data of a table"
-		},
-		{
 			"trigger": "UNLOGGED",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Batch without batch log"
-		},
-		{
-			"trigger": "UPDATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Write columns of rows selected by primary key (upsert)"
 		},
 		{
 			"trigger": "USE",
@@ -486,26 +315,6 @@
 			"trigger": "USERS",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "Roles which may log in: LIST USERS"
-		},
-		{
-			"trigger": "USING",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Update parameters, index or trigger class"
-		},
-		{
-			"trigger": "VALUES",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Values of the columns of an INSERT"
-		},
-		{
-			"trigger": "WHERE",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Restrict rows by primary key or indexed columns"
-		},
-		{
-			"trigger": "WITH",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Options of an object, role or statement"
 		}
 	]
 }

@@ -12,11 +12,6 @@
 			"details": "no role, no operand or no value"
 		},
 		{
-			"trigger": "NULL",
-			"kind": ["variable", "c", "Constant"],
-			"details": "missing or unknown value"
-		},
-		{
 			"trigger": "OFF",
 			"kind": ["variable", "c", "Constant"],
 			"details": "boolean or parameter value off"

@@ -1,0 +1,195 @@
+{
+	"scope": "source.sql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Keep duplicates; comparison with every row of a subquery"
+		},
+		{
+			"trigger": "ALTER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change a schema object"
+		},
+		{
+			"trigger": "AND",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Both conditions"
+		},
+		{
+			"trigger": "AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Alias name, type of CAST, body of a definition"
+		},
+		{
+			"trigger": "BEGIN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Start of a block or a transaction"
+		},
+		{
+			"trigger": "BETWEEN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value within a range, bounds included"
+		},
+		{
+			"trigger": "BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of GROUP BY, ORDER BY, PARTITION BY"
+		},
+		{
+			"trigger": "COMMIT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Make the changes of the transaction permanent"
+		},
+		{
+			"trigger": "CREATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a schema object"
+		},
+		{
+			"trigger": "DEFAULT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Default value of a column or parameter"
+		},
+		{
+			"trigger": "DELETE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Delete rows of a table"
+		},
+		{
+			"trigger": "DROP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove a schema object"
+		},
+		{
+			"trigger": "ELSE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Result or statements if no condition holds"
+		},
+		{
+			"trigger": "FROM",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Tables to read from"
+		},
+		{
+			"trigger": "GRANT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Give privileges or roles"
+		},
+		{
+			"trigger": "GROUP BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Group rows for aggregation"
+		},
+		{
+			"trigger": "IN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is one of a list or subquery"
+		},
+		{
+			"trigger": "INSERT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Add rows to a table"
+		},
+		{
+			"trigger": "INTO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Target of INSERT, MERGE, FETCH or SELECT INTO"
+		},
+		{
+			"trigger": "IS NOT NULL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is not NULL"
+		},
+		{
+			"trigger": "KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Key columns of a constraint or index"
+		},
+		{
+			"trigger": "LIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Pattern match with % and _"
+		},
+		{
+			"trigger": "NOT",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Negation"
+		},
+		{
+			"trigger": "NOT IN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is none of a list or subquery"
+		},
+		{
+			"trigger": "ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join condition, table or event of an object"
+		},
+		{
+			"trigger": "OR",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Either condition"
+		},
+		{
+			"trigger": "ORDER BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sort rows"
+		},
+		{
+			"trigger": "REVOKE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Take privileges or roles away"
+		},
+		{
+			"trigger": "SELECT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Query rows"
+		},
+		{
+			"trigger": "SET",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change a session setting or variable; assignments of UPDATE"
+		},
+		{
+			"trigger": "THEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Result of WHEN, statements of IF"
+		},
+		{
+			"trigger": "TRANSACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Characteristics of a transaction"
+		},
+		{
+			"trigger": "TRUNCATE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove all rows of a table"
+		},
+		{
+			"trigger": "UPDATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change columns of rows"
+		},
+		{
+			"trigger": "USING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join columns, source of MERGE, arguments of a statement"
+		},
+		{
+			"trigger": "VALUES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Rows given as values (table value constructor)"
+		},
+		{
+			"trigger": "WHERE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Restrict rows"
+		},
+		{
+			"trigger": "WITH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Common table expressions of a query; options of a statement"
+		}
+	]
+}

@@ -2,11 +2,6 @@
 	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
-			"trigger": "ALL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Keep duplicates; comparison with every row of a subquery"
-		},
-		{
 			"trigger": "ALLOCATE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Create a descriptor area for dynamic SQL"
@@ -18,16 +13,6 @@
 			"details": "Create a descriptor area for dynamic SQL"
 		},
 		{
-			"trigger": "ALTER",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Change a schema object"
-		},
-		{
-			"trigger": "AND",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Both conditions"
-		},
-		{
 			"trigger": "ANY",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Comparison with at least one row of a subquery"
@@ -36,11 +21,6 @@
 			"trigger": "ARE",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "PROPERTIES ARE ALL COLUMNS"
-		},
-		{
-			"trigger": "AS",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Alias name, type of CAST, body of a definition"
 		},
 		{
 			"trigger": "ASENSITIVE",
@@ -78,29 +58,14 @@
 			"details": "Owner of a schema or session user"
 		},
 		{
-			"trigger": "BEGIN",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Start of a compound statement"
-		},
-		{
 			"trigger": "BEGIN ATOMIC",
 			"kind": ["keyword", "f", "Control Flow"],
 			"details": "Compound statement executed as one unit"
 		},
 		{
-			"trigger": "BETWEEN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value within a range, bounds included"
-		},
-		{
 			"trigger": "BETWEEN SYMMETRIC",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Value within a range, bounds given in any order"
-		},
-		{
-			"trigger": "BY",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Part of GROUP BY, ORDER BY, PARTITION BY"
 		},
 		{
 			"trigger": "CALL",
@@ -145,11 +110,6 @@
 			"details": "Column of a table"
 		},
 		{
-			"trigger": "COMMIT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Make the changes of the transaction permanent"
-		},
-		{
 			"trigger": "CONDITION",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Named condition of a routine"
@@ -189,11 +149,6 @@
 			"trigger": "CORRESPONDING BY",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Set operation matching the listed columns"
-		},
-		{
-			"trigger": "CREATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Create a schema object"
 		},
 		{
 			"trigger": "CROSS",
@@ -252,19 +207,9 @@
 			"details": "Temporary table of the current module or routine"
 		},
 		{
-			"trigger": "DEFAULT",
-			"kind": ["keyword", "m", "Modifier"],
-			"details": "Default value of a column or parameter"
-		},
-		{
 			"trigger": "DEFERRED",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Check constraints at commit"
-		},
-		{
-			"trigger": "DELETE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Delete rows of a table"
 		},
 		{
 			"trigger": "DELETE FROM",
@@ -290,16 +235,6 @@
 			"trigger": "DO",
 			"kind": ["keyword", "f", "Control Flow"],
 			"details": "Body of a FOR or WHILE loop"
-		},
-		{
-			"trigger": "DROP",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Remove a schema object"
-		},
-		{
-			"trigger": "ELSE",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Result or statements if no condition holds"
 		},
 		{
 			"trigger": "ELSEIF",
@@ -413,11 +348,6 @@
 			"details": "Release the locator of a large value"
 		},
 		{
-			"trigger": "FROM",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Tables to read from"
-		},
-		{
 			"trigger": "FULL",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "FULL OUTER JOIN, MATCH FULL"
@@ -458,11 +388,6 @@
 			"details": "Global temporary table or scope"
 		},
 		{
-			"trigger": "GRANT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Give privileges or roles"
-		},
-		{
 			"trigger": "GRAPH",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "PROPERTY GRAPH"
@@ -471,11 +396,6 @@
 			"trigger": "GROUP",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "GROUP BY, privilege or window exclusion"
-		},
-		{
-			"trigger": "GROUP BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Group rows for aggregation"
 		},
 		{
 			"trigger": "HAVING",
@@ -518,11 +438,6 @@
 			"details": "Period starts where the other one ends"
 		},
 		{
-			"trigger": "IN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value is one of a list or subquery"
-		},
-		{
 			"trigger": "INDICATOR",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Indicator variable of a host parameter"
@@ -548,11 +463,6 @@
 			"details": "Describe the parameters of a statement"
 		},
 		{
-			"trigger": "INSERT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Add rows to a table"
-		},
-		{
 			"trigger": "INSERT INTO",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Add rows to a table"
@@ -566,11 +476,6 @@
 			"trigger": "INTERSECT ALL",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Intersection of two queries keeping duplicates"
-		},
-		{
-			"trigger": "INTO",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Target of INSERT, MERGE, FETCH or SELECT INTO"
 		},
 		{
 			"trigger": "IS",
@@ -623,11 +528,6 @@
 			"details": "Equal, treating NULL as a value"
 		},
 		{
-			"trigger": "IS NOT NULL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value is not NULL"
-		},
-		{
 			"trigger": "IS NULL",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Value is NULL"
@@ -646,11 +546,6 @@
 			"trigger": "JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Combine rows of two tables"
-		},
-		{
-			"trigger": "KEY",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Key columns of a constraint; key of a JSON member"
 		},
 		{
 			"trigger": "KEYS",
@@ -691,11 +586,6 @@
 			"trigger": "LEFT OUTER JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Join keeping unmatched rows of the left side"
-		},
-		{
-			"trigger": "LIKE",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Pattern match with % and _"
 		},
 		{
 			"trigger": "LIKE_REGEX",
@@ -804,19 +694,9 @@
 			"details": "Test for a Unicode normal form: IS NORMALIZED"
 		},
 		{
-			"trigger": "NOT",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Negation"
-		},
-		{
 			"trigger": "NOT BETWEEN",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Value outside a range"
-		},
-		{
-			"trigger": "NOT IN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value is none of a list or subquery"
 		},
 		{
 			"trigger": "NOT LIKE",
@@ -864,11 +744,6 @@
 			"details": "Skip rows of the result"
 		},
 		{
-			"trigger": "ON",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Join condition, table or event of an object"
-		},
-		{
 			"trigger": "ONLY",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Without subtables; FETCH ... ROWS ONLY"
@@ -879,19 +754,9 @@
 			"details": "Open a cursor"
 		},
 		{
-			"trigger": "OR",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Either condition"
-		},
-		{
 			"trigger": "ORDER",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "ORDER BY"
-		},
-		{
-			"trigger": "ORDER BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Sort rows"
 		},
 		{
 			"trigger": "OUT",
@@ -1021,11 +886,6 @@
 			"details": "Return the value of a function"
 		},
 		{
-			"trigger": "REVOKE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Take privileges or roles away"
-		},
-		{
 			"trigger": "RIGHT",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "RIGHT OUTER JOIN"
@@ -1059,16 +919,6 @@
 			"trigger": "SCALAR",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "JSON scalar"
-		},
-		{
-			"trigger": "SELECT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Query rows"
-		},
-		{
-			"trigger": "SET",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Change a session setting or variable; assignments of UPDATE"
 		},
 		{
 			"trigger": "SET CATALOG",
@@ -1242,19 +1092,9 @@
 			"details": "Random sample of the rows of a table"
 		},
 		{
-			"trigger": "THEN",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Result of WHEN, statements of IF"
-		},
-		{
 			"trigger": "TO",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Grantee, target or end of an interval range"
-		},
-		{
-			"trigger": "TRANSACTION",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Characteristics of a transaction"
 		},
 		{
 			"trigger": "TRIGGER",
@@ -1263,11 +1103,6 @@
 		},
 		{
 			"trigger": "TRUNCATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Remove all rows of a table"
-		},
-		{
-			"trigger": "TRUNCATE TABLE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Remove all rows of a table"
 		},
@@ -1297,24 +1132,9 @@
 			"details": "End condition of a REPEAT loop"
 		},
 		{
-			"trigger": "UPDATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Change columns of rows"
-		},
-		{
-			"trigger": "USING",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Join columns, source of MERGE, arguments of a statement"
-		},
-		{
 			"trigger": "VALUE",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Item of a descriptor by number"
-		},
-		{
-			"trigger": "VALUES",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Rows given as values (table value constructor)"
 		},
 		{
 			"trigger": "VERTEX",
@@ -1333,11 +1153,6 @@
 			"details": "Condition of CASE, MERGE or a trigger"
 		},
 		{
-			"trigger": "WHERE",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Restrict rows"
-		},
-		{
 			"trigger": "WHILE",
 			"kind": ["keyword", "f", "Control Flow"],
 			"details": "Loop while a condition holds"
@@ -1347,11 +1162,6 @@
 			"contents": "WINDOW ${1:name} AS (${2:definition})$0",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Name windows for OVER"
-		},
-		{
-			"trigger": "WITH",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Common table expressions of a query; options of a statement"
 		},
 		{
 			"trigger": "WITH RECURSIVE",

@@ -2,11 +2,6 @@
 	"scope": "source.sql.mysql - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
-			"trigger": "DEFAULT",
-			"kind": ["variable", "c", "Constant"],
-			"details": "Default value of the column or variable"
-		},
-		{
 			"trigger": "FALSE",
 			"kind": ["variable", "c", "Constant"],
 			"details": "Boolean false, same as 0"
@@ -17,19 +12,9 @@
 			"details": "Bound above all values"
 		},
 		{
-			"trigger": "NULL",
-			"kind": ["variable", "c", "Constant"],
-			"details": "Missing or unknown value"
-		},
-		{
 			"trigger": "OFF",
 			"kind": ["variable", "c", "Constant"],
 			"details": "Disabled"
-		},
-		{
-			"trigger": "ON",
-			"kind": ["variable", "c", "Constant"],
-			"details": "Enabled"
 		},
 		{
 			"trigger": "TRUE",

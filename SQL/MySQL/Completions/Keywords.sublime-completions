@@ -18,16 +18,6 @@
 			"details": "Algorithm of ALTER TABLE, views or bulk loading"
 		},
 		{
-			"trigger": "ALL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "All rows or all values of a subquery"
-		},
-		{
-			"trigger": "ALTER",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Change the definition of a database object"
-		},
-		{
 			"trigger": "ALTER DATABASE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Change options of a database"
@@ -84,19 +74,9 @@
 			"details": "Refresh key distribution and histograms of tables"
 		},
 		{
-			"trigger": "AND",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Logical conjunction"
-		},
-		{
 			"trigger": "ANY",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Comparison true for any value of a subquery"
-		},
-		{
-			"trigger": "AS",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Introduce an alias, a query or a type"
 		},
 		{
 			"trigger": "ASC",
@@ -147,20 +127,10 @@
 			"details": "Fire a trigger before a change"
 		},
 		{
-			"trigger": "BEGIN",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Start a transaction or a compound statement"
-		},
-		{
 			"trigger": "BEGIN NOT ATOMIC",
 			"kind": ["keyword", "f", "Control Flow"],
 			"annotation": "MariaDB",
 			"details": "Compound statement outside stored programs"
-		},
-		{
-			"trigger": "BETWEEN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Range test, inclusive"
 		},
 		{
 			"trigger": "BETWEEN AND",
@@ -182,11 +152,6 @@
 			"trigger": "BOTH",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Trim both ends"
-		},
-		{
-			"trigger": "BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Introduce the list of GROUP, ORDER, PARTITION or similar"
 		},
 		{
 			"trigger": "CACHE INDEX",
@@ -285,11 +250,6 @@
 			"details": "Comment of a table, column, routine, account or other object"
 		},
 		{
-			"trigger": "COMMIT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Make changes of the transaction permanent"
-		},
-		{
 			"trigger": "component",
 			"kind": ["namespace", "v", "System View"],
 			"annotation": "mysql",
@@ -324,11 +284,6 @@
 			"trigger": "CONVERT",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Convert to another type or character set"
-		},
-		{
-			"trigger": "CREATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Create a database object"
 		},
 		{
 			"trigger": "CREATE DATABASE",
@@ -454,16 +409,6 @@
 			"details": "Declare a local variable, condition, cursor or handler"
 		},
 		{
-			"trigger": "DEFAULT",
-			"kind": ["keyword", "m", "Modifier"],
-			"details": "Default value or setting"
-		},
-		{
-			"trigger": "DELETE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Remove rows"
-		},
-		{
 			"trigger": "DELETE HISTORY",
 			"kind": ["keyword", "s", "Statement"],
 			"annotation": "MariaDB",
@@ -511,11 +456,6 @@
 			"details": "Evaluate expressions without returning a result"
 		},
 		{
-			"trigger": "DROP",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Remove a database object"
-		},
-		{
 			"trigger": "DROP DATABASE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Remove a database with all its objects"
@@ -544,11 +484,6 @@
 			"trigger": "EACH",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Part of FOR EACH ROW"
-		},
-		{
-			"trigger": "ELSE",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Fallback branch of IF or CASE"
 		},
 		{
 			"trigger": "ELSEIF",
@@ -718,11 +653,6 @@
 			"details": "Output format of EXPLAIN, XA RECOVER and others"
 		},
 		{
-			"trigger": "FROM",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Source tables of a query or delete"
-		},
-		{
 			"trigger": "FULL",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Include all columns or details"
@@ -754,11 +684,6 @@
 			"details": "Jump to a label (Oracle mode)"
 		},
 		{
-			"trigger": "GRANT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Give privileges or roles to accounts"
-		},
-		{
 			"trigger": "GRANT OPTION",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Allow passing on privileges"
@@ -767,11 +692,6 @@
 			"trigger": "GROUP",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Part of GROUP BY"
-		},
-		{
-			"trigger": "GROUP BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Group rows for aggregation"
 		},
 		{
 			"trigger": "HANDLER",
@@ -871,11 +791,6 @@
 			"details": "Import MyISAM tables from .sdi files"
 		},
 		{
-			"trigger": "IN",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Membership test or database of SHOW"
-		},
-		{
 			"trigger": "INDEX",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Index of a table"
@@ -894,11 +809,6 @@
 			"trigger": "INNER JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Join rows matching the condition"
-		},
-		{
-			"trigger": "INSERT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Add rows"
 		},
 		{
 			"trigger": "INSTALL COMPONENT",
@@ -932,19 +842,9 @@
 			"details": "Time span literal for date arithmetic"
 		},
 		{
-			"trigger": "INTO",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Target of INSERT, SELECT ... INTO or FETCH"
-		},
-		{
 			"trigger": "IS",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "Test against NULL, TRUE, FALSE or UNKNOWN"
-		},
-		{
-			"trigger": "IS NOT NULL",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value is not NULL"
 		},
 		{
 			"trigger": "IS NULL",
@@ -960,11 +860,6 @@
 			"trigger": "JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Join tables"
-		},
-		{
-			"trigger": "KEY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Index or key definition"
 		},
 		{
 			"trigger": "KEYS",
@@ -1005,11 +900,6 @@
 			"trigger": "LEFT OUTER JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Keep all rows of the left table"
-		},
-		{
-			"trigger": "LIKE",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Match a wildcard pattern"
 		},
 		{
 			"trigger": "LIMIT",
@@ -1133,19 +1023,9 @@
 			"details": "No lock, no role or nothing"
 		},
 		{
-			"trigger": "NOT",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Logical negation"
-		},
-		{
 			"trigger": "NOT EXISTS",
 			"kind": ["keyword", "o", "Operator"],
 			"details": "True if the subquery returns no rows"
-		},
-		{
-			"trigger": "NOT IN",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Value is none of a list or subquery"
 		},
 		{
 			"trigger": "NOT LIKE",
@@ -1176,11 +1056,6 @@
 			"trigger": "OFFSET",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Skip leading rows"
-		},
-		{
-			"trigger": "ON",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Join condition or target object"
 		},
 		{
 			"trigger": "ON DELETE",
@@ -1224,11 +1099,6 @@
 			"details": "Option word of grants and views"
 		},
 		{
-			"trigger": "OR",
-			"kind": ["keyword", "o", "Operator"],
-			"details": "Logical disjunction"
-		},
-		{
 			"trigger": "OR REPLACE",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Replace an existing object"
@@ -1237,11 +1107,6 @@
 			"trigger": "ORDER",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Part of ORDER BY"
-		},
-		{
-			"trigger": "ORDER BY",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Sort rows"
 		},
 		{
 			"trigger": "ORDINALITY",
@@ -1461,11 +1326,6 @@
 			"details": "Count a FOR range downwards"
 		},
 		{
-			"trigger": "REVOKE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Take privileges or roles from accounts"
-		},
-		{
 			"trigger": "RIGHT",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Right outer join"
@@ -1526,19 +1386,9 @@
 			"details": "Synonym of DATABASES"
 		},
 		{
-			"trigger": "SELECT",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Query rows"
-		},
-		{
 			"trigger": "SESSION",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Scope of the current connection"
-		},
-		{
-			"trigger": "SET",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Assign variables or session settings"
 		},
 		{
 			"trigger": "SET CHARACTER SET",
@@ -1872,11 +1722,6 @@
 			"details": "Object exists for the session only"
 		},
 		{
-			"trigger": "THEN",
-			"kind": ["keyword", "f", "Control Flow"],
-			"details": "Branch of IF or CASE"
-		},
-		{
 			"trigger": "TO",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "New name or grantee"
@@ -1887,19 +1732,9 @@
 			"details": "Trim the end"
 		},
 		{
-			"trigger": "TRANSACTION",
-			"kind": ["keyword", "k", "Keyword"],
-			"details": "Transaction characteristics or object"
-		},
-		{
 			"trigger": "TRIGGER",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Statement run on table changes"
-		},
-		{
-			"trigger": "TRUNCATE TABLE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Delete all rows by recreating the table"
 		},
 		{
 			"trigger": "UNINSTALL COMPONENT",
@@ -1953,11 +1788,6 @@
 			"details": "End condition of REPEAT"
 		},
 		{
-			"trigger": "UPDATE",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Change column values of rows"
-		},
-		{
 			"trigger": "USE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Select the default database"
@@ -1966,16 +1796,6 @@
 			"trigger": "USER",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Account or current user"
-		},
-		{
-			"trigger": "USING",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Join columns, index method or conversion character set"
-		},
-		{
-			"trigger": "VALUES",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Construct rows, as a query or row source of INSERT"
 		},
 		{
 			"trigger": "VIEW",
@@ -1994,11 +1814,6 @@
 			"details": "Condition branch of CASE"
 		},
 		{
-			"trigger": "WHERE",
-			"kind": ["keyword", "c", "Clause"],
-			"details": "Filter rows"
-		},
-		{
 			"trigger": "WHILE",
 			"kind": ["keyword", "f", "Control Flow"],
 			"details": "Loop while a condition is true"
@@ -2007,11 +1822,6 @@
 			"trigger": "WINDOW",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "Name window specifications"
-		},
-		{
-			"trigger": "WITH",
-			"kind": ["keyword", "s", "Statement"],
-			"details": "Name subqueries as common table expressions"
 		},
 		{
 			"trigger": "WITH ROLLUP",
