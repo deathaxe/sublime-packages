@@ -9314,6 +9314,9 @@ contexts:
       push: tsql-maybe-list-keyword
     - match: \b{{option_object_words}}\b
       scope: keyword.other.noun.sql
+    # ACTIVE FOR BEGIN_DIALOG = { ON | OFF }
+    - match: \b(?i:active(?=\s+for\b)|for)\b
+      scope: keyword.other.sql
     # the first word of an option is its name (or a flag), a following one its value;
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b
@@ -10856,7 +10859,7 @@ variables:
     | limit | offset | option | order | union )
   # words of multi-word option names followed by further name words
   option_name_heads: |-
-    (?xi: active | affinity | for | memory_optimized | process )
+    (?xi: active | affinity | memory_optimized | process )
   # words of object types among the option names
   option_object_words: |-
     (?xi: buffer | cluster | diagnostics | failover | hadr | log | search

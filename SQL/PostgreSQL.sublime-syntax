@@ -963,7 +963,7 @@ contexts:
       scope: keyword.other.sql
     # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | USER | ADMIN } <role name> [ , ... ]
     - match: \b(?i:in)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: pgsql-inside-role-in-clause
     - match: \b(?i:role|user)\b
       scope: keyword.other.noun.sql
@@ -971,13 +971,13 @@ contexts:
         - maybe-grantee-sequence
         - expect-grantee
     - match: \b(?i:admin)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push:
         - maybe-grantee-sequence
         - expect-grantee
     # VALID UNTIL <timestamp>
     - match: \b(?i:valid)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: pgsql-maybe-valid-until-keyword
     - include: pgsql-connection-limit-clauses
     # options followed by a value
@@ -996,7 +996,7 @@ contexts:
 
   pgsql-maybe-valid-until-keyword:
     - match: \b(?i:until)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -1191,7 +1191,7 @@ contexts:
     - meta_prepend: true
     # OWNED BY { <table name> . <column name> | NONE }
     - match: \b(?i:owned)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: pgsql-inside-sequence-owned-clause
     # SEQUENCE NAME <sequence name> | LOGGED | UNLOGGED (<identity column specification>)
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-GENERATED-IDENTITY
@@ -1203,7 +1203,7 @@ contexts:
 
   pgsql-inside-sequence-owned-clause:
     - match: \b(?i:by)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: pgsql-sequence-owner
     - include: else-pop
 

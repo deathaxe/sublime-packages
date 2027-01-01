@@ -768,10 +768,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-minvalue-option
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-cycle-option
     - match: \b(?i:restart|start)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: maybe-start-with-keyword
     - match: \b(?i:increment)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: maybe-increment-by-keyword
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
@@ -783,7 +783,7 @@ contexts:
 
   maybe-increment-by-keyword:
     - match: \b(?i:by)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -796,7 +796,7 @@ contexts:
 
   maybe-start-with-keyword:
     - match: \b(?i:with)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 

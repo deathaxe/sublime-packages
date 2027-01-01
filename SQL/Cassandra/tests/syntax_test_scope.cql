@@ -632,8 +632,8 @@ ALTER ROLE r WITH ACCESS FROM ALL CIDRS AND LOGIN = true;
 --    ^^^^ keyword.other.noun.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^ variable.parameter.sql
---                       ^^^^ variable.parameter.sql
+--                ^^^^^^ keyword.other.sql
+--                       ^^^^ keyword.other.sql
 --                            ^^^ storage.modifier.cql
 --                                ^^^^^ variable.parameter.sql
 --                                      ^^^ keyword.operator.logical.sql
@@ -3305,8 +3305,8 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --                                    ^ string.quoted.single.sql
 --                                     ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                       ^^^ keyword.operator.logical.sql
---                                           ^^^^^^ variable.parameter.sql
---                                                  ^^ variable.parameter.sql
+--                                           ^^^^^^ keyword.other.sql
+--                                                  ^^ keyword.other.sql
 --                                                     ^^^^^^^^^^^ variable.parameter.sql
 --                                                                 ^ punctuation.section.braces.begin.sql
 --                                                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3328,11 +3328,11 @@ CREATE ROLE r WITH ACCESS
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ variable.parameter.sql
+--                 ^^^^^^ keyword.other.sql
   TO ALL
 -- <- meta.statement.create.sql meta.role.sql
 --^^^^^^ meta.statement.create.sql meta.role.sql
---^^ variable.parameter.sql
+--^^ keyword.other.sql
 --   ^^^ storage.modifier.cql
   DATACENTERS AND LOGIN
 -- <- meta.statement.create.sql meta.role.sql
@@ -3378,8 +3378,8 @@ CREATE ROLE r WITH ACCESS TO DATACENTERS {'dc1'} AND ACCESS FROM CIDRS {'c1'};
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ variable.parameter.sql
---                        ^^ variable.parameter.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
 --                           ^^^^^^^^^^^ variable.parameter.sql
 --                                       ^ punctuation.section.braces.begin.sql
 --                                        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3387,8 +3387,8 @@ CREATE ROLE r WITH ACCESS TO DATACENTERS {'dc1'} AND ACCESS FROM CIDRS {'c1'};
 --                                            ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                             ^ punctuation.section.braces.end.sql
 --                                               ^^^ keyword.operator.logical.sql
---                                                   ^^^^^^ variable.parameter.sql
---                                                          ^^^^ variable.parameter.sql
+--                                                   ^^^^^^ keyword.other.sql
+--                                                          ^^^^ keyword.other.sql
 --                                                               ^^^^^ variable.parameter.sql
 --                                                                     ^ punctuation.section.braces.begin.sql
 --                                                                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql

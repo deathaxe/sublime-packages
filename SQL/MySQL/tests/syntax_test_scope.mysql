@@ -5441,7 +5441,7 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.database-name.sql
---               ^^^^^^^ variable.parameter.sql
+--               ^^^^^^^ keyword.other.sql
 --                       ^^^^^^^^^ keyword.other.noun.sql
 --                                 ^^^ keyword.other.noun.sql
 --                                     ^ keyword.operator.assignment.sql
@@ -5457,13 +5457,13 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4 DEFAULT COLLATE = utf8mb4_bin;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.database-name.sql
---               ^^^^^^^ variable.parameter.sql
+--               ^^^^^^^ keyword.other.sql
 --                       ^^^^^^^^^ keyword.other.noun.sql
 --                                 ^^^ keyword.other.noun.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^^ constant.other.sql
---                                               ^^^^^^^ variable.parameter.sql
---                                                       ^^^^^^^ variable.parameter.sql
+--                                               ^^^^^^^ keyword.other.sql
+--                                                       ^^^^^^^ keyword.other.sql
 --                                                               ^ keyword.operator.assignment.sql
 --                                                                 ^^^^^^^^^^^ constant.other.sql
 --                                                                            ^ punctuation.terminator.statement.sql
@@ -5484,8 +5484,8 @@ ALTER DATABASE d ENCRYPTION = 'Y' READ ONLY = 1;
 --                            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^ string.quoted.single.sql
 --                              ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                ^^^^ variable.parameter.sql
---                                     ^^^^ variable.parameter.sql
+--                                ^^^^ keyword.other.sql
+--                                     ^^^^ keyword.other.sql
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.terminator.statement.sql
@@ -5499,8 +5499,8 @@ ALTER DATABASE d READ ONLY DEFAULT;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.database-name.sql
---               ^^^^ variable.parameter.sql
---                    ^^^^ variable.parameter.sql
+--               ^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.sql
 --                         ^^^^^^^ constant.language.default.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -5537,11 +5537,11 @@ ALTER DATABASE d
   DEFAULT
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^ meta.statement.alter.sql meta.schema.sql
--- ^^^^^^ variable.parameter.sql
+-- ^^^^^^ keyword.other.sql
   COLLATE
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^ meta.statement.alter.sql meta.schema.sql
--- ^^^^^^ variable.parameter.sql
+-- ^^^^^^ keyword.other.sql
   utf8mb4_bin;
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
@@ -6453,7 +6453,7 @@ ALTER SCHEMA schema_name
     DEFAULT CHARACTER SET = 'utf-16'
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^^^^^^ keyword.other.noun.sql
 --                    ^^^ keyword.other.noun.sql
 --                        ^ keyword.operator.assignment.sql
@@ -6463,7 +6463,7 @@ ALTER SCHEMA schema_name
     COLLATE = 'collation'
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^ constant.other.sql
 
@@ -6489,8 +6489,8 @@ ALTER SEQUENCE s RESTART WITH 10;
 --                              ^ - meta.statement
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^ variable.parameter.sql
---                       ^^^^ variable.parameter.sql
+--               ^^^^^^^ keyword.other.sql
+--                       ^^^^ keyword.other.sql
 --                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -6509,7 +6509,7 @@ ALTER SEQUENCE s MINVALUE = -5 NOMAXVALUE CACHE = 10 NOCYCLE RESTART 5;
 --                                              ^ keyword.operator.assignment.sql
 --                                                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                   ^^^^^^^ storage.modifier.mysql
---                                                           ^^^^^^^ variable.parameter.sql
+--                                                           ^^^^^^^ keyword.other.sql
 --                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- ALTER SEQUENCE IF EXISTS <sequence name> AS TINYINT SIGNED INCREMENT
@@ -6524,7 +6524,7 @@ ALTER SEQUENCE IF EXISTS s AS TINYINT SIGNED INCREMENT 1;
 --                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^^^ storage.type.sql
 --                                    ^^^^^^ storage.modifier.sql
---                                           ^^^^^^^^^ variable.parameter.sql
+--                                           ^^^^^^^^^ keyword.other.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER SEQUENCE <sequence name> AS SMALLINT UNSIGNED INCREMENT BY
@@ -6536,7 +6536,7 @@ ALTER SEQUENCE s AS SMALLINT UNSIGNED INCREMENT BY 1 NO MINVALUE NO MAXVALUE;
 --                                                                          ^ - meta.statement - meta.sequence
 --                  ^^^^^^^^ storage.type.sql
 --                           ^^^^^^^^ storage.modifier.sql
---                                              ^^ variable.parameter.sql
+--                                              ^^ keyword.other.sql
 --                                                   ^^ storage.modifier.sql
 --                                                      ^^^^^^^^ storage.modifier.sql
 --                                                               ^^ storage.modifier.sql
@@ -6553,8 +6553,8 @@ ALTER SEQUENCE s AS MEDIUMINT NOMINVALUE NOMAXVALUE START WITH 1 NOCACHE;
 --                  ^^^^^^^^^ storage.type.sql
 --                            ^^^^^^^^^^ storage.modifier.mysql
 --                                       ^^^^^^^^^^ storage.modifier.mysql
---                                                  ^^^^^ variable.parameter.sql
---                                                        ^^^^ variable.parameter.sql
+--                                                  ^^^^^ keyword.other.sql
+--                                                        ^^^^ keyword.other.sql
 --                                                               ^^^^^^^ storage.modifier.mysql
 --                                                                      ^ punctuation.terminator.statement.sql
 
@@ -13049,9 +13049,9 @@ CREATE DATABASE d COLLATE utf8mb4_bin DEFAULT ENCRYPTION 'Y';
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.struct.database.sql
---                ^^^^^^^ variable.parameter.sql
+--                ^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^^^^ constant.other.sql
---                                    ^^^^^^^ variable.parameter.sql
+--                                    ^^^^^^^ keyword.other.sql
 --                                            ^^^^^^^^^^ variable.parameter.sql
 --                                                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                        ^ string.quoted.single.sql
@@ -18024,7 +18024,7 @@ CREATE OR REPLACE SCHEMA schema_name
     DEFAULT CHARACTER SET = 'utf-16'
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^^^^^^ keyword.other.noun.sql
 --                    ^^^ keyword.other.noun.sql
 --                        ^ keyword.operator.assignment.sql
@@ -18032,13 +18032,13 @@ CREATE OR REPLACE SCHEMA schema_name
     DEFAULT CHARSET=utf8
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^^^^ keyword.other.noun.sql
 --                 ^ keyword.operator.assignment.sql
     COLLATE = 'collation'
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^ constant.other.sql
 
@@ -18073,11 +18073,11 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
 --                                           ^ - meta.statement
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^ variable.parameter.sql
---                      ^^^^ variable.parameter.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^^^ keyword.other.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                             ^^^^^^^^^ variable.parameter.sql
---                                       ^^ variable.parameter.sql
+--                             ^^^^^^^^^ keyword.other.sql
+--                                       ^^ keyword.other.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^ punctuation.terminator.statement.sql
 
@@ -18154,8 +18154,8 @@ CREATE SEQUENCE s AS SMALLINT UNSIGNED INCREMENT BY 1 NO MINVALUE;
 --                                                               ^ - meta.statement - meta.sequence
 --                   ^^^^^^^^ storage.type.sql
 --                            ^^^^^^^^ storage.modifier.sql
---                                     ^^^^^^^^^ variable.parameter.sql
---                                               ^^ variable.parameter.sql
+--                                     ^^^^^^^^^ keyword.other.sql
+--                                               ^^ keyword.other.sql
 --                                                    ^^ storage.modifier.sql
 --                                                       ^^^^^^^^ storage.modifier.sql
 --                                                               ^ punctuation.terminator.statement.sql
@@ -18170,8 +18170,8 @@ CREATE SEQUENCE IF NOT EXISTS s INCREMENT BY 1 NO MINVALUE;
 --              ^^ keyword.control.conditional.if.sql
 --                 ^^^ keyword.operator.logical.sql
 --                     ^^^^^^ support.function.sql
---                              ^^^^^^^^^ variable.parameter.sql
---                                        ^^ variable.parameter.sql
+--                              ^^^^^^^^^ keyword.other.sql
+--                                        ^^ keyword.other.sql
 --                                             ^^ storage.modifier.sql
 --                                                ^^^^^^^^ storage.modifier.sql
 --                                                        ^ punctuation.terminator.statement.sql
@@ -18892,7 +18892,7 @@ create table IF NOT EXISTS `testing123` (
 --              ^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ keyword.operator.assignment.sql
 --                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                ^^^^^^^ variable.parameter.sql
+--                                ^^^^^^^ keyword.other.sql
 --                                        ^^^^^^^^^ keyword.other.noun.sql
 --                                                  ^^^ keyword.other.noun.sql
 --                                                     ^ keyword.operator.assignment.sql
@@ -19132,7 +19132,7 @@ CREATE TABLE foo (col1, col2)
     DEFAULT CHARACTER SET = 'utf-8',
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^^^^^^ keyword.other.noun.sql
 --                    ^^^ keyword.other.noun.sql
 --                        ^ keyword.operator.assignment.sql
@@ -19160,14 +19160,14 @@ CREATE TABLE foo (col1, col2)
     COLLATE = collation_name,
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^ keyword.operator.assignment.sql
 --                          ^ punctuation.separator.sequence.sql
     DEFAULT COLLATE = collation_name,
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ variable.parameter.sql
---          ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^^^^^ keyword.other.sql
 --                  ^ keyword.operator.assignment.sql
 --                                  ^ punctuation.separator.sequence.sql
     COMMENT = 'string',
@@ -20035,7 +20035,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 --                     ^^ meta.statement.load.sql meta.string.sql
 -- ^^^^^ keyword.other.mysql
 --       ^^^^^^^^^^ variable.parameter.sql
---                  ^^ variable.parameter.sql
+--                  ^^ keyword.other.sql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
   LINES TERMINATED BY '\n%%\n' (joke);
@@ -20047,7 +20047,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 --                                   ^ - meta.statement - meta.group
 -- ^^^^ keyword.other.mysql
 --      ^^^^^^^^^^ variable.parameter.sql
---                 ^^ variable.parameter.sql
+--                 ^^ keyword.other.sql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^ string.quoted.single.sql constant.character.escape.sql
 --                       ^^ string.quoted.single.sql
@@ -20100,7 +20100,7 @@ CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB D
 --                                                             ^ punctuation.section.group.end.sql
 --                                                               ^^^^^^ variable.parameter.sql
 --                                                                     ^ keyword.operator.assignment.sql
---                                                                             ^^^^^^^ variable.parameter.sql
+--                                                                             ^^^^^^^ keyword.other.sql
 --                                                                                     ^^^^^^^ keyword.other.noun.sql
 --                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                                    ^ punctuation.terminator.statement.sql
@@ -20176,7 +20176,7 @@ CREATE TABLE t (a int) CHARSET = latin1 COLLATE latin1_bin;
 --                                                        ^ - meta.statement - meta.table
 --                     ^^^^^^^ keyword.other.noun.sql
 --                               ^^^^^^ constant.other.sql
---                                      ^^^^^^^ variable.parameter.sql
+--                                      ^^^^^^^ keyword.other.sql
 --                                              ^^^^^^^^^^ constant.other.sql
 
 -- CREATE TABLE <table name> <query expression>
@@ -20915,7 +20915,7 @@ ENGINE = InnoDB DEFAULT CHARACTER
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.noun.sql
 --     ^ keyword.operator.assignment.sql
---              ^^^^^^^ variable.parameter.sql
+--              ^^^^^^^ keyword.other.sql
 --                      ^^^^^^^^^ keyword.other.noun.sql
 SET = utf8mb4;
 -- <- meta.statement.create.sql meta.table.sql keyword.other.noun.sql
@@ -29439,7 +29439,7 @@ COLUMNS TERMINATED BY '|'
 --                    ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^^ keyword.other.mysql
 --      ^^^^^^^^^^ variable.parameter.sql
---                 ^^ variable.parameter.sql
+--                 ^^ keyword.other.sql
 --                    ^^^ string.quoted.single.sql
 --                    ^ punctuation.definition.string.begin.sql
 --                      ^ punctuation.definition.string.end.sql
@@ -29449,7 +29449,7 @@ OPTIONALLY ENCLOSED BY '"'
 --                     ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^^^^^ storage.modifier.mysql
 --         ^^^^^^^^ variable.parameter.sql
---                  ^^ variable.parameter.sql
+--                  ^^ keyword.other.sql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ string.quoted.single.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29458,7 +29458,7 @@ ESCAPED BY '"'
 -- ^^^^^^^^ meta.statement.load.sql - meta.string
 --         ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^^ variable.parameter.sql
---      ^^ variable.parameter.sql
+--      ^^ keyword.other.sql
 --         ^^^ string.quoted.single.sql
 --         ^ punctuation.definition.string.begin.sql
 --           ^ punctuation.definition.string.end.sql
@@ -29468,7 +29468,7 @@ LINES TERMINATED BY '\n'
 --                  ^^^^ meta.statement.load.sql meta.string.sql
 -- ^^ keyword.other.mysql
 --    ^^^^^^^^^^ variable.parameter.sql
---               ^^ variable.parameter.sql
+--               ^^ keyword.other.sql
 --                  ^^^^ string.quoted.single.sql
 --                  ^ punctuation.definition.string.begin.sql
 --                   ^^ constant.character.escape.sql
@@ -29621,13 +29621,13 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 --                                              ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^ keyword.other.mysql
 --     ^^^^^^^^^^ variable.parameter.sql
---                ^^ variable.parameter.sql
+--                ^^ keyword.other.sql
 --                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^ string.quoted.single.sql
 --                     ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                       ^^^^^^^^^^ storage.modifier.mysql
 --                                  ^^^^^^^^ variable.parameter.sql
---                                           ^^ variable.parameter.sql
+--                                           ^^ keyword.other.sql
 --                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ string.quoted.single.sql
 --                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29732,12 +29732,12 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                                       ^^^ meta.statement.load.sql meta.string.sql
 --  ^^^^^^ keyword.other.mysql
 --         ^^^^^^^^^^ variable.parameter.sql
---                    ^^ variable.parameter.sql
+--                    ^^ keyword.other.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ string.quoted.single.sql
 --                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^^^^^^^^ variable.parameter.sql
---                                    ^^ variable.parameter.sql
+--                                    ^^ keyword.other.sql
 --                                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^ string.quoted.single.sql
 --                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29749,12 +29749,12 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                                      ^^^^ meta.statement.load.sql meta.string.sql
 --  ^^^^^ keyword.other.mysql
 --        ^^^^^^^^ variable.parameter.sql
---                 ^^ variable.parameter.sql
+--                 ^^ keyword.other.sql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^ string.quoted.single.sql
 --                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^^^^^^^^^^ variable.parameter.sql
---                                   ^^ variable.parameter.sql
+--                                   ^^ keyword.other.sql
 --                                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^ string.quoted.single.sql constant.character.escape.sql
 --                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29789,7 +29789,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                              ^^^^^^^ constant.other.sql
 --                                                      ^^^^^^ keyword.other.mysql
 --                                                             ^^^^^^^^^^ variable.parameter.sql
---                                                                        ^^ variable.parameter.sql
+--                                                                        ^^ keyword.other.sql
 --                                                                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^ string.quoted.single.sql
 --                                                                             ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29828,13 +29828,13 @@ LOAD DATA LOCAL INFILE 'f' REPLACE INTO TABLE t PARTITION (p1) FIELDS TERMINATED
 --                                                           ^ punctuation.section.group.end.sql
 --                                                             ^^^^^^ keyword.other.mysql
 --                                                                    ^^^^^^^^^^ variable.parameter.sql
---                                                                               ^^ variable.parameter.sql
+--                                                                               ^^ keyword.other.sql
 --                                                                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                   ^ string.quoted.single.sql
 --                                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                      ^^^^^ keyword.other.mysql
 --                                                                                            ^^^^^^^^ variable.parameter.sql
---                                                                                                     ^^ variable.parameter.sql
+--                                                                                                     ^^ keyword.other.sql
 --                                                                                                        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                         ^ string.quoted.single.sql
 --                                                                                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29893,7 +29893,7 @@ LOAD
 -- ^^ meta.statement.load.sql - meta.string
 --   ^^^ meta.statement.load.sql meta.string.sql
 --      ^ - meta.statement
--- ^ variable.parameter.sql
+-- ^ keyword.other.sql
 --   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --    ^ string.quoted.single.sql
 --     ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29921,7 +29921,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
 --                                        ^^^^^^^ constant.other.sql
 --                                                ^^^^^^ keyword.other.mysql
 --                                                       ^^^^^^^^^^ variable.parameter.sql
---                                                                  ^^ variable.parameter.sql
+--                                                                  ^^ keyword.other.sql
 --                                                                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                      ^ string.quoted.single.sql
 --                                                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29967,8 +29967,8 @@ LOAD XML LOCAL INFILE 'f.xml' REPLACE INTO TABLE db.t CHARACTER SET utf8mb4 ROWS
 --                                                              ^^^ keyword.other.sql
 --                                                                  ^^^^^^^ constant.other.sql
 --                                                                          ^^^^ keyword.other.mysql
---                                                                               ^^^^^^^^^^ variable.parameter.sql
---                                                                                          ^^ variable.parameter.sql
+--                                                                               ^^^^^^^^^^ keyword.other.sql
+--                                                                                          ^^ keyword.other.sql
 --                                                                                                   ^^^^^^ storage.modifier.mysql
 --                                                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                            ^^^^ storage.modifier.mysql
@@ -29989,7 +29989,7 @@ LOAD XML CONCURRENT INFILE 'f.xml' IGNORE INTO TABLE t ROWS
 -- ^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                ^^^^^ meta.statement.load.sql meta.string.sql
 --                     ^^^^^^^ meta.statement.load.sql - meta.string
---  ^^^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^^^ keyword.other.sql
 --                      ^^^^^^ storage.modifier.mysql
     2
 -- <- meta.statement.load.sql
@@ -30130,7 +30130,7 @@ LOAD DATA INFILE 'x' IGNORE INTO TABLE t COLUMNS ESCAPED BY 'x' SET c = (a), c =
 --                   ^^^^^^ storage.modifier.mysql
 --                                       ^^^^^^^ keyword.other.mysql
 --                                               ^^^^^^^ variable.parameter.sql
---                                                       ^^ variable.parameter.sql
+--                                                       ^^ keyword.other.sql
 --                                                                                  ^ punctuation.terminator.statement.sql
 
 -- LOAD XML LOW_PRIORITY INFILE 'x' INTO TABLE <tbl name> IGNORE <number>
@@ -32963,13 +32963,13 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 --                                                ^^^ meta.statement.select.sql meta.string.sql
 -- ^^^^^ keyword.other.mysql
 --       ^^^^^^^^^^ variable.parameter.sql
---                  ^^ variable.parameter.sql
+--                  ^^ keyword.other.sql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ string.quoted.single.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^^^^^^^^^ storage.modifier.mysql
 --                                    ^^^^^^^^ variable.parameter.sql
---                                             ^^ variable.parameter.sql
+--                                             ^^ keyword.other.sql
 --                                                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                 ^ string.quoted.single.sql
 --                                                  ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -32979,7 +32979,7 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 --                    ^^^^ meta.statement.select.sql meta.string.sql
 -- ^^^^ keyword.other.mysql
 --      ^^^^^^^^^^ variable.parameter.sql
---                 ^^ variable.parameter.sql
+--                 ^^ keyword.other.sql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^ string.quoted.single.sql constant.character.escape.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -35542,7 +35542,7 @@ SELECT a FROM t INTO OUTFILE '/x' CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                              ^^^^^^^ constant.other.sql
 --                                                      ^^^^^^ keyword.other.mysql
 --                                                             ^^^^^^^^^^ variable.parameter.sql
---                                                                        ^^ variable.parameter.sql
+--                                                                        ^^ keyword.other.sql
 --                                                                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^ string.quoted.single.sql
 --                                                                             ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -35695,7 +35695,7 @@ SELECT a FROM t INTO
 -- ^^ meta.statement.select.sql - meta.string
 --   ^^^^ meta.statement.select.sql meta.string.sql
 --       ^ - meta.statement
--- ^ variable.parameter.sql
+-- ^ keyword.other.sql
 --   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --    ^^ string.quoted.single.sql constant.character.escape.sql
 --      ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -39385,7 +39385,7 @@ SET ROLE role
 SET DEFAULT ROLE NONE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.noun.sql
 --               ^^^^ constant.language.null.sql
 
@@ -39393,7 +39393,7 @@ SET DEFAULT ROLE NONE
 SET DEFAULT ROLE role
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.noun.sql
 --               ^^^^ meta.role-name.sql
 
@@ -39401,7 +39401,7 @@ SET DEFAULT ROLE role
 SET DEFAULT ROLE NONE FOR user@host
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.noun.sql
 --               ^^^^ constant.language.null.sql
 --                    ^^^ keyword.other.sql
@@ -39412,7 +39412,7 @@ SET DEFAULT ROLE NONE FOR user@host
 SET DEFAULT ROLE role FOR user@host
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.noun.sql
 --               ^^^^ meta.role-name.sql
 --                    ^^^ keyword.other.sql
@@ -39784,7 +39784,7 @@ SET DEFAULT ROLE ALL TO u1, u2;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                            ^ - meta.statement
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.noun.sql
 --               ^^^ constant.language.sql
 --                   ^^ keyword.other.sql
@@ -39798,7 +39798,7 @@ SET DEFAULT ROLE r1, r2 TO u;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                          ^ - meta.statement
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.noun.sql
 --               ^^ meta.role-name.sql
 --                 ^ punctuation.separator.sequence.sql
@@ -39824,7 +39824,7 @@ SET
   DEFAULT
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
--- ^^^^^^ variable.parameter.sql
+-- ^^^^^^ keyword.other.sql
   ROLE r1
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
@@ -42124,18 +42124,18 @@ TABLE employees ORDER BY lname LIMIT 1000
 --                                                                 ^^^^ meta.statement.table.sql meta.string.sql
 --  ^^^^^^ keyword.other.mysql
 --         ^^^^^^^^^^ variable.parameter.sql
---                    ^^ variable.parameter.sql
+--                    ^^ keyword.other.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ string.quoted.single.sql
 --                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^^^^^^^^^^ storage.modifier.mysql
 --                                      ^^^^^^^^ variable.parameter.sql
---                                               ^^ variable.parameter.sql
+--                                               ^^ keyword.other.sql
 --                                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^ string.quoted.single.sql
 --                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                      ^^^^^^^ variable.parameter.sql
---                                                              ^^ variable.parameter.sql
+--                                                              ^^ keyword.other.sql
 --                                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                  ^^ string.quoted.single.sql constant.character.escape.sql
 --                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -42146,7 +42146,7 @@ TABLE employees ORDER BY lname LIMIT 1000
 --                          ^ - meta.statement
 --  ^^^^^ keyword.other.mysql
 --        ^^^^^^^^^^ variable.parameter.sql
---                   ^^ variable.parameter.sql
+--                   ^^ keyword.other.sql
 --                      ^^^^ string.quoted.single.sql
 --                      ^ punctuation.definition.string.begin.sql
 --                       ^^ constant.character.escape.sql
@@ -42282,7 +42282,7 @@ TABLE t INTO OUTFILE 'x' COLUMNS LINES STARTING BY 'x';
 --                                                    ^ - meta.statement - meta.string
 --                       ^^^^^^^ keyword.other.mysql
 --                                     ^^^^^^^^ variable.parameter.sql
---                                              ^^ variable.parameter.sql
+--                                              ^^ keyword.other.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- TABLE <table name> INTO <variable name>

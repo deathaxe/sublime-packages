@@ -1093,7 +1093,7 @@ contexts:
     - include: cql-hashed-password-modifiers
     - include: cql-generated-password-modifiers
     - match: \b(?i:access)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: cql-maybe-role-access-keyword
     # see <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
@@ -1151,7 +1151,7 @@ contexts:
   cql-maybe-role-access-keyword:
     # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }
     - match: \b(?i:from|to)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
     - match: \b(?i:all)\b
       scope: storage.modifier.cql
     - match: \b(?i:cidrs|datacenters)\b

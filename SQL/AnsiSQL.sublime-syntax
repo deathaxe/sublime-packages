@@ -1053,7 +1053,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transform-group-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-characteristic
     - match: \b(?i:default)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
     - match: \b(?i:transform)\b
       scope: keyword.other.noun.sql
       set: maybe-set-transform-group-keyword

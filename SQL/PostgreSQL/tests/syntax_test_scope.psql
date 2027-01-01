@@ -3804,8 +3804,8 @@ ALTER ROLE r WITH SUPERUSER LOGIN PASSWORD 'x' VALID UNTIL 'infinity';
 --                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                          ^ string.quoted.single.sql
 --                                           ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                             ^^^^^ variable.parameter.sql
---                                                   ^^^^^ variable.parameter.sql
+--                                             ^^^^^ keyword.other.sql
+--                                                   ^^^^^ keyword.other.sql
 --                                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                          ^^^^^^^^ string.quoted.single.sql
 --                                                                  ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -4365,8 +4365,8 @@ ALTER SEQUENCE IF EXISTS s AS bigint INCREMENT BY -2 MINVALUE -10
 --                       ^ meta.other-name.sql
 --                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^^ storage.type.sql
---                                   ^^^^^^^^^ variable.parameter.sql
---                                             ^^ variable.parameter.sql
+--                                   ^^^^^^^^^ keyword.other.sql
+--                                             ^^ keyword.other.sql
 --                                                ^ keyword.operator.arithmetic.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                   ^^^^^^^^ variable.parameter.sql
@@ -4380,15 +4380,15 @@ ALTER SEQUENCE IF EXISTS s AS bigint INCREMENT BY -2 MINVALUE -10
 --   ^^^^^^^^ storage.modifier.sql
 --            ^^ storage.modifier.sql
 --               ^^^^^ storage.modifier.sql
---                     ^^^^^ variable.parameter.sql
---                           ^^^^ variable.parameter.sql
+--                     ^^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                  ^^^^^^^ variable.parameter.sql
+--                                  ^^^^^^^ keyword.other.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^^^^^ variable.parameter.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                    ^^^^^ variable.parameter.sql
---                                                          ^^ variable.parameter.sql
+--                                                    ^^^^^ keyword.other.sql
+--                                                          ^^ keyword.other.sql
 --                                                             ^ meta.table-name.sql
 --                                                              ^ punctuation.accessor.dot.sql
 --                                                               ^ meta.column-name.sql
@@ -4400,9 +4400,9 @@ ALTER SEQUENCE s RESTART OWNED BY NONE;
 --^^^^ meta.statement.alter.sql - meta.sequence
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
 --                                    ^ - meta.statement - meta.sequence
---               ^^^^^^^ variable.parameter.sql
---                       ^^^^^ variable.parameter.sql
---                             ^^ variable.parameter.sql
+--               ^^^^^^^ keyword.other.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^^ keyword.other.sql
 --                                ^^^^ constant.language.null.sql
 
 -- ALTER SEQUENCE <sequence name> SET UNLOGGED
@@ -4437,9 +4437,9 @@ ALTER SEQUENCE n MINVALUE 1 MAXVALUE 1 START WITH 1 RESTART WITH 1 CACHE 1;
 --                                                                        ^ - meta.statement - meta.sequence
 --               ^^^^^^^^ variable.parameter.sql
 --                          ^^^^^^^^ variable.parameter.sql
---                                     ^^^^^ variable.parameter.sql
---                                           ^^^^ variable.parameter.sql
---                                                          ^^^^ variable.parameter.sql
+--                                     ^^^^^ keyword.other.sql
+--                                           ^^^^ keyword.other.sql
+--                                                          ^^^^ keyword.other.sql
 --                                                                 ^^^^^ variable.parameter.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
@@ -4505,7 +4505,7 @@ ALTER SEQUENCE IF EXISTS n AS int INCREMENT;
 --^^^^ meta.statement.alter.sql - meta.sequence
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
 --                                         ^ - meta.statement - meta.sequence
---                                ^^^^^^^^^ variable.parameter.sql
+--                                ^^^^^^^^^ keyword.other.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -6759,8 +6759,8 @@ ALTER TABLE n ADD UNIQUE USING INDEX i NOT DEFERRABLE INITIALLY DEFERRED, ALTER 
 --                                         ^^^^^^^^^^ storage.modifier.sql
 --                                                    ^^^^^^^^^ storage.modifier.sql
 --                                                              ^^^^^^^^ storage.modifier.sql
---                                                                                ^^^^^^^ variable.parameter.sql
---                                                                                        ^^^^ variable.parameter.sql
+--                                                                                ^^^^^^^ keyword.other.sql
+--                                                                                        ^^^^ keyword.other.sql
 --                                                                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <name> ALTER <column name> SET STORAGE PLAIN, DISABLE
@@ -16303,8 +16303,8 @@ CREATE ROLE bob WITH LOGIN NOSUPERUSER PASSWORD 'x' VALID UNTIL '2030-01-01';
 --                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ string.quoted.single.sql
 --                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                  ^^^^^ variable.parameter.sql
---                                                        ^^^^^ variable.parameter.sql
+--                                                  ^^^^^ keyword.other.sql
+--                                                        ^^^^^ keyword.other.sql
 --                                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                               ^^^^^^^^^^ string.quoted.single.sql
 --                                                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -16423,17 +16423,17 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' IN ROLE a, b ROLE c ADMIN d VALID UNTIL 'in
 --                               ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                ^ string.quoted.single.sql
 --                                 ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                   ^^ variable.parameter.sql
+--                                   ^^ keyword.other.sql
 --                                      ^^^^ keyword.other.noun.sql
 --                                           ^ meta.role-name.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^ meta.role-name.sql
 --                                                ^^^^ keyword.other.noun.sql
 --                                                     ^ meta.role-name.sql
---                                                       ^^^^^ variable.parameter.sql
+--                                                       ^^^^^ keyword.other.sql
 --                                                             ^ meta.role-name.sql
---                                                               ^^^^^ variable.parameter.sql
---                                                                     ^^^^^ variable.parameter.sql
+--                                                               ^^^^^ keyword.other.sql
+--                                                                     ^^^^^ keyword.other.sql
 --                                                                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^^^^^^^^ string.quoted.single.sql
 --                                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -16448,7 +16448,7 @@ CREATE ROLE r IN GROUP a, b;
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
---            ^^ variable.parameter.sql
+--            ^^ keyword.other.sql
 --               ^^^^^ keyword.other.noun.sql
 --                     ^ meta.role-name.sql
 --                      ^ punctuation.separator.sequence.sql
@@ -16469,13 +16469,13 @@ CREATE ROLE r CONNECTION
 --^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^ variable.parameter.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---          ^^^^^ variable.parameter.sql
+--          ^^^^^ keyword.other.sql
     UNTIL 'infinity';
 -- <- meta.statement.create.sql meta.role.sql - meta.string
 --^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
 --        ^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.string.sql
 --                  ^ - meta.statement - meta.role - meta.string
---  ^^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.sql
 --        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --         ^^^^^^^^ string.quoted.single.sql
 --                 ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -16537,14 +16537,14 @@ CREATE GROUP g WITH ADMIN a, b USER c, d IN ROLE e;
 --^^^^^ meta.statement.create.sql - meta.role
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                                                ^ - meta.statement - meta.role
---                  ^^^^^ variable.parameter.sql
+--                  ^^^^^ keyword.other.sql
 --                        ^ meta.role-name.sql
 --                           ^ meta.role-name.sql
 --                             ^^^^ keyword.other.noun.sql
 --                                  ^ meta.role-name.sql
 --                                   ^ punctuation.separator.sequence.sql
 --                                     ^ meta.role-name.sql
---                                       ^^ variable.parameter.sql
+--                                       ^^ keyword.other.sql
 --                                          ^^^^ keyword.other.noun.sql
 --                                               ^ meta.role-name.sql
 
@@ -16609,7 +16609,7 @@ CREATE ROLE n WITH ADMIN r;
 --     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                        ^ - meta.statement - meta.role
 --            ^^^^ keyword.other.sql
---                 ^^^^^ variable.parameter.sql
+--                 ^^^^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- CREATE GROUP <name> WITH
@@ -16627,7 +16627,7 @@ CREATE ROLE n WITH ADMIN;
 --^^^^^ meta.statement.create.sql - meta.role
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                      ^ - meta.statement - meta.role
---                 ^^^^^ variable.parameter.sql
+--                 ^^^^^ keyword.other.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <name> WITH
@@ -16940,11 +16940,11 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1 NO CYCLE;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^ variable.parameter.sql
---                      ^^^^ variable.parameter.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^^^ keyword.other.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                             ^^^^^^^^^ variable.parameter.sql
---                                       ^^ variable.parameter.sql
+--                             ^^^^^^^^^ keyword.other.sql
+--                                       ^^ keyword.other.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^^ storage.modifier.sql
 --                                               ^^^^^ storage.modifier.sql
@@ -16959,8 +16959,8 @@ CREATE SEQUENCE s START WITH 1;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^ variable.parameter.sql
---                      ^^^^ variable.parameter.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^^^ keyword.other.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -16990,7 +16990,7 @@ CREATE SEQUENCE IF NOT EXISTS s AS bigint INCREMENT 2 MINVALUE 1 NO MAXVALUE CYC
 --                            ^ entity.name.struct.other.sql
 --                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^^^ storage.type.sql
---                                        ^^^^^^^^^ variable.parameter.sql
+--                                        ^^^^^^^^^ keyword.other.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                    ^^^^^^^^ variable.parameter.sql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17016,7 +17016,7 @@ CREATE SEQUENCE s NO MINVALUE MAXVALUE 100 NO CYCLE START 5;
 --                                     ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                         ^^ storage.modifier.sql
 --                                            ^^^^^ storage.modifier.sql
---                                                  ^^^^^ variable.parameter.sql
+--                                                  ^^^^^ keyword.other.sql
 --                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
@@ -17033,8 +17033,8 @@ CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY t.a;
 --                           ^^^ keyword.operator.logical.sql
 --                               ^^^^^^ support.function.sql
 --                                      ^ entity.name.struct.other.sql
---                                        ^^^^^ variable.parameter.sql
---                                              ^^ variable.parameter.sql
+--                                        ^^^^^ keyword.other.sql
+--                                              ^^ keyword.other.sql
 --                                                 ^ meta.table-name.sql
 --                                                  ^ punctuation.accessor.dot.sql
 --                                                   ^ meta.column-name.sql
@@ -17049,12 +17049,12 @@ CREATE UNLOGGED SEQUENCE s OWNED
 --     ^^^^^^^^ storage.modifier.sql
 --              ^^^^^^^^ keyword.other.noun.sql
 --                       ^ entity.name.struct.other.sql
---                         ^^^^^ variable.parameter.sql
+--                         ^^^^^ keyword.other.sql
     BY NONE;
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --         ^ - meta.statement
---  ^^ variable.parameter.sql
+--  ^^ keyword.other.sql
 --     ^^^^ constant.language.null.sql
 --         ^ punctuation.terminator.statement.sql
 
@@ -17065,7 +17065,7 @@ CREATE TEMP SEQUENCE n INCREMENT BY 1;
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --                                   ^ - meta.statement - meta.sequence
 --     ^^^^ storage.modifier.sql
---                               ^^ variable.parameter.sql
+--                               ^^ keyword.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE TEMPORARY SEQUENCE IF NOT EXISTS
@@ -18603,8 +18603,8 @@ CREATE TABLE t (a int GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME s.t LOGGED CAC
 --                                                                    ^^^^^^ storage.modifier.psql
 --                                                                           ^^^^^ variable.parameter.sql
 --                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                   ^^^^^ variable.parameter.sql
---                                                                                         ^^ variable.parameter.sql
+--                                                                                   ^^^^^ keyword.other.sql
+--                                                                                         ^^ keyword.other.sql
 --                                                                                            ^^^^ constant.language.null.sql
 --                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                 ^ punctuation.section.group.end.sql

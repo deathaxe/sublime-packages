@@ -1516,8 +1516,8 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 --    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.other-name.sql
 --                  ^^^^ keyword.other.sql
---                       ^^^^^^ variable.parameter.sql
---                              ^^^ variable.parameter.sql
+--                       ^^^^^^ keyword.other.sql
+--                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^^^^^ variable.parameter.sql
 --                                               ^ keyword.operator.assignment.sql
 --                                                 ^^ constant.language.boolean.true.sql
@@ -5684,8 +5684,8 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 --             ^^^ meta.database-name.sql
 --                ^ punctuation.accessor.dot.sql
 --                 ^ meta.other-name.sql
---                   ^^^^^^^ variable.parameter.sql
---                           ^^^^ variable.parameter.sql
+--                   ^^^^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -5695,7 +5695,7 @@ ALTER SEQUENCE s RESTART MINVALUE -5 CACHE 10 NO CYCLE;
 --^^^^ meta.statement.alter.sql - meta.sequence
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
 --                                                    ^ - meta.statement - meta.sequence
---               ^^^^^^^ variable.parameter.sql
+--               ^^^^^^^ keyword.other.sql
 --                       ^^^^^^^^ variable.parameter.sql
 --                                ^ keyword.operator.arithmetic.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -18289,11 +18289,11 @@ CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
 --              ^ entity.name.struct.other.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^^^ storage.type.sql
---                       ^^^^^ variable.parameter.sql
---                             ^^^^ variable.parameter.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^^^^ keyword.other.sql
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                    ^^^^^^^^^ variable.parameter.sql
---                                              ^^ variable.parameter.sql
+--                                    ^^^^^^^^^ keyword.other.sql
+--                                              ^^ keyword.other.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -18354,20 +18354,20 @@ CREATE SEQUENCE s
     START
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.sql
     WITH 1
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     INCREMENT
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.sql
     BY 1
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^ variable.parameter.sql
+--  ^^ keyword.other.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     CACHE 10;
 -- <- meta.statement.create.sql meta.sequence.sql
@@ -27155,14 +27155,14 @@ CREATE SEQUENCE Test.DecSeq
     START WITH 125
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^ variable.parameter.sql
---        ^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.sql
+--        ^^^^ keyword.other.sql
 --             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     INCREMENT BY 25
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^^^^^ variable.parameter.sql
---            ^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
 --               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     MINVALUE 100
 -- <- meta.statement.create.sql meta.sequence.sql
