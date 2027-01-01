@@ -1,5 +1,5 @@
 {
-	"scope": "source.sql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.create | meta.statement.show | meta.statement.explain | meta.statement.truncate | meta.statement.declare | meta.statement.set | meta.statement.handler | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.create | meta.statement.show | meta.statement.explain | meta.statement.truncate | meta.statement.declare | meta.statement.set | meta.statement.handler | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "host_summary",

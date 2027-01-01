@@ -1,6 +1,6 @@
 {
 	// values of sql_mode
-	"scope": "source.sql & (meta.statement.set) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql & (meta.statement.set) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "ALLOW_INVALID_DATES",

@@ -1,6 +1,6 @@
 {
 	// conditions, handlers, cursors and diagnostics of stored programs
-	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement | meta.block | meta.function) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.mysql & (meta.statement | meta.block | meta.function) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "ATOMIC",

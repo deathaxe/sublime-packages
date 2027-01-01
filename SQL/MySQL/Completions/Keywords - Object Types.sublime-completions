@@ -1,6 +1,6 @@
 {
 	// object types behind CREATE, ALTER, DROP, SHOW, GRANT
-	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.show | meta.statement.grant | meta.statement.revoke | meta.statement.rename | meta.statement.flush | meta.statement.lock) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.mysql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.show | meta.statement.grant | meta.statement.revoke | meta.statement.rename | meta.statement.flush | meta.statement.lock) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "AGGREGATE",

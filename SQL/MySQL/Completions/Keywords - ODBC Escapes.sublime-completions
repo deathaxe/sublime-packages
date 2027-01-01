@@ -1,6 +1,6 @@
 {
 	// words behind the opening brace of ODBC escapes
-	"scope": "source.sql & (meta.braces) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql & (meta.braces) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "d",

@@ -1,6 +1,6 @@
 {
 	// units of INTERVAL, EXTRACT and event schedules
-	"scope": "source.sql & (meta.statement | meta.function-call.arguments | meta.function | meta.group) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql & (meta.statement | meta.function-call.arguments | meta.function | meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "DAY",

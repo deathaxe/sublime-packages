@@ -3,6 +3,6 @@
 	ADD COLUMN ${2:column} ${3:INT} ${4:NOT NULL}
 	AFTER ${5:other_column};$0]]></content>
 	<tabTrigger>acol</tabTrigger>
-	<scope>source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<scope>source.sql.mysql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
 	<description>ALTER TABLE adding a column</description>
 </snippet>

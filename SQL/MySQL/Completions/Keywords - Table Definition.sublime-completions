@@ -1,6 +1,6 @@
 {
 	// table and column options, ALTER actions, partitioning, tablespaces
-	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.truncate | meta.statement.import) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.mysql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.truncate | meta.statement.import) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "ACTION",

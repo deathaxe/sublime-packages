@@ -1,6 +1,6 @@
 {
 	// frequently set system variables without @@
-	"scope": "source.sql & (meta.statement.set | meta.statement.show | variable.language | variable.other.member) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql & (meta.statement.set | meta.statement.show | variable.language | variable.other.member) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "auto_increment_increment",

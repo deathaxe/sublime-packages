@@ -2,6 +2,6 @@
 	<content><![CDATA[CREATE USER '${1:user}'@'${2:localhost}' IDENTIFIED BY '${3:password}';
 GRANT ${4:SELECT, INSERT} ON ${5:db_name}.* TO '${1:user}'@'${2:localhost}';$0]]></content>
 	<tabTrigger>cuser</tabTrigger>
-	<scope>source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<scope>source.sql.mysql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
 	<description>Account with privileges</description>
 </snippet>

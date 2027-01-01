@@ -1,6 +1,6 @@
 {
 	// transaction characteristics, table locks and XA
-	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.start | meta.statement.transaction | meta.statement.commit | meta.statement.rollback | meta.statement.set | meta.statement.xa | meta.statement.release | meta.statement.savepoint | meta.statement.lock | meta.statement.flush) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.mysql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.mysql & (meta.statement.start | meta.statement.transaction | meta.statement.commit | meta.statement.rollback | meta.statement.set | meta.statement.xa | meta.statement.release | meta.statement.savepoint | meta.statement.lock | meta.statement.flush) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "AND CHAIN",
