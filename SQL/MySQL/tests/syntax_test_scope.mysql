@@ -5442,8 +5442,8 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4;
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.database-name.sql
 --               ^^^^^^^ variable.parameter.sql
---                       ^^^^^^^^^ variable.parameter.sql
---                                 ^^^ variable.parameter.sql
+--                       ^^^^^^^^^ keyword.other.noun.sql
+--                                 ^^^ keyword.other.noun.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^^ constant.other.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -5458,8 +5458,8 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4 DEFAULT COLLATE = utf8mb4_bin;
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.database-name.sql
 --               ^^^^^^^ variable.parameter.sql
---                       ^^^^^^^^^ variable.parameter.sql
---                                 ^^^ variable.parameter.sql
+--                       ^^^^^^^^^ keyword.other.noun.sql
+--                                 ^^^ keyword.other.noun.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^^ constant.other.sql
 --                                               ^^^^^^^ variable.parameter.sql
@@ -5521,8 +5521,8 @@ ALTER DATABASE CHARACTER SET utf8mb4;
 --                                  ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
---             ^^^^^^^^^ variable.parameter.sql
---                       ^^^ variable.parameter.sql
+--             ^^^^^^^^^ keyword.other.noun.sql
+--                       ^^^ keyword.other.noun.sql
 --                           ^^^^^^^ constant.other.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -6444,8 +6444,8 @@ ALTER SCHEMA schema_name
     CHARACTER SET = 'utf-8'
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---  ^^^^^^^^^ variable.parameter.sql
---            ^^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+--            ^^^ keyword.other.noun.sql
 --                ^ keyword.operator.assignment.sql
 --                  ^^^^^^^ constant.other.sql
 
@@ -6454,8 +6454,8 @@ ALTER SCHEMA schema_name
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^^^^^^ variable.parameter.sql
---                    ^^^ variable.parameter.sql
+--          ^^^^^^^^^ keyword.other.noun.sql
+--                    ^^^ keyword.other.noun.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^^^^^^ constant.other.sql
 
@@ -7360,8 +7360,8 @@ ALTER TABLE tbl_name
 --                       ^^^^^^ support.function.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^^^^^^^^^^ entity.name.struct.partition.sql
---                                          ^^^^ variable.parameter.sql
---                                               ^^^^^^^^^ variable.parameter.sql
+--                                          ^^^^ keyword.other.noun.sql
+--                                               ^^^^^^^^^ keyword.other.noun.sql
 --                                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                          ^^^^^^ string.quoted.single.sql
 --                                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -9516,7 +9516,7 @@ ALTER TABLE t ADD c INTEGER UNSIGNED ZEROFILL DEFAULT (a) REFERENCES t ((a), (a)
 --                                   ^^^^^^^^ storage.modifier.sql
 --                                                                                                        ^^^^^^^^ storage.modifier.sql
 --                                                                                                                 ^^^^^^^^ storage.modifier.sql
---                                                                                                                                                                                                                        ^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                                                                        ^^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                                                                         ^^^^^^^ variable.parameter.sql
 --                                                                                                                                                                                                                                                     ^ punctuation.terminator.statement.sql
 
@@ -9562,8 +9562,8 @@ ALTER TABLE t ADD c TINYTEXT CHARACTER SET c COLLATE c DEFAULT (a) REFERENCES t 
 --                                           ^^^^^^^ keyword.other.sql
 --                                                                                                                  ^^^^^^^^ storage.modifier.sql
 --                                                                                                                           ^^^^^^^^ storage.modifier.sql
---                                                                                                                                                                                                                                  ^^^^ variable.parameter.sql
---                                                                                                                                                                                                                                       ^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                                                                                  ^^^^ keyword.other.noun.sql
+--                                                                                                                                                                                                                                       ^^^^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                                                                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <tbl name> ADD <column name> NATIONAL VARCHAR (<m>)
@@ -9607,12 +9607,12 @@ ALTER TABLE t ADD c NATIONAL VARCHAR (8) CHARACTER SET c DEFAULT (a) REFERENCES 
 --                                                                                                                                                                                                                                                   ^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql - meta.string
 --                                                                                                                                                                                                                                                    ^ - meta.statement - meta.table - meta.group.partitions
 --                  ^^^^^^^^ support.type.sql
---                                       ^^^^^^^^^ variable.parameter.sql
---                                                 ^^^ variable.parameter.sql
+--                                       ^^^^^^^^^ keyword.other.noun.sql
+--                                                 ^^^ keyword.other.noun.sql
 --                                                                                                                ^^^^^^^^ storage.modifier.sql
 --                                                                                                                         ^^^^^^^^ storage.modifier.sql
---                                                                                                                                                                                                                                ^^^^^ variable.parameter.sql
---                                                                                                                                                                                                                                      ^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                                                                                ^^^^^ keyword.other.noun.sql
+--                                                                                                                                                                                                                                      ^^^^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                                                                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <tbl name> ADD <column name> NUMERIC UNSIGNED ZEROFILL
@@ -9829,9 +9829,9 @@ ALTER TABLE t ADD c FLOAT UNSIGNED ZEROFILL DEFAULT (a) REFERENCES t ((a), (a)) 
 --                                 ^^^^^^^^ storage.modifier.sql
 --                                                                                                      ^^^^^^^^ storage.modifier.sql
 --                                                                                                               ^^^^^^^^ storage.modifier.sql
---                                                                                                                                                                                                                                      ^^^^^^^ variable.parameter.sql
---                                                                                                                                                                                                                                                       ^^^^ variable.parameter.sql
---                                                                                                                                                                                                                                                            ^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                                                                                      ^^^^^^^ keyword.other.noun.sql
+--                                                                                                                                                                                                                                                       ^^^^ keyword.other.noun.sql
+--                                                                                                                                                                                                                                                            ^^^^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                                                                                                           ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <tbl name> ADD <column name> CHAR COLLATE <collation name>
@@ -9875,8 +9875,8 @@ ALTER TABLE t ADD c CHAR COLLATE c DEFAULT (a) REFERENCES t ((a), (a)) CHECK (a)
 --                                                                                                                                                                                                                                                        ^ - meta.statement - meta.table - meta.group.partitions
 --                       ^^^^^^^ keyword.other.sql
 --                                                                                      ^^^^^^^^ support.type.sql
---                                                                                                                                                                                                             ^^^^^ variable.parameter.sql
---                                                                                                                                                                                                                   ^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                                                             ^^^^^ keyword.other.noun.sql
+--                                                                                                                                                                                                                   ^^^^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                                                                 ^^^^^^^^ variable.parameter.sql
 --                                                                                                                                                                                                                                            ^^^^^^^^ variable.parameter.sql
 --                                                                                                                                                                                                                                                        ^ punctuation.terminator.statement.sql
@@ -12614,8 +12614,8 @@ CLONE INSTANCE FROM 'user'@'host':3306 IDENTIFIED BY 'pw' DATA DIRECTORY = '/clo
 --                                                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^^ string.quoted.single.sql
 --                                                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                        ^^^^ variable.parameter.sql
---                                                             ^^^^^^^^^ variable.parameter.sql
+--                                                        ^^^^ keyword.other.noun.sql
+--                                                             ^^^^^^^^^ keyword.other.noun.sql
 --                                                                       ^ keyword.operator.assignment.sql
 --                                                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                          ^ string.quoted.single.sql
@@ -12631,8 +12631,8 @@ CLONE LOCAL DATA DIRECTORY = '/var/lib/clone';
 --                                           ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
---          ^^^^ variable.parameter.sql
---               ^^^^^^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
+--               ^^^^^^^^^ keyword.other.noun.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ string.quoted.single.sql
@@ -12652,8 +12652,8 @@ CLONE LOCAL DATA DIRECTORY '/var/lib/clone';
 --                                         ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
---          ^^^^ variable.parameter.sql
---               ^^^^^^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
+--               ^^^^^^^^^ keyword.other.noun.sql
 --                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^ string.quoted.single.sql
 --                           ^^^ string.quoted.single.sql
@@ -12687,8 +12687,8 @@ CLONE INSTANCE FROM u@h:3306 IDENTIFIED BY 'pw' DATA DIRECTORY '/clone' REQUIRE 
 --                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                          ^^ string.quoted.single.sql
 --                                            ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                              ^^^^ variable.parameter.sql
---                                                   ^^^^^^^^^ variable.parameter.sql
+--                                              ^^^^ keyword.other.noun.sql
+--                                                   ^^^^^^^^^ keyword.other.noun.sql
 --                                                             ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                              ^ string.quoted.single.sql
 --                                                               ^^^^^ string.quoted.single.sql
@@ -13034,8 +13034,8 @@ CREATE DATABASE IF NOT EXISTS d CHARACTER SET utf8mb4;
 --                 ^^^ keyword.operator.logical.sql
 --                     ^^^^^^ support.function.sql
 --                            ^ entity.name.struct.database.sql
---                              ^^^^^^^^^ variable.parameter.sql
---                                        ^^^ variable.parameter.sql
+--                              ^^^^^^^^^ keyword.other.noun.sql
+--                                        ^^^ keyword.other.noun.sql
 --                                            ^^^^^^^ constant.other.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -18014,8 +18014,8 @@ CREATE OR REPLACE SCHEMA schema_name
     CHARACTER SET = 'utf-8'
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^^^ variable.parameter.sql
---            ^^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+--            ^^^ keyword.other.noun.sql
 --                ^ keyword.operator.assignment.sql
 --                  ^^^^^^^ constant.other.sql
 
@@ -18025,15 +18025,15 @@ CREATE OR REPLACE SCHEMA schema_name
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^^^^^^ variable.parameter.sql
---                    ^^^ variable.parameter.sql
+--          ^^^^^^^^^ keyword.other.noun.sql
+--                    ^^^ keyword.other.noun.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^^^^^^ constant.other.sql
     DEFAULT CHARSET=utf8
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^^^^ variable.parameter.sql
+--          ^^^^^^^ keyword.other.noun.sql
 --                 ^ keyword.operator.assignment.sql
     COLLATE = 'collation'
 -- <- meta.statement.create.sql meta.schema.sql
@@ -18893,8 +18893,8 @@ create table IF NOT EXISTS `testing123` (
 --                            ^ keyword.operator.assignment.sql
 --                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^^^^^^^ variable.parameter.sql
---                                        ^^^^^^^^^ variable.parameter.sql
---                                                  ^^^ variable.parameter.sql
+--                                        ^^^^^^^^^ keyword.other.noun.sql
+--                                                  ^^^ keyword.other.noun.sql
 --                                                     ^ keyword.operator.assignment.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
@@ -19111,8 +19111,8 @@ CREATE TABLE foo (col1, col2)
     STORAGE ENGINE = engine_name,
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ variable.parameter.sql
---          ^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.noun.sql
+--          ^^^^^^ keyword.other.noun.sql
 --                 ^ keyword.operator.assignment.sql
 --                              ^ punctuation.separator.sequence.sql
     AUTO_INCREMENT = 30,
@@ -19133,8 +19133,8 @@ CREATE TABLE foo (col1, col2)
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^^^^^^ variable.parameter.sql
---                    ^^^ variable.parameter.sql
+--          ^^^^^^^^^ keyword.other.noun.sql
+--                    ^^^ keyword.other.noun.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^ constant.other.sql punctuation.definition.identifier.begin.sql
 --                           ^^^^^ constant.other.sql
@@ -19143,8 +19143,8 @@ CREATE TABLE foo (col1, col2)
     CHARACTER SET = 'utf-16',
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^ variable.parameter.sql
---            ^^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+--            ^^^ keyword.other.noun.sql
 --                ^ keyword.operator.assignment.sql
 --                  ^ constant.other.sql punctuation.definition.identifier.begin.sql
 --                   ^^^^^^ constant.other.sql
@@ -19197,8 +19197,8 @@ CREATE TABLE foo (col1, col2)
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.string
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.string.sql
 --                                               ^ meta.statement.create.sql meta.table.sql - meta.string
---  ^^^^ variable.parameter.sql
---       ^^^^^^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
+--       ^^^^^^^^^ keyword.other.noun.sql
 --                 ^ keyword.operator.assignment.sql
 --                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^^^^^^^^ string.quoted.single.sql
@@ -19240,8 +19240,8 @@ CREATE TABLE foo (col1, col2)
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.string
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.string.sql
 --                                                ^ meta.statement.create.sql meta.table.sql - meta.string
---  ^^^^^ variable.parameter.sql
---        ^^^^^^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.noun.sql
+--        ^^^^^^^^^ keyword.other.noun.sql
 --                  ^ keyword.operator.assignment.sql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^^^^^^^ string.quoted.single.sql
@@ -19576,8 +19576,8 @@ CREATE
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.string
 --                           ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.string.sql
 --                                     ^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.string
---          ^^^^ variable.parameter.sql
---               ^^^^^^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
+--               ^^^^^^^^^ keyword.other.noun.sql
 --                         ^ keyword.operator.comparison.sql
 --                           ^^^^^^^^^^ string.quoted.single.sql
             INDEX DIRECTORY = 'index_dir'
@@ -19585,8 +19585,8 @@ CREATE
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.string
 --                            ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.string.sql
 --                                       ^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.string
---          ^^^^^ variable.parameter.sql
---                ^^^^^^^^^ variable.parameter.sql
+--          ^^^^^ keyword.other.noun.sql
+--                ^^^^^^^^^ keyword.other.noun.sql
 --                          ^ keyword.operator.comparison.sql
 --                            ^^^^^^^^^^^ string.quoted.single.sql
             MAX_ROWS = 20
@@ -19682,8 +19682,8 @@ CREATE
             STORAGE ENGINE = engine_name
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
---          ^^^^^^^ variable.parameter.sql
---                  ^^^^^^ variable.parameter.sql
+--          ^^^^^^^ keyword.other.noun.sql
+--                  ^^^^^^ keyword.other.noun.sql
 --                         ^ keyword.operator.assignment.sql
     )
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql
@@ -20101,7 +20101,7 @@ CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB D
 --                                                               ^^^^^^ variable.parameter.sql
 --                                                                     ^ keyword.operator.assignment.sql
 --                                                                             ^^^^^^^ variable.parameter.sql
---                                                                                     ^^^^^^^ variable.parameter.sql
+--                                                                                     ^^^^^^^ keyword.other.noun.sql
 --                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                                    ^ punctuation.terminator.statement.sql
 
@@ -20174,7 +20174,7 @@ CREATE TABLE t (a int) CHARSET = latin1 COLLATE latin1_bin;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                        ^ - meta.statement - meta.table
---                     ^^^^^^^ variable.parameter.sql
+--                     ^^^^^^^ keyword.other.noun.sql
 --                               ^^^^^^ constant.other.sql
 --                                      ^^^^^^^ variable.parameter.sql
 --                                              ^^^^^^^^^^ constant.other.sql
@@ -20911,14 +20911,14 @@ CREATE TABLE t (a INT) STORAGE
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^^^^ variable.parameter.sql
 ENGINE = InnoDB DEFAULT CHARACTER
--- <- meta.statement.create.sql meta.table.sql variable.parameter.sql
+-- <- meta.statement.create.sql meta.table.sql keyword.other.noun.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
--- ^^^ variable.parameter.sql
+-- ^^^ keyword.other.noun.sql
 --     ^ keyword.operator.assignment.sql
 --              ^^^^^^^ variable.parameter.sql
---                      ^^^^^^^^^ variable.parameter.sql
+--                      ^^^^^^^^^ keyword.other.noun.sql
 SET = utf8mb4;
--- <- meta.statement.create.sql meta.table.sql variable.parameter.sql
+-- <- meta.statement.create.sql meta.table.sql keyword.other.noun.sql
 -- ^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --           ^ - meta.statement - meta.table
 --  ^ keyword.operator.assignment.sql
@@ -20966,7 +20966,7 @@ CREATE TABLE t (a int) DATA DIRECTORY DIRECTORY;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                             ^ - meta.statement - meta.table
---                          ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^^^^^ keyword.other.noun.sql
 --                                    ^^^^^^^^^ - keyword - storage - constant - variable.parameter
 --                                             ^ punctuation.terminator.statement.sql
 
@@ -21027,8 +21027,8 @@ CREATE TABLE t (a int) CHARACTER ENGINE = InnoDB;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                              ^ - meta.statement - meta.table
---                     ^^^^^^^^^ variable.parameter.sql
---                               ^^^^^^ variable.parameter.sql
+--                     ^^^^^^^^^ keyword.other.noun.sql
+--                               ^^^^^^ keyword.other.noun.sql
 --                                        ^^^^^^ constant.other.sql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -27968,7 +27968,7 @@ GRANT SELECT ON *.* TO u AS admin WITH ROLE DEFAULT;
 --                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^ meta.role-name.sql
 --                                ^^^^ keyword.other.sql
---                                     ^^^^ variable.parameter.sql
+--                                     ^^^^ keyword.other.noun.sql
 --                                          ^^^^^^^ constant.language.default.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -28041,7 +28041,7 @@ GRANT SELECT ON db.* TO u
   ROLE
 -- <- meta.statement.grant.sql
 -- ^^^ meta.statement.grant.sql
--- ^^^ variable.parameter.sql
+-- ^^^ keyword.other.noun.sql
   ALL
 -- <- meta.statement.grant.sql
 -- ^^ meta.statement.grant.sql
@@ -28246,7 +28246,7 @@ GRANT int ON * TO u WITH GRANT OPTION AS u WITH ROLE DEFAULT;
 --                             ^^^^^^ keyword.other.sql
 --                                    ^^ keyword.operator.assignment.as.sql
 --                                         ^^^^ keyword.other.sql
---                                              ^^^^ variable.parameter.sql
+--                                              ^^^^ keyword.other.noun.sql
 --                                                   ^^^^^^^ constant.language.default.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
@@ -39371,14 +39371,14 @@ SET PASSWORD for `user@`@'%' = 'encrypted password';
 SET ROLE NONE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^ meta.statement.set.sql
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^^^ constant.language.null.sql
 
 -- <set role statement> ::= SET ROLE <role name>
 SET ROLE role
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^ meta.statement.set.sql
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^^^ meta.role-name.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE NONE
@@ -39386,7 +39386,7 @@ SET DEFAULT ROLE NONE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^ constant.language.null.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE <role name>
@@ -39394,7 +39394,7 @@ SET DEFAULT ROLE role
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^ meta.role-name.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE NONE FOR <account name>
@@ -39402,7 +39402,7 @@ SET DEFAULT ROLE NONE FOR user@host
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^ constant.language.null.sql
 --                    ^^^ keyword.other.sql
 --                        ^^^^^^^^^ meta.role-name.sql
@@ -39413,7 +39413,7 @@ SET DEFAULT ROLE role FOR user@host
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^ meta.role-name.sql
 --                    ^^^ keyword.other.sql
 --                        ^^^^^^^^^ meta.role-name.sql
@@ -39696,8 +39696,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                            ^ - meta.statement
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -39751,7 +39751,7 @@ SET ROLE ALL EXCEPT r1, r2;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                        ^ - meta.statement
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^^ constant.language.sql
 --           ^^^^^^ keyword.other.sql
 --                  ^^ meta.role-name.sql
@@ -39764,7 +39764,7 @@ SET ROLE DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^^^^^^ constant.language.default.sql
 --              ^ punctuation.terminator.statement.sql
 
@@ -39773,7 +39773,7 @@ SET ROLE r1, r2;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^ meta.statement.set.sql
 --             ^ - meta.statement
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^ meta.role-name.sql
 --         ^ punctuation.separator.sequence.sql
 --           ^^ meta.role-name.sql
@@ -39785,7 +39785,7 @@ SET DEFAULT ROLE ALL TO u1, u2;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                            ^ - meta.statement
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^ constant.language.sql
 --                   ^^ keyword.other.sql
 --                      ^^ meta.role-name.sql
@@ -39799,7 +39799,7 @@ SET DEFAULT ROLE r1, r2 TO u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                          ^ - meta.statement
 --  ^^^^^^^ variable.parameter.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^ meta.role-name.sql
 --                 ^ punctuation.separator.sequence.sql
 --                   ^^ meta.role-name.sql
@@ -39828,7 +39828,7 @@ SET
   ROLE r1
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
--- ^^^ variable.parameter.sql
+-- ^^^ keyword.other.noun.sql
 --     ^^ meta.role-name.sql
   TO u;
 -- <- meta.statement.set.sql
@@ -39854,8 +39854,8 @@ SET CHARACTER SET DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                       ^ - meta.statement
---  ^^^^^^^^^ variable.parameter.sql
---            ^^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+--            ^^^ keyword.other.noun.sql
 --                ^^^^^^^ constant.language.default.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -39993,17 +39993,17 @@ SET RESOURCE GROUP rg1;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                    ^ - meta.statement
---  ^^^^^^^^ variable.parameter.sql
---           ^^^^^ variable.parameter.sql
+--  ^^^^^^^^ keyword.other.noun.sql
+--           ^^^^^ keyword.other.noun.sql
 --                 ^^^ meta.other-name.sql
 SET RESOURCE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^ keyword.other.noun.sql
     GROUP
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
---  ^^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.noun.sql
     rg2 FOR 14, 78;
 -- <- meta.statement.set.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.set.sql
@@ -40028,7 +40028,7 @@ SET RESOURCE GROUP;
 SET RESOURCE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^ keyword.other.noun.sql
     ;
 -- <- meta.statement.set.sql
 -- ^ meta.statement.set.sql
@@ -40063,8 +40063,8 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                          ^ - meta.statement
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -40094,7 +40094,7 @@ SET CHARSET 'x';
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^ meta.statement.set.sql
 --             ^ - meta.statement
---  ^^^^^^^ variable.parameter.sql
+--  ^^^^^^^ keyword.other.noun.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- SET NAMES DEFAULT
@@ -40210,7 +40210,7 @@ SET SESSION AUTHORIZATION u@localhost;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                   ^ - meta.statement
 --  ^^^^^^^ storage.modifier.mysql
---          ^^^^^^^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                        ^ meta.role-name.sql
 --                         ^ meta.role-name.sql punctuation.accessor.at.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -40220,9 +40220,9 @@ SET SESSION
 -- <- meta.statement.set.sql
 -- ^^^^^^^^ meta.statement.set.sql
 AUTHORIZATION
--- <- meta.statement.set.sql variable.parameter.sql
+-- <- meta.statement.set.sql keyword.other.noun.sql
 -- ^^^^^^^^^^ meta.statement.set.sql
--- ^^^^^^^^^^ variable.parameter.sql
+-- ^^^^^^^^^^ keyword.other.noun.sql
 'u'@'%';
 -- <- meta.statement.set.sql
 -- ^^^^ meta.statement.set.sql
@@ -40233,7 +40233,7 @@ SET SESSION AUTHORIZATION;
 -- <- meta.statement.set.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                       ^ - meta.statement
---          ^^^^^^^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- SET SESSION <variable name> = <expression> (a variable named authorization)

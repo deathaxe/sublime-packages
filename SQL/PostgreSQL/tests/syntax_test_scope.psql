@@ -8095,8 +8095,8 @@ BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
 --                                                       ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
---                ^^^^^^^^^ variable.parameter.sql
---                          ^^^^^ variable.parameter.sql
+--                ^^^^^^^^^ keyword.other.noun.sql
+--                          ^^^^^ keyword.other.noun.sql
 --                                ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^ constant.language.transaction.sql
@@ -11329,7 +11329,7 @@ CREATE EXTENSION hstore SCHEMA addons;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
 --               ^^^^^^ entity.name.namespace.psql
---                      ^^^^^^ variable.parameter.sql
+--                      ^^^^^^ keyword.other.noun.sql
 --                             ^^^^^^ meta.database-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
@@ -11347,7 +11347,7 @@ CREATE EXTENSION IF NOT EXISTS extension_name WITH SCHEMA schema_name VERSION 1.
 --                      ^^^^^^ support.function.sql
 --                             ^^^^^^^^^^^^^^ entity.name.namespace.psql
 --                                            ^^^^ keyword.other.sql
---                                                 ^^^^^^ variable.parameter.sql
+--                                                 ^^^^^^ keyword.other.noun.sql
 --                                                        ^^^^^^^^^^^ meta.database-name.sql
 --                                                                    ^^^^^^^ variable.parameter.sql
 --                                                                            ^^^ meta.number.float.decimal.sql constant.numeric.value.sql
@@ -11377,7 +11377,7 @@ CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public;
 --                      ^^^^^^ support.function.sql
 --                             ^^^^^^ entity.name.namespace.psql
 --                                    ^^^^ keyword.other.sql
---                                         ^^^^^^ variable.parameter.sql
+--                                         ^^^^^^ keyword.other.noun.sql
 --                                                ^^^^^^ meta.database-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
@@ -11399,7 +11399,7 @@ CREATE EXTENSION e WITH SCHEMA s
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.extension.sql
 --               ^ entity.name.namespace.psql
 --                 ^^^^ keyword.other.sql
---                      ^^^^^^ variable.parameter.sql
+--                      ^^^^^^ keyword.other.noun.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.extension
 --^^^^^^ meta.statement.select.sql - meta.statement.create - meta.extension
@@ -14526,7 +14526,7 @@ CREATE FUNCTION f(a hstore) RETURNS int TRANSFORM FOR TYPE hstore, FOR TYPE s.t 
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.return-value - meta.function.body
 --                                                                                                     ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql
 --                                                                                                          ^ - meta.statement - meta.block - meta.function.body
---                                      ^^^^^^^^^ variable.parameter.sql
+--                                      ^^^^^^^^^ keyword.other.noun.sql
 --                                                ^^^ keyword.other.sql
 --                                                    ^^^^ keyword.other.noun.sql
 --                                                         ^^^^^^ support.type.sql
@@ -15917,7 +15917,7 @@ CREATE PROCEDURE n () TRANSFORM FOR TYPE int;
 --                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --                   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
 --                                          ^ - meta.statement - meta.function
---                    ^^^^^^^^^ variable.parameter.sql
+--                    ^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^ keyword.other.noun.sql
 --                                          ^ punctuation.terminator.statement.sql
@@ -16424,11 +16424,11 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' IN ROLE a, b ROLE c ADMIN d VALID UNTIL 'in
 --                                ^ string.quoted.single.sql
 --                                 ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                   ^^ variable.parameter.sql
---                                      ^^^^ variable.parameter.sql
+--                                      ^^^^ keyword.other.noun.sql
 --                                           ^ meta.role-name.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^ meta.role-name.sql
---                                                ^^^^ variable.parameter.sql
+--                                                ^^^^ keyword.other.noun.sql
 --                                                     ^ meta.role-name.sql
 --                                                       ^^^^^ variable.parameter.sql
 --                                                             ^ meta.role-name.sql
@@ -16449,7 +16449,7 @@ CREATE ROLE r IN GROUP a, b;
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^ variable.parameter.sql
---               ^^^^^ variable.parameter.sql
+--               ^^^^^ keyword.other.noun.sql
 --                     ^ meta.role-name.sql
 --                      ^ punctuation.separator.sequence.sql
 --                        ^ meta.role-name.sql
@@ -16540,12 +16540,12 @@ CREATE GROUP g WITH ADMIN a, b USER c, d IN ROLE e;
 --                  ^^^^^ variable.parameter.sql
 --                        ^ meta.role-name.sql
 --                           ^ meta.role-name.sql
---                             ^^^^ variable.parameter.sql
+--                             ^^^^ keyword.other.noun.sql
 --                                  ^ meta.role-name.sql
 --                                   ^ punctuation.separator.sequence.sql
 --                                     ^ meta.role-name.sql
 --                                       ^^ variable.parameter.sql
---                                          ^^^^ variable.parameter.sql
+--                                          ^^^^ keyword.other.noun.sql
 --                                               ^ meta.role-name.sql
 
 -- CREATE GROUP <name> NOCREATEDB
@@ -40897,7 +40897,7 @@ SET ROLE bob;
 --^^^^^^^^^^ meta.statement.set.sql
 --          ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ variable.parameter.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^^ meta.role-name.sql
 --          ^ punctuation.terminator.statement.sql
 
@@ -40945,7 +40945,7 @@ SET SCHEMA 'app';
 --         ^^^^^ meta.statement.set.sql meta.string.sql
 --              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^ variable.parameter.sql
+--  ^^^^^^ keyword.other.noun.sql
 --         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --          ^^^ string.quoted.single.sql
 --             ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -40974,7 +40974,7 @@ SET SESSION
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                   ^ - meta.statement
---  ^^^^^^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -40985,7 +40985,7 @@ SET SESSION AUTHORIZATION DEFAULT;
 --                               ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^ storage.modifier.sql
---          ^^^^^^^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                        ^^^^^^^ constant.language.default.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -40996,7 +40996,7 @@ SET SESSION ROLE NONE;
 --                   ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^ storage.modifier.sql
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^ constant.language.null.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -41019,8 +41019,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED, DEFERRABLE;
 --                                                        ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.separator.sequence.sql
@@ -41174,8 +41174,8 @@ RESET SESSION AUTHORIZATION;
 -- <- meta.statement.show.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                         ^ - meta.statement
---    ^^^^^^^ variable.parameter.sql
---            ^^^^^^^^^^^^^ variable.parameter.sql
+--    ^^^^^^^ keyword.other.noun.sql
+--            ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- SET SESSION SESSION AUTHORIZATION <user name>
@@ -41234,7 +41234,7 @@ SET SESSION ROLE;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
---          ^^^^ variable.parameter.sql
+--          ^^^^ keyword.other.noun.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- SET SESSION SESSION AUTHORIZATION
@@ -41242,7 +41242,7 @@ SET SESSION SESSION AUTHORIZATION;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                               ^ - meta.statement
---                  ^^^^^^^^^^^^^ variable.parameter.sql
+--                  ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- SET SESSION CHARACTERISTICS AS TRANSACTION
@@ -41341,8 +41341,8 @@ SHOW SESSION AUTHORIZATION;
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                        ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^ variable.parameter.sql
---           ^^^^^^^^^^^^^ variable.parameter.sql
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- SHOW TIME ZONE
@@ -41377,8 +41377,8 @@ START TRANSACTION ISOLATION LEVEL REPEATABLE READ, NOT DEFERRABLE;
 --                                                               ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
---                ^^^^^^^^^ variable.parameter.sql
---                          ^^^^^ variable.parameter.sql
+--                ^^^^^^^^^ keyword.other.noun.sql
+--                          ^^^^^ keyword.other.noun.sql
 --                                ^^^^^^^^^^ constant.language.transaction.sql
 --                                           ^^^^ constant.language.transaction.sql
 --                                                 ^^^ keyword.operator.logical.sql
@@ -41391,8 +41391,8 @@ START TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
 --^^^^ meta.block.sql - meta.statement
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                                                      ^ - meta.statement
---                ^^^^^^^^^ variable.parameter.sql
---                          ^^^^^ variable.parameter.sql
+--                ^^^^^^^^^ keyword.other.noun.sql
+--                          ^^^^^ keyword.other.noun.sql
 --                                ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                             ^^^^ constant.language.transaction.sql
 --                                                  ^^^^ constant.language.transaction.sql

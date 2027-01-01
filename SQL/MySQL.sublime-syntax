@@ -428,10 +428,12 @@ contexts:
 
   mysql-schema-options:
     # see <create database statement>
-    - match: \b{{database_option_keywords}}\b
+    - match: \b(?i:character)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:default|encryption|read)\b
       scope: variable.parameter.sql
     - match: \b(?i:charset|set)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: mysql-character-set-value
     - include: mysql-collate-options
     - match: \b(?i:only)\b
@@ -2542,7 +2544,7 @@ contexts:
       scope: keyword.other.sql
       push: expect-role-name
     - match: \b(?i:data|directory)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:instance)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:by|identified|local|no|require|ssl)\b
@@ -3528,7 +3530,7 @@ contexts:
     # SET SESSION AUTHORIZATION <role name> (MariaDB)
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-session-authorization
     - match: \b(?i:authorization)\b(?!\s*{{assignment_operators}})
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: expect-role-name
     # a plain variable behind a modifier, a member behind @@SESSION.
     - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
@@ -3577,10 +3579,10 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-character-set.html
     - meta_prepend: true
     - match: \b(?i:charset)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: inside-set-names-statement
     - match: \b(?i:character)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: mysql-inside-set-character-set-clause
 
   inside-set-names-statement:
@@ -3591,7 +3593,7 @@ contexts:
 
   mysql-inside-set-character-set-clause:
     - match: \b(?i:set)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: inside-set-names-statement
     - include: else-pop
 
@@ -3641,12 +3643,12 @@ contexts:
     # (the thread list is left to the enclosing statement)
     # https://dev.mysql.com/doc/refman/26.10/en/set-resource-group.html
     - match: \b(?i:resource)\b(?=\s+(?i:group)\b|\s*$)
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-set-resource-group-keyword
 
   mysql-maybe-set-resource-group-keyword:
     - match: \b(?i:group)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -3685,7 +3687,7 @@ contexts:
 
   mysql-inside-set-default-role-clause:
     - match: \b(?i:role)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-set-default-role-to
         - maybe-role-name-sequence
@@ -4766,7 +4768,7 @@ contexts:
     # common table options
     - include: mysql-engine-options
     - match: \b(?i:charset)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: mysql-character-set-value
     - include: mysql-collate-options
     - match: \b{{table_parameters}}\b
@@ -4777,7 +4779,7 @@ contexts:
     - match: \b(?i:default)\b(?=\s+(?i:char(?:acter)?|charset|collate)\b)
       scope: variable.parameter.sql
     - match: \b(?i:char(?:acter)?)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: mysql-maybe-table-option-keyword
     - match: \b(?i:compact|compressed|dynamic|fixed|page|redundant)\b
       scope: constant.language.sql
@@ -4828,19 +4830,23 @@ contexts:
 
   mysql-table-option-prefixes:
     # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
-    - match: \b(?i:data|index|storage)\b
+    - match: \b(?i:data|index|storage(?=\s+(?i:engine)\b))\b
+      scope: keyword.other.noun.sql
+      push: mysql-maybe-table-option-keyword
+    # STORAGE { DISK | MEMORY } is a setting
+    - match: \b(?i:storage)\b
       scope: variable.parameter.sql
       push: mysql-maybe-table-option-keyword
 
   mysql-maybe-table-option-keyword:
     - match: \b(?i:engine)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-engine-name
     - match: \b(?i:set)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: mysql-character-set-value
     - match: \b(?i:directory)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: mysql-maybe-storage-media-value
 

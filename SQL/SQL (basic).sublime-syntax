@@ -4191,7 +4191,7 @@ contexts:
     #   | <set session user identifier statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
     - match: \b(?i:authorization)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:characteristics)\b
       scope: keyword.other.sql
@@ -4294,7 +4294,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-role-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-specification
     - match: \b(?i:role)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: inside-set-role-statement
 
   inside-set-role-statement:
@@ -4317,7 +4317,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-schema-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-characteristic
     - match: \b(?i:schema)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       pop: 1
 
 ###[ SET TIME ZONE STATEMENTS ]################################################
@@ -4434,7 +4434,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-access-mode
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
     - match: \b(?i:isolation)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: maybe-isolation-level-keyword
     # (no further word belongs to SERIALIZABLE, e.g. READ ONLY is the next mode)
     - match: \b(?i:serializable)\b
@@ -4448,7 +4448,7 @@ contexts:
 
   maybe-isolation-level-keyword:
     - match: \b(?i:level)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -5181,7 +5181,7 @@ contexts:
     # <single group specification> ::= <group name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-specification
     - match: \b(?i:transform)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: maybe-transform-group-keyword
     # SPECIFIC <specific name>
     - match: \b(?i:specific)\b
@@ -5253,7 +5253,7 @@ contexts:
 
   maybe-transform-group-keyword:
     - match: \b(?i:group)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-group-specification-sequence
         - maybe-group-specification-for-type

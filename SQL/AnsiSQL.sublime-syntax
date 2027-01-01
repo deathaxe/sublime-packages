@@ -987,7 +987,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-catalog-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#catalog-name-characteristic
     - match: \b(?i:catalog)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       pop: 1
 
 ###[ SET COLLATION STATEMENTS ]################################################
@@ -999,7 +999,7 @@ contexts:
     #   | SET NO COLLATION [ FOR <character set specification list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-collation-statement
     - match: \b(?i:collation)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-character-set-for-clause
         - maybe-simple-value
@@ -1009,7 +1009,7 @@ contexts:
 
   maybe-no-collation-keyword:
     - match: \b(?i:collation)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: maybe-character-set-for-clause
     - include: else-pop
 
@@ -1055,7 +1055,7 @@ contexts:
     - match: \b(?i:default)\b
       scope: variable.parameter.sql
     - match: \b(?i:transform)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: maybe-set-transform-group-keyword
 
   maybe-set-transform-group-keyword:

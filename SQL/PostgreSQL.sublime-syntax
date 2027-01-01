@@ -97,7 +97,7 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
     - match: \b(?i:schema)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: expect-database-name
     - include: pgsql-extension-attributes
     - include: expressions-except-column-names
@@ -965,7 +965,12 @@ contexts:
     - match: \b(?i:in)\b
       scope: variable.parameter.sql
       push: pgsql-inside-role-in-clause
-    - match: \b(?i:admin|role|user)\b
+    - match: \b(?i:role|user)\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-grantee-sequence
+        - expect-grantee
+    - match: \b(?i:admin)\b
       scope: variable.parameter.sql
       push:
         - maybe-grantee-sequence
@@ -983,7 +988,7 @@ contexts:
 
   pgsql-inside-role-in-clause:
     - match: \b(?i:group|role)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-grantee-sequence
         - expect-grantee
@@ -4585,7 +4590,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
     - meta_prepend: true
     - match: \b(?i:authorization)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: pgsql-expect-session-authorization-value
 
   pgsql-expect-session-authorization-value:
@@ -4628,13 +4633,19 @@ contexts:
     #   | TIME ZONE | SESSION AUTHORIZATION
     - meta_include_prototype: false
     - include: all-constant
-    - match: \b(?i:session|time)\b
+    - match: \b(?i:session)\b
+      scope: keyword.other.noun.sql
+      set: pgsql-maybe-special-setting-name-keyword
+    - match: \b(?i:time)\b
       scope: variable.parameter.sql
       set: pgsql-maybe-special-setting-name-keyword
     - include: expect-variable-name
 
   pgsql-maybe-special-setting-name-keyword:
-    - match: \b(?i:authorization|zone)\b
+    - match: \b(?i:authorization)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - match: \b(?i:zone)\b
       scope: variable.parameter.sql
       pop: 1
     - include: else-pop
@@ -5051,7 +5062,7 @@ contexts:
     # <function transform clause> ::= TRANSFORM FOR TYPE <user-defined type name> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     - match: \b(?i:transform)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: pgsql-maybe-transform-type-list
     # <function attribute> ::= WINDOW | { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF
     #   | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }

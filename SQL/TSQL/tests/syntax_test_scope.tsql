@@ -1860,8 +1860,8 @@ ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG OFF;
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^^^^^^ variable.parameter.sql
---                                         ^^^ variable.parameter.sql
+--                             ^^^^^^^^^^^ keyword.other.noun.sql
+--                                         ^^^ keyword.other.noun.sql
 --                                             ^^^ constant.language.boolean.false.sql
 --                                                ^ punctuation.terminator.statement.sql
 
@@ -1875,8 +1875,8 @@ ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG PATH = 'C:\logs';
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^^^^^^ variable.parameter.sql
---                                         ^^^ variable.parameter.sql
+--                             ^^^^^^^^^^^ keyword.other.noun.sql
+--                                         ^^^ keyword.other.noun.sql
 --                                             ^^^^ variable.parameter.sql
 --                                                  ^ keyword.operator.assignment.sql
 --                                                    ^^^^^^^^^ string.quoted.single.sql
@@ -1891,8 +1891,8 @@ ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG MAX_SIZE = 10 MB;
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^^^^^^ variable.parameter.sql
---                                         ^^^ variable.parameter.sql
+--                             ^^^^^^^^^^^ keyword.other.noun.sql
+--                                         ^^^ keyword.other.noun.sql
 --                                             ^^^^^^^^ variable.parameter.sql
 --                                                      ^ keyword.operator.assignment.sql
 --                                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -1908,9 +1908,9 @@ ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY HealthCheckTimeout = 15
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^^^ variable.parameter.sql
---                                      ^^^^^^^ variable.parameter.sql
---                                              ^^^^^^^^ variable.parameter.sql
+--                             ^^^^^^^^ keyword.other.noun.sql
+--                                      ^^^^^^^ keyword.other.noun.sql
+--                                              ^^^^^^^^ keyword.other.noun.sql
 --                                                       ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                          ^ keyword.operator.assignment.sql
 --                                                                            ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -1925,9 +1925,9 @@ ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY VerboseLogging = DEFAUL
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^^^ variable.parameter.sql
---                                      ^^^^^^^ variable.parameter.sql
---                                              ^^^^^^^^ variable.parameter.sql
+--                             ^^^^^^^^ keyword.other.noun.sql
+--                                      ^^^^^^^ keyword.other.noun.sql
+--                                              ^^^^^^^^ keyword.other.noun.sql
 --                                                       ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                      ^ keyword.operator.assignment.sql
 --                                                                        ^^^^^^^ constant.language.default.sql
@@ -1942,8 +1942,8 @@ ALTER SERVER CONFIGURATION SET HADR CLUSTER CONTEXT = LOCAL;
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^ variable.parameter.sql
---                                  ^^^^^^^ variable.parameter.sql
+--                             ^^^^ keyword.other.noun.sql
+--                                  ^^^^^^^ keyword.other.noun.sql
 --                                          ^^^^^^^ variable.parameter.sql
 --                                                  ^ keyword.operator.assignment.sql
 --                                                    ^^^^^ constant.language.tsql
@@ -1961,9 +1961,9 @@ ALTER SERVER CONFIGURATION SET BUFFER POOL EXTENSION ON (FILENAME = 'F:\a.BPE', 
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^ variable.parameter.sql
---                                    ^^^^ variable.parameter.sql
---                                         ^^^^^^^^^ variable.parameter.sql
+--                             ^^^^^^ keyword.other.noun.sql
+--                                    ^^^^ keyword.other.noun.sql
+--                                         ^^^^^^^^^ keyword.other.noun.sql
 --                                                   ^^ constant.language.boolean.true.sql
 --                                                      ^ punctuation.section.group.begin.sql
 --                                                       ^^^^^^^^ variable.parameter.sql
@@ -1976,6 +1976,16 @@ ALTER SERVER CONFIGURATION SET BUFFER POOL EXTENSION ON (FILENAME = 'F:\a.BPE', 
 --                                                                                        ^^ keyword.other.unit.sql
 --                                                                                          ^ punctuation.section.group.end.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
+
+-- incomplete BUFFER POOL EXTENSION
+ALTER SERVER CONFIGURATION SET BUFFER POOL;
+-- <- meta.statement.alter.sql - meta.configuration
+--^^^^ meta.statement.alter.sql - meta.configuration
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                        ^ - meta.statement - meta.configuration
+--                             ^^^^^^ keyword.other.noun.sql
+--                                    ^^^^ keyword.other.noun.sql
+--                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVER CONFIGURATION SET MEMORY_OPTIMIZED TEMPDB_METADATA = ON ( RESOURCE_POOL = '<pool name>' )
 ALTER SERVER CONFIGURATION SET MEMORY_OPTIMIZED TEMPDB_METADATA = ON (RESOURCE_POOL = 'p');
@@ -4248,7 +4258,7 @@ ALTER FULLTEXT INDEX ON t SET STOPLIST = SYSTEM WITH NO POPULATION;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                                                ^ - meta.statement - meta.index
 --                        ^^^ keyword.other.verb.sql
---                            ^^^^^^^^ variable.parameter.sql
+--                            ^^^^^^^^ keyword.other.noun.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^ constant.language.tsql
 --                                              ^^^^ keyword.other.sql
@@ -4260,9 +4270,20 @@ ALTER FULLTEXT INDEX ON t SET SEARCH PROPERTY LIST l;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                                  ^ - meta.statement - meta.index
 --                        ^^^ keyword.other.verb.sql
---                            ^^^^^^ variable.parameter.sql
---                                   ^^^^^^^^ variable.parameter.sql
---                                            ^^^^ variable.parameter.sql
+--                            ^^^^^^ keyword.other.noun.sql
+--                                   ^^^^^^^^ keyword.other.noun.sql
+--                                            ^^^^ keyword.other.noun.sql
+
+-- the property list name is the value behind the object words
+ALTER FULLTEXT INDEX ON t SET SEARCH PROPERTY LIST pl;
+-- <- meta.statement.alter.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                   ^ - meta.statement - meta.index
+--                            ^^^^^^ keyword.other.noun.sql
+--                                   ^^^^^^^^ keyword.other.noun.sql
+--                                            ^^^^ keyword.other.noun.sql
+--                                                 ^^ constant.language.tsql
 
 -- ALTER FULLTEXT INDEX ON <table name> START UPDATE POPULATION
 ALTER FULLTEXT INDEX ON t START UPDATE POPULATION
@@ -9392,8 +9413,8 @@ BACKUP CERTIFICATE c TO FILE = 'f' WITH FORMAT = 'PFX', PRIVATE KEY (FILE = 'k',
 --                      ^^^^ variable.parameter.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^ variable.parameter.sql
---                                                      ^^^^^^^ variable.parameter.sql
---                                                              ^^^ variable.parameter.sql
+--                                                      ^^^^^^^ keyword.other.noun.sql
+--                                                              ^^^ keyword.other.noun.sql
 --                                                                  ^ punctuation.section.group.begin.sql
 --                                                                   ^^^^ storage.type.tsql
 --                                                                               ^^^^^^^^^^ keyword.other.tsql
@@ -11497,8 +11518,8 @@ CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE KEY (FILE = 'y', DECRYPTION BY
 --                                                                                             ^ meta.statement.create.sql meta.certificate.sql meta.group.sql - meta.string
 --                                                                                              ^ - meta.statement - meta.certificate - meta.group
 --                                   ^^^^ keyword.other.sql
---                                        ^^^^^^^ variable.parameter.sql
---                                                ^^^ variable.parameter.sql
+--                                        ^^^^^^^ keyword.other.noun.sql
+--                                                ^^^ keyword.other.noun.sql
 --                                                    ^ punctuation.section.group.begin.sql
 --                                                     ^^^^ storage.type.tsql
 --                                                          ^ keyword.operator.assignment.sql
@@ -11522,9 +11543,9 @@ CREATE CERTIFICATE c FROM BINARY = 0x01 WITH FORMAT = 'PFX', PRIVATE
 --                                           ^^^^^^ variable.parameter.sql
 --                                                    ^^^^^ string.quoted.single.sql
 --                                                         ^ punctuation.separator.sequence.sql
---                                                           ^^^^^^^ variable.parameter.sql
+--                                                           ^^^^^^^ keyword.other.noun.sql
 KEY
--- <- meta.statement.create.sql meta.certificate.sql variable.parameter.sql - meta.group
+-- <- meta.statement.create.sql meta.certificate.sql keyword.other.noun.sql - meta.group
 --^ meta.statement.create.sql meta.certificate.sql - meta.group
 (
 -- <- meta.statement.create.sql meta.certificate.sql meta.group.sql punctuation.section.group.begin.sql
@@ -11578,7 +11599,7 @@ CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE;
 --                               ^^^ meta.statement.create.sql meta.certificate.sql meta.string.sql
 --                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql - meta.string
 --                                               ^ - meta.statement - meta.certificate
---                                        ^^^^^^^ variable.parameter.sql
+--                                        ^^^^^^^ keyword.other.noun.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE CERTIFICATE <certificate name> FROM FILE = <path> WITH PRIVATE KEY (incomplete)
@@ -11589,7 +11610,7 @@ CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE KEY;
 --                               ^^^ meta.statement.create.sql meta.certificate.sql meta.string.sql
 --                                  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql - meta.string
 --                                                   ^ - meta.statement - meta.certificate
---                                                ^^^ variable.parameter.sql
+--                                                ^^^ keyword.other.noun.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE CERTIFICATE <certificate name> FROM ASSEMBLY <assembly name> ;
@@ -15508,6 +15529,34 @@ CREATE NONCLUSTERED COLUMNSTORE INDEX ix ON dbo.t (a);
 --                                                  ^ punctuation.section.group.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
+-- <table option> ::= CLUSTERED COLUMNSTORE INDEX
+CREATE TABLE t (a int) WITH (CLUSTERED COLUMNSTORE INDEX);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                       ^ - meta.statement - meta.table - meta.group
+--                           ^^^^^^^^^ storage.modifier.sql
+--                                     ^^^^^^^^^^^ keyword.other.noun.sql
+--                                                 ^^^^^ keyword.other.noun.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- <table option> ::= CLUSTERED INDEX ( <index column name> )
+CREATE TABLE t (a int) WITH (CLUSTERED INDEX (a));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                           ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                               ^ - meta.statement - meta.table - meta.group
+--                           ^^^^^^^^^ storage.modifier.sql
+--                                     ^^^^^ variable.parameter.sql
+
 -- CREATE PRIMARY XML INDEX <index name> ON <table name> ( <xml column name> ) ;
 CREATE PRIMARY XML INDEX ix ON t (x);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
@@ -15795,8 +15844,8 @@ WITH (CHANGE_TRACKING = OFF, NO POPULATION, STOPLIST = SYSTEM, SEARCH PROPERTY L
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                                                                      ^ - meta.statement - meta.group - meta.index
 --    ^^^^^^^^^^^^^^^ variable.parameter.sql
---                                          ^^^^^^^^ variable.parameter.sql
---                                                             ^^^^^^ variable.parameter.sql
+--                                          ^^^^^^^^ keyword.other.noun.sql
+--                                                             ^^^^^^ keyword.other.noun.sql
 
 -- CREATE FULLTEXT INDEX ON <table name> ( <column name> ) KEY INDEX <index name> ON <fulltext catalog name> WITH CHANGE_TRACKING <value>
 CREATE FULLTEXT INDEX ON t (a) KEY INDEX pk ON cat WITH CHANGE_TRACKING AUTO;
@@ -40285,8 +40334,8 @@ set transaction isolation level read committed;
 --                                            ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -40330,8 +40379,8 @@ SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 --                                              ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^^^ constant.language.transaction.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -40343,8 +40392,8 @@ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 --                                             ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^^^^^^^ constant.language.transaction.sql
 --                                         ^^^^ constant.language.transaction.sql
 --                                             ^ punctuation.terminator.statement.sql
@@ -40356,8 +40405,8 @@ SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 --                                      ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^^^^^ constant.language.transaction.tsql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -40368,8 +40417,8 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 --                                          ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^ variable.parameter.sql
---                        ^^^^^ variable.parameter.sql
+--              ^^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -40476,11 +40525,11 @@ SET TRANSACTION
     ISOLATION
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
     LEVEL
 -- <- meta.statement.set.sql
 --^^^^^^^ meta.statement.set.sql
---  ^^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.noun.sql
     SNAPSHOT;
 -- <- meta.statement.set.sql
 --^^^^^^^^^^ meta.statement.set.sql

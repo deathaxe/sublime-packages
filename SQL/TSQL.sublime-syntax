@@ -762,13 +762,13 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
     # (other options: <create with clause>)
     - match: \b(?i:private)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-private-key-keyword
     - include: inside-create-with-clause
 
   tsql-maybe-private-key-keyword:
     - match: \b(?i:key)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-private-key-group
     - include: else-pop
 
@@ -7198,7 +7198,7 @@ contexts:
     - include: pop-before-statement-end
     # see <backup certificate statement>
     - match: \b(?i:private)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-private-key-keyword
     - include: tsql-to-keywords
     - include: strings
@@ -9303,6 +9303,17 @@ contexts:
       push:
         - tsql-maybe-partition-column-group
         - tsql-expect-filegroup-name
+    # object types among the option names: SET BUFFER POOL EXTENSION,
+    # FAILOVER CLUSTER PROPERTY, HADR CLUSTER CONTEXT, DIAGNOSTICS LOG,
+    # SEARCH PROPERTY LIST, STOPLIST
+    - match: \b(?i:pool)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-extension-keyword
+    - match: \b(?i:property)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-list-keyword
+    - match: \b{{option_object_words}}\b
+      scope: keyword.other.noun.sql
     # the first word of an option is its name (or a flag), a following one its value;
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b
@@ -9320,6 +9331,18 @@ contexts:
         - tsql-with-other-assignment
         - tsql-maybe-with-group-assignment
     - include: comma-separators
+
+  tsql-maybe-extension-keyword:
+    - match: \b(?i:extension)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-list-keyword:
+    - match: \b(?i:list)\b
+      scope: keyword.other.noun.sql
+      set: tsql-maybe-option-value
+    - include: else-pop
 
   tsql-maybe-with-group-assignment:
     - include: tsql-with-group
@@ -9371,6 +9394,13 @@ contexts:
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
       push: tsql-maybe-partition-column-group
+    # see <table option>: CLUSTERED COLUMNSTORE INDEX [ ORDER ( ... ) ] | HEAP
+    #   | CLUSTERED INDEX ( <index column name> [ , ... ] )
+    - match: \b(?i:clustered)\b(?=\s+(?i:columnstore|index)\b)
+      scope: storage.modifier.sql
+    - match: \b(?i:columnstore)\b(?=\s+(?i:index)\b)
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-table-option-index-keyword
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
     - match: \b(?i:forceseek(?=\s*\()|index\b)
@@ -9554,6 +9584,12 @@ contexts:
       push: tsql-inside-partition-object-group
     - include: comma-separators
     - include: column-names
+
+  tsql-maybe-table-option-index-keyword:
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
   tsql-option-groups:
     # ( <option> [ , ... ] ) of <filespec>, <edition options>, option values and
@@ -10820,8 +10856,11 @@ variables:
     | limit | offset | option | order | union )
   # words of multi-word option names followed by further name words
   option_name_heads: |-
-    (?xi: active | affinity | buffer | cluster | diagnostics | failover | for
-    | hadr | log | memory_optimized | pool | process | property | search )
+    (?xi: active | affinity | for | memory_optimized | process )
+  # words of object types among the option names
+  option_object_words: |-
+    (?xi: buffer | cluster | diagnostics | failover | hadr | log | search
+    | stoplist )
   # units of sizes, periods and percentages behind a number
   option_units: |-
     (?xi: days? | hours? | [kmgt]b | milliseconds | minutes? | months?
