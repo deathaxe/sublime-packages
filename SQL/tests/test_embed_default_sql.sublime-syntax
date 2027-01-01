@@ -1,0 +1,13 @@
+%YAML 1.2
+---
+# a host embedding the default SQL, whatever dialect it extends
+name: Test Embedded Default SQL
+scope: source.test-sql-host
+version: 2
+hidden: true
+
+contexts:
+  main:
+    - match: <sql>
+      embed: scope:source.sql
+      escape: </sql>

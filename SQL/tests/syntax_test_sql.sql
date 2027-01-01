@@ -2,6 +2,7 @@
 
 -- the default SQL syntax is PostgreSQL
 SELECT "a"::text, $1 FROM t WHERE b = $$c$$;
+-- <- source.sql source.sql.psql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --     ^^^ meta.column-name.sql
 --        ^^ keyword.operator
@@ -14,3 +15,6 @@ SELECT "a"::text, $1 FROM t WHERE b = $$c$$;
 SELECT a # b FROM t;
 --       ^ keyword.operator - comment
 --           ^^^^ keyword.other.sql
+
+-- the dialect of the default syntax stacks on source.sql, comments included
+-- <- source.sql source.sql.psql comment

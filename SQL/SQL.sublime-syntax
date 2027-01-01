@@ -15,3 +15,11 @@ first_line_match: |-
   (?xi:
     ^ \s* -- .*? -\*- .*? \bsql\b .*? -\*-  # editorconfig
   )
+
+contexts:
+
+  main:
+    # the scope of the dialect extended above, stacked on source.sql, for the
+    # completions, snippets and preferences of that dialect: change both together
+    - meta_prepend: true
+    - meta_scope: source.sql.psql
