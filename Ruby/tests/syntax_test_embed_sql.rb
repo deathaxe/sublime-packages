@@ -40,3 +40,77 @@ _query = <<-SQL
 #             ^^^^^ meta.table-name.sql
   VALUES (1, 2, 3)
 SQL
+
+# an interpolation behind an operand is no operator
+q = <<~SQL
+  SELECT a #{b} FROM t
+#          ^^^^ meta.interpolation.ruby
+#               ^^^^ keyword.other.sql
+SQL
+
+# interpolated variables and expressions as names
+q = <<~SQL
+  UPDATE #@t SET #{c} = #$v
+#        ^^^ meta.table-name.sql meta.interpolation.ruby
+#            ^^^ keyword.other
+#                ^^^^ meta.column-name.sql meta.interpolation.ruby
+#                       ^^^ meta.interpolation.ruby
+SQL
+
+# placeholders of a format string
+q = format(<<~SQL, a, b)
+  SELECT %s, %{n}, %<m>05.1f FROM %s WHERE a = '%s'
+#        ^^ constant.other.placeholder.ruby
+#            ^^^^ constant.other.placeholder.ruby
+#                  ^^^^^^^^^ constant.other.placeholder.ruby
+#                            ^^^^ keyword.other.sql
+#                                 ^^ meta.table-name.sql constant.other.placeholder.ruby
+#                                               ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.ruby
+SQL
+
+# a percent sign which is no placeholder
+q = <<~SQL
+  SELECT a % b FROM t WHERE c LIKE '%abc%%'
+#          ^ keyword.operator.arithmetic.sql
+#            ^ - constant.other.placeholder
+#                                   ^^^^ - constant.other.placeholder
+#                                       ^^ constant.other.placeholder.ruby
+SQL
+
+# placeholders and escapes within comments
+q = <<~SQL
+  SELECT 1 /* %s \t */
+#             ^^ comment.block.sql constant.other.placeholder.ruby
+#                ^^ comment.block.sql constant.character.escape.ruby
+SQL
+
+# placeholders and escapes within quoted names
+q = <<~SQL
+  SELECT t.a AS "%s\x41" FROM t
+#                ^^ constant.other.placeholder.ruby
+#                  ^^^^ constant.character.escape.ruby
+#                        ^^^^ keyword.other.sql
+SQL
+
+# escapes in code and in strings
+q = <<~SQL
+  SELECT a\t FROM t WHERE b = 'c\td'
+#         ^^ constant.character.escape.ruby
+#            ^^^^ keyword.other.sql
+#                               ^^ meta.string.sql string.quoted.single.sql constant.character.escape.ruby
+SQL
+
+# an interpolated clause behind a literal
+q = <<~SQL
+  SELECT a FROM t WHERE b = 1 #{c} ORDER BY d
+#                             ^^^^ meta.interpolation.ruby - comment
+#                                  ^^^^^ keyword.other
+SQL
+
+# escapes and interpolations between the keywords and operands of a statement
+q = <<~SQL
+  CREATE #{t} TABLE x (a int DEFAULT 1\t)
+#        ^^^^ meta.interpolation.ruby - meta.column-name
+#             ^^^^^ meta.table.sql keyword.other
+#                                     ^^ constant.character.escape.ruby
+SQL

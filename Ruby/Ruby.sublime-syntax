@@ -1713,6 +1713,15 @@ contexts:
         [diouxXDOUeEfFgGaAcCsSpnvtTbByYhHmMzZ%]     # conversion type
       scope: constant.other.placeholder.ruby
 
+  sql-placeholder:
+    # like string-placeholder, but without the space flag, so that modulo
+    # operators and wildcards of LIKE patterns are left alone
+    # https://docs.ruby-lang.org/en/master/format_specifications_rdoc.html
+    - match: |-
+        (?x: % (?: % | \{\w+\}
+        | (?: <\w+> | \d+\$ )? [-+\#0]* \d* (?: \.\d* )? [aAbBcdeEfgGiopsuxX] (?![[:alnum:]]) ) )
+      scope: constant.other.placeholder.ruby
+
   escaped-char:
     # SEE: https://ruby-doc.org/core-2.6.3/doc/syntax/literals_rdoc.html
     # meta control sequence
