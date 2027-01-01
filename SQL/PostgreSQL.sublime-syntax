@@ -422,7 +422,7 @@ contexts:
     - clear_scopes: 1
     - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
-    - match: (?==)
+    - match: (?={{equal_operators}})
       fail: pgsql-aggregate-signature
     - include: inside-function-signature
 
@@ -2300,7 +2300,7 @@ contexts:
     - match: \b(?i:owner)\b
       scope: keyword.other.psql
       push: maybe-to-role-name
-    - match: \b(?i:set)\b(?!\s*=)
+    - match: \b(?i:set)\b(?!\s*{{equal_operators}})
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-set-action
     # <validate constraint clause> ::= VALIDATE CONSTRAINT <constraint name>
@@ -3577,7 +3577,7 @@ contexts:
 
   pgsql-set-value:
     # see <set statement>: { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT
-    - match: \b(?i:to)\b|=
+    - match: \b(?i:to)\b|{{equal_operators}}
       scope: keyword.operator.assignment.sql
     - match: \b(?i:from)\b
       scope: keyword.other.sql
@@ -3766,7 +3766,10 @@ contexts:
     # <assignment> ::= <variable name> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
-    - match: (?={{non_reserved_begin}}(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:?=)
+    - match: |-
+        (?x: (?= {{non_reserved_begin}}
+          (?: {{simple_identifier}} \s* \. \s* )*
+          {{simple_identifier}} (?: \s* \[ [^\]]* \] )? \s* {{assignment_operators}} ))
       set:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator
@@ -5347,7 +5350,7 @@ contexts:
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       push: pgsql-assignment-subscript
-    - match: ':?='
+    - match: '{{assignment_operators}}'
       scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
@@ -6361,7 +6364,7 @@ contexts:
     - meta_prepend: true
     - include: not-operators
     - include: null-constants
-    - match: ':?='
+    - match: '{{assignment_operators}}'
       scope: keyword.operator.assignment.sql
       set: maybe-inside-default-value
 
@@ -7021,7 +7024,7 @@ variables:
 
   configuration_parameter_begin: |-
     (?xi: (?= {{simple_identifier}} (?:\.{{simple_identifier}})? \s*
-      (?: = | \b (?: from | to ) \b ) ) )
+      (?: {{equal_operators}} | \b (?: from | to ) \b ) ) )
 
 ###[ DATA TYPES ]##############################################################
 
@@ -7050,6 +7053,9 @@ variables:
 
 ###[ EXPRESSIONS ]#############################################################
 
+  # := or =
+  assignment_operators: |-
+    (?x: {{colon_equal_operators}} | {{equal_operators}} )
   like_keywords: |-
     (?xi: ilike | like )
 

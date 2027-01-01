@@ -1230,7 +1230,7 @@ contexts:
       scope: keyword.other.sql
       push: tsql-inside-event-predicate
     # (a value ends at the next word: ACTION, WHERE)
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       push: tsql-maybe-literal-value
     - include: tsql-with-simple-option-list
@@ -2103,7 +2103,7 @@ contexts:
     # <target namespace uri>, <time>, <time to execute>, <time to pass> ::= <string literal>
     # <tsql string>, <url>, <user id> ::= <string literal>
     # = <string literal>
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: maybe-single-string
     - include: else-pop
@@ -2751,7 +2751,7 @@ contexts:
     # <on filegroup clause> ::= ON { <partition scheme name> ( <column name> ) | <filegroup>
     #   | "default" }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*=)
+    - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*{{equal_operators}})
       scope: keyword.other.sql
       set: tsql-expect-filegroup-name
 
@@ -6519,7 +6519,7 @@ contexts:
     # (a literal value ends its option: the comma between options is optional)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
     - meta_scope: meta.group.sql
-    - match: '='
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
     - include: tsql-inside-with-group
 
@@ -6775,7 +6775,7 @@ contexts:
   tsql-maybe-set-clause-variable-column-target:
     # see <set clause>: <local variable> = <column name> = <expression>
     # (the lookahead tells the column name from the start of the expression)
-    - match: =(?=\s*{{identifier_for_lookahead}}\s*=(?!=))
+    - match: '{{equal_operators}}(?=\s*{{identifier_for_lookahead}}\s*{{equal_operators}})'
       scope: keyword.operator.assignment.sql
       set: expect-column-name
     - include: else-pop
@@ -7776,7 +7776,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-declare-variable-value:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: tsql-declare-variable-value
     - include: else-pop
@@ -8241,8 +8241,6 @@ contexts:
     - include: set-transaction
     - include: onoff-constants
     - include: tsql-variables
-    - match: =(?!=)
-      scope: keyword.operator.assignment.sql
     - include: comma-separators
 
   tsql-set-deadlock-priority:
@@ -9145,7 +9143,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push: tsql-inside-graph-path-group
     - include: graph-pattern-quantifiers
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.comparison.sql
     - include: comma-separators
     - include: pop-before-reserved-word
@@ -9297,14 +9295,14 @@ contexts:
     - match: \b(?i:language)\b
       scope: variable.parameter.sql
     # arguments taking a constant: CHUNK_TYPE = FIXED, RUNTIME = ONNX
-    - match: \b(?i:chunk_type|runtime)\b(?=\s*=)
+    - match: \b(?i:chunk_type|runtime)\b(?=\s*{{equal_operators}})
       scope: variable.parameter.sql
       push:
         - tsql-maybe-argument-constant
         - maybe-equals-assignment-operator
     # see <predict function>, <vector search function>: { DATA | TABLE } = <table name>
     #   [ AS <table alias> ]
-    - match: \b(?i:data|table)\b(?=\s*=)
+    - match: \b(?i:data|table)\b(?=\s*{{equal_operators}})
       scope: variable.parameter.sql
       push:
         - maybe-table-alias
@@ -9328,7 +9326,7 @@ contexts:
     # see <ai generate chunks function>, <bulk option>, <predict function>, <vector search
     # function>: SOURCE = <expression>
     # (for functions without conditions among their arguments, where = compares nothing)
-    - match: (?={{identifier_part_for_lookahead}}\s*=)
+    - match: (?={{identifier_part_for_lookahead}}\s*{{equal_operators}})
       push:
         - maybe-equals-assignment-operator
         - variable-parameter
@@ -9520,14 +9518,14 @@ contexts:
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b
       scope: variable.parameter.sql
-    - match: \b{{option_flags}}\b(?!\s*=)
+    - match: \b{{option_flags}}\b(?!\s*{{equal_operators}})
       scope: storage.modifier.tsql
     - match: '{{simple_identifier_begin}}'
       push:
         - tsql-maybe-option-value
         - parameter-name-meta
         - inside-unquoted-identifier-part
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       push:
         - tsql-with-other-assignment
@@ -9681,14 +9679,14 @@ contexts:
     - include: reserved-words
 
   tsql-maybe-history-table-value:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: expect-table-name
     - include: else-pop
 
   tsql-maybe-index-hint-value:
     - include: tsql-index-names-group
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: tsql-index-hint-value
     - include: else-pop
@@ -9716,7 +9714,7 @@ contexts:
     - include: index-names
 
   tsql-maybe-ledger-view-value:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: expect-table-name
     - include: else-pop
@@ -10063,7 +10061,7 @@ contexts:
     - include: tsql-parameter-modifier-keywords
     - include: null-constants
     # the default value follows
-    - match: (?==)
+    - match: (?={{equal_operators}})
       pop: 1
 
   tsql-computed-column-definition:
@@ -10081,7 +10079,7 @@ contexts:
   maybe-default-value:
     # see <procedure parameter>: [ = <default> ] [ OUT | OUTPUT | READONLY ]
     - meta_prepend: true
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set:
         - tsql-maybe-parameter-modifier-list

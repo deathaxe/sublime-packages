@@ -3125,7 +3125,7 @@ contexts:
         - set-clause-target
 
   maybe-set-clause-operator:
-    - match: '[-+*/%&|^]?='
+    - match: '[-+*/%&|^]=|{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
@@ -4990,7 +4990,10 @@ contexts:
     # (SQL/PSM; := is a vendor extension)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
-    - match: (?={{non_reserved_begin}}(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
+    - match: |-
+        (?x: (?= {{non_reserved_begin}}
+          (?: {{simple_identifier}} \s* \. \s* )*
+          {{simple_identifier}} \s* {{assignment_operators}} ))
       push: expect-variable-name
     - include: assignment-operators
     - include: expressions
@@ -7524,7 +7527,7 @@ contexts:
     #   | <abbreviated edge pattern> | <parenthesized path pattern expression> }
     #   [ <graph pattern quantifier> ] ...
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*=)'
+    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*{{equal_operators}})'
       push:
         - maybe-equals-assignment-operator
         - graph-variable-meta
@@ -7543,7 +7546,10 @@ contexts:
     #   ( [ <subpath variable> = ] [ <path mode prefix> ] <path pattern expression> [ WHERE ... ] )
     # <subpath variable> ::= <identifier>
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: \((?=\s*(?:[-<~(]|{{simple_identifier}}\s*=(?!=)|{{graph_path_prefixes}}\b))
+    - match: |-
+        (?x: \( (?= \s*
+          (?: [-<~(] | {{simple_identifier}} \s* {{equal_operators}}
+          | {{graph_path_prefixes}} \b ) ))
       scope: punctuation.section.group.begin.sql
       push: inside-graph-path-group
     # <node pattern> ::= ( <element pattern filler> )
@@ -7978,7 +7984,9 @@ contexts:
     #   <row pattern variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
-    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*=\s*\()'
+    - match: |-
+        (?x: (?= {{non_reserved_begin}} {{identifier_part_for_lookahead}}
+          \s* {{equal_operators}} \s* \( ))
       push:
         - maybe-row-pattern-variable-list
         - maybe-equals-assignment-operator
@@ -12066,7 +12074,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#term
     - match: '{{concatenation_operator}}'
       scope: keyword.operator.concatenation.sql
-    - match: '[!<>]?=|<>|<|>'
+    - match: '[!<>]=|<>|<|>|{{equal_operators}}'
       scope: keyword.operator.comparison.sql
       push: maybe-quantifier
     - match: '{{arithmetic_operators}}'
@@ -12173,7 +12181,7 @@ contexts:
       scope: keyword.operator.assignment.sql
       pop: 1
     # (<< and >> are no comparisons but <bit operator>s: popped by else-pop)
-    - match: '[!<>]?=|<>|<(?!<)|>(?!>)'
+    - match: '[!<>]=|<>|<(?!<)|>(?!>)|{{equal_operators}}'
       scope: keyword.operator.comparison.sql
       set: maybe-quantifier
     - match: '{{arithmetic_operators}}'
@@ -12809,8 +12817,10 @@ variables:
   double_quote: \"
   single_quote: \'
 
+  # between a variable and its new value (dialects add :=)
+  assignment_operators: '{{equal_operators}}'
   colon_equal_operators: ':='
-  equal_operators: '='
+  equal_operators: '=(?![=>])'
 
 ###[ OBJECT TYPES ]############################################################
 
@@ -13012,7 +13022,8 @@ variables:
   # keywords ending SELECT and data change statements (SELECT, SET and UPDATE <column> =
   # continue the latter)
   statement_end_keywords: |-
-    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*=
+    (?xi: (?! select\b | set\b
+          | update\s+{{simple_identifier}}\s*{{equal_operators}}
           | {{statement_keyword_functions}} )
       {{statement_begin}} )
   # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())

@@ -41148,6 +41148,13 @@ SET CONNECTION DEFAULT;
 --                    ^ - meta.statement
 --  ^^^^^^^^^^ keyword.other.sql
 
+-- <operator> == (user defined, no two <equals operator>s)
+SET a == 1;
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
+--    ^^ keyword.operator.psql
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------

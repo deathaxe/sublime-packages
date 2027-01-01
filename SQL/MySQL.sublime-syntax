@@ -2261,11 +2261,11 @@ contexts:
       push: maybe-transaction-characteristics
     # SET SESSION AUTHORIZATION <role name> (MariaDB)
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-session-authorization
-    - match: \b(?i:authorization)\b(?!\s*:?=)
+    - match: \b(?i:authorization)\b(?!\s*{{assignment_operators}})
       scope: variable.parameter.sql
       set: expect-role-name
     # a plain variable behind a modifier, a member behind @@SESSION.
-    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:?=)
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
       push: expect-variable-name
     - include: mysql-maybe-set-other-assignment
 
@@ -2279,7 +2279,7 @@ contexts:
     #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <variable name>
     #   | [ SESSION | @@SESSION. | @@ ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:?=)
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
       push:
         - mysql-variable-member
         - namespace-qualified-identifier
@@ -2287,7 +2287,7 @@ contexts:
     - include: else-pop
 
   mysql-set-other-assignment-operator:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: mysql-set-other-value
 
@@ -2302,7 +2302,7 @@ contexts:
 
   mysql-on-off-constants:
     # see <set variable value> (no variable if assigned to)
-    - match: \b(?i:off|on)\b(?!\s*:?=)
+    - match: \b(?i:off|on)\b(?!\s*{{assignment_operators}})
       scope: constant.language.sql
 
   mysql-variable-member:
@@ -2339,7 +2339,7 @@ contexts:
       push: mysql-maybe-retain-current-password-keyword
 
   mysql-maybe-set-password-value:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: maybe-single-string
     - match: \b(?i:to)\b
@@ -3673,7 +3673,7 @@ contexts:
       push:
         - mysql-maybe-replication-wild-table-list
         - maybe-equals-assignment-operator
-    - match: \b(?={{simple_identifier}}\s*=)
+    - match: \b(?={{simple_identifier}}\s*{{equal_operators}})
       push:
         - mysql-maybe-replication-option-constant
         - maybe-equals-assignment-operator
@@ -4348,7 +4348,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-user-assignment:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: expect-role-name
     - include: else-pop
@@ -4661,7 +4661,7 @@ contexts:
 ###[ ALGORITHM EXPRESSIONS ]###################################################
 
   mysql-maybe-algorithm-assignment:
-    - match: =
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: mysql-maybe-algorithm-value
     - include: else-pop
@@ -6799,6 +6799,9 @@ variables:
   # // is a custom statement delimiter, see <delimiter command>
   arithmetic_operators: |-
     (?x: [-+*] | /(?!/) )
+  # := or =
+  assignment_operators: |-
+    (?x: {{colon_equal_operators}} | {{equal_operators}} )
   builtin_constants: |-
     (?xi: all | maxvalue
     # index algorithm/lock values

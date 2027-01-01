@@ -28349,6 +28349,29 @@ UPDATE t SET b = 1;
 --^^^^ keyword.other.verb.sql
 
 -- SET <target> = <expression> (a comment behind the terminator)
+
+-- SET <target> = <expression> (:= assigns in MySQL and PostgreSQL only)
+SET a := 1;
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
+--  ^ - variable.other
+
+-- <equals operator> (== is none)
+SET a == 1;
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
+--    ^ - keyword.operator
+--     ^ keyword.operator.assignment.sql
+
+-- <named argument assignment token> (=> is no <equals operator>)
+SET a => 1;
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
+--    ^^ keyword.operator.assignment.sql
+
 -- ----------------------------------------------------------------------------
 -- START statements
 -- ----------------------------------------------------------------------------

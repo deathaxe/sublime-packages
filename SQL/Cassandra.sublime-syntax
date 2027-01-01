@@ -1493,8 +1493,6 @@ variables:
     | p\d+w | p\d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2} )
   octal_integer_prefix: (?!x)x
 
-  equal_operators: '=(?!=)'
-
 ###[ OBJECT TYPES ]############################################################
 
   ddl_target_function: |-

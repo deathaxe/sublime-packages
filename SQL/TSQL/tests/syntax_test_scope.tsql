@@ -40728,6 +40728,13 @@ SET @x = 1;
 --   ^ variable.other.sql
 --     ^ keyword.operator.assignment.sql
 
+-- SET <local variable> = <expression> (:= does not assign)
+SET a := 1;
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
+--  ^ - variable.other
+
 -- ----------------------------------------------------------------------------
 -- SETUSER statements
 -- ----------------------------------------------------------------------------
