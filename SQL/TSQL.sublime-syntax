@@ -6742,7 +6742,7 @@ contexts:
 
   tsql-maybe-resample-partitions-keyword:
     - match: \b(?i:partitions)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-partitions-group
     - include: else-pop
 
@@ -9415,7 +9415,7 @@ contexts:
     # <range> ::= <expression> [ TO <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/truncate-table-transact-sql
     - match: \b(?i:partitions)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-partitions-group
     # see <option>: <option name> ( <option> [ , ... ] )
     # <low priority lock wait> ::= WAIT_AT_LOW_PRIORITY ( MAX_DURATION = <time> [ MINUTES ] ,
@@ -9569,7 +9569,7 @@ contexts:
     - match: \b(?i:(on)\s+(partitions))\b
       captures:
         1: keyword.other.sql
-        2: variable.parameter.sql
+        2: keyword.other.noun.sql
       push: tsql-maybe-partitions-group
 
   tsql-maybe-partitions-group:

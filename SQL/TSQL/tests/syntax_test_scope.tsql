@@ -41001,7 +41001,7 @@ TRUNCATE TABLE t WITH (PARTITIONS (1, 3 TO 5));
 --             ^ meta.table-name.sql
 --               ^^^^ keyword.other.sql
 --                    ^ punctuation.section.group.begin.sql
---                     ^^^^^^^^^^ variable.parameter.sql
+--                     ^^^^^^^^^^ keyword.other.noun.sql
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.separator.sequence.sql
@@ -41033,7 +41033,7 @@ ALTER TABLE t REBUILD WITH (DATA_COMPRESSION = PAGE ON PARTITIONS (1, 3 TO 5), X
 --                                           ^ keyword.operator.assignment.sql
 --                                             ^^^^ constant.language.tsql
 --                                                  ^^ keyword.other.sql
---                                                     ^^^^^^^^^^ variable.parameter.sql
+--                                                     ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                ^ punctuation.section.group.begin.sql
 --                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^ punctuation.separator.sequence.sql
@@ -41046,7 +41046,7 @@ ALTER TABLE t REBUILD WITH (DATA_COMPRESSION = PAGE ON PARTITIONS (1, 3 TO 5), X
 --                                                                                             ^ keyword.operator.assignment.sql
 --                                                                                               ^^ constant.language.boolean.true.sql
 --                                                                                                  ^^ keyword.other.sql - constant
---                                                                                                     ^^^^^^^^^^ variable.parameter.sql - support
+--                                                                                                     ^^^^^^^^^^ keyword.other.noun.sql - support
 --                                                                                                                ^ punctuation.section.group.begin.sql
 --                                                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                  ^ punctuation.section.group.end.sql
@@ -41076,7 +41076,7 @@ ALTER TABLE t REBUILD WITH (XML_COMPRESSION = ON /* c */ ON PARTITIONS
 --                                                  ^ comment.block.sql
 --                                                    ^^ comment.block.sql punctuation.definition.comment.end.sql
 --                                                       ^^ keyword.other.sql
---                                                          ^^^^^^^^^^ variable.parameter.sql
+--                                                          ^^^^^^^^^^ keyword.other.noun.sql
   (1), DATA_COMPRESSION = ROW ON PARTITIONS ;
 -- <- meta.statement.alter.sql meta.table.sql meta.group.sql
 --^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql
@@ -41090,7 +41090,7 @@ ALTER TABLE t REBUILD WITH (XML_COMPRESSION = ON /* c */ ON PARTITIONS
 --                      ^ keyword.operator.assignment.sql
 --                        ^^^ constant.language.tsql
 --                            ^^ keyword.other.sql
---                               ^^^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^^^ keyword.other.noun.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- TRUNCATE TABLE <table name> WITH ( PARTITIONS ( <partition number expression> ) )  (line breaks)
@@ -41106,7 +41106,7 @@ TRUNCATE TABLE t WITH
 --                 ^ meta.statement.truncate.sql meta.group.sql - meta.group meta.group
 --                  ^ - meta.statement - meta.group
 --  ^ punctuation.section.group.begin.sql
---   ^^^^^^^^^^ variable.parameter.sql
+--   ^^^^^^^^^^ keyword.other.noun.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.section.group.end.sql
@@ -41538,7 +41538,7 @@ UPDATE STATISTICS t WITH RESAMPLE ON PARTITIONS (1, 2 TO 4), NORECOMPUTE;
 --                  ^^^^ keyword.other.sql
 --                       ^^^^^^^^ storage.modifier.tsql
 --                                ^^ keyword.other.sql
---                                   ^^^^^^^^^^ variable.parameter.sql
+--                                   ^^^^^^^^^^ keyword.other.noun.sql
 --                                              ^ punctuation.section.group.begin.sql
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^ punctuation.separator.sequence.sql
@@ -41559,7 +41559,7 @@ UPDATE STATISTICS t WITH RESAMPLE
 ON
 -- <- meta.statement.update.sql keyword.other.sql
 PARTITIONS (1);
--- <- meta.statement.update.sql variable.parameter.sql
+-- <- meta.statement.update.sql keyword.other.noun.sql
 --^^^^^^^^^ meta.statement.update.sql - meta.group
 --         ^^^ meta.statement.update.sql meta.group.sql
 --            ^ - meta.statement
