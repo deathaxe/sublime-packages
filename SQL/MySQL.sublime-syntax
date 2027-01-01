@@ -52,7 +52,8 @@ contexts:
     # <number sign comment> ::= # [ <character> ... ] <newline>
     # <newline> ::= end of line
     # https://dev.mysql.com/doc/refman/26.10/en/comments.html
-    - match: \#
+    # (a host may start interpolations with a number sign, e.g. `#{`)
+    - match: (?!{{interpolation_start}})\#
       scope: punctuation.definition.comment.sql
       push: mysql-inside-number-sign-comment
 

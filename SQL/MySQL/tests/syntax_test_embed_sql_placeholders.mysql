@@ -962,3 +962,12 @@ CREATE PROCEDURE p() BEGIN << a {x} /* c */ >> BEGIN END; <<`b {y}`>> BEGIN END;
 --                                          ^^ entity.name.label.sql punctuation.definition.label.end.sql
 --                                                             ^^^ constant.other.placeholder.test
 --                                                                 ^^ entity.name.label.sql punctuation.definition.label.end.sql
+
+-- FROM <placeholder> behind a number sign, which starts no comment then
+SELECT a FROM #{t} WHERE 1 # comment
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--            ^^^^ meta.table-name.sql constant.other.placeholder.test - comment
+--                 ^^^^^ keyword.other.sql
+--                         ^ comment.line.number-sign.sql punctuation.definition.comment.sql
+--                           ^^^^^^^ comment.line.number-sign.sql

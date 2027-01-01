@@ -8,3 +8,15 @@ hidden: true
 extends:
   - Packages/SQL/MySQL.sublime-syntax
   - Packages/SQL/Basic/tests/test_embed_sql_placeholder.sublime-syntax
+
+# an interpolation may look like a number sign comment
+contexts:
+
+  test-placeholders:
+    - meta_prepend: true
+    - match: \#\{\w*\}
+      scope: constant.other.placeholder.test
+
+variables:
+  interpolation_start: |-
+    (?x: \#?\{\w*\} | %s )
