@@ -1259,8 +1259,7 @@ contexts:
           \s* {{identifier_for_lookahead}} \s* \( ) )
       push:
         - tsql-maybe-event-compare-argument-list
-        - function-call-name-meta
-        - namespace-qualified-identifier
+        - qualified-function-call-name
     # a predicate source of a package, not a column of a table
     - match: '{{qualifier_begin}}'
       push: [maybe-operator, other-name-meta, namespace-qualified-identifier]
@@ -10086,6 +10085,9 @@ contexts:
   qualified-column-name-or-function-call:
     - meta_prepend: true
     - include: static-method-names
+    # [ <database name> . ] $PARTITION . <partition function name>
+    - match: (?={{identifier_part_for_lookahead}}\s*\.\s*\$(?i:partition)\b)
+      set: [database-qualifier-meta, identifier-part]
 
   expect-column-alias-name:
     # <column alias> ::= <identifier> | ' <column alias> '
@@ -10538,10 +10540,10 @@ variables:
     (?x: {{enclosed_identifier_start}} | {{double_quote}} )
   # (db..t omits the schema)
   identifier_accessor: \s*\.(?:\s*\.)?
-  # the language of the base one, ordered to compile to smaller automata
+  # the language of the base one with `..`, ordered to compile to smaller automata
   identifier_for_lookahead: |-
     (?x: {{identifier_part_for_lookahead}}
-      (?: \s* \. \s* {{identifier_part_for_lookahead}} )* )
+      (?: {{identifier_accessor}} \s* {{identifier_part_for_lookahead}} )* )
   member_accessors: |-
     (?x: \. | :: )
   enclosed_identifier_start: \[

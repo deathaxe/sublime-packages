@@ -271,6 +271,79 @@ SELECT 'it''s', $$a'b$$, 0x1A2F, 1.5e-3, -5, NaN, Infinity FROM t;
 --                                                              ^ meta.table-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- <routine invocation>: meta.function-call covers the name, not its qualifiers (FROM clauses)
+SELECT * FROM d . s . f (1);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                    ^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                         ^ - meta.statement - meta.group - meta.function-call.arguments
+--            ^ variable.namespace.sql - variable.function
+--              ^ punctuation.accessor.dot.sql
+--                ^ variable.namespace.sql - variable.function
+--                  ^ punctuation.accessor.dot.sql
+--                    ^ variable.function.sql - support.function
+
+-- <call statement>: meta.function-call covers the name of the routine only
+CALL d.s.p(1);
+-- <- meta.statement.call.sql - meta.function-call
+--^^^^^^^ meta.statement.call.sql - meta.function-call
+--       ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^ - meta.statement - meta.group - meta.function-call.arguments
+--   ^ variable.namespace.sql - variable.function
+--    ^ punctuation.accessor.dot.sql
+--     ^ variable.namespace.sql - variable.function
+--      ^ punctuation.accessor.dot.sql
+--       ^ variable.function.sql - support.function
+
+-- <direct invocation> ::= <expression> . <method name> [ <SQL argument list> ]
+SELECT (x).m(1), f(1) . g(2) FROM t;
+-- <- meta.statement.select.sql - meta.group - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.group - meta.function-call
+--     ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--        ^ meta.statement.select.sql - meta.group - meta.function-call
+--         ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--             ^^ meta.statement.select.sql - meta.group - meta.function-call
+--               ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                   ^^^ meta.statement.select.sql - meta.group - meta.function-call
+--                      ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
+--                                 ^ - meta.statement
+--        ^ punctuation.accessor.dot.sql
+--         ^ support.function.sql
+--                    ^ punctuation.accessor.dot.sql
+--                      ^ support.function.sql
+
+-- <direct invocation>: a method is no built-in type or function of the same name
+SELECT (x).char(1) * 2 FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--     ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--        ^ meta.statement.select.sql - meta.function-call - meta.group
+--         ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                           ^ - meta.statement
+--         ^^^^ support.function.sql - storage
+--                 ^ keyword.operator.arithmetic.sql - constant
+
+-- <field reference>: a reserved word behind a dot is no method name
+SELECT t. FROM (a), (b). FROM (c);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--             ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                  ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                     ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                               ^ - meta.statement
+--        ^^^^ keyword.other.sql - support.function
+--                       ^^^^ keyword.other.sql - support.function
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------

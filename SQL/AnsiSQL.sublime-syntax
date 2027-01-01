@@ -999,10 +999,28 @@ contexts:
     # <new specification> ::= NEW <user-defined type name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
     - match: \b(?i:new)\b
-      scope: meta.function-call.identifier.sql keyword.operator.new.sql
-      push:
-        - maybe-function-call-argument-list
-        - expect-user-defined-type-name
+      scope: keyword.operator.new.sql
+      push: maybe-constructor-name
+
+  maybe-constructor-name:
+    # see <new specification>: the meta scope of the call begins at the type name
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-function-name
+    - match: '{{qualifier_begin}}'
+      set: [maybe-function-call-argument-list, qualified-constructor-name]
+    - match: '{{name_begin}}'
+      set: [maybe-function-call-argument-list, user-defined-type-name-meta, field-identifier]
+    - include: else-pop
+
+  qualified-constructor-name:
+    # see qualified-function-call-name
+    - clear_scopes: 1
+    - meta_include_prototype: false
+    - match: '{{qualifier_begin}}'
+      push: [database-qualifier-meta, identifier-part]
+    - match: (?=\S)
+      set: [user-defined-type-name-meta, field-identifier]
 
   table-value-constructors:
     # <table value constructor by query> ::= TABLE <query expression group>

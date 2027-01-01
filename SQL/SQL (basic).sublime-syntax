@@ -369,8 +369,7 @@ contexts:
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
         - maybe-domain-check-argument-list
-        - function-call-name-meta
-        - namespace-qualified-identifier
+        - qualified-function-call-name
 
   expect-domain-check-function-call:
     # a built-in function keeps its argument list, another one may take VALUE
@@ -3825,24 +3824,27 @@ contexts:
 
   inside-call-routine-name:
     - meta_include_prototype: false
-    - match: '(?={{identifier_part_for_lookahead}}\s*\.)'
-      push: [call-qualifier-meta, identifier-part]
-    - match: \.
-      scope: punctuation.accessor.dot.sql
     - include: never-function-name
+    - match: '{{qualifier_begin}}'
+      set: qualified-function-call-name
     - match: '{{identifier_begin}}'
       set: [routine-name-meta, identifier-part]
     - include: else-pop
-
-  call-qualifier-meta:
-    # (not namespace-qualifier, which replaces the name scope of the function call)
-    - meta_content_scope: variable.namespace.sql
-    - include: qualifier-end
 
   routine-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: support.function.sql
     - include: maybe-further-identifier
+
+  call-qualifier-meta:
+    # (not namespace-qualifier, which clears the scope of the name, too)
+    - meta_content_scope: variable.namespace.sql
+    - include: qualifier-end
+
+  database-qualifier-meta:
+    # (not schema-qualifier, which clears the scope of a name)
+    - meta_content_scope: meta.database-name.sql
+    - include: qualifier-end
 
 ###[ CONNECTION STATEMENTS ]###################################################
 
@@ -6253,6 +6255,11 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
+  function-call-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.function.sql
+    - include: maybe-further-identifier
+
   function-calls:
     # <function call> ::= <aggregate function> | <routine invocation> | ...
     # (the built-in functions document their own productions)
@@ -6290,8 +6297,7 @@ contexts:
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
         - maybe-function-call-argument-list
-        - function-call-name-meta
-        - namespace-qualified-identifier
+        - qualified-function-call-name
 
   expect-unqualified-function-call:
     # a built-in function, else a user defined one
@@ -6874,11 +6880,6 @@ contexts:
       scope: punctuation.separator.arguments.sql
       pop: 1
     - include: else-pop
-
-  function-call-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.function.sql
-    - include: maybe-further-identifier
 
   maybe-function-call-argument-list:
     - meta_include_prototype: false
@@ -7819,12 +7820,17 @@ contexts:
       set:
         - maybe-table-alias
         - maybe-graph-table-argument-list
+    - match: '{{qualifier_begin}}'
+      set:
+        - maybe-table-alias
+        - maybe-function-call-argument-list
+        - qualified-function-call-name
     - match: ''
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
         - routine-name-meta
-        - namespace-qualified-identifier
+        - field-identifier
 
   table-name-not-function-call:
     - meta_include_prototype: false
@@ -10305,14 +10311,23 @@ contexts:
     - match: (?={{identifier_for_lookahead}}\s*\()
       set:
         - maybe-function-call-argument-list
-        - function-call-name-meta
-        - namespace-qualified-identifier
+        - qualified-function-call-name
     - match: (?=\S)
       set: [column-name-meta, table-qualified-identifier]
 
   field-references:
     # <field reference> ::= <expression> . <field name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
+    # see <direct invocation> (method calls on expressions)
+    # (a reserved word is no method name: it ends an incomplete reference)
+    - match: (\.)\s*(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*\()
+      captures:
+        1: punctuation.accessor.dot.sql
+      push:
+        - maybe-operator
+        - maybe-function-call-argument-list
+        - routine-name-meta
+        - identifier-part
     - match: \.
       scope: punctuation.accessor.dot.sql
       push: [maybe-operator, column-name-meta, field-identifier]
@@ -10928,6 +10943,16 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: variable.namespace.sql
     - include: qualifier-end
+
+  qualified-function-call-name:
+    # see <routine name>: [ <schema name> . ] <identifier>
+    # (the meta scope of a call covers the name only: qualifiers are consumed without it)
+    - clear_scopes: 1
+    - meta_include_prototype: false
+    - match: '{{qualifier_begin}}'
+      push: [call-qualifier-meta, identifier-part]
+    - match: (?=\S)
+      set: [function-call-name-meta, field-identifier]
 
   schema-qualified-identifier:
     # <schema qualified name> ::= [ <schema name> . ] <identifier>
