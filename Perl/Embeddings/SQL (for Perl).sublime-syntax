@@ -36,6 +36,9 @@ contexts:
   perl-escapes:
     # quotes and backslashes are escaped for SQL, see the variables
     # https://perldoc.perl.org/perlop#Quote-and-Quote-like-Operators
+    # a backslash of SQL ahead of an interpolation
+    - match: \\\\(?={{perl_variable_begin}})
+      scope: constant.character.escape.perl
     - match: \\(?:x\{\h*\}|x\h{1,2}|N\{[^}]*\}|[0-7]{1,3}|[^\\'"])
       scope: constant.character.escape.perl
 

@@ -140,3 +140,11 @@ $q = <<~'SQL';
 #               ^^^^ keyword.other.sql
     SQL
 #   ^^^ meta.tag.heredoc.perl entity.name.tag.heredoc.sql.perl
+
+# a backslash of the SQL ahead of an interpolation
+$dbh->do(<<SQL);
+  SELECT a FROM t WHERE b = 'c\\$d' AND e = 1
+#                             ^^ constant.character.escape.perl
+#                               ^^ meta.interpolation.perl
+#                                   ^^^ keyword.operator.logical.sql
+SQL
