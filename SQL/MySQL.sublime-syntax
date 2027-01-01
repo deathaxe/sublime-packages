@@ -66,7 +66,6 @@ contexts:
   maybe-create-target:
     - meta_prepend: true
     - include: mysql-create-target-prefixes
-    - include: mysql-create-view-option
     - include: mysql-create-event
     - include: mysql-create-library
     - include: mysql-create-masking-policy
@@ -75,6 +74,7 @@ contexts:
     - include: mysql-create-server
     - include: mysql-create-tablespace
     - include: mysql-create-user
+    - include: mysql-create-view-option
     - include: create-sequence
 
   mysql-create-view-option:
@@ -787,14 +787,14 @@ contexts:
   maybe-drop-target:
     - meta_prepend: true
     - include: mysql-drop-target-prefixes
+    - include: mysql-alter-or-drop-tablespace
     - include: mysql-drop-event
     - include: mysql-drop-library
     - include: mysql-drop-masking-policy
     - include: mysql-drop-package
     - include: mysql-drop-resource-group
-    - include: drop-server
-    - include: mysql-alter-or-drop-tablespace
     - include: drop-sequence
+    - include: drop-server
 
   mysql-drop-target-prefixes:
     - match: \b(?i:masking)\b
@@ -937,17 +937,17 @@ contexts:
   maybe-alter-target:
     - meta_prepend: true
     - include: mysql-alter-target-prefixes
+    - include: mysql-alter-event
     - include: mysql-alter-event-or-view
     - include: mysql-alter-instance
-    - include: mysql-alter-event
     - include: mysql-alter-library
+    - include: mysql-alter-or-drop-tablespace
     - include: mysql-alter-resource-group
     - include: mysql-alter-server
-    - include: mysql-alter-or-drop-tablespace
     - include: mysql-alter-user
-    - include: alter-view
     - include: alter-function
     - include: alter-sequence
+    - include: alter-view
 
   mysql-alter-target-prefixes:
     - match: \b(?i:duality|json|relational)\b
@@ -1328,13 +1328,13 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
     - meta_include_prototype: false
     - include: comments
-    - include: add-system-versioning-clause
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] CHECK ( <expression> )
     # (the statement scopes CHECK and its condition)
     - match: (?=\b(?i:check)\b)
       pop: 1
     - include: mysql-alter-table-add-index
     - include: mysql-alter-table-add-partition
+    - include: add-system-versioning-clause
     # <period definition> ::= PERIOD [ IF NOT EXISTS ] FOR { <period name> | SYSTEM_TIME }
     #   ( <column name> , <column name> )
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/application-time-periods
@@ -1493,10 +1493,10 @@ contexts:
     # see <system versioning clause>
     - meta_include_prototype: false
     - include: comments
-    - include: add-system-versioning-clause
     - include: mysql-alter-table-drop-constraint
     - include: mysql-alter-table-drop-index
     - include: mysql-alter-table-drop-partition
+    - include: add-system-versioning-clause
     # DROP PERIOD [ IF EXISTS ] FOR { <period name> | SYSTEM_TIME }
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/application-time-periods
     - include: drop-table-period-clause

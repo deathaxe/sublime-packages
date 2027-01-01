@@ -46,7 +46,6 @@ contexts:
     #   [ WHERE <expression> ] [ WITH ( <option> [ , ... ] ) ] [ ON ... ] ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql
     - meta_prepend: true
-    - include: create-materialized-view
     - include: tsql-create-target-prefixes
     # modifiers
     - include: ddl-target-flags
@@ -68,7 +67,6 @@ contexts:
     - include: tsql-create-event
     - include: tsql-create-external
     - include: tsql-create-fulltext
-    - include: tsql-master-key
     - include: tsql-create-key
     - include: tsql-create-login
     - include: tsql-create-message-type
@@ -86,6 +84,8 @@ contexts:
     - include: tsql-create-user
     - include: tsql-create-workload
     - include: tsql-create-xml
+    - include: tsql-master-key
+    - include: create-materialized-view
     - include: create-sequence
     - include: create-type
 
@@ -3479,18 +3479,18 @@ contexts:
     - include: tsql-drop-remote-service-binding
     - include: tsql-drop-resource-pool
     - include: tsql-drop-route
-    - include: tsql-drop-search-property-list
     - include: tsql-drop-rule
+    - include: tsql-drop-search-property-list
     - include: tsql-drop-security-policy
     - include: tsql-drop-sensitivity-classification
-    - include: tsql-signatures
     - include: tsql-drop-service
     - include: tsql-drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-drop-workload
     - include: tsql-drop-xml-schema-collection
-    - include: tsql-partition-object
     - include: tsql-master-key
+    - include: tsql-partition-object
+    - include: tsql-signatures
     - include: drop-sequence
     - include: drop-type
 
@@ -4560,8 +4560,8 @@ contexts:
     - include: tsql-alter-target-prefixes
     - include: tsql-alter-assembly
     - include: tsql-alter-audit
-    - include: tsql-alter-availability-group
     - include: tsql-alter-authorization
+    - include: tsql-alter-availability-group
     - include: tsql-alter-broker-priority
     - include: tsql-alter-catalog
     - include: tsql-alter-certificate
@@ -4572,6 +4572,8 @@ contexts:
     - include: tsql-alter-event
     - include: tsql-alter-external
     - include: tsql-alter-fulltext
+    - include: tsql-alter-key
+    - include: tsql-alter-login
     - include: tsql-alter-message-type
     - include: tsql-alter-queue
     - include: tsql-alter-remote-service-binding
@@ -4581,18 +4583,16 @@ contexts:
     - include: tsql-alter-security-policy
     - include: tsql-alter-service
     - include: tsql-alter-trigger
-    - include: alter-materialized-view
-    - include: alter-view
     - include: tsql-alter-workload
     - include: tsql-alter-xml-schema-collection
-    - include: tsql-partition-object
     - include: tsql-master-key
-    - include: tsql-alter-key
-    - include: tsql-alter-login
+    - include: tsql-partition-object
     - include: alter-function
     - include: alter-index
+    - include: alter-materialized-view
     - include: alter-role
     - include: alter-sequence
+    - include: alter-view
 
   tsql-alter-authorization:
     # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <other name>

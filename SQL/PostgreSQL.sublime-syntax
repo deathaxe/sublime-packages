@@ -1695,9 +1695,9 @@ contexts:
     - meta_prepend: true
     - include: pgsql-drop-target-prefixes
     - include: pgsql-drop-access-method
-    - include: pgsql-drop-event-trigger
     - include: pgsql-drop-aggregate
     - include: pgsql-drop-conversion
+    - include: pgsql-drop-event-trigger
     - include: pgsql-drop-extension
     - include: pgsql-drop-foreign-data-wrapper
     - include: pgsql-drop-language
@@ -1706,7 +1706,6 @@ contexts:
     - include: pgsql-drop-policy
     - include: pgsql-drop-publication
     - include: pgsql-drop-rule
-    - include: drop-server
     - include: pgsql-drop-statistics
     - include: pgsql-drop-subscription
     - include: pgsql-drop-tablespace
@@ -1716,6 +1715,7 @@ contexts:
     - include: drop-collation
     - include: drop-domain
     - include: drop-sequence
+    - include: drop-server
     - include: drop-transform
     - include: drop-type
 
@@ -2209,7 +2209,6 @@ contexts:
     - include: pgsql-alter-operator
     - include: pgsql-alter-policy
     - include: pgsql-alter-publication
-    - include: pgsql-alter-user-mapping
     - include: pgsql-alter-rule
     - include: pgsql-alter-server
     - include: pgsql-alter-statistics
@@ -2218,13 +2217,14 @@ contexts:
     - include: pgsql-alter-tablespace
     - include: pgsql-alter-text-search
     - include: pgsql-alter-trigger
-    - include: alter-view
+    - include: pgsql-alter-user-mapping
     - include: alter-domain
     - include: alter-function
     - include: alter-index
     - include: alter-role
     - include: alter-sequence
     - include: alter-type
+    - include: alter-view
 
   pgsql-alter-target-prefixes:
     - match: (?=\b(?i:foreign)\b)

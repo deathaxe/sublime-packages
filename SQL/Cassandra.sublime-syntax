@@ -241,9 +241,9 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: cql-drop-identity
     - include: drop-materialized-view
     - include: drop-type
-    - include: cql-drop-identity
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
