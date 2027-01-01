@@ -1,0 +1,170 @@
+// SYNTAX TEST "Packages/Go/Go.sublime-syntax"
+
+package main
+
+// ----------------------------------------------------------------------------
+// Format verbs
+// ----------------------------------------------------------------------------
+
+// verbs as values, within strings, names and comments
+//language=sql
+q = `SELECT %s, '%s' FROM %s.%[1]s WHERE c = %d -- %v`
+//          ^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql constant.other.placeholder.go
+//              ^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql string.quoted.single.sql
+//               ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.go
+//                        ^^ meta.table-name.sql constant.other.placeholder.go
+//                           ^^^^^ meta.table-name.sql constant.other.placeholder.go
+//                                           ^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql constant.other.placeholder.go
+//                                              ^^^^^ comment.line.double-dash.sql
+//                                                 ^^ comment.line.double-dash.sql constant.other.placeholder.go
+
+// verbs as parts of names and within block comments
+//language=sql
+q = `SELECT a_%d FROM t_%s /* %v */`
+//          ^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.column-name.sql
+//            ^^ meta.column-name.sql constant.other.placeholder.go
+//                    ^^^^ meta.table-name.sql
+//                      ^^ meta.table-name.sql constant.other.placeholder.go
+//                         ^^^^^^^^ comment.block.sql
+//                            ^^ comment.block.sql constant.other.placeholder.go
+
+// an escaped percent sign is a wildcard of the <pattern>
+//language=sql
+q = `SELECT a FROM t WHERE a LIKE '%%x%%'`
+//                                ^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.like.sql
+//                                       ^ meta.string.go - meta.embedded
+//                                 ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.go
+//                                    ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.go
+
+// ----------------------------------------------------------------------------
+// SQL injected by a language comment
+// ----------------------------------------------------------------------------
+
+// a raw string behind the comment is SQL, quotes are doubled
+//language=sql
+q := `SELECT a FROM t WHERE b = 'it''s'`
+//   ^ meta.string.go - meta.embedded
+//    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.string.sql
+//                              ^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql
+//                                     ^ meta.string.go - meta.embedded
+//   ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.begin.go
+//    ^^^^^^ keyword.other.verb.sql
+//           ^ meta.column-name.sql
+//             ^^^^ keyword.other.sql
+//                  ^ meta.table-name.sql
+//                                 ^^ constant.character.escape.sql
+//                                     ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
+
+// prefix and suffix are options of the comment
+//language=sql prefix=foo suffix=bar
+// <- comment.line.double-slash.go punctuation.definition.comment.go
+//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.go
+//         ^^^ meta.annotation.parameters.go constant.other.language-name.go
+q = `UPDATE t SET a = NULL`
+//   ^^^^^^^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.update.sql
+//                        ^ meta.string.go - meta.embedded
+//   ^^^^^^ keyword.other.verb.sql
+//                    ^^^^ constant.language.null.sql
+//                        ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
+
+// the next raw string, also behind other arguments and on a later line
+// language=sql
+some_func_call(
+    args_on_next_line, `SELECT min(a) FROM b`, "some value")
+//                      ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql keyword.other.verb.sql
+//                             ^^^ support.function
+//                                         ^ meta.table-name.sql
+//                                             ^^^^^^^^^^^^ meta.string.go - meta.embedded
+//                                                         ^ punctuation.section.parens.end.go - invalid
+
+// interpreted strings are not injected, and the hint ends with their line
+//language=sql
+s = "SELECT a FROM t"
+//   ^^^^^^ meta.string.go string.quoted.double.go - source.sql
+s = `select not sql`
+//   ^^^^^^ meta.string.go string.quoted.backtick.go - source.sql
+
+// only the first raw string behind the comment is SQL
+//language=sql
+q = `SELECT a`
+//   ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql keyword.other.verb.sql
+q = `select not sql`
+//^^ - source.sql
+//  ^^^^^^^^^^^^^^^^ meta.string.go string.quoted.backtick.go - source.sql
+
+// a raw string spanning lines
+//language=sql
+q = `SELECT a
+    FROM t`
+//^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql
+//        ^ meta.string.go - meta.embedded
+//  ^^^^ keyword.other.sql
+//       ^ meta.table-name.sql
+//        ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
+
+// ----------------------------------------------------------------------------
+// T-SQL
+// ----------------------------------------------------------------------------
+
+// a raw string behind language=t-sql is T-SQL
+//language=t-sql
+//^^^^^^^^^^^^^^ comment.line.double-slash.go
+//         ^^^^^ meta.annotation.parameters.go constant.other.language-name.go
+q = `SELECT id FROM ##global_temp_table`
+//   ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql keyword.other.verb.sql
+//                  ^^ punctuation.definition.variable
+
+// variables and delimited identifiers of T-SQL
+//language=tsql
+q = `SELECT [a] FROM t WHERE c = @p1 AND d = '%s'`
+//          ^ punctuation.definition.identifier.begin.sql
+//                               ^ punctuation.definition.variable
+
+// ----------------------------------------------------------------------------
+// Templates
+// ----------------------------------------------------------------------------
+
+// actions as values, within strings, names and comments
+//language=sql
+q = `SELECT {{.a}}, '{{.b}}' FROM x_{{.c}} /* {{.d}} */ -- {{.e}}`
+//   ^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.interpolation
+//          ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.interpolation.go
+//                ^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.interpolation
+//                  ^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql - meta.interpolation
+//                   ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql meta.interpolation.go
+//                         ^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql - meta.interpolation
+//                           ^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.interpolation
+//                                  ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.table-name.sql meta.interpolation.go
+//                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.table-name
+//            ^ punctuation.accessor.dot.go
+//             ^ variable.other.member.go
+//                                ^^ meta.table-name.sql
+//                                         ^^^^^^^^^^^^ comment.block.sql
+//                                               ^ comment.block.sql meta.interpolation.go
+//                                                            ^ comment.line.double-dash.sql meta.interpolation.go
+
+// actions as names of tables and columns
+//language=sql
+q = `SELECT count(*) FROM schema.{{.site.table}} ORDER BY {{.order}}`
+//          ^^^^^ support.function
+//                        ^^^^^^ meta.database-name.sql
+//                               ^^^^^^^^^^^^^^^ meta.table-name.sql meta.interpolation.go
+//                                                        ^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.interpolation.go
+
+// actions and verbs of an <insert statement>
+//language=sql
+q = `INSERT INTO {{.t}} (a, %s) VALUES ({{.v}}, 'x')`
+//   ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.insert.sql keyword.other.verb.sql
+//               ^^^^^^ meta.table-name.sql meta.interpolation.go
+//                       ^ meta.column-name.sql
+//                          ^^ constant.other.placeholder.go
+//                                      ^^^^^^ meta.interpolation.go
+//                                              ^^^ meta.string.sql string.quoted.single.sql
+
+// the parentheses of Go calls close behind the string
+//language=sql
+require.Equal(t, 1, db.QueryInt(env, `SELECT count(*) FROM s.{{.table}} ORDER BY {{.order}}`))
+//                                                           ^^^^^^^^^^ meta.table-name.sql meta.interpolation.go
+//                                                                                         ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
+//                                                                                          ^ punctuation.section.parens.end.go - invalid
+//                                                                                           ^ punctuation.section.parens.end.go - invalid

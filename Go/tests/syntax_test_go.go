@@ -6048,55 +6048,6 @@ func lang_embedding() {
     //                       ^^^^ variable.other.template.go
     //                            ^^ punctuation.section.interpolation.end.go
 
-    //language=sql prefix=foo suffix=bar
-    // <- comment.line.double-slash.go punctuation.definition.comment.go
-    //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.go
-    //^^^^^^^^ meta.annotation.identifier.go
-    //        ^ meta.annotation keyword.operator.assignment.go
-    //         ^^^ meta.annotation.parameters.go constant.other.language-name.go
-    sqlQuery := `
-    //          ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.begin.go
-    //           ^ meta.string.go meta.embedded.go source.sql.embedded.go
-        update schema.table
-    //  ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go keyword.other.verb.sql
-        set
-          some_field = null
-        where
-          another_field = 123
-        and test_no_interpolation = 'some_value\n' and another = '%% %s'
-    // --                                      ^^ constant.character-escape.sql
-    // --                                                         ^^^^ - constant.character-escape.sql
-        `
-    not_sql_string := `select not sql`
-    //                ^^^^^^^^^^^^^^^^ string.quoted.backtick.go - source.sql
-
-    //language=sql
-    require.Equal(t, 1, testdb.QueryInt(env.testDb, `select count(*) from "schema.{{.site.table}}" order by {{.order}}`))
-    //                                              ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.begin.go
-    //                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go
-    //                                                                            ^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.table-name.sql meta.interpolation.go - string
-    //                                                                            ^^ punctuation.section.interpolation.begin.go
-    //                                                                                         ^^ punctuation.section.interpolation.end.go
-    //                                                                                           ^^^^^^^^^^^ meta.block.go meta.string.go meta.embedded.go
-    //                                                                                                      ^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.interpolation.go - string
-    //                                                                                                      ^^ punctuation.section.interpolation.begin.go
-    //                                                                                                              ^^ punctuation.section.interpolation.end.go
-    //                                                                                                                ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
-    //                                               ^^^^^^ keyword.other
-    not_sql_string = `select not sql`
-    //               ^^^^^^^^^^^^^^^^ meta.string.go string.quoted.backtick.go - source.sql
-
-    //language=t-sql
-    // <- comment.line.double-slash.go punctuation.definition.comment.go
-    //^^^^^^^^^^^^^^^ comment.line.double-slash.go
-    //^^^^^^^^ meta.annotation.identifier.go
-    //        ^ meta.annotation keyword.operator.assignment.go
-    //         ^^^^^ meta.annotation.parameters.go constant.other.language-name.go
-    sqlQuery = `
-        SELECT id
-        FROM ##global_temp_table;`
-    //       ^^ punctuation.definition.variable
-
     response := &http.Response{
         StatusCode: http.StatusUnauthorized,
         //language=json
@@ -6151,16 +6102,6 @@ func lang_embedding() {
     //                                               ^^^^^^^^^^^ meta.interpolation.go
     //                                                             ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
 }
-
-// language=sql
-some_func_call(
-    args_on_next_line, `
-        SELECT min(a)
-        FROM b
-        WHERE c = @p1`, "some value",
-    // ^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go
-)
-// <- punctuation.section.parens.end.go - invalid
 
 _ = ident[0] * ident
 //  ^^^^^ variable.other
