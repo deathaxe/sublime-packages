@@ -41,6 +41,9 @@ contexts:
   php-escapes:
     # quotes and backslashes are escaped for SQL, see the variables
     # https://www.php.net/manual/en/language.types.string.php
+    # a backslash of SQL ahead of an interpolation
+    - match: \\\\(?=\{\$|\$[\{[:alpha:]_])
+      scope: constant.character.escape.php
     - match: \\(?:[0-7]{1,3}|x\h{1,2}|u\{\h+\}|[efnrtv$])
       scope: constant.character.escape.php
 

@@ -360,3 +360,9 @@ $sql = 'SELECT "%s", \'%d%%\' FROM t';
 //                     ^^ constant.other.placeholder.php
 //                       ^^ constant.character.escape.php
 //                            ^^^^ keyword.other.sql
+
+// a backslash of the SQL ahead of an interpolation
+$sql = "SELECT a FROM t WHERE b = 'c\\$d' AND e = 1";
+//                                  ^^ constant.character.escape.php
+//                                    ^^ meta.interpolation.php
+//                                        ^^^ keyword.operator.logical.sql
