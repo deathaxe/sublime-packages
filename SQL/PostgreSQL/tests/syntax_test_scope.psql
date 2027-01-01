@@ -27054,6 +27054,14 @@ DO $$ BEGIN GET DIAGNOSTICS into = ROW_COUNT; END $$;
 --                                                  ^ - meta.statement - meta.block
 --                          ^^^^ keyword.other.sql
 
+-- GET CONVERSATION GROUP <conversation group id> FROM <queue name> (no statement of this dialect)
+GET CONVERSATION GROUP @g FROM q;
+-- <- meta.statement.get.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                              ^ - meta.statement
+--  ^^^^^^^^^^^^ - keyword.other.noun
+--               ^^^^^ - keyword.other.noun
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------

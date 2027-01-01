@@ -3386,10 +3386,10 @@ contexts:
 
 ###[ GET STATEMENTS ]##########################################################
 
-  inside-get-statement:
-    # <get statement> ::= <get diagnostics statement>
+  maybe-get-target:
+    # see <get statement>
     - meta_prepend: true
-    - include: get-diagnostics-statement
+    - include: get-diagnostics
 
 ###[ HANDLER STATEMENTS ]######################################################
 

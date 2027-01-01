@@ -27363,6 +27363,21 @@ GET x y;
 --    ^ meta.column-name.sql
 --     ^ punctuation.terminator.statement.sql
 
+-- GET CONVERSATION GROUP <conversation group id> FROM <queue name> (no statement of this dialect)
+GET CONVERSATION GROUP @g FROM q;
+-- <- meta.statement.get.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                              ^ - meta.statement
+--  ^^^^^^^^^^^^ - keyword.other.noun
+--               ^^^^^ - keyword.other.noun
+
+-- GET DESCRIPTOR <descriptor name> <get descriptor information> (no statement of this dialect)
+GET DESCRIPTOR d :n = COUNT ;
+-- <- meta.statement.get.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                          ^ - meta.statement
+--  ^^^^^^^^^^ - keyword
+
 -- ----------------------------------------------------------------------------
 -- GOTO statements
 -- ----------------------------------------------------------------------------

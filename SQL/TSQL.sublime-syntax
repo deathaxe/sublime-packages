@@ -7917,15 +7917,28 @@ contexts:
 
 ###[ GET STATEMENTS ]##########################################################
 
-  inside-get-statement:
-    # <get statement> ::= <get conversation group statement>
+  maybe-get-target:
+    # see <get statement>
+    - meta_prepend: true
+    - include: tsql-get-conversation-group
+
+###[ GET CONVERSATION GROUP STATEMENTS ]#######################################
+
+  tsql-get-conversation-group:
     # <get conversation group statement> ::= [ WAITFOR ( ] GET CONVERSATION GROUP
     #   <local variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
-    - meta_prepend: true
     - match: \b(?i:conversation)\b
       scope: keyword.other.noun.sql
       set: tsql-inside-get-conversation-group-statement
+
+  tsql-inside-get-conversation-group-statement:
+    # see <get conversation group statement>
+    - match: \b(?i:conversation|group)\b
+      scope: keyword.other.noun.sql
+    - include: tsql-queue-from-clauses
+    - include: pop-before-statement-end
+    - include: expressions
 
 ###[ PRINT STATEMENTS ]########################################################
 
@@ -8063,14 +8076,6 @@ contexts:
     # <conversation timer statement> ::= <begin conversation timer statement>
     # see <begin conversation timer statement>: TIMEOUT = <timeout>
     - include: tsql-pop-before-next-line-statement
-    - include: pop-before-statement-end
-    - include: expressions
-
-  tsql-inside-get-conversation-group-statement:
-    # see <get conversation group statement>
-    - match: \b(?i:conversation|group)\b
-      scope: keyword.other.noun.sql
-    - include: tsql-queue-from-clauses
     - include: pop-before-statement-end
     - include: expressions
 

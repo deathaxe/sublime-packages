@@ -973,14 +973,11 @@ contexts:
 
 ###[ GET STATEMENTS ]##########################################################
 
-  inside-get-statement:
-    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
-    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
-    #   <get descriptor information>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+  maybe-get-target:
+    # see <get statement>
     - meta_prepend: true
-    - include: get-diagnostics-statement
-    - include: descriptor-information-clause
+    - include: get-descriptor
+    - include: get-diagnostics
 
 ###[ EXPRESSIONS ]#############################################################
 

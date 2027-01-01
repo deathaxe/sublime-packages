@@ -14598,6 +14598,14 @@ GET DIAGNOSTICS CONDITION 1 a = SPECIFIC_NAME, a = SUBCLASS_ORIGIN, a = TABLE_NA
 --                                                                                                                             ^^^^^^^^^^^^^^ variable.language.diagnostics.sql
 --                                                                                                                                           ^ punctuation.terminator.statement.sql
 
+-- GET CONVERSATION GROUP <conversation group id> FROM <queue name> (no statement of this dialect)
+GET CONVERSATION GROUP @g FROM q;
+-- <- meta.statement.get.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                              ^ - meta.statement
+--  ^^^^^^^^^^^^ - keyword.other.noun
+--               ^^^^^ - keyword.other.noun
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------

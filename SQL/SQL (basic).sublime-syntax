@@ -4834,37 +4834,59 @@ contexts:
 
   get-statement:
     # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
-    # <get diagnostics statement> ::= GET [ <which area> ] DIAGNOSTICS
-    #   <SQL diagnostics information>
-    # <which area> ::= CURRENT | STACKED
-    # (<which area> is SQL/PSM)
+    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
+    # (T-SQL has its own statement instead)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-diagnostics-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#get-diagnostics-statement
     - match: \b(?i:get)\b
       scope: keyword.other.verb.sql
       set:
         - get-meta
-        - inside-get-statement
+        - maybe-get-target
 
   get-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.get.sql
     - include: immediately-pop
 
-  inside-get-statement:
-    # <get statement> ::= <get diagnostics statement>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-diagnostics-statement
-    # decides by the word after GET: dialects prepend their statements, other
-    # words are plain arguments
+  maybe-get-target:
+    # see <get statement>
+    # (no statement all dialects have: they include their trees)
+    # other words are plain arguments
     - match: (?=\S)
       set: inside-other-get-statement
 
-  get-diagnostics-statement:
-    # see <get diagnostics statement>
-    - match: (?=\b(?i:current|diagnostics|stacked)\b)
+  inside-other-get-statement:
+    - include: pop-before-statement-end
+    - include: expressions
+
+###[ GET DESCRIPTOR STATEMENTS ]###############################################
+
+  get-descriptor:
+    # used by ANSI SQL and PostgreSQL
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    # https://www.postgresql.org/docs/19/ecpg-sql-get-descriptor.html
+    - include: descriptor-information-clause
+
+###[ GET DIAGNOSTICS STATEMENTS ]##############################################
+
+  get-diagnostics:
+    # used by ANSI SQL, MySQL and PostgreSQL
+    # <get diagnostics statement> ::= GET [ <which area> ] DIAGNOSTICS
+    #   <SQL diagnostics information>
+    # <which area> ::= CURRENT | STACKED
+    # (<which area> is SQL/PSM)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-diagnostics-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#get-diagnostics-statement
+    - match: \b(?i:current|stacked)\b
+      scope: keyword.other.sql
       set:
         - inside-get-diagnostics-statement
         - maybe-diagnostics-keyword
+    - match: \b(?i:diagnostics)\b
+      scope: keyword.other.sql
+      set: inside-get-diagnostics-statement
 
   inside-get-diagnostics-statement:
     # <SQL diagnostics information> ::= <statement information> | <condition information>
@@ -4907,10 +4929,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  inside-other-get-statement:
-    - include: pop-before-statement-end
-    - include: expressions
 
 ###[ SECURITY LABEL STATEMENTS ]###############################################
 
