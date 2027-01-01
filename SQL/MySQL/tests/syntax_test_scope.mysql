@@ -37165,6 +37165,18 @@ SELECT a REGEXP "(?'a'?'b')";
 --                    ^ keyword.operator.quantifier.regexp.sql
 --                      ^ - entity
 
+-- <pattern>: back references by number and name (ICU, PCRE2)
+SELECT a REGEXP '\\g1\\g-1\\g{n}\\g<m>\\k{n}';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                           ^ - meta.statement - meta.string
+--               ^^^^ keyword.other.backref-and-recursion.regexp.sql
+--                   ^^^^^ keyword.other.backref-and-recursion.regexp.sql
+--                        ^^^^^^ keyword.other.backref-and-recursion.regexp.sql
+--                              ^^^^^^ keyword.other.backref-and-recursion.regexp.sql
+--                                    ^^^^^^ keyword.other.backref-and-recursion.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
