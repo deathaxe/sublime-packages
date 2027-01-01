@@ -10489,6 +10489,7 @@ variables:
     (?xi: conversation | dialog | distributed | tran(?:saction)? | work )
   # the characters after the backslash of RE2 regular expressions
   # https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview
+  posix_class_negation: \^
   regexp_anchor_escapes: '[AzbB]'
   regexp_backref_escapes: (?!x)x
   regexp_character_escapes: |-

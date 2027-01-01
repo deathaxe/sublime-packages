@@ -11837,8 +11837,10 @@ contexts:
 
   regexp-set-content:
     # see <character enumeration>
-    - match: \[:{{posix_classes}}:\]
+    - match: \[:({{posix_class_negation}})?{{posix_classes}}:\]
       scope: constant.other.posix-class.regexp.sql
+      captures:
+        1: keyword.operator.logical.regexp.sql
     # equivalence class and collating element
     - match: \[([=.])[^'\]]+\1\]
       scope: constant.other.posix-class.regexp.sql
@@ -12770,6 +12772,8 @@ variables:
     (?xi: coalesce | concat(?:_ws)? | lower | upper )
   # (those which are support.function.string)
   pattern_string_functions: (?!x)x
+  # [:^alpha:] (PCRE2, ICU and RE2: ^)
+  posix_class_negation: (?!x)x
   posix_classes: |-
     (?xi: alnum | alpha | ascii | blank | cntrl | digit | graph | lower | print
     | punct | space | upper | whitespace | word | xdigit )

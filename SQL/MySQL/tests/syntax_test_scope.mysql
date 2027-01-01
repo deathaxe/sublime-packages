@@ -37233,6 +37233,20 @@ SELECT a REGEXP '(\\Q)\'', b REGEXP "\\Q)\"", c FROM t;
 --                                         ^ punctuation.definition.string.end.sql
 --                                            ^ meta.column-name.sql
 
+-- <pattern>: negated POSIX class (ICU, PCRE2)
+SELECT a REGEXP '[[:^alpha:]]+';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--               ^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--                           ^^ meta.statement.select.sql meta.string.regexp.sql - meta.set
+--                             ^ - meta.statement - meta.string
+--                ^^ constant.other.posix-class.regexp.sql
+--                  ^ constant.other.posix-class.regexp.sql keyword.operator.logical.regexp.sql
+--                   ^^^^^^^ constant.other.posix-class.regexp.sql
+--                          ^ punctuation.definition.set.end.regexp.sql
+--                           ^ keyword.operator.quantifier.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

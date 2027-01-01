@@ -6838,6 +6838,7 @@ variables:
 
   # the characters after the backslash of ICU regular expressions
   # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#regexp-syntax
+  posix_class_negation: \^
   regexp_anchor_escapes: '[bBAzZG]'
   regexp_backref_escapes: |-
     (?x: [1-9]\d* | g(?: -?\d+ | <-?\w+> | {{brace_start}}-?\w+{{brace_end}} )

@@ -39041,6 +39041,21 @@ SELECT REGEXP_LIKE(a, '\Qb+(''\E+'), REGEXP_LIKE(a, '\Q(') FROM t;
 --                              ^ keyword.operator.quantifier.regexp.sql
 --                               ^ punctuation.definition.string.end.sql
 
+-- <pattern>: negated ASCII class (RE2)
+SELECT REGEXP_LIKE(a, '[[:^alpha:]]+') FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.set.regexp
+--                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.set.regexp.sql
+--                                 ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.set
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                           ^ - meta.statement
+--                        ^ constant.other.posix-class.regexp.sql keyword.operator.logical.regexp.sql
+--                                 ^ keyword.operator.quantifier.regexp.sql
+
 -- SELECT <expression> <bitwise operator> <expression> , ...
 SELECT a & b | c ^ ~d, e << 1 >> 2;
 -- <- meta.statement.select.sql
