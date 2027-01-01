@@ -33285,6 +33285,15 @@ SELECT a ~ '(?b)b(\(c+|d''', e ~ '(?ib)f{2}', g ~ E'(?b)h(\\(\'i', j ~ $$(?b)k[(
 --                                                                           ^^^^^^ string.quoted.dollar.sql - constant - keyword - punctuation
 --                                                                                 ^^ string.quoted.dollar.sql punctuation.definition.string.end.sql
 
+-- <regular expression> ::= '***=' <literal characters>, a bracket opens no group
+SELECT a ~ '***=(x)';
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                  ^ - meta.statement - meta.string
+--          ^^^^ storage.modifier.mode.regexp.sql
+--              ^^^ - punctuation.section.group
+
 -- (an ordinary b, and an option which is not at the start)
 SELECT a ~ '(?i)b+' OR a ~ 'c(?b)d+' FROM t;
 -- <- meta.statement.select.sql - meta.string

@@ -11727,6 +11727,42 @@ contexts:
     - include: string-prototype
     - include: regexp-content
 
+  maybe-adjacent-regexp-string:
+    # 'x+' 'y+' (see maybe-adjacent-pattern-string)
+    - match: (?={{adjacent_string_begin}})
+      set: maybe-regexp-string
+    - include: else-pop
+
+  regexp-comments:
+    # comments of expanded regular expressions (see dialects)
+    - match: \#
+      scope: punctuation.definition.comment.regexp.sql
+      push: inside-regexp-comment
+
+  inside-regexp-comment:
+    - meta_include_prototype: false
+    - meta_scope: comment.line.number-sign.regexp.sql
+    - match: \n
+      pop: 1
+    - include: pop-before-pattern-end
+    - include: string-prototype
+
+  regexp-prefix:
+    # the leading options of a regular expression, e.g. (?x) (chosen by a lookahead)
+    - meta_include_prototype: false
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      set: [inside-regexp-group, maybe-regexp-group-kind]
+    - include: immediately-pop
+
+  inside-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pop-before-pattern-end
+    - include: string-prototype
+    - include: regexp-content
+
   regexp-content:
     # what the regular expressions of dialects and functions have in common
     # (SIMILAR TO patterns: similar-regexp-content)
@@ -11772,35 +11808,6 @@ contexts:
       push:
         - inside-regexp-group
         - maybe-regexp-group-kind
-
-  inside-regexp-group:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.regexp.sql
-    - include: regexp-group-end
-    - include: pop-before-pattern-end
-    - include: string-prototype
-    - include: regexp-content
-
-  maybe-regexp-group-kind:
-    # ( ?# <comment> ) | (?: non-capturing | (?= (?! (?<= (?<! lookarounds
-    # | (?i) (?i: options
-    - meta_include_prototype: false
-    - match: \?#[^)']*
-      scope: comment.block.regexp.sql
-      pop: 1
-    - match: (\?P?<)([A-Za-z_]\w*)(>)
-      captures:
-        1: punctuation.definition.capture-group-name.begin.regexp.sql
-        2: entity.name.capture-group.regexp.sql
-        3: punctuation.definition.capture-group-name.end.regexp.sql
-      pop: 1
-    - match: \?(?::|<?[=!])
-      scope: constant.other.assertion.regexp.sql
-      pop: 1
-    - match: \?[a-zA-Z-]+:?
-      scope: storage.modifier.mode.regexp.sql
-      pop: 1
-    - include: else-pop
 
   regexp-quantifiers:
     # <repeat factor> ::= '{' <low value> [ <upper limit> ] '}'
@@ -11870,10 +11877,25 @@ contexts:
         3: keyword.operator.logical.regexp.sql
       push: inside-regexp-set
 
-  maybe-adjacent-regexp-string:
-    # 'x+' 'y+' (see maybe-adjacent-pattern-string)
-    - match: (?={{adjacent_string_begin}})
-      set: maybe-regexp-string
+  maybe-regexp-group-kind:
+    # ( ?# <comment> ) | (?: non-capturing | (?= (?! (?<= (?<! lookarounds
+    # | (?i) (?i: options
+    - meta_include_prototype: false
+    - match: \?#[^)']*
+      scope: comment.block.regexp.sql
+      pop: 1
+    - match: (\?P?<)([A-Za-z_]\w*)(>)
+      captures:
+        1: punctuation.definition.capture-group-name.begin.regexp.sql
+        2: entity.name.capture-group.regexp.sql
+        3: punctuation.definition.capture-group-name.end.regexp.sql
+      pop: 1
+    - match: \?(?::|<?[=!])
+      scope: constant.other.assertion.regexp.sql
+      pop: 1
+    - match: \?[a-zA-Z-]+:?
+      scope: storage.modifier.mode.regexp.sql
+      pop: 1
     - include: else-pop
 
 ###[ LITERAL STRINGS ]#########################################################

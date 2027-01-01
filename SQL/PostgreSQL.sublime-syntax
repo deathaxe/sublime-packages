@@ -6576,13 +6576,6 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set: [maybe-adjacent-regexp-string, inside-regexp-string, pgsql-maybe-regexp-prefix]
 
-  regexp-content:
-    - meta_prepend: true
-    # word boundaries, which are no sets
-    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-BRACKET-EXPRESSIONS
-    - match: \[\[:[<>]:\]\]
-      scope: keyword.control.anchor.regexp.sql
-
   pgsql-maybe-regexp-prefix:
     # what only the start of a <regular expression> takes
     # <regular expression> ::= [ <director> ] [ ( ? <embedded option> ... ) ] <character> ...
@@ -6592,9 +6585,9 @@ contexts:
     - meta_include_prototype: false
     - include: pgsql-regexp-directors
     - match: (?={{regexp_literal_prefix}})
-      set: [pgsql-regexp-literal, pgsql-regexp-prefix]
+      set: [pgsql-regexp-literal, regexp-prefix]
     - match: (?={{regexp_expanded_prefix}})
-      set: [pgsql-expanded-regexp, pgsql-regexp-prefix]
+      set: [pgsql-expanded-regexp, regexp-prefix]
     - include: immediately-pop
 
   pgsql-expanded-regexp:
@@ -6605,9 +6598,7 @@ contexts:
     - include: pgsql-expanded-regexp-content
 
   pgsql-expanded-regexp-content:
-    - match: \#
-      scope: punctuation.definition.comment.regexp.sql
-      push: pgsql-inside-regexp-comment
+    - include: regexp-comments
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push:
@@ -6622,14 +6613,6 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: pgsql-expanded-regexp-content
-
-  pgsql-inside-regexp-comment:
-    - meta_include_prototype: false
-    - meta_scope: comment.line.number-sign.regexp.sql
-    - match: \n
-      pop: 1
-    - include: pop-before-pattern-end
-    - include: string-prototype
 
   pgsql-regexp-literal:
     # ***= or option q: no character is special
@@ -6661,9 +6644,9 @@ contexts:
     - meta_include_prototype: false
     - include: pgsql-regexp-directors
     - match: (?={{regexp_literal_prefix}})
-      set: [pgsql-dollar-string-regexp-literal, pgsql-regexp-prefix]
+      set: [pgsql-dollar-string-regexp-literal, regexp-prefix]
     - match: (?={{regexp_expanded_prefix}})
-      set: [pgsql-dollar-string-expanded-regexp, pgsql-regexp-prefix]
+      set: [pgsql-dollar-string-expanded-regexp, regexp-prefix]
     - include: immediately-pop
 
   pgsql-dollar-string-expanded-regexp:
@@ -6762,7 +6745,7 @@ contexts:
     - meta_include_prototype: false
     - include: pgsql-regexp-directors
     - match: (?={{regexp_literal_prefix}})
-      set: [pgsql-escape-string-regexp-literal, pgsql-regexp-prefix]
+      set: [pgsql-escape-string-regexp-literal, regexp-prefix]
     - include: immediately-pop
 
   pgsql-escape-string-regexp-literal:
@@ -6776,16 +6759,18 @@ contexts:
     - match: '\*\*\*:'
       scope: storage.modifier.mode.regexp.sql
 
-  pgsql-regexp-prefix:
-    # (chosen by a lookahead)
-    - meta_include_prototype: false
+  regexp-prefix:
+    - meta_prepend: true
     - match: \*\*\*=
       scope: storage.modifier.mode.regexp.sql
       pop: 1
-    - match: \(
-      scope: punctuation.section.group.begin.regexp.sql
-      set: [inside-regexp-group, maybe-regexp-group-kind]
-    - include: immediately-pop
+
+  regexp-content:
+    - meta_prepend: true
+    # word boundaries, which are no sets
+    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-BRACKET-EXPRESSIONS
+    - match: \[\[:[<>]:\]\]
+      scope: keyword.control.anchor.regexp.sql
 
 ###[ LITERAL STRINGS ]#########################################################
 
