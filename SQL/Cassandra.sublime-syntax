@@ -1465,6 +1465,27 @@ variables:
 ###[ FUNCTIONS ]###############################################################
 
   # (CQL has no functions like CURRENT_USER, these words are names)
+  builtin_functions: |-
+    (?xi: abs | ascii_as_blob | avg | bigint_as_blob
+    | blob_(?: as_ascii | as_bigint | as_boolean | as_counter | as_date
+      | as_decimal | as_double | as_duration | as_float | as_inet | as_int
+      | as_smallint | as_text | as_time | as_timestamp | as_timeuuid
+      | as_tinyint | as_uuid | as_varchar | as_varint )
+    | boolean_as_blob | cast | collection_(?: avg | count | max | min | sum )
+    | count | counter_as_blob
+    | current_(?: date | time | timestamp | timeuuid ) | date_as_blob
+    | decimal_as_blob | double_as_blob | duration_as_blob | entries | exp
+    | expr | float_as_blob | floor | format_bytes | format_time | from_json
+    | fromjson | full | inet_as_blob | int_as_blob | json | keys | length | log
+    | log10 | map_keys | map_values
+    | mask_(?: default | hash | inner | null | outer | replace ) | max
+    | max_timeuuid | maxtimeuuid | maxwritetime | min | min_timeuuid
+    | mintimeuuid | now | octet_length | regexp | round
+    | similarity_(?: cosine | dot_product | euclidean ) | smallint_as_blob
+    | sum | text_as_blob | time_as_blob | timestamp_as_blob | timeuuid_as_blob
+    | tinyint_as_blob | to_(?: date | json | timestamp | unix_timestamp )
+    | todate | tojson | token | totimestamp | tounixtimestamp | ttl | uuid
+    | uuid_as_blob | values | varchar_as_blob | varint_as_blob | writetime )
   builtin_user_functions: (?!x)x
   session_values: (?!x)x
 

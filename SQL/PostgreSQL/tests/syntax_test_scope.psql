@@ -191,9 +191,9 @@ SELECT (x).m(1), f(1) . g(2) FROM t;
 --                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
 --                                 ^ - meta.statement
 --        ^ punctuation.accessor.dot.sql
---         ^ support.function.sql
+--         ^ variable.function.sql
 --                    ^ punctuation.accessor.dot.sql
---                      ^ support.function.sql
+--                      ^ variable.function.sql
 
 -- <direct invocation>: a method is no built-in type or function of the same name
 SELECT (x).char(1) * 2 FROM t;
@@ -205,7 +205,7 @@ SELECT (x).char(1) * 2 FROM t;
 --             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                           ^ - meta.statement
---         ^^^^ support.function.sql - storage
+--         ^^^^ variable.function.sql - storage
 --                 ^ keyword.operator.arithmetic.sql - constant
 
 -- <field reference>: a reserved word behind a dot is no method name
@@ -1662,7 +1662,7 @@ ALTER DOMAIN d SET DEFAULT 1 + f(2);
 --                 ^^^^^^^ keyword.other.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ keyword.operator.arithmetic.sql
---                             ^ support.function.sql
+--                             ^ variable.function.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <domain name> SET DEFAULT ( <expression> ) . <field name>
@@ -8191,7 +8191,7 @@ CALL p();
 --    ^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --      ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ punctuation.section.arguments.end.sql
 --      ^ punctuation.terminator.statement.sql
@@ -8206,7 +8206,7 @@ CALL p(1, 'a');
 --           ^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --            ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.separator.arguments.sql
@@ -10988,7 +10988,7 @@ CREATE DOMAIN d AS s.t COLLATE c DEFAULT f(1) CONSTRAINT n NOT NULL CHECK (VALUE
 --                     ^^^^^^^ keyword.other.sql
 --                             ^ constant.other.sql
 --                               ^^^^^^^ keyword.other.sql
---                                       ^ support.function.sql
+--                                       ^ variable.function.sql
 --                                            ^^^^^^^^^^ keyword.other.sql
 --                                                       ^ meta.constraint-name.sql
 --                                                         ^^^ keyword.operator.logical.sql
@@ -11220,7 +11220,7 @@ CREATE EVENT TRIGGER abort_ddl ON ddl_command_start WHEN TAG IN ('CREATE TABLE',
 --                                                                                                              ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.function-call.identifier.sql - meta.group - meta.string
 --                                                                                                                               ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                                 ^ - meta.statement - meta.trigger - meta.function-call - meta.group
---                                                                                                              ^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                                                                              ^^^^^^^^^^^^^^^^^ variable.function.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^ keyword.other.noun.sql
@@ -11660,7 +11660,7 @@ BEGIN
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.brackets.end.sql
 --                ^^ keyword.operator.assignment.sql
---                   ^^^^^^^^^^^^^^ support.function.sql
+--                   ^^^^^^^^^^^^^^ variable.function.sql
 --                                 ^ punctuation.section.arguments.begin.sql
 --                                  ^^^^ meta.column-name.sql
 --                                      ^ punctuation.section.brackets.begin.sql
@@ -12130,7 +12130,7 @@ BEGIN
 --                                                                                                                                                                                       ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.string.sql - meta.function-call - meta.group
 --                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --  ^^^^^^ keyword.other.verb.sql
---         ^^^^^^^^^^^ support.function.sql
+--         ^^^^^^^^^^^ variable.function.sql
 --                    ^ punctuation.section.arguments.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.section.arguments.end.sql
@@ -12239,7 +12239,7 @@ BEGIN
 --                                                                                                                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                                    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --  ^^^^^^ keyword.other.verb.sql
---         ^^^^^^^^^^^ support.function.sql
+--         ^^^^^^^^^^^ variable.function.sql
 --                    ^ punctuation.section.arguments.begin.sql
 --                      ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                       ^^^^^^^^^^ meta.column-name.sql
@@ -12250,7 +12250,7 @@ BEGIN
 --                                      ^^^^ string.quoted.single.sql
 --                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^^ keyword.operator.concatenation.sql
---                                               ^^^^^^^^^^^^^^^ support.function.sql
+--                                               ^^^^^^^^^^^^^^^ variable.function.sql
 --                                                              ^ punctuation.section.arguments.begin.sql
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                 ^ punctuation.separator.arguments.sql
@@ -19920,7 +19920,7 @@ CREATE TRIGGER blah AFTER INSERT OR UPDATE
 --                         ^^^ storage.modifier.sql
 --                             ^^^^^^^ keyword.other.verb.sql
 --                                     ^^^^^^^^^ keyword.other.noun.sql
---                                               ^^^^^^^^^^^^^^ support.function
+--                                               ^^^^^^^^^^^^^^ variable.function.sql
 --                                                             ^ punctuation.section.arguments.begin.sql
 --                                                              ^ punctuation.section.arguments.end.sql
 --                                                               ^ punctuation.terminator.statement.sql
@@ -19946,7 +19946,7 @@ CREATE TRIGGER tr AFTER INSERT ON t FOR EACH ROW EXECUTE FUNCTION g();
 --                                           ^^^ storage.modifier.sql
 --                                               ^^^^^^^ keyword.other.verb.sql
 --                                                       ^^^^^^^^ keyword.other.noun.sql
---                                                                ^ support.function.sql
+--                                                                ^ variable.function.sql
 --                                                                 ^ punctuation.section.arguments.begin.sql
 --                                                                  ^ punctuation.section.arguments.end.sql
 --                                                                   ^ punctuation.terminator.statement.sql
@@ -19974,7 +19974,7 @@ CREATE OR REPLACE TRIGGER tr BEFORE DELETE ON t FOR EACH STATEMENT EXECUTE FUNCT
 --                                                       ^^^^^^^^^ storage.modifier.sql
 --                                                                 ^^^^^^^ keyword.other.verb.sql
 --                                                                         ^^^^^^^^ keyword.other.noun.sql
---                                                                                  ^ support.function.sql
+--                                                                                  ^ variable.function.sql
 --                                                                                   ^ punctuation.section.arguments.begin.sql
 --                                                                                    ^ punctuation.section.arguments.end.sql
 --                                                                                     ^ punctuation.terminator.statement.sql
@@ -20001,7 +20001,7 @@ CREATE TRIGGER tr INSTEAD OF UPDATE ON v FOR EACH ROW EXECUTE FUNCTION f();
 --                                                ^^^ storage.modifier.sql
 --                                                    ^^^^^^^ keyword.other.verb.sql
 --                                                            ^^^^^^^^ keyword.other.noun.sql
---                                                                     ^ support.function.sql
+--                                                                     ^ variable.function.sql
 --                                                                      ^ punctuation.section.arguments.begin.sql
 --                                                                       ^ punctuation.section.arguments.end.sql
 --                                                                        ^ punctuation.terminator.statement.sql
@@ -20041,7 +20041,7 @@ CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW WHEN (OLD.a IS DISTINCT FROM N
 --                                                                                  ^ punctuation.section.group.end.sql
 --                                                                                    ^^^^^^^ keyword.other.verb.sql
 --                                                                                            ^^^^^^^^ keyword.other.noun.sql
---                                                                                                     ^ support.function.sql
+--                                                                                                     ^ variable.function.sql
 --                                                                                                      ^ punctuation.section.arguments.begin.sql
 --                                                                                                       ^ punctuation.section.arguments.end.sql
 --                                                                                                        ^ punctuation.terminator.statement.sql
@@ -20069,7 +20069,7 @@ CREATE TRIGGER tr AFTER TRUNCATE ON t FOR EACH STATEMENT EXECUTE FUNCTION f(1, '
 --                                             ^^^^^^^^^ storage.modifier.sql
 --                                                       ^^^^^^^ keyword.other.verb.sql
 --                                                               ^^^^^^^^ keyword.other.noun.sql
---                                                                        ^ support.function.sql
+--                                                                        ^ variable.function.sql
 --                                                                         ^ punctuation.section.arguments.begin.sql
 --                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                           ^ punctuation.separator.arguments.sql
@@ -20104,7 +20104,7 @@ CREATE TRIGGER tr BEFORE UPDATE OF a, b ON t FOR EACH ROW EXECUTE FUNCTION f();
 --                                                    ^^^ storage.modifier.sql
 --                                                        ^^^^^^^ keyword.other.verb.sql
 --                                                                ^^^^^^^^ keyword.other.noun.sql
---                                                                         ^ support.function.sql
+--                                                                         ^ variable.function.sql
 --                                                                          ^ punctuation.section.arguments.begin.sql
 --                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                            ^ punctuation.terminator.statement.sql
@@ -20132,7 +20132,7 @@ CREATE TRIGGER tr AFTER TRUNCATE ON t FOR STATEMENT EXECUTE
 --            ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.arguments.sql meta.group.sql
 --              ^ - meta.statement - meta.trigger - meta.function-call - meta.group
 --  ^^^^^^^^ keyword.other.noun.sql
---           ^ support.function.sql
+--           ^ variable.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^ punctuation.section.arguments.end.sql
 --              ^ punctuation.terminator.statement.sql
@@ -20159,7 +20159,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t FOR EACH ROW EXECUTE FUNCTION f()
 --                                                      ^^^ storage.modifier.sql
 --                                                          ^^^^^^^ keyword.other.verb.sql
 --                                                                  ^^^^^^^^ keyword.other.noun.sql
---                                                                           ^ support.function.sql
+--                                                                           ^ variable.function.sql
 --                                                                            ^ punctuation.section.arguments.begin.sql
 --                                                                             ^ punctuation.section.arguments.end.sql
 --                                                                              ^ punctuation.terminator.statement.sql
@@ -20196,7 +20196,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT OR UPDATE OF a, b OR DELETE ON s.t FOR
 --                                                                                    ^^^ storage.modifier.sql
 --                                                                                        ^^^^^^^ keyword.other.verb.sql
 --                                                                                                ^^^^^^^^^ keyword.other.noun.sql
---                                                                                                          ^ support.function.sql
+--                                                                                                          ^ variable.function.sql
 --                                                                                                           ^ punctuation.section.arguments.begin.sql
 --                                                                                                            ^ punctuation.section.arguments.end.sql
 --                                                                                                             ^ punctuation.terminator.statement.sql
@@ -20227,7 +20227,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER UPDATE ON t FROM s.r FOR EACH ROW EXECUTE FUN
 --                                                               ^^^ storage.modifier.sql
 --                                                                   ^^^^^^^ keyword.other.verb.sql
 --                                                                           ^^^^^^^^ keyword.other.noun.sql
---                                                                                    ^ support.function.sql
+--                                                                                    ^ variable.function.sql
 --                                                                                     ^ punctuation.section.arguments.begin.sql
 --                                                                                      ^ punctuation.section.arguments.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
@@ -20256,7 +20256,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t NOT DEFERRABLE FOR EACH ROW EXECU
 --                                                                     ^^^ storage.modifier.sql
 --                                                                         ^^^^^^^ keyword.other.verb.sql
 --                                                                                 ^^^^^^^^ keyword.other.noun.sql
---                                                                                          ^ support.function.sql
+--                                                                                          ^ variable.function.sql
 --                                                                                           ^ punctuation.section.arguments.begin.sql
 --                                                                                            ^ punctuation.section.arguments.end.sql
 --                                                                                             ^ punctuation.terminator.statement.sql
@@ -20286,7 +20286,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t DEFERRABLE INITIALLY DEFERRED FOR
 --                                                                                    ^^^ storage.modifier.sql
 --                                                                                        ^^^^^^^ keyword.other.verb.sql
 --                                                                                                ^^^^^^^^ keyword.other.noun.sql
---                                                                                                         ^ support.function.sql
+--                                                                                                         ^ variable.function.sql
 --                                                                                                          ^ punctuation.section.arguments.begin.sql
 --                                                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                                                            ^ punctuation.terminator.statement.sql
@@ -20315,7 +20315,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t INITIALLY IMMEDIATE ENFORCED FOR 
 --                                                                              ^^^ storage.modifier.sql
 --                                                                                  ^^^^^^^ keyword.other.verb.sql
 --                                                                                          ^^^^^^^^ keyword.other.noun.sql
---                                                                                                   ^ support.function.sql
+--                                                                                                   ^ variable.function.sql
 --                                                                                                    ^ punctuation.section.arguments.begin.sql
 --                                                                                                     ^ punctuation.section.arguments.end.sql
 --                                                                                                      ^ punctuation.terminator.statement.sql
@@ -20333,7 +20333,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER DELETE ON t FOR EACH ROW WHEN (OLD.a > 0) EXE
 --                                                                                                 ^^^ meta.statement.create.sql meta.trigger.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
 --                                                                                                    ^ meta.statement.create.sql meta.trigger.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                     ^ - meta.statement - meta.trigger - meta.function-call - meta.group
---                                                                                            ^ support.function.sql
+--                                                                                            ^ variable.function.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^^^^ keyword.other.noun.sql
@@ -20433,7 +20433,7 @@ CREATE CONSTRAINT TRIGGER tr
 --  ^ meta.statement.create.sql meta.trigger.sql meta.function-call.identifier.sql - meta.group
 --   ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.arguments.sql meta.group.sql
 --     ^ - meta.statement - meta.function-call - meta.group - meta.trigger
---  ^ support.function.sql
+--  ^ variable.function.sql
 --   ^ punctuation.section.arguments.begin.sql
 --    ^ punctuation.section.arguments.end.sql
 --     ^ punctuation.terminator.statement.sql
@@ -20489,7 +20489,7 @@ CREATE TRIGGER tr AFTER UPDATE ON t REFERENCING OLD TABLE AS o NEW TABLE AS n FO
 --                                                                                     ^^^^^^^^^ storage.modifier.sql
 --                                                                                               ^^^^^^^ keyword.other.verb.sql
 --                                                                                                       ^^^^^^^^ keyword.other.noun.sql
---                                                                                                                ^ support.function.sql
+--                                                                                                                ^ variable.function.sql
 --                                                                                                                 ^ punctuation.section.arguments.begin.sql
 --                                                                                                                  ^ punctuation.section.arguments.end.sql
 --                                                                                                                   ^ punctuation.terminator.statement.sql
@@ -29687,7 +29687,7 @@ PERFORM f(1);
 --       ^^^ meta.statement.perform.sql meta.function-call.arguments.sql meta.group.sql
 --          ^ - meta.statement - meta.function-call - meta.group
 --^^^^^ keyword.other.verb.sql
---      ^ support.function.sql
+--      ^ variable.function.sql
 --       ^ punctuation.section.arguments.begin.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.section.arguments.end.sql
@@ -32499,7 +32499,7 @@ SELECT * FROM (a LEFT JOIN b ON a.x = b.x) AS j JOIN LATERAL f(1) ON true;
 --                                            ^ meta.table-name.sql
 --                                              ^^^^ keyword.other.sql
 --                                                   ^^^^^^^ keyword.other.sql
---                                                           ^ support.function.sql
+--                                                           ^ variable.function.sql
 --                                                            ^ punctuation.section.arguments.begin.sql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                              ^ punctuation.section.arguments.end.sql
@@ -32718,7 +32718,7 @@ SELECT * FROM XMLTABLE(XMLNAMESPACES('u' AS x), '/x:a' PASSING d COLUMNS id int 
 --                                                                                                                     ^ punctuation.section.brackets.begin.sql
 --                                                                                                                      ^ punctuation.section.brackets.end.sql
 --                                                                                                                        ^^^^ keyword.other.sql
---                                                                                                                             ^ support.function.sql
+--                                                                                                                             ^ variable.function.sql
 --                                                                                                                              ^ punctuation.section.arguments.begin.sql
 --                                                                                                                               ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                                                ^ string.quoted.single.sql
@@ -36503,7 +36503,7 @@ SELECT f ( a => 1 , b := 2 ) ;
 --       ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                          ^ meta.statement.select.sql - meta.function-call - meta.group
 --                           ^ - meta.statement
---     ^ support.function.sql
+--     ^ variable.function.sql
 --         ^ variable.parameter.sql
 --           ^^ keyword.operator.assignment.sql
 --                  ^ variable.parameter.sql
@@ -37624,7 +37624,7 @@ SELECT a OPERATOR(pg_catalog.+) b, OPERATOR(*) c, operator(d);
 --                              ^ meta.column-name.sql
 --                                 ^^^^^^^^ keyword.other.sql
 --                                          ^ keyword.operator.sql
---                                                ^^^^^^^^ support.function.sql
+--                                                ^^^^^^^^ variable.function.sql
 
 -- SELECT <expression> :: <user-defined type name> ARRAY '[' <size> ']'
 SELECT a::s.t ARRAY[3], b;
@@ -37777,7 +37777,7 @@ SELECT * FROM ROWS FROM (f(1) AS (a ty), s.g(2)) WITH ORDINALITY AS x (b);
 --                                                                       ^ - meta.statement - meta.group
 --            ^^^^ keyword.other.sql
 --                 ^^^^ keyword.other.sql
---                       ^ support.function.sql
+--                       ^ variable.function.sql
 --                            ^^ keyword.operator.assignment.as.sql
 --                                ^ meta.column-name.sql
 --                                  ^^ support.type.sql - meta.column-name
@@ -37814,8 +37814,8 @@ SELECT * FROM ROWS FROM (/* - */ f(1), /* - */ g(2)) AS x (/* - */ a int);
 --                                                                       ^ - meta.statement - meta.group
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^ comment.block.sql
---                               ^ support.function.sql
---                                             ^ support.function.sql
+--                               ^ variable.function.sql
+--                                             ^ variable.function.sql
 --                                                        ^ punctuation.section.group.begin.sql
 --                                                         ^^ comment.block.sql
 --                                                                 ^ meta.column-name.sql
@@ -37830,7 +37830,7 @@ SELECT * FROM ROWS FROM (f(1) ;
 --                        ^^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                           ^ meta.statement.select.sql meta.group.sql - meta.function-call
 --                            ^ - meta.statement - meta.group
---                       ^ support.function.sql
+--                       ^ variable.function.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM ( TABLE <table name> ) AS <table alias> WHERE <column name> IN ( TABLE <table name> )
@@ -38219,7 +38219,7 @@ SELECT t.new, new(1), a AS old FROM new;
 --     ^ meta.table-name.sql - variable.language
 --      ^ punctuation.accessor.dot.sql - variable.language
 --       ^^^ meta.column-name.sql - variable.language
---            ^^^ support.function.sql
+--            ^^^ variable.function.sql
 --                         ^^^ meta.column-name.sql - variable.language
 --                                  ^^^ meta.table-name.sql - variable.language
 
@@ -38336,7 +38336,7 @@ SELECT name, oid, record, t.name, name(a), internal FROM t WHERE name = 'x';
 --                        ^ meta.table-name.sql - storage
 --                         ^ punctuation.accessor.dot.sql - storage
 --                          ^^^^ meta.column-name.sql - storage
---                                ^^^^ support.function.sql - storage
+--                                ^^^^ variable.function.sql - storage
 --                                         ^^^^^^^^ meta.column-name.sql - storage
 --                                                               ^^^^ meta.column-name.sql - storage
 
@@ -39209,8 +39209,8 @@ SELECT * FROM ROWS FROM (f() 1, g()) x;
 --                                 ^ meta.statement.select.sql meta.group.sql - meta.function-call.arguments
 --                                  ^^ meta.statement.select.sql - meta.group
 --                                    ^ - meta.statement
---                       ^ support.function.sql
---                              ^ support.function.sql
+--                       ^ variable.function.sql
+--                              ^ variable.function.sql
 --                                 ^ punctuation.section.group.end.sql
 --                                   ^ meta.table-name.sql
 
@@ -40237,6 +40237,464 @@ WITH RECURSIVE q AS;
 --                 ^ - meta.statement
 --               ^^ keyword.operator.assignment.as.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- SELECT <built-in function> , <user function> , <look-alike name> FROM <table name>
+SELECT abs(a), my_abs(a), abs_(a), ceil (a) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                        ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                               ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                 ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                         ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                ^ - meta.statement
+--     ^^^ support.function.sql
+--             ^^^^^^ variable.function.sql
+--                        ^^^^ variable.function.sql
+--                                 ^^^^ support.function.sql
+
+-- CREATE DOMAIN <domain name> CHECK ( <built-in function> AND <user function> )
+CREATE DOMAIN d AS int CHECK (abs(VALUE) > my_check(VALUE));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                           ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                            ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                               ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                      ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                                         ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                         ^ - meta.statement - meta.domain - meta.group
+--                            ^^^ support.function.sql
+--                                ^^^^^ variable.language.sql
+--                                         ^^^^^^^^ variable.function.sql
+--                                                  ^^^^^ variable.language.sql
+
+-- SELECT * FROM <set returning function> , <user function>
+SELECT * FROM generate_series(1, 2) AS g, my_rows(1) AS r;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                           ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                 ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                        ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                  ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                       ^ - meta.statement
+--            ^^^^^^^^^^^^^^^ support.function.psql
+--                                        ^^^^^^^ variable.function.sql
+
+-- SELECT <built-in function> ( ) [ , ... ] (all listed ones: none is a user function)
+SELECT abbrev(), abs(), acldefault(), aclexplode(), acos(), acosd(), acosh(), age();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT akeys(), any_value(), area(), armor(), array_agg(), array_append(), array_cat();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT array_dims(), array_fill(), array_length(), array_lower(), array_ndims();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT array_position(), array_positions(), array_prepend(), array_remove();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT array_replace(), array_reverse(), array_sample(), array_shuffle(), array_sort();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT array_to_json(), array_to_string(), array_to_tsvector(), array_upper(), ascii();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asin(), asind(), asinh(), atan(), atan2(), atan2d(), atand(), atanh(), avals();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT avg(), bit_and(), bit_count(), bit_length(), bit_or(), bit_xor(), bool_and();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT bool_or(), bound_box(), box(), brin_desummarize_range();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT brin_summarize_new_values(), brin_summarize_range(), broadcast(), btrim();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT cardinality(), casefold(), cast(), cbrt(), ceil(), ceiling(), center();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT char_length(), character_length(), chr(), circle(), clock_timestamp(), coalesce();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT col_description(), concat(), concat_ws(), connectby(), convert(), convert_from();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT convert_to(), corr(), cos(), cosd(), cosh(), cot(), cotd(), count(), covar_pop();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT covar_samp(), crc32(), crc32c(), crosstab(), crypt(), cume_dist();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_catalog(), current_database(), current_date(), current_query();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_role(), current_schema(), current_schemas(), current_setting();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_time(), current_timestamp(), current_user(), currval(), cursor_to_xml();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT cursor_to_xmlschema(), daitch_mokotoff(), database_to_xml();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT database_to_xml_and_xmlschema(), database_to_xmlschema(), date_add(), date_bin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT date_part(), date_subtract(), date_trunc(), datemultirange(), daterange();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT dearmor(), decode(), decrypt(), decrypt_iv(), defined(), degrees(), dense_rank();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT diagonal(), diameter(), difference(), digest(), div(), dmetaphone();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT dmetaphone_alt(), each(), encode(), encrypt(), encrypt_iv(), enum_first();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT enum_last(), enum_range(), erf(), erfc(), error_on_null(), every(), exist(), exp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT extract(), factorial(), family(), fips_mode(), first_value(), floor(), format();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT format_type(), gamma(), gcd(), gen_random_bytes(), gen_random_uuid(), gen_salt();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT generate_series(), generate_subscripts(), get_bit(), get_byte();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT get_current_ts_config(), gin_clean_pending_list(), greatest(), grouping();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT has_any_column_privilege(), has_column_privilege(), has_database_privilege();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT has_foreign_data_wrapper_privilege(), has_function_privilege();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT has_language_privilege(), has_largeobject_privilege(), has_parameter_privilege();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT has_schema_privilege(), has_sequence_privilege(), has_server_privilege();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT has_table_privilege(), has_tablespace_privilege(), has_type_privilege(), height();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT hmac(), host(), hostmask(), hstore(), hstore_to_array(), hstore_to_json();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT hstore_to_json_loose(), hstore_to_jsonb(), hstore_to_jsonb_loose();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT hstore_to_matrix(), icu_unicode_version(), index(), inet_client_addr();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT inet_client_port(), inet_merge(), inet_same_family(), inet_server_addr();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT inet_server_port(), initcap(), int4multirange(), int4range(), int8multirange();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT int8range(), isclosed(), isempty(), isfinite(), isopen(), json(), json_agg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_agg_strict(), json_array(), json_array_elements(), json_array_elements_text();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_array_length(), json_arrayagg(), json_build_array(), json_build_object();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_each(), json_each_text(), json_exists(), json_extract_path();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_extract_path_text(), json_object(), json_object_agg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_object_agg_strict(), json_object_agg_unique();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_object_agg_unique_strict(), json_object_keys(), json_objectagg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_populate_record(), json_populate_recordset(), json_query(), json_scalar();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_serialize(), json_strip_nulls(), json_table(), json_to_record();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_to_recordset(), json_to_tsvector(), json_typeof(), json_value(), jsonb_agg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_agg_strict(), jsonb_array_elements(), jsonb_array_elements_text();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_array_length(), jsonb_build_array(), jsonb_build_object(), jsonb_each();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_each_text(), jsonb_extract_path(), jsonb_extract_path_text(), jsonb_insert();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_object(), jsonb_object_agg(), jsonb_object_agg_strict();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_object_agg_unique(), jsonb_object_agg_unique_strict(), jsonb_object_keys();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_path_exists(), jsonb_path_exists_tz(), jsonb_path_match();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_path_match_tz(), jsonb_path_query(), jsonb_path_query_array();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_path_query_array_tz(), jsonb_path_query_first(), jsonb_path_query_first_tz();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_path_query_tz(), jsonb_populate_record(), jsonb_populate_record_valid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_populate_recordset(), jsonb_pretty(), jsonb_set(), jsonb_set_lax();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_strip_nulls(), jsonb_to_record(), jsonb_to_recordset(), jsonb_to_tsvector();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT jsonb_typeof(), justify_days(), justify_hours(), justify_interval(), lag();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT last_value(), lastval(), lca(), lcm(), lead(), least(), left(), length();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT levenshtein(), levenshtein_less_equal(), lgamma(), line(), ln(), localtime();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT localtimestamp(), log(), log10(), lower(), lower_inc(), lower_inf(), lpad();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT lseg(), ltree2text(), ltrim(), macaddr8_set7bit(), make_date(), make_interval();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT make_time(), make_timestamp(), make_timestamptz(), makeaclitem(), masklen(), max();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT md5(), merge_action(), metaphone(), min(), min_scale(), mod(), mode();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT multirange(), multirange_minus_multi(), mxid_age(), netmask(), network();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT nextval(), nlevel(), normal_rand(), normalize(), now(), npoints(), nth_value();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT ntile(), nullif(), num_nonnulls(), num_nulls(), nummultirange(), numnode();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT numrange(), obj_description(), octet_length(), overlay(), parse_ident(), path();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pclose(), percent_rank(), percentile_cont(), percentile_disc(), pg_advisory_lock();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_advisory_lock_shared(), pg_advisory_unlock(), pg_advisory_unlock_all();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_advisory_unlock_shared(), pg_advisory_xact_lock();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_advisory_xact_lock_shared(), pg_available_wal_summaries(), pg_backend_pid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_backup_start(), pg_backup_stop(), pg_basetype(), pg_blocking_pids();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_cancel_backend(), pg_char_to_encoding(), pg_clear_attribute_stats();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_clear_extended_stats(), pg_clear_relation_stats(), pg_client_encoding();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_collation_actual_version(), pg_collation_is_visible(), pg_column_compression();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_column_size(), pg_column_toast_chunk_id(), pg_conf_load_time();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_control_checkpoint(), pg_control_init(), pg_control_recovery();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_control_system(), pg_conversion_is_visible();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_copy_logical_replication_slot(), pg_copy_physical_replication_slot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_create_logical_replication_slot(), pg_create_physical_replication_slot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_create_restore_point(), pg_current_logfile(), pg_current_snapshot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_current_wal_flush_lsn(), pg_current_wal_insert_lsn(), pg_current_wal_lsn();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_current_xact_id(), pg_current_xact_id_if_assigned();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_database_collation_actual_version(), pg_database_size(), pg_describe_object();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_drop_replication_slot(), pg_encoding_to_char(), pg_event_trigger_ddl_commands();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_event_trigger_dropped_objects(), pg_event_trigger_table_rewrite_oid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_event_trigger_table_rewrite_reason(), pg_export_snapshot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_filenode_relation(), pg_function_is_visible(), pg_get_acl();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_catalog_foreign_keys(), pg_get_constraintdef(), pg_get_expr();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_function_arguments(), pg_get_function_identity_arguments();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_function_result(), pg_get_functiondef(), pg_get_indexdef();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_keywords(), pg_get_loaded_modules(), pg_get_multixact_members();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_multixact_stats(), pg_get_object_address();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_partition_constraintdef(), pg_get_partkeydef(), pg_get_ruledef();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_sequence_data(), pg_get_serial_sequence(), pg_get_statisticsobjdef();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_triggerdef(), pg_get_userbyid(), pg_get_viewdef();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_wal_replay_pause_state(), pg_get_wal_resource_managers();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_get_wal_summarizer_state(), pg_has_role(), pg_identify_object();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_identify_object_as_address(), pg_import_system_collations();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_index_column_has_property(), pg_index_has_property(), pg_indexam_has_property();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_indexes_size(), pg_input_error_info(), pg_input_is_valid(), pg_is_in_recovery();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_is_other_temp_schema(), pg_is_wal_replay_paused(), pg_jit_available();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_last_committed_xact(), pg_last_wal_receive_lsn(), pg_last_wal_replay_lsn();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_last_xact_replay_timestamp(), pg_listening_channels();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_log_backend_memory_contexts(), pg_log_standby_snapshot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_logical_emit_message(), pg_logical_slot_get_binary_changes();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_logical_slot_get_changes(), pg_logical_slot_peek_binary_changes();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_logical_slot_peek_changes(), pg_ls_archive_statusdir(), pg_ls_dir();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_ls_logdir(), pg_ls_logicalmapdir(), pg_ls_logicalsnapdir(), pg_ls_replslotdir();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_ls_summariesdir(), pg_ls_tmpdir(), pg_ls_waldir(), pg_mcv_list_items();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_my_temp_schema(), pg_notification_queue_usage(), pg_notify();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_numa_available(), pg_opclass_is_visible(), pg_operator_is_visible();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_opfamily_is_visible(), pg_options_to_table(), pg_partition_ancestors();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_partition_root(), pg_partition_tree(), pg_postmaster_start_time(), pg_promote();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_read_binary_file(), pg_read_file(), pg_relation_filenode();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_relation_filepath(), pg_relation_size(), pg_reload_conf();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_replication_origin_advance(), pg_replication_origin_create();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_replication_origin_drop(), pg_replication_origin_oid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_replication_origin_progress(), pg_replication_origin_session_is_setup();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_replication_origin_session_progress(), pg_replication_origin_session_reset();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_replication_origin_session_setup(), pg_replication_origin_xact_reset();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_replication_origin_xact_setup(), pg_replication_slot_advance();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_restore_attribute_stats(), pg_restore_extended_stats();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_restore_relation_stats(), pg_rotate_logfile(), pg_safe_snapshot_blocking_pids();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_settings_get_flags(), pg_size_bytes(), pg_size_pretty(), pg_sleep();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_sleep_for(), pg_sleep_until(), pg_snapshot_xip(), pg_snapshot_xmax();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_snapshot_xmin(), pg_split_walfile_name(), pg_stat_clear_snapshot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_file(), pg_stat_get_activity(), pg_stat_get_backend_activity();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_activity_start(), pg_stat_get_backend_client_addr();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_client_port(), pg_stat_get_backend_dbid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_idset(), pg_stat_get_backend_io(), pg_stat_get_backend_pid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_start(), pg_stat_get_backend_subxact();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_userid(), pg_stat_get_backend_wait_event();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_wait_event_type(), pg_stat_get_backend_wal();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_backend_xact_start(), pg_stat_get_snapshot_timestamp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_get_xact_blocks_fetched(), pg_stat_get_xact_blocks_hit(), pg_stat_reset();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_reset_backend_stats(), pg_stat_reset_replication_slot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_reset_shared(), pg_stat_reset_single_function_counters();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_reset_single_table_counters(), pg_stat_reset_slru();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_reset_subscription_stats(), pg_stat_statements();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_stat_statements_reset(), pg_statistics_obj_is_visible(), pg_switch_wal();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_sync_replication_slots(), pg_table_is_visible(), pg_table_size();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_tablespace_databases(), pg_tablespace_location(), pg_tablespace_size();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_terminate_backend(), pg_total_relation_size(), pg_trigger_depth();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_try_advisory_lock(), pg_try_advisory_lock_shared(), pg_try_advisory_xact_lock();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_try_advisory_xact_lock_shared(), pg_ts_config_is_visible();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_ts_dict_is_visible(), pg_ts_parser_is_visible(), pg_ts_template_is_visible();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_type_is_visible(), pg_typeof(), pg_visible_in_snapshot(), pg_wal_lsn_diff();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_wal_replay_pause(), pg_wal_replay_resume(), pg_wal_summary_contents();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_walfile_name(), pg_walfile_name_offset(), pg_xact_commit_timestamp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pg_xact_commit_timestamp_origin(), pg_xact_status(), pgp_armor_headers();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pgp_key_id(), pgp_pub_decrypt(), pgp_pub_decrypt_bytea(), pgp_pub_encrypt();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pgp_pub_encrypt_bytea(), pgp_sym_decrypt(), pgp_sym_decrypt_bytea();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pgp_sym_encrypt(), pgp_sym_encrypt_bytea(), phraseto_tsquery(), pi();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT plainto_tsquery(), point(), polygon(), popen(), populate_record(), position();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT power(), query_to_xml(), query_to_xml_and_xmlschema(), query_to_xmlschema();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT querytree(), quote_ident(), quote_literal(), quote_nullable(), radians(), radius();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT random(), random_normal(), range_agg(), range_intersect_agg(), range_merge();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT range_minus_multi(), rank(), regexp_count(), regexp_instr(), regexp_like();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regexp_match(), regexp_matches(), regexp_replace(), regexp_split_to_array();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regexp_split_to_table(), regexp_substr(), regr_avgx(), regr_avgy(), regr_count();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regr_intercept(), regr_r2(), regr_slope(), regr_sxx(), regr_sxy(), regr_syy();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT repeat(), replace(), reverse(), right(), round(), row(), row_number();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT row_security_active(), row_to_json(), rpad(), rtrim(), scale(), schema_to_xml();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT schema_to_xml_and_xmlschema(), schema_to_xmlschema(), session_user(), set_bit();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT set_byte(), set_config(), set_limit(), set_masklen(), setseed(), setval();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT setweight(), sha224(), sha256(), sha384(), sha512(), shobj_description();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT show_limit(), show_trgm(), sign(), similarity(), sin(), sind(), sinh(), skeys();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT slice(), slope(), soundex(), split_part(), sqrt(), starts_with();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT statement_timestamp(), stddev(), stddev_pop(), stddev_samp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT strict_word_similarity(), string_agg(), string_to_array(), string_to_table();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT strip(), strpos(), subltree(), subpath(), substr(), substring(), sum();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT suppress_redundant_updates_trigger(), svals(), system_user(), table_to_xml();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT table_to_xml_and_xmlschema(), table_to_xmlschema(), tan(), tand(), tanh(), text();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT text2ltree(), tid_block(), tid_offset(), timeofday(), to_ascii(), to_bin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT to_char(), to_date(), to_hex(), to_json(), to_jsonb(), to_number(), to_oct();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT to_regclass(), to_regcollation(), to_regdatabase(), to_regnamespace();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT to_regoper(), to_regoperator(), to_regproc(), to_regprocedure(), to_regrole();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT to_regtype(), to_regtypemod(), to_timestamp(), to_tsquery(), to_tsvector();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT transaction_timestamp(), translate(), treat(), trim(), trim_array(), trim_scale();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT trunc(), ts_debug(), ts_delete(), ts_filter(), ts_headline(), ts_lexize();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT ts_parse(), ts_rank(), ts_rank_cd(), ts_rewrite(), ts_stat(), ts_token_type();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT tsmultirange(), tsquery_phrase(), tsrange(), tstzmultirange(), tstzrange();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT tsvector_to_array(), tsvector_update_trigger(), tsvector_update_trigger_column();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT txid_current(), txid_current_if_assigned(), txid_current_snapshot();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT txid_snapshot_xip(), txid_snapshot_xmax(), txid_snapshot_xmin(), txid_status();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT txid_visible_in_snapshot(), unaccent(), unicode_assigned(), unicode_version();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT unistr(), unnest(), upper(), upper_inc(), upper_inf(), user();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT uuid_extract_timestamp(), uuid_extract_version(), uuid_generate_v1();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT uuid_generate_v1mc(), uuid_generate_v3(), uuid_generate_v4(), uuid_generate_v5();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT uuid_nil(), uuid_ns_dns(), uuid_ns_oid(), uuid_ns_url(), uuid_ns_x500(), uuidv4();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT uuidv7(), var_pop(), var_samp(), variance(), version(), websearch_to_tsquery();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT width(), width_bucket(), word_similarity(), xml_is_well_formed();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT xml_is_well_formed_content(), xml_is_well_formed_document(), xmlagg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT xmlattributes(), xmlcomment(), xmlconcat(), xmlelement(), xmlexists(), xmlforest();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT xmlnamespaces(), xmlparse(), xmlpi(), xmlroot(), xmlserialize(), xmltable();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT xmltext(), xpath(), xpath_exists();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
 
 -- ----------------------------------------------------------------------------
 -- SET statements

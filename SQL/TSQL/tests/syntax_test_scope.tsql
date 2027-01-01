@@ -638,9 +638,9 @@ SELECT (x).m(1), f(1) . g(2) FROM t;
 --                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
 --                                 ^ - meta.statement
 --        ^ punctuation.accessor.dot.sql
---         ^ support.function.sql
+--         ^ variable.function.sql
 --                    ^ punctuation.accessor.dot.sql
---                      ^ support.function.sql
+--                      ^ variable.function.sql
 
 -- <direct invocation>: a method is no built-in type or function of the same name
 SELECT (x).char(1) * 2 FROM t;
@@ -652,7 +652,7 @@ SELECT (x).char(1) * 2 FROM t;
 --             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                           ^ - meta.statement
---         ^^^^ support.function.sql - storage
+--         ^^^^ variable.function.sql - storage
 --                 ^ keyword.operator.arithmetic.sql - constant
 
 -- <field reference>: a reserved word behind a dot is no method name
@@ -687,7 +687,7 @@ SELECT d..f(1), e.$PARTITION.pf(1);
 --               ^ punctuation.accessor.dot.sql
 --                ^^^^^^^^^^ variable.language.tsql
 --                          ^ punctuation.accessor.dot.tsql
---                           ^^ support.function.sql
+--                           ^^ variable.function.sql
 
 -- <routine invocation>: blanks before the arguments belong to the name
 SELECT convert (int, a),
@@ -28375,7 +28375,7 @@ IF a + 1 < 3 AND b IN (1, 2) OR s.t.c * f(x) IS NULL SELECT 1;
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.operator.logical.sql
 --                                    ^ keyword.operator.arithmetic.sql
---                                      ^ support.function.sql
+--                                      ^ variable.function.sql
 --                                           ^^ keyword.operator.comparison.sql
 --                                              ^^^^ constant.language.null.sql
 --                                                   ^^^^^^ keyword.other.verb.sql
@@ -29177,7 +29177,7 @@ CROSS JOIN some_func(@param) AS other
 --                          ^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql - meta.function-call - meta.group
 -- ^^ keyword.other.sql
 --    ^^^^ keyword.other.sql
---         ^^^^^^^^^ support.function.sql
+--         ^^^^^^^^^ variable.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^ variable.other.sql punctuation.definition.variable.sql
 --                    ^^^^^ variable.other.sql
@@ -36595,7 +36595,7 @@ SELECT * FROM (t PIVOT (SUM(a) FOR b IN ([1])) AS p CROSS APPLY f(1) x);
 --                                                ^ meta.table-name.sql
 --                                                  ^^^^^ keyword.other.sql
 --                                                        ^^^^^ keyword.other.sql
---                                                              ^ support.function.sql
+--                                                              ^ variable.function.sql
 --                                                               ^ punctuation.section.arguments.begin.sql
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                 ^ punctuation.section.arguments.end.sql
@@ -36788,7 +36788,7 @@ SELECT DATEPART(m, m), DATEDIFF(day, dd, d), DATE_BUCKET(wk, 1, a), CONCAT(a, d)
 --                                                                            ^ meta.column-name.sql - constant
 --                                                                             ^ punctuation.section.arguments.end.sql
 --                                                                              ^ punctuation.separator.sequence.sql
---                                                                                ^ support.function.sql
+--                                                                                ^ variable.function.sql
 --                                                                                 ^ punctuation.section.arguments.begin.sql
 --                                                                                  ^^ meta.column-name.sql - constant
 --                                                                                    ^ punctuation.section.arguments.end.sql
@@ -37823,7 +37823,7 @@ SELECT a FROM t
 --         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --              ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --  ^^^^^ keyword.other.sql
---        ^ support.function.sql
+--        ^ variable.function.sql
 --         ^ punctuation.section.arguments.begin.sql
 --          ^ meta.table-name.sql
 --           ^ punctuation.accessor.dot.sql
@@ -37843,7 +37843,7 @@ SELECT a FROM t
 --              ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                   ^ - meta.statement
 --  ^^^^^ keyword.other.sql
---        ^ support.function.sql
+--        ^ variable.function.sql
 --         ^ punctuation.section.arguments.begin.sql
 --          ^ meta.table-name.sql
 --           ^ punctuation.accessor.dot.sql
@@ -37964,7 +37964,7 @@ SELECT f(geography::Parse(@a)), CASE WHEN b = hierarchyid::GetRoot() THEN 1 END 
 --                                                                                                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                               ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                     ^ - meta.statement
---     ^ support.function.sql
+--     ^ variable.function.sql
 --       ^^^^^^^^^ support.type.sql
 --                ^^ punctuation.accessor.double-colon.sql
 --                  ^^^^^ support.function.sql
@@ -37975,7 +37975,7 @@ SELECT f(geography::Parse(@a)), CASE WHEN b = hierarchyid::GetRoot() THEN 1 END 
 --                                                                   ^^^^ keyword.control.conditional.then.sql
 --                                                                                                     ^^ support.type.sql
 --                                                                                                       ^^ punctuation.accessor.double-colon.sql
---                                                                                                         ^^^ support.function.sql
+--                                                                                                         ^^^ variable.function.sql
 --                                                                                                                ^^^ keyword.operator.comparison.sql
 --                                                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                     ^ punctuation.terminator.statement.sql
@@ -38130,7 +38130,7 @@ SELECT $IDENTITY, $ROWGUID, $PARTITION.pf(a) FROM t;
 --                          ^^^^^^^^^^ variable.language.tsql
 --                          ^ punctuation.definition.variable.sql
 --                                    ^ punctuation.accessor.dot.tsql
---                                     ^^ support.function.sql
+--                                     ^^ variable.function.sql
 --                                       ^ punctuation.section.arguments.begin.sql
 --                                        ^ meta.column-name.sql
 --                                         ^ punctuation.section.arguments.end.sql
@@ -39290,7 +39290,7 @@ SELECT geometry::Point(1, 2, 0), dbo.T::m FROM t WHERE hierarchyid::GetRoot() = 
 --               ^^^^^ support.function.sql
 --                               ^^^ meta.database-name.sql
 --                                   ^ support.type.sql
---                                      ^ support.function.sql
+--                                      ^ variable.function.sql
 --                                                     ^^^^^^^^^^^ support.type.sql - storage
 --                                                                  ^^^^^^^ support.function.sql
 
@@ -39610,6 +39610,266 @@ SELECT * FROM VECTOR_SEARCH(TABLE = , COLUMN = c) AS r;
 --                          ^^^^^ variable.parameter.sql
 --                                    ^^^^^^ variable.parameter.sql
 --                                             ^ meta.column-name.sql
+
+-- SELECT <built-in function> , <user function> , <look-alike name> FROM <table name>
+SELECT abs(a), my_abs(a), abs_(a), exp (a) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                        ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                               ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                 ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                        ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                               ^ - meta.statement
+--     ^^^ support.function.sql
+--             ^^^^^^ variable.function.sql
+--                        ^^^^ variable.function.sql
+--                                 ^^^ support.function.sql
+
+-- SELECT * FROM <table function>
+SELECT * FROM my_rows(1) AS r, abs(1) AS s, s.abs(1) AS u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                             ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                   ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                            ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                  ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                       ^ - meta.statement
+--            ^^^^^^^ variable.function.sql
+--                             ^^^ support.function.sql
+--                                            ^^^ variable.function.sql
+
+-- SELECT <udt variable> . <method> ( ) , <type> :: <method> ( )
+SELECT @g.ToString(), @x.value('/a', 'int'), @t.my_value(), geography::Point(1, 2, 4326);
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--        ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                  ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                       ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                             ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                 ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                   ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                         ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                              ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                      ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                        ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                                     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                                          ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                      ^ - meta.statement - meta.group - meta.function-call.arguments
+--        ^^^^^^^^ support.function.sql
+--                       ^^^^^ support.function.sql
+--                                              ^^^^^^^^ variable.function.sql
+--                                                                     ^^^^^ support.function.sql
+
+-- SELECT <expression> . <method> ( ) , <user type> :: <method> ( ) , <user function>
+SELECT (a).GetLevel(), my_type::my_method(1), value(1), query(2);
+-- <- meta.statement.select.sql - meta.group
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^^^ meta.statement.select.sql meta.group.sql
+--        ^ meta.statement.select.sql - meta.group - meta.function-call.identifier
+--         ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                 ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                   ^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                          ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                            ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                    ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                                      ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                              ^ - meta.statement - meta.group - meta.function-call.arguments
+--         ^^^^^^^^ support.function.sql
+--                              ^^^^^^^^^ variable.function.sql
+--                                            ^^^^^ variable.function.sql
+--                                                      ^^^^^ variable.function.sql
+
+-- SELECT <built-in function> ( ) [ , ... ] (all listed ones: none is a user function)
+SELECT abs(), acos(), ai_analyze_sentiment(), ai_classify(), ai_extract();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT ai_fix_grammar(), ai_generate_chunks(), ai_generate_embeddings();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT ai_generate_response(), ai_summarize(), ai_translate(), any_value(), app_name();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT applock_mode(), applock_test(), approx_count_distinct(), approx_median();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT approx_percentile_cont(), approx_percentile_disc(), approx_quantile(), ascii();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asin(), assemblyproperty(), asymkey_id(), asymkeyproperty(), atan(), atn2(), avg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT base64_decode(), base64_encode(), binary_checksum(), bit_count(), bit_length();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT cast(), ceiling(), cert_id(), certencoded(), certprivatekey(), certproperty();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT change_tracking_current_version(), change_tracking_is_column_in_mask();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT change_tracking_min_valid_version(), changetable(), char(), charindex();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT checksum(), checksum_agg(), choose(), coalesce(), col_length(), col_name();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT collationproperty(), columnproperty(), columns_updated(), compress(), concat();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT concat_ws(), connectionproperty(), contains(), containstable(), context_info();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT convert(), cos(), cot(), count(), count_big(), crypt_gen_random(), cume_dist();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT curdate(), current_date(), current_request_id(), current_time();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_timestamp(), current_timezone(), current_timezone_id();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_transaction_id(), current_user(), cursor_status(), curtime();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT database_principal_id(), databasepropertyex(), datalength(), date_bucket();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT dateadd(), datediff(), datediff_big(), datefromparts(), datename(), datepart();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT datetime2fromparts(), datetimefromparts(), datetimeoffsetfromparts(), datetrunc();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT day(), dayname(), dayofmonth(), dayofweek(), dayofyear(), db_id(), db_name();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT decompress(), decryptbyasymkey(), decryptbycert(), decryptbykey();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT decryptbykeyautoasymkey(), decryptbykeyautocert(), decryptbypassphrase();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT degrees(), dense_rank(), difference(), edge_id_from_parts(), edit_distance();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT edit_distance_similarity(), encryptbyasymkey(), encryptbycert(), encryptbykey();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT encryptbypassphrase(), eomonth(), error_line(), error_message(), error_number();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT error_procedure(), error_severity(), error_state(), eventdata(), exp(), file_id();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT file_idex(), file_name(), filegroup_id(), filegroup_name(), filegroupproperty();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT fileproperty(), filepropertyex(), filetablerootpath(), first_value(), floor();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT format(), formatmessage(), freetext(), freetexttable(), fulltextcatalogproperty();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT fulltextserviceproperty(), generate_series(), get_bit();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT get_filestream_transaction_context(), get_transmission_status(), getansinull();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT getdate(), getfilenamespacepath(), getpathlocator(), getutcdate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT graph_id_from_edge_id(), graph_id_from_node_id(), greatest(), grouping();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT grouping_id(), has_dbaccess(), has_perms_by_name(), hashbytes(), host_id();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT host_name(), hour(), ident_current(), ident_incr(), ident_seed(), identity();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT iif(), index_col(), indexkey_property(), indexproperty(), is_member();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT is_objectsigned(), is_rolemember(), is_srvrolemember(), isdate(), isjson();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT isnull(), isnumeric(), jaro_winkler_distance(), jaro_winkler_similarity();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_array(), json_arrayagg(), json_contains(), json_modify(), json_object();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_objectagg(), json_path_exists(), json_query(), json_value(), key_guid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT key_id(), key_name(), lag(), last_node(), last_value(), lead(), least(), left();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT left_shift(), len(), log(), log10(), loginproperty(), lower(), ltrim(), match();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT max(), median(), min(), min_active_rowversion(), minute(), month(), monthname();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT nchar(), newid(), newsequentialid(), node_id_from_parts(), ntile(), nullif();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT object_definition(), object_id(), object_id_from_edge_id();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT object_id_from_node_id(), object_name(), object_schema_name(), objectproperty();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT objectpropertyex(), octet_length(), opendatasource(), openjson(), openquery();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT openrowset(), openxml(), original_db_name(), original_login(), parse();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT parsename(), patindex(), percent_rank(), percentile_cont(), percentile_disc();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT permissions(), pi(), power(), predict(), product(), publishingservername();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pwdcompare(), pwdencrypt(), quantile(), quarter(), quotename(), radians(), rand();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT rank(), regexp_count(), regexp_instr(), regexp_like(), regexp_matches();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regexp_replace(), regexp_split_to_table(), regexp_substr(), replace(), replicate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT reverse(), right(), right_shift(), round(), row_number(), rowcount_big(), rtrim();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT schema_id(), schema_name(), scope_identity(), second(), semantickeyphrasetable();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT semanticsimilaritydetailstable(), semanticsimilaritytable(), serverproperty();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT session_context(), session_id(), session_user(), sessionproperty(), set_bit();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT shortest_path(), sign(), signbyasymkey(), signbycert(), sin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT smalldatetimefromparts(), soundex(), space(), sql_variant_property(), sqrt();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT square(), stats_date(), stdev(), stdevp(), str(), string_agg(), string_escape();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT string_split(), stuff(), substring(), sum(), suser_id(), suser_name(), suser_sid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT suser_sname(), switchoffset(), symkeyproperty(), sysdatetime();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT sysdatetimeoffset(), system_user(), sysutcdatetime(), tan(), tertiary_weights();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT textptr(), textvalid(), timefromparts(), todatetimeoffset(), translate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT trigger_nestlevel(), trim(), try_cast(), try_convert(), try_parse(), type_id();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT type_name(), typeproperty(), unicode(), unistr(), upper(), user(), user_id();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT user_name(), var(), varp(), vector_distance(), vector_norm(), vector_normalize();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT vector_search(), vectorproperty(), verifysignedbyasymkey(), verifysignedbycert();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT version(), week(), write(), xact_state(), year();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+
+-- SELECT <method of a built-in type> ( ) [ , ... ] (all listed ones: none is a user function)
+SELECT (a).collectionaggregate(), (a).convexhullaggregate(), (a).envelopeaggregate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).exist(), (a).getancestor(), (a).getdescendant(), (a).getlevel();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).getreparentedvalue(), (a).getroot(), (a).isdescendantof(), (a).lat();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).long(), (a).makevalid(), (a).modify(), (a).nodes(), (a).parse();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).pathname(), (a).point(), (a).query(), (a).reduce(), (a).starea();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stasbinary(), (a).stastext(), (a).stbuffer(), (a).stcontains();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stdifference(), (a).stdimension(), (a).stdisjoint(), (a).stdistance();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stendpoint(), (a).stequals(), (a).stgeometryn(), (a).stgeometrytype();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stgeomfromtext(), (a).stgeomfromwkb(), (a).stintersection();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stintersects(), (a).stisempty(), (a).stisvalid(), (a).stlength();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stlinefromtext(), (a).stnumgeometries(), (a).stnumpoints();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stpointfromtext(), (a).stpointn(), (a).stpolyfromtext(), (a).stsrid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).ststartpoint(), (a).stsymdifference(), (a).stunion(), (a).stwithin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT (a).stx(), (a).sty(), (a).tostring(), (a).unionaggregate(), (a).value();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

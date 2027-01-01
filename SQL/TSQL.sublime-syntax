@@ -8530,6 +8530,13 @@ contexts:
         1: keyword.other.tsql
         2: keyword.other.tsql
 
+  maybe-method-name:
+    - meta_prepend: true
+    # the methods of the built-in types
+    - match: \b{{builtin_methods}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-function-call-argument-list
+
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
   user-privileges:
@@ -10347,6 +10354,7 @@ contexts:
     # see <table source>: <local variable> . <function call> ( <expression> [ , ... ] )
     - match: \s*\.(?=\s*\w+\s*\()
       scope: punctuation.accessor.dot.tsql
+      set: maybe-method-name
     # <udt variable> . <property> (SET @g.STSrid = 4326)
     - match: \s*(\.)
       captures:
@@ -10506,6 +10514,100 @@ variables:
     (?xi: approx_(?: count_distinct | percentile_(?: cont | disc ) )
     | checksum_agg | count_big | grouping_id | product | stdevp? | string_agg
     | varp? )
+  builtin_functions: |-
+    (?xi: abs | acos
+    | ai_(?: analyze_sentiment | classify | extract | fix_grammar
+      | generate_chunks | generate_embeddings | generate_response | summarize
+      | translate )
+    | any_value | app_name | applock_mode | applock_test
+    | approx_(?: count_distinct | median | percentile_cont | percentile_disc
+      | quantile )
+    | ascii | asin | assemblyproperty | asymkey_id | asymkeyproperty | atan
+    | atn2 | avg | base64_decode | base64_encode | binary_checksum | bit_count
+    | bit_length | cast | ceiling | cert_id | certencoded | certprivatekey
+    | certproperty
+    | change_(?: tracking_current_version | tracking_is_column_in_mask
+      | tracking_min_valid_version )
+    | changetable | char | charindex | checksum | checksum_agg | choose
+    | coalesce | col_length | col_name | collationproperty | columnproperty
+    | columns_updated | compress | concat | concat_ws | connectionproperty
+    | contains | containstable | context_info | convert | cos | cot | count
+    | count_big | crypt_gen_random | cume_dist | curdate
+    | current_(?: date | request_id | time | timestamp | timezone | timezone_id
+      | transaction_id | user )
+    | cursor_status | curtime | database_principal_id | databasepropertyex
+    | datalength | date_bucket | dateadd | datediff | datediff_big
+    | datefromparts | datename | datepart | datetime2fromparts
+    | datetimefromparts | datetimeoffsetfromparts | datetrunc | day | dayname
+    | dayofmonth | dayofweek | dayofyear | db_id | db_name | decompress
+    | decryptbyasymkey | decryptbycert | decryptbykey | decryptbykeyautoasymkey
+    | decryptbykeyautocert | decryptbypassphrase | degrees | dense_rank
+    | difference | edge_id_from_parts | edit_distance
+    | edit_distance_similarity | encryptbyasymkey | encryptbycert
+    | encryptbykey | encryptbypassphrase | eomonth
+    | error_(?: line | message | number | procedure | severity | state )
+    | eventdata | exp | file_(?: id | idex | name ) | filegroup_id
+    | filegroup_name | filegroupproperty | fileproperty | filepropertyex
+    | filetablerootpath | first_value | floor | format | formatmessage
+    | freetext | freetexttable | fulltextcatalogproperty
+    | fulltextserviceproperty | generate_series
+    | get_(?: bit | filestream_transaction_context | transmission_status )
+    | getansinull | getdate | getfilenamespacepath | getpathlocator
+    | getutcdate | graph_id_from_edge_id | graph_id_from_node_id | greatest
+    | grouping | grouping_id | has_dbaccess | has_perms_by_name | hashbytes
+    | host_id | host_name | hour | ident_(?: current | incr | seed ) | identity
+    | iif | index_col | indexkey_property | indexproperty
+    | is_(?: member | objectsigned | rolemember | srvrolemember ) | isdate
+    | isjson | isnull | isnumeric | jaro_winkler_distance
+    | jaro_winkler_similarity
+    | json_(?: array | arrayagg | contains | modify | object | objectagg
+      | path_exists | query | value )
+    | key_(?: guid | id | name ) | lag | last_node | last_value | lead | least
+    | left | left_shift | len | log | log10 | loginproperty | lower | ltrim
+    | match | max | median | min | min_active_rowversion | minute | month
+    | monthname | nchar | newid | newsequentialid | node_id_from_parts | ntile
+    | nullif
+    | object_(?: definition | id | id_from_edge_id | id_from_node_id | name
+      | schema_name )
+    | objectproperty | objectpropertyex | octet_length | opendatasource
+    | openjson | openquery | openrowset | openxml | original_db_name
+    | original_login | parse | parsename | patindex | percent_rank
+    | percentile_cont | percentile_disc | permissions | pi | power | predict
+    | product | publishingservername | pwdcompare | pwdencrypt | quantile
+    | quarter | quotename | radians | rand | rank
+    | regexp_(?: count | instr | like | matches | replace | split_to_table
+      | substr )
+    | replace | replicate | reverse | right | right_shift | round | row_number
+    | rowcount_big | rtrim | schema_id | schema_name | scope_identity | second
+    | semantickeyphrasetable | semanticsimilaritydetailstable
+    | semanticsimilaritytable | serverproperty
+    | session_(?: context | id | user ) | sessionproperty | set_bit
+    | shortest_path | sign | signbyasymkey | signbycert | sin
+    | smalldatetimefromparts | soundex | space | sql_variant_property | sqrt
+    | square | stats_date | stdev | stdevp | str
+    | string_(?: agg | escape | split ) | stuff | substring | sum
+    | suser_(?: id | name | sid | sname ) | switchoffset | symkeyproperty
+    | sysdatetime | sysdatetimeoffset | system_user | sysutcdatetime | tan
+    | tertiary_weights | textptr | textvalid | timefromparts | todatetimeoffset
+    | translate | trigger_nestlevel | trim | try_(?: cast | convert | parse )
+    | type_id | type_name | typeproperty | unicode | unistr | upper | user
+    | user_id | user_name | var | varp
+    | vector_(?: distance | norm | normalize | search ) | vectorproperty
+    | verifysignedbyasymkey | verifysignedbycert | version | week | write
+    | xact_state | year )
+  # methods of the built-in types
+  builtin_methods: |-
+    (?xi: collectionaggregate | convexhullaggregate | envelopeaggregate | exist
+    | getancestor | getdescendant | getlevel | getreparentedvalue | getroot
+    | isdescendantof | lat | long | makevalid | modify | nodes | parse
+    | pathname | point | query | reduce | starea | stasbinary | stastext
+    | stbuffer | stcontains | stdifference | stdimension | stdisjoint
+    | stdistance | stendpoint | stequals | stgeometryn | stgeometrytype
+    | stgeomfromtext | stgeomfromwkb | stintersection | stintersects
+    | stisempty | stisvalid | stlength | stlinefromtext | stnumgeometries
+    | stnumpoints | stpointfromtext | stpointn | stpolyfromtext | stsrid
+    | ststartpoint | stsymdifference | stunion | stwithin | stx | sty
+    | tostring | unionaggregate | value )
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: |-

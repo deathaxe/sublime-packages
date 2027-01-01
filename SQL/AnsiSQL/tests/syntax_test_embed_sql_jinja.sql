@@ -360,7 +360,7 @@ SELECT fn_{{ x }}(a) FROM t;
 --               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                         ^ - meta.statement
---        ^^^^^^^ support.function.sql
+--        ^^^^^^^ variable.function.sql
 --               ^ punctuation.section.arguments.begin.sql
 
 -- a tag between routine name and arguments
@@ -875,7 +875,7 @@ CALL {{ t }}(1);
 --   ^^^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
 --          ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --             ^ - meta.statement - meta.function-call - meta.group
---   ^^^^^^^ support.function.sql
+--   ^^^^^^^ variable.function.sql
 
 -- CALL <placeholder>(1); (comment before the name)
 CALL /* c */ {{ t }}(1);
@@ -884,7 +884,7 @@ CALL /* c */ {{ t }}(1);
 --           ^^^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
 --                  ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                     ^ - meta.statement - meta.function-call - meta.group
---           ^^^^^^^ support.function.sql
+--           ^^^^^^^ variable.function.sql
 --   ^^^^^^^ comment.block.sql
 
 -- ALTER TABLE <placeholder> ADD CHECK (a > 0); (comments before names)
@@ -1828,7 +1828,7 @@ CALL
 --^^^^^ meta.statement.call.sql
 -- ^^^^ comment.block.sql
 {{ t }}(1);
--- <- meta.statement.call.sql meta.function-call.identifier.sql support.function.sql meta.interpolation.test - meta.group
+-- <- meta.statement.call.sql meta.function-call.identifier.sql variable.function.sql meta.interpolation.test - meta.group
 --^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
 --     ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --        ^ - meta.statement - meta.function-call - meta.group

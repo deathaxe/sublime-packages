@@ -6825,6 +6825,163 @@ variables:
   # https://dev.mysql.com/doc/refman/26.10/en/aggregate-functions.html
   additional_aggregate_functions: |-
     (?xi: bit_(?: and | or | xor ) | std | stddev | variance )
+  builtin_functions: |-
+    (?xi: abs | acos | add_months | adddate | addtime | aes_decrypt
+    | aes_encrypt | against | any_value | area | asbinary | ascii | asin
+    | astext | aswkb | aswkt
+    | asymmetric_(?: decrypt | derive | encrypt | sign | verify )
+    | asynchronous_(?: connection_failover_add_managed
+      | connection_failover_add_source | connection_failover_delete_managed
+      | connection_failover_delete_source | connection_failover_reset )
+    | atan | atan2
+    | audit_(?: api_message_emit_udf | log_encryption_password_get
+      | log_encryption_password_set | log_filter_flush
+      | log_filter_remove_filter | log_filter_remove_user
+      | log_filter_set_filter | log_filter_set_user | log_read
+      | log_read_bookmark | log_rotate )
+    | avg | benchmark | bin | bin_to_uuid | binlog_gtid_pos
+    | bit_(?: and | count | length | or | xor ) | boundary | buffer | cast
+    | ceil | ceiling | centroid | char | char_length | character_length
+    | charset | chr | coalesce | coercibility | collation
+    | column_(?: add | check | create | delete | exists | get | json | list )
+    | compress | concat | concat_ws | connection_id | contains | conv | convert
+    | convert_tz | convexhull | cos | cot | count | crc32 | crc32c
+    | create_(?: asymmetric_priv_key | asymmetric_pub_key | dh_parameters
+      | digest )
+    | crosses | cume_dist | curdate
+    | current_(?: date | role | role_in | time | timestamp | user | user_in )
+    | curtime | database | date | date_(?: add | format | sub ) | datediff
+    | day | dayname | dayofmonth | dayofweek | dayofyear | decode
+    | decode_histogram | decode_oracle | default | degrees | dense_rank
+    | des_decrypt | des_encrypt | dimension | disjoint | distance | elt
+    | encode | encrypt | endpoint | envelope | equals | etag | exp | export_set
+    | exteriorring | extract | extractvalue | field | find_in_set
+    | firewall_(?: group_delist | group_enlist | group_remove | group_rename )
+    | first_value | floor | flush_rewrite_rules | format | format_bytes
+    | format_pico_time | found_rows
+    | from_(?: base64 | days | unixtime | vector )
+    | gen_(?: blacklist | blocklist | dictionary | dictionary_drop
+      | dictionary_load | range | rnd_canada_sin | rnd_email | rnd_iban
+      | rnd_pan | rnd_ssn | rnd_uk_nin | rnd_us_phone | rnd_uuid )
+    | geohash | geomcollection | geomcollfromtext | geomcollfromwkb
+    | geometrycollection | geometrycollectionfromtext
+    | geometrycollectionfromwkb | geometryfromtext | geometryfromwkb
+    | geometryn | geometrytype | geomfromtext | geomfromwkb | get_format
+    | get_lock | glength | greatest
+    | group_(?: concat | replication_disable_member_action
+      | replication_enable_member_action
+      | replication_get_communication_protocol
+      | replication_get_write_concurrency | replication_reset_member_actions
+      | replication_set_as_primary | replication_set_communication_protocol
+      | replication_set_write_concurrency
+      | replication_switch_to_multi_primary_mode
+      | replication_switch_to_single_primary_mode )
+    | grouping | gtid_subset | gtid_subtract | hex | hour | icu_version | if
+    | ifnull | inet6_aton | inet6_ntoa | inet_aton | inet_ntoa | insert | instr
+    | interiorringn | intersects
+    | is_(?: free_lock | ipv4 | ipv4_compat | ipv4_mapped | ipv6 | used_lock
+      | uuid )
+    | isclosed | isempty | isnull | isring | issimple | isvalid
+    | json_(?: array | array_append | array_insert | array_intersect | arrayagg
+      | compact | contains | contains_path | depth | detailed | duality_object
+      | equals | exists | extract | insert | key_value | keys | length | loose
+      | merge | merge_patch | merge_preserve | normalize | object
+      | object_filter_keys | object_to_array | objectagg | overlaps | pretty
+      | query | quote | remove | replace | schema_valid
+      | schema_validation_report | search | set | storage_free | storage_size
+      | table | type | unquote | valid | value )
+    | kdf
+    | keyring_(?: aws_rotate_cmk | aws_rotate_keys | hashicorp_update_config
+      | key_fetch | key_generate | key_length_fetch | key_remove | key_store
+      | key_type_fetch )
+    | lag | last_(?: day | insert_id | value ) | lastval | latfromgeohash
+    | lcase | lead | least | left | length | linefromtext | linefromwkb
+    | linestring | linestringfromtext | linestringfromwkb | ln | load_file
+    | load_rewrite_rules | localtime | localtimestamp | locate | log | log10
+    | log2 | longfromgeohash | lower | lpad | ltrim | make_set | makedate
+    | maketime
+    | mask_(?: canada_sin | iban | inner | outer | pan | pan_relaxed | ssn
+      | uk_nin | uuid )
+    | masking_(?: dictionaries_flush | dictionary_remove | dictionary_term_add
+      | dictionary_term_remove )
+    | master_gtid_wait | master_pos_wait | match | max | mbrcontains
+    | mbrcoveredby | mbrcovers | mbrdisjoint | mbrequal | mbrequals
+    | mbrintersects | mbroverlaps | mbrtouches | mbrwithin | md5 | median
+    | microsecond | mid | min | minute
+    | mle_(?: session_reset | session_state | set_session_state )
+    | mlinefromtext | mlinefromwkb | mod | month | monthname | mpointfromtext
+    | mpointfromwkb | mpolyfromtext | mpolyfromwkb | multilinestring
+    | multilinestringfromtext | multilinestringfromwkb | multipoint
+    | multipointfromtext | multipointfromwkb | multipolygon
+    | multipolygonfromtext | multipolygonfromwkb
+    | mysql_(?: firewall_flush_status | query_attribute_string
+      | rest_service_restart | rest_service_start | rest_service_stop )
+    | name_const | natural_sort_key | nextval | normalize_statement | now
+    | nth_value | ntile | nullif | numgeometries | numinteriorrings | numpoints
+    | nvl | nvl2 | oct | octet_length | old_password
+    | option_(?: tracker_option_register | tracker_option_unregister
+      | tracker_usage_get | tracker_usage_set )
+    | ord | password | percent_rank | percentile_cont | percentile_disc
+    | period_add | period_diff | pi | point | pointfromgeohash | pointfromtext
+    | pointfromwkb | pointn | pointonsurface | polyfromtext | polyfromwkb
+    | polygon | polygonfromtext | polygonfromwkb | position | pow | power
+    | ps_current_thread_id | ps_thread_id | quarter | quote | radians | rand
+    | random_bytes | rank
+    | read_(?: firewall_group_allowlist | firewall_groups | firewall_users
+      | firewall_whitelist )
+    | regexp_(?: instr | like | replace | substr ) | release_all_locks
+    | release_lock | repeat | replace | reverse | right | roles_graphml | round
+    | row_count | row_number | rpad | rtrim | schema | sec_to_time | second
+    | service_(?: get_read_locks | get_write_locks | release_locks )
+    | session_user | set_firewall_group_mode | set_firewall_mode | setval
+    | sformat | sha | sha1 | sha2 | sign | simplify | sin | sleep | soundex
+    | source_pos_wait | space
+    | spider_(?: bg_direct_sql | copy_tables | direct_sql
+      | flush_table_mon_cache )
+    | sqrt | srid
+    | st_(?: area | asbinary | asgeojson | astext | aswkb | aswkt | boundary
+      | buffer | buffer_strategy | centroid | collect | contains | convexhull
+      | crosses | difference | dimension | disjoint | distance
+      | distance_sphere | endpoint | envelope | equals | exteriorring
+      | frechetdistance | geohash | geomcollfromtext | geomcollfromtxt
+      | geomcollfromwkb | geometrycollectionfromtext
+      | geometrycollectionfromwkb | geometryfromtext | geometryfromwkb
+      | geometryn | geometrytype | geomfromgeojson | geomfromtext | geomfromwkb
+      | hausdorffdistance | interiorringn | intersection | intersects
+      | isclosed | isempty | isring | issimple | isvalid | latfromgeohash
+      | latitude | length | linefromtext | linefromwkb | lineinterpolatepoint
+      | lineinterpolatepoints | linestringfromtext | linestringfromwkb
+      | longfromgeohash | longitude | makeenvelope | mlinefromtext
+      | mlinefromwkb | mpointfromtext | mpointfromwkb | mpolyfromtext
+      | mpolyfromwkb | multilinestringfromtext | multilinestringfromwkb
+      | multipointfromtext | multipointfromwkb | multipolygonfromtext
+      | multipolygonfromwkb | numgeometries | numinteriorring
+      | numinteriorrings | numpoints | overlaps | pointatdistance
+      | pointfromgeohash | pointfromtext | pointfromwkb | pointn
+      | pointonsurface | polyfromtext | polyfromwkb | polygonfromtext
+      | polygonfromwkb | relate | simplify | srid | startpoint | swapxy
+      | symdifference | touches | transform | union | validate | within | x
+      | y )
+    | startpoint | statement_digest | statement_digest_text | std | stddev
+    | stddev_pop | stddev_samp | str_to_date | strcmp | string_to_vector
+    | subdate | substr | substring | substring_index | subtime | sum | sys_guid
+    | sysdate | system_user | tan | time | time_format | time_to_sec | timediff
+    | timestamp | timestampadd | timestampdiff
+    | to_(?: base64 | char | days | number | seconds | vector ) | touches
+    | trim | trunc | truncate | ucase | uncompress | uncompressed_length
+    | unhex | unix_timestamp | updatexml | upper | user
+    | utc_(?: date | time | timestamp ) | uuid
+    | uuid_(?: short | to_bin | v4 | v7 ) | validate
+    | validate_password_strength | values | var_pop | var_samp | variance
+    | vec_(?: distance | distance_cosine | distance_euclidean | fromtext
+      | totext )
+    | vector_(?: dim | distance | to_string ) | version
+    | version_(?: tokens_delete | tokens_edit | tokens_lock_exclusive
+      | tokens_lock_shared | tokens_set | tokens_show | tokens_unlock
+      | with_update )
+    | wait_for_executed_gtid_set | week | weekday | weekofyear | weight_string
+    | wsrep_(?: last_seen_gtid | last_written_gtid | sync_wait_upto_gtid ) | x
+    | y | year | yearweek )
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_(?: role | user ) )
   # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html

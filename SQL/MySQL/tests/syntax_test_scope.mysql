@@ -1809,9 +1809,9 @@ SELECT (x).m(1), f(1) . g(2) FROM t;
 --                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
 --                                 ^ - meta.statement
 --        ^ punctuation.accessor.dot.sql
---         ^ support.function.sql
+--         ^ variable.function.sql
 --                    ^ punctuation.accessor.dot.sql
---                      ^ support.function.sql
+--                      ^ variable.function.sql
 
 -- <direct invocation>: a method is no built-in type or function of the same name
 SELECT (x).char(1) * 2 FROM t;
@@ -1823,7 +1823,7 @@ SELECT (x).char(1) * 2 FROM t;
 --             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                           ^ - meta.statement
---         ^^^^ support.function.sql - storage
+--         ^^^^ variable.function.sql - storage
 --                 ^ keyword.operator.arithmetic.sql - constant
 
 -- <field reference>: a reserved word behind a dot is no method name
@@ -12016,7 +12016,7 @@ CALL p(1, @x);
 --    ^^^^^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --           ^ - meta.statement - meta.function-call - meta.group
 -- ^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.separator.arguments.sql
@@ -12032,7 +12032,7 @@ CALL p;
 --   ^ meta.statement.call.sql meta.function-call.identifier.sql
 --    ^ - meta.statement - meta.function-call
 -- ^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- CALL <database name> . <procedure name> ( <expression> )
@@ -12057,7 +12057,7 @@ CALL p # c
 -- ^^ meta.statement.call.sql - meta.function-call
 --   ^^ meta.statement.call.sql meta.function-call.identifier.sql
 --     ^^^^ meta.statement.call.sql - meta.function-call
---   ^ support.function.sql
+--   ^ variable.function.sql
 --     ^^^ comment.line.number-sign.sql
    (1);
 -- <- meta.statement.call.sql - meta.function-call - meta.group
@@ -27200,7 +27200,7 @@ FOR r IN c (1, 2) DO SET x = r.a; END FOR;
 --                  ^ - meta.statement
 --                   ^^^^^^^^^^^ meta.statement.set.sql
 --                              ^^^^^^^^^^ - meta.statement
---       ^ support.function.sql
+--       ^ variable.function.sql
 --                ^^ keyword.control.loop.begin.sql
 
 -- FOR <record name> IN ( <select statement> ) DO <statement list> END FOR (MariaDB)
@@ -36194,7 +36194,7 @@ SELECT :1a, @@1x, 2x(3);
 --      ^^ variable.parameter.sql
 --          ^^ variable.language.sql punctuation.definition.variable.sql
 --            ^^ variable.language.sql
---                ^^ support.function.sql
+--                ^^ variable.function.sql
 
 -- <identifier> (digits only are no name: no <alias>, no <variable>)
 SELECT * FROM t 5;
@@ -36230,9 +36230,9 @@ SELECT a$b(1), c$ (2);
 --             ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
 --                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                   ^ - meta.statement - meta.function-call - meta.group
---     ^^^ support.function.sql
+--     ^^^ variable.function.sql
 --        ^ punctuation.section.arguments.begin.sql
---             ^^ support.function.sql
+--             ^^ variable.function.sql
 --                ^ punctuation.section.arguments.begin.sql
 
 -- <default clause> ::= DEFAULT <routine invocation> (<function name> may contain $)
@@ -36245,7 +36245,7 @@ CREATE TABLE t (c int DEFAULT a$b(1));
 --                               ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                   ^ - meta.statement - meta.function-call - meta.group
---                            ^^^ support.function.sql
+--                            ^^^ variable.function.sql
 --                               ^ punctuation.section.arguments.begin.sql
 
 -- <statement> $$ (see <delimiter command>): $$ ends the statement, it is no part of a name
@@ -38367,6 +38367,359 @@ SELECT 1 UNION SELECT 1 LIMIT 1 OFFSET o;
 --                      ^^^^^ keyword.other.sql
 --                              ^^^^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT <built-in function> , <user function> , <look-alike name> FROM <table name>
+SELECT abs(a), my_abs(a), abs_(a), ceil (a) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+-- ^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                        ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                               ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                 ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                         ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                ^ - meta.statement
+--     ^^^ support.function.sql
+--             ^^^^^^ variable.function.sql
+--                        ^^^^ variable.function.sql
+--                                 ^^^^ support.function.sql
+
+-- SELECT * FROM <table function>
+SELECT * FROM my_rows(1) AS r, abs(1) AS s, s.abs(1) AS u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                             ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                   ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                            ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                  ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                       ^ - meta.statement
+--            ^^^^^^^ variable.function.sql
+--                             ^^^ support.function.sql
+--                                            ^^^ variable.function.sql
+
+-- SELECT <spatial function> , <user function>
+SELECT geohash(a), my_geohash(a);
+-- <- meta.statement.select.sql - meta.function-call.identifier
+-- ^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--               ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                 ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                              ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^^^ support.function.sql
+--                 ^^^^^^^^^^ variable.function.sql
+
+-- SELECT <built-in function> ( ) [ , ... ] (all listed ones: none is a user function)
+SELECT abs(), acos(), add_months(), adddate(), addtime(), aes_decrypt(), aes_encrypt();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT against(), any_value(), area(), asbinary(), ascii(), asin(), astext(), aswkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT aswkt(), asymmetric_decrypt(), asymmetric_derive(), asymmetric_encrypt();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asymmetric_sign(), asymmetric_verify();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asynchronous_connection_failover_add_managed();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asynchronous_connection_failover_add_source();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asynchronous_connection_failover_delete_managed();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asynchronous_connection_failover_delete_source();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT asynchronous_connection_failover_reset(), atan(), atan2();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT audit_api_message_emit_udf(), audit_log_encryption_password_get();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT audit_log_encryption_password_set(), audit_log_filter_flush();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT audit_log_filter_remove_filter(), audit_log_filter_remove_user();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT audit_log_filter_set_filter(), audit_log_filter_set_user(), audit_log_read();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT audit_log_read_bookmark(), audit_log_rotate(), avg(), benchmark(), bin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT bin_to_uuid(), binlog_gtid_pos(), bit_and(), bit_count(), bit_length(), bit_or();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT bit_xor(), boundary(), buffer(), cast(), ceil(), ceiling(), centroid(), char();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT char_length(), character_length(), charset(), chr(), coalesce(), coercibility();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT collation(), column_add(), column_check(), column_create(), column_delete();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT column_exists(), column_get(), column_json(), column_list(), compress(), concat();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT concat_ws(), connection_id(), contains(), conv(), convert(), convert_tz();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT convexhull(), cos(), cot(), count(), crc32(), crc32c();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT create_asymmetric_priv_key(), create_asymmetric_pub_key(), create_dh_parameters();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT create_digest(), crosses(), cume_dist(), curdate(), current_date(), current_role();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_role_in(), current_time(), current_timestamp(), current_user();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_user_in(), curtime(), database(), date(), date_add(), date_format();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT date_sub(), datediff(), day(), dayname(), dayofmonth(), dayofweek(), dayofyear();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT decode(), decode_histogram(), decode_oracle(), default(), degrees(), dense_rank();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT des_decrypt(), des_encrypt(), dimension(), disjoint(), distance(), elt(), encode();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT encrypt(), endpoint(), envelope(), equals(), etag(), exp(), export_set();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT exteriorring(), extract(), extractvalue(), field(), find_in_set();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT firewall_group_delist(), firewall_group_enlist(), firewall_group_remove();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT firewall_group_rename(), first_value(), floor(), flush_rewrite_rules(), format();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT format_bytes(), format_pico_time(), found_rows(), from_base64(), from_days();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT from_unixtime(), from_vector(), gen_blacklist(), gen_blocklist(), gen_dictionary();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT gen_dictionary_drop(), gen_dictionary_load(), gen_range(), gen_rnd_canada_sin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT gen_rnd_email(), gen_rnd_iban(), gen_rnd_pan(), gen_rnd_ssn(), gen_rnd_uk_nin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT gen_rnd_us_phone(), gen_rnd_uuid(), geohash(), geomcollection();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT geomcollfromtext(), geomcollfromwkb(), geometrycollection();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT geometrycollectionfromtext(), geometrycollectionfromwkb(), geometryfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT geometryfromwkb(), geometryn(), geometrytype(), geomfromtext(), geomfromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT get_format(), get_lock(), glength(), greatest(), group_concat();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_disable_member_action();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_enable_member_action();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_get_communication_protocol();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_get_write_concurrency();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_reset_member_actions(), group_replication_set_as_primary();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_set_communication_protocol();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_set_write_concurrency();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_switch_to_multi_primary_mode();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT group_replication_switch_to_single_primary_mode(), grouping(), gtid_subset();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT gtid_subtract(), hex(), hour(), icu_version(), if(), ifnull(), inet6_aton();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT inet6_ntoa(), inet_aton(), inet_ntoa(), insert(), instr(), interiorringn();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT intersects(), is_free_lock(), is_ipv4(), is_ipv4_compat(), is_ipv4_mapped();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT is_ipv6(), is_used_lock(), is_uuid(), isclosed(), isempty(), isnull(), isring();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT issimple(), isvalid(), json_array(), json_array_append(), json_array_insert();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_array_intersect(), json_arrayagg(), json_compact(), json_contains();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_contains_path(), json_depth(), json_detailed(), json_duality_object();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_equals(), json_exists(), json_extract(), json_insert(), json_key_value();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_keys(), json_length(), json_loose(), json_merge(), json_merge_patch();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_merge_preserve(), json_normalize(), json_object(), json_object_filter_keys();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_object_to_array(), json_objectagg(), json_overlaps(), json_pretty();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_query(), json_quote(), json_remove(), json_replace(), json_schema_valid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_schema_validation_report(), json_search(), json_set(), json_storage_free();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_storage_size(), json_table(), json_type(), json_unquote(), json_valid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_value(), kdf(), keyring_aws_rotate_cmk(), keyring_aws_rotate_keys();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT keyring_hashicorp_update_config(), keyring_key_fetch(), keyring_key_generate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT keyring_key_length_fetch(), keyring_key_remove(), keyring_key_store();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT keyring_key_type_fetch(), lag(), last_day(), last_insert_id(), last_value();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT lastval(), latfromgeohash(), lcase(), lead(), least(), left(), length();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT linefromtext(), linefromwkb(), linestring(), linestringfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT linestringfromwkb(), ln(), load_file(), load_rewrite_rules(), localtime();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT localtimestamp(), locate(), log(), log10(), log2(), longfromgeohash(), lower();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT lpad(), ltrim(), make_set(), makedate(), maketime(), mask_canada_sin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mask_iban(), mask_inner(), mask_outer(), mask_pan(), mask_pan_relaxed();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mask_ssn(), mask_uk_nin(), mask_uuid(), masking_dictionaries_flush();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT masking_dictionary_remove(), masking_dictionary_term_add();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT masking_dictionary_term_remove(), master_gtid_wait(), master_pos_wait(), match();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT max(), mbrcontains(), mbrcoveredby(), mbrcovers(), mbrdisjoint(), mbrequal();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mbrequals(), mbrintersects(), mbroverlaps(), mbrtouches(), mbrwithin(), md5();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT median(), microsecond(), mid(), min(), minute(), mle_session_reset();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mle_session_state(), mle_set_session_state(), mlinefromtext(), mlinefromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mod(), month(), monthname(), mpointfromtext(), mpointfromwkb(), mpolyfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mpolyfromwkb(), multilinestring(), multilinestringfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT multilinestringfromwkb(), multipoint(), multipointfromtext(), multipointfromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT multipolygon(), multipolygonfromtext(), multipolygonfromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mysql_firewall_flush_status(), mysql_query_attribute_string();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mysql_rest_service_restart(), mysql_rest_service_start();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mysql_rest_service_stop(), name_const(), natural_sort_key(), nextval();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT normalize_statement(), now(), nth_value(), ntile(), nullif(), numgeometries();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT numinteriorrings(), numpoints(), nvl(), nvl2(), oct(), octet_length();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT old_password(), option_tracker_option_register();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT option_tracker_option_unregister(), option_tracker_usage_get();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT option_tracker_usage_set(), ord(), password(), percent_rank(), percentile_cont();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT percentile_disc(), period_add(), period_diff(), pi(), point(), pointfromgeohash();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT pointfromtext(), pointfromwkb(), pointn(), pointonsurface(), polyfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT polyfromwkb(), polygon(), polygonfromtext(), polygonfromwkb(), position(), pow();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT power(), ps_current_thread_id(), ps_thread_id(), quarter(), quote(), radians();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT rand(), random_bytes(), rank(), read_firewall_group_allowlist();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT read_firewall_groups(), read_firewall_users(), read_firewall_whitelist();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regexp_instr(), regexp_like(), regexp_replace(), regexp_substr();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT release_all_locks(), release_lock(), repeat(), replace(), reverse(), right();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT roles_graphml(), round(), row_count(), row_number(), rpad(), rtrim(), schema();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT sec_to_time(), second(), service_get_read_locks(), service_get_write_locks();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT service_release_locks(), session_user(), set_firewall_group_mode();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT set_firewall_mode(), setval(), sformat(), sha(), sha1(), sha2(), sign();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT simplify(), sin(), sleep(), soundex(), source_pos_wait(), space();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT spider_bg_direct_sql(), spider_copy_tables(), spider_direct_sql();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT spider_flush_table_mon_cache(), sqrt(), srid(), st_area(), st_asbinary();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_asgeojson(), st_astext(), st_aswkb(), st_aswkt(), st_boundary(), st_buffer();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_buffer_strategy(), st_centroid(), st_collect(), st_contains(), st_convexhull();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_crosses(), st_difference(), st_dimension(), st_disjoint(), st_distance();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_distance_sphere(), st_endpoint(), st_envelope(), st_equals(), st_exteriorring();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_frechetdistance(), st_geohash(), st_geomcollfromtext(), st_geomcollfromtxt();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_geomcollfromwkb(), st_geometrycollectionfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_geometrycollectionfromwkb(), st_geometryfromtext(), st_geometryfromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_geometryn(), st_geometrytype(), st_geomfromgeojson(), st_geomfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_geomfromwkb(), st_hausdorffdistance(), st_interiorringn(), st_intersection();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_intersects(), st_isclosed(), st_isempty(), st_isring(), st_issimple();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_isvalid(), st_latfromgeohash(), st_latitude(), st_length(), st_linefromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_linefromwkb(), st_lineinterpolatepoint(), st_lineinterpolatepoints();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_linestringfromtext(), st_linestringfromwkb(), st_longfromgeohash();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_longitude(), st_makeenvelope(), st_mlinefromtext(), st_mlinefromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_mpointfromtext(), st_mpointfromwkb(), st_mpolyfromtext(), st_mpolyfromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_multilinestringfromtext(), st_multilinestringfromwkb(), st_multipointfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_multipointfromwkb(), st_multipolygonfromtext(), st_multipolygonfromwkb();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_numgeometries(), st_numinteriorring(), st_numinteriorrings(), st_numpoints();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_overlaps(), st_pointatdistance(), st_pointfromgeohash(), st_pointfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_pointfromwkb(), st_pointn(), st_pointonsurface(), st_polyfromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_polyfromwkb(), st_polygonfromtext(), st_polygonfromwkb(), st_relate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_simplify(), st_srid(), st_startpoint(), st_swapxy(), st_symdifference();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_touches(), st_transform(), st_union(), st_validate(), st_within(), st_x();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT st_y(), startpoint(), statement_digest(), statement_digest_text(), std(), stddev();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT stddev_pop(), stddev_samp(), str_to_date(), strcmp(), string_to_vector();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT subdate(), substr(), substring(), substring_index(), subtime(), sum(), sys_guid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT sysdate(), system_user(), tan(), time(), time_format(), time_to_sec(), timediff();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT timestamp(), timestampadd(), timestampdiff(), to_base64(), to_char(), to_days();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT to_number(), to_seconds(), to_vector(), touches(), trim(), trunc(), truncate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT ucase(), uncompress(), uncompressed_length(), unhex(), unix_timestamp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT updatexml(), upper(), user(), utc_date(), utc_time(), utc_timestamp(), uuid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT uuid_short(), uuid_to_bin(), uuid_v4(), uuid_v7(), validate();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT validate_password_strength(), values(), var_pop(), var_samp(), variance();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT vec_distance(), vec_distance_cosine(), vec_distance_euclidean(), vec_fromtext();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT vec_totext(), vector_dim(), vector_distance(), vector_to_string(), version();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT version_tokens_delete(), version_tokens_edit(), version_tokens_lock_exclusive();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT version_tokens_lock_shared(), version_tokens_set(), version_tokens_show();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT version_tokens_unlock(), version_with_update(), wait_for_executed_gtid_set();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT week(), weekday(), weekofyear(), weight_string(), wsrep_last_seen_gtid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT wsrep_last_written_gtid(), wsrep_sync_wait_upto_gtid(), x(), y(), year();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT yearweek();
+--     ^^^^^^^^^^ - variable.function
 
 -- ----------------------------------------------------------------------------
 -- SET statements

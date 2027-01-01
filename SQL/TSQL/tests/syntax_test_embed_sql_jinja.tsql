@@ -339,7 +339,7 @@ SELECT fn_{{ x }}(a) FROM t;
 --               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                         ^ - meta.statement
---        ^^^^^^^ support.function.sql
+--        ^^^^^^^ variable.function.sql
 --               ^ punctuation.section.arguments.begin.sql
 
 -- a tag between routine name and arguments

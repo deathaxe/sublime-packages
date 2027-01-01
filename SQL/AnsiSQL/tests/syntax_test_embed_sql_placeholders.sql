@@ -535,7 +535,7 @@ CALL {t}(1);
 --   ^^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
 --      ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --         ^ - meta.statement - meta.function-call - meta.group
---   ^^^ support.function.sql constant.other.placeholder.test
+--   ^^^ variable.function.sql constant.other.placeholder.test
 
 -- CALL <placeholder>(1); (comment before the name)
 CALL /* c */ {t}(1);
@@ -545,7 +545,7 @@ CALL /* c */ {t}(1);
 --              ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --                 ^ - meta.statement - meta.function-call - meta.group
 --   ^^^^^^^ comment.block.sql
---           ^^^ support.function.sql constant.other.placeholder.test
+--           ^^^ variable.function.sql constant.other.placeholder.test
 
 -- DROP VIEW <placeholder>; (words on several lines)
 DROP
@@ -690,7 +690,7 @@ CALL
 --^^^^^ meta.statement.call.sql
 -- ^^^^ comment.block.sql
 {t}(1);
--- <- meta.statement.call.sql meta.function-call.identifier.sql support.function.sql constant.other.placeholder.test - meta.group
+-- <- meta.statement.call.sql meta.function-call.identifier.sql variable.function.sql constant.other.placeholder.test - meta.group
 --^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
 -- ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --    ^ - meta.statement - meta.function-call - meta.group

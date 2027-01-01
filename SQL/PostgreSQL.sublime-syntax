@@ -7071,6 +7071,206 @@ variables:
   # https://www.postgresql.org/docs/current/sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED
   named_argument_operator: |-
     (?x: => | := )
+  builtin_functions: |-
+    (?xi: abbrev | abs | acldefault | aclexplode | acos | acosd | acosh | age
+    | akeys | any_value | area | armor
+    | array_(?: agg | append | cat | dims | fill | length | lower | ndims
+      | position | positions | prepend | remove | replace | reverse | sample
+      | shuffle | sort | to_json | to_string | to_tsvector | upper )
+    | ascii | asin | asind | asinh | atan | atan2 | atan2d | atand | atanh
+    | avals | avg | bit_(?: and | count | length | or | xor ) | bool_and
+    | bool_or | bound_box | box
+    | brin_(?: desummarize_range | summarize_new_values | summarize_range )
+    | broadcast | btrim | cardinality | casefold | cast | cbrt | ceil | ceiling
+    | center | char_length | character_length | chr | circle | clock_timestamp
+    | coalesce | col_description | concat | concat_ws | connectby | convert
+    | convert_from | convert_to | corr | cos | cosd | cosh | cot | cotd | count
+    | covar_pop | covar_samp | crc32 | crc32c | crosstab | crypt | cume_dist
+    | current_(?: catalog | database | date | query | role | schema | schemas
+      | setting | time | timestamp | user )
+    | currval | cursor_to_xml | cursor_to_xmlschema | daitch_mokotoff
+    | database_(?: to_xml | to_xml_and_xmlschema | to_xmlschema )
+    | date_(?: add | bin | part | subtract | trunc ) | datemultirange
+    | daterange | dearmor | decode | decrypt | decrypt_iv | defined | degrees
+    | dense_rank | diagonal | diameter | difference | digest | div | dmetaphone
+    | dmetaphone_alt | each | encode | encrypt | encrypt_iv
+    | enum_(?: first | last | range ) | erf | erfc | error_on_null | every
+    | exist | exp | extract | factorial | family | fips_mode | first_value
+    | floor | format | format_type | gamma | gcd
+    | gen_(?: random_bytes | random_uuid | salt ) | generate_series
+    | generate_subscripts | get_(?: bit | byte | current_ts_config )
+    | gin_clean_pending_list | greatest | grouping
+    | has_(?: any_column_privilege | column_privilege | database_privilege
+      | foreign_data_wrapper_privilege | function_privilege
+      | language_privilege | largeobject_privilege | parameter_privilege
+      | schema_privilege | sequence_privilege | server_privilege
+      | table_privilege | tablespace_privilege | type_privilege )
+    | height | hmac | host | hostmask | hstore
+    | hstore_(?: to_array | to_json | to_json_loose | to_jsonb | to_jsonb_loose
+      | to_matrix )
+    | icu_unicode_version | index
+    | inet_(?: client_addr | client_port | merge | same_family | server_addr
+      | server_port )
+    | initcap | int4multirange | int4range | int8multirange | int8range
+    | isclosed | isempty | isfinite | isopen | json
+    | json_(?: agg | agg_strict | array | array_elements | array_elements_text
+      | array_length | arrayagg | build_array | build_object | each | each_text
+      | exists | extract_path | extract_path_text | object | object_agg
+      | object_agg_strict | object_agg_unique | object_agg_unique_strict
+      | object_keys | objectagg | populate_record | populate_recordset | query
+      | scalar | serialize | strip_nulls | table | to_record | to_recordset
+      | to_tsvector | typeof | value )
+    | jsonb_(?: agg | agg_strict | array_elements | array_elements_text
+      | array_length | build_array | build_object | each | each_text
+      | extract_path | extract_path_text | insert | object | object_agg
+      | object_agg_strict | object_agg_unique | object_agg_unique_strict
+      | object_keys | path_exists | path_exists_tz | path_match | path_match_tz
+      | path_query | path_query_array | path_query_array_tz | path_query_first
+      | path_query_first_tz | path_query_tz | populate_record
+      | populate_record_valid | populate_recordset | pretty | set | set_lax
+      | strip_nulls | to_record | to_recordset | to_tsvector | typeof )
+    | justify_(?: days | hours | interval ) | lag | last_value | lastval | lca
+    | lcm | lead | least | left | length | levenshtein | levenshtein_less_equal
+    | lgamma | line | ln | localtime | localtimestamp | log | log10 | lower
+    | lower_inc | lower_inf | lpad | lseg | ltree2text | ltrim
+    | macaddr8_set7bit
+    | make_(?: date | interval | time | timestamp | timestamptz ) | makeaclitem
+    | masklen | max | md5 | merge_action | metaphone | min | min_scale | mod
+    | mode | multirange | multirange_minus_multi | mxid_age | netmask | network
+    | nextval | nlevel | normal_rand | normalize | now | npoints | nth_value
+    | ntile | nullif | num_nonnulls | num_nulls | nummultirange | numnode
+    | numrange | obj_description | octet_length | overlay | parse_ident | path
+    | pclose | percent_rank | percentile_cont | percentile_disc
+    | pg_(?: advisory_lock | advisory_lock_shared | advisory_unlock
+      | advisory_unlock_all | advisory_unlock_shared | advisory_xact_lock
+      | advisory_xact_lock_shared | available_wal_summaries | backend_pid
+      | backup_start | backup_stop | basetype | blocking_pids | cancel_backend
+      | char_to_encoding | clear_attribute_stats | clear_extended_stats
+      | clear_relation_stats | client_encoding | collation_actual_version
+      | collation_is_visible | column_compression | column_size
+      | column_toast_chunk_id | conf_load_time | control_checkpoint
+      | control_init | control_recovery | control_system
+      | conversion_is_visible | copy_logical_replication_slot
+      | copy_physical_replication_slot | create_logical_replication_slot
+      | create_physical_replication_slot | create_restore_point
+      | current_logfile | current_snapshot | current_wal_flush_lsn
+      | current_wal_insert_lsn | current_wal_lsn | current_xact_id
+      | current_xact_id_if_assigned | database_collation_actual_version
+      | database_size | describe_object | drop_replication_slot
+      | encoding_to_char | event_trigger_ddl_commands
+      | event_trigger_dropped_objects | event_trigger_table_rewrite_oid
+      | event_trigger_table_rewrite_reason | export_snapshot
+      | filenode_relation | function_is_visible | get_acl
+      | get_catalog_foreign_keys | get_constraintdef | get_expr
+      | get_function_arguments | get_function_identity_arguments
+      | get_function_result | get_functiondef | get_indexdef | get_keywords
+      | get_loaded_modules | get_multixact_members | get_multixact_stats
+      | get_object_address | get_partition_constraintdef | get_partkeydef
+      | get_ruledef | get_sequence_data | get_serial_sequence
+      | get_statisticsobjdef | get_triggerdef | get_userbyid | get_viewdef
+      | get_wal_replay_pause_state | get_wal_resource_managers
+      | get_wal_summarizer_state | has_role | identify_object
+      | identify_object_as_address | import_system_collations
+      | index_column_has_property | index_has_property | indexam_has_property
+      | indexes_size | input_error_info | input_is_valid | is_in_recovery
+      | is_other_temp_schema | is_wal_replay_paused | jit_available
+      | last_committed_xact | last_wal_receive_lsn | last_wal_replay_lsn
+      | last_xact_replay_timestamp | listening_channels
+      | log_backend_memory_contexts | log_standby_snapshot
+      | logical_emit_message | logical_slot_get_binary_changes
+      | logical_slot_get_changes | logical_slot_peek_binary_changes
+      | logical_slot_peek_changes | ls_archive_statusdir | ls_dir | ls_logdir
+      | ls_logicalmapdir | ls_logicalsnapdir | ls_replslotdir | ls_summariesdir
+      | ls_tmpdir | ls_waldir | mcv_list_items | my_temp_schema
+      | notification_queue_usage | notify | numa_available | opclass_is_visible
+      | operator_is_visible | opfamily_is_visible | options_to_table
+      | partition_ancestors | partition_root | partition_tree
+      | postmaster_start_time | promote | read_binary_file | read_file
+      | relation_filenode | relation_filepath | relation_size | reload_conf
+      | replication_origin_advance | replication_origin_create
+      | replication_origin_drop | replication_origin_oid
+      | replication_origin_progress | replication_origin_session_is_setup
+      | replication_origin_session_progress | replication_origin_session_reset
+      | replication_origin_session_setup | replication_origin_xact_reset
+      | replication_origin_xact_setup | replication_slot_advance
+      | restore_attribute_stats | restore_extended_stats
+      | restore_relation_stats | rotate_logfile | safe_snapshot_blocking_pids
+      | settings_get_flags | size_bytes | size_pretty | sleep | sleep_for
+      | sleep_until | snapshot_xip | snapshot_xmax | snapshot_xmin
+      | split_walfile_name | stat_clear_snapshot | stat_file
+      | stat_get_activity | stat_get_backend_activity
+      | stat_get_backend_activity_start | stat_get_backend_client_addr
+      | stat_get_backend_client_port | stat_get_backend_dbid
+      | stat_get_backend_idset | stat_get_backend_io | stat_get_backend_pid
+      | stat_get_backend_start | stat_get_backend_subxact
+      | stat_get_backend_userid | stat_get_backend_wait_event
+      | stat_get_backend_wait_event_type | stat_get_backend_wal
+      | stat_get_backend_xact_start | stat_get_snapshot_timestamp
+      | stat_get_xact_blocks_fetched | stat_get_xact_blocks_hit | stat_reset
+      | stat_reset_backend_stats | stat_reset_replication_slot
+      | stat_reset_shared | stat_reset_single_function_counters
+      | stat_reset_single_table_counters | stat_reset_slru
+      | stat_reset_subscription_stats | stat_statements | stat_statements_reset
+      | statistics_obj_is_visible | switch_wal | sync_replication_slots
+      | table_is_visible | table_size | tablespace_databases
+      | tablespace_location | tablespace_size | terminate_backend
+      | total_relation_size | trigger_depth | try_advisory_lock
+      | try_advisory_lock_shared | try_advisory_xact_lock
+      | try_advisory_xact_lock_shared | ts_config_is_visible
+      | ts_dict_is_visible | ts_parser_is_visible | ts_template_is_visible
+      | type_is_visible | typeof | visible_in_snapshot | wal_lsn_diff
+      | wal_replay_pause | wal_replay_resume | wal_summary_contents
+      | walfile_name | walfile_name_offset | xact_commit_timestamp
+      | xact_commit_timestamp_origin | xact_status )
+    | pgp_(?: armor_headers | key_id | pub_decrypt | pub_decrypt_bytea
+      | pub_encrypt | pub_encrypt_bytea | sym_decrypt | sym_decrypt_bytea
+      | sym_encrypt | sym_encrypt_bytea )
+    | phraseto_tsquery | pi | plainto_tsquery | point | polygon | popen
+    | populate_record | position | power
+    | query_(?: to_xml | to_xml_and_xmlschema | to_xmlschema ) | querytree
+    | quote_(?: ident | literal | nullable ) | radians | radius | random
+    | random_normal | range_(?: agg | intersect_agg | merge | minus_multi )
+    | rank
+    | regexp_(?: count | instr | like | match | matches | replace
+      | split_to_array | split_to_table | substr )
+    | regr_(?: avgx | avgy | count | intercept | r2 | slope | sxx | sxy | syy )
+    | repeat | replace | reverse | right | round | row
+    | row_(?: number | security_active | to_json ) | rpad | rtrim | scale
+    | schema_(?: to_xml | to_xml_and_xmlschema | to_xmlschema ) | session_user
+    | set_(?: bit | byte | config | limit | masklen ) | setseed | setval
+    | setweight | sha224 | sha256 | sha384 | sha512 | shobj_description
+    | show_limit | show_trgm | sign | similarity | sin | sind | sinh | skeys
+    | slice | slope | soundex | split_part | sqrt | starts_with
+    | statement_timestamp | stddev | stddev_pop | stddev_samp
+    | strict_word_similarity | string_(?: agg | to_array | to_table ) | strip
+    | strpos | subltree | subpath | substr | substring | sum
+    | suppress_redundant_updates_trigger | svals | system_user
+    | table_(?: to_xml | to_xml_and_xmlschema | to_xmlschema ) | tan | tand
+    | tanh | text | text2ltree | tid_block | tid_offset | timeofday
+    | to_(?: ascii | bin | char | date | hex | json | jsonb | number | oct
+      | regclass | regcollation | regdatabase | regnamespace | regoper
+      | regoperator | regproc | regprocedure | regrole | regtype | regtypemod
+      | timestamp | tsquery | tsvector )
+    | transaction_timestamp | translate | treat | trim | trim_array
+    | trim_scale | trunc
+    | ts_(?: debug | delete | filter | headline | lexize | parse | rank
+      | rank_cd | rewrite | stat | token_type )
+    | tsmultirange | tsquery_phrase | tsrange | tstzmultirange | tstzrange
+    | tsvector_(?: to_array | update_trigger | update_trigger_column )
+    | txid_(?: current | current_if_assigned | current_snapshot | snapshot_xip
+      | snapshot_xmax | snapshot_xmin | status | visible_in_snapshot )
+    | unaccent | unicode_assigned | unicode_version | unistr | unnest | upper
+    | upper_inc | upper_inf | user
+    | uuid_(?: extract_timestamp | extract_version | generate_v1
+      | generate_v1mc | generate_v3 | generate_v4 | generate_v5 | nil | ns_dns
+      | ns_oid | ns_url | ns_x500 )
+    | uuidv4 | uuidv7 | var_pop | var_samp | variance | version
+    | websearch_to_tsquery | width | width_bucket | word_similarity
+    | xml_(?: is_well_formed | is_well_formed_content
+      | is_well_formed_document )
+    | xmlagg | xmlattributes | xmlcomment | xmlconcat | xmlelement | xmlexists
+    | xmlforest | xmlnamespaces | xmlparse | xmlpi | xmlroot | xmlserialize
+    | xmltable | xmltext | xpath | xpath_exists )
   set_returning_functions: |-
     (?xi: generate_series | generate_subscripts
     | jsonb?_array_elements(?:_text)? | jsonb?_each(?:_text)?

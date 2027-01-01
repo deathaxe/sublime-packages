@@ -796,11 +796,11 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                   ^ meta.function-call.identifier.sql - meta.statement
 --  ^^^^^^ support.type.sql
 --        ^^ punctuation.accessor.double-colon.sql
---          ^^^^^^ support.function.sql
+--          ^^^^^^ variable.function.sql
 --                 ^ punctuation.section.arguments.begin.sql
 --                         ^^^^^^ support.type.sql
 --                                ^^ punctuation.accessor.double-colon.sql
---                                   ^ support.function.sql
+--                                   ^ variable.function.sql
 
 -- <dereference operation> ::= <reference value expression> -> <attribute name>
     r -> name , r->name
@@ -978,19 +978,19 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                      ^^^^^ meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql - meta.statement
 --                                           ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                    ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
---  ^ support.function.sql
+--  ^ variable.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --      ^^^^^ keyword.other.sql
 --            ^ punctuation.section.arguments.end.sql
 --              ^ punctuation.separator.sequence.sql
---                ^ support.function.sql
+--                ^ variable.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                    ^ meta.column-name.sql
 --                      ^ punctuation.separator.arguments.sql
 --                        ^^^^^ keyword.other.sql
 --                              ^ punctuation.section.arguments.end.sql
 --                                ^ punctuation.separator.sequence.sql
---                                  ^ support.function.sql
+--                                  ^ variable.function.sql
 --                                    ^ punctuation.section.arguments.begin.sql
 --                                      ^^^^ support.function.sql
 --                                           ^ punctuation.section.arguments.begin.sql
@@ -1150,9 +1150,9 @@ SELECT (x).m(1), f(1) . g(2) FROM t;
 --                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
 --                                 ^ - meta.statement
 --        ^ punctuation.accessor.dot.sql
---         ^ support.function.sql
+--         ^ variable.function.sql
 --                    ^ punctuation.accessor.dot.sql
---                      ^ support.function.sql
+--                      ^ variable.function.sql
 
 -- <direct invocation>: a method is no built-in type or function of the same name
 SELECT (x).char(1) * 2 FROM t;
@@ -1164,7 +1164,7 @@ SELECT (x).char(1) * 2 FROM t;
 --             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                           ^ - meta.statement
---         ^^^^ support.function.sql - storage
+--         ^^^^ variable.function.sql - storage
 --                 ^ keyword.operator.arithmetic.sql - constant
 
 -- <array element reference> ::= <array value expression> [ <numeric value expression> ]
@@ -3357,7 +3357,7 @@ CALL p(1, 'x');
 --           ^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --            ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.separator.arguments.sql
@@ -3375,7 +3375,7 @@ CALL p();
 --    ^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --      ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ punctuation.section.arguments.end.sql
 --      ^ punctuation.terminator.statement.sql
@@ -3402,7 +3402,7 @@ CALL p
 --^^^ meta.statement.call.sql - meta.function-call
 --   ^ meta.statement.call.sql meta.function-call.identifier.sql
 --^^ keyword.other.verb.sql
---   ^ support.function.sql
+--   ^ variable.function.sql
     (1, 2);
 -- <- meta.statement.call.sql - meta.function-call - meta.group
 --^^ meta.statement.call.sql - meta.function-call - meta.group
@@ -3423,7 +3423,7 @@ CALL p /* c */ (1);
 --     ^^^^^^^^ meta.statement.call.sql - meta.function-call - meta.group
 --             ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --                ^ - meta.statement - meta.function-call - meta.group
---   ^ support.function.sql
+--   ^ variable.function.sql
 --     ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --             ^ punctuation.section.arguments.begin.sql
 --              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3437,7 +3437,7 @@ CALL p(1) + 2;
 --    ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --       ^^^^ meta.statement.call.sql - meta.function-call - meta.group
 --           ^ - meta.statement
---   ^ support.function.sql
+--   ^ variable.function.sql
 --        ^ keyword.operator.arithmetic.sql
 --          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --           ^ punctuation.terminator.statement.sql
@@ -4410,7 +4410,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0 AND f(VALUE, a) < 5 OR NOT (VALUE IN
 --                                ^^^^^ variable.language.sql - meta.column-name
 --                                      ^ keyword.operator.comparison.sql
 --                                          ^^^ keyword.operator.logical.sql
---                                              ^ support.function.sql
+--                                              ^ variable.function.sql
 --                                                ^^^^^ variable.language.sql - meta.column-name
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.column-name.sql
@@ -4562,7 +4562,7 @@ CREATE DOMAIN d AS u CHECK (s.f(VALUE) AND s.WHERE (VALUE));
 --                                                         ^ - meta.statement - meta.domain - meta.group
 --                            ^ variable.function.sql
 --                              ^^^^^ variable.language.sql - meta.column-name
---                                           ^^^^^ support.function.sql
+--                                           ^^^^^ variable.function.sql
 --                                                  ^^^^^ variable.language.sql - meta.column-name
 
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE = ANY ( ... ) ... VALUE LIKE ( ... ) ... EXISTS ( ... ) )
@@ -5816,7 +5816,7 @@ CREATE FULLTEXT INDEX idx ON tmp (id);
 --              ^^^^^ meta.column-name.sql
 --                    ^^^ meta.column-name.sql
 --                        ^^ keyword.other.sql - meta.column-name
---                           ^^^ support.function.sql
+--                           ^^^ variable.function.sql
 --                               ^ punctuation.section.arguments.begin.sql
 --                                ^^ meta.column-name.sql
 --                                  ^ punctuation.section.arguments.end.sql
@@ -6480,7 +6480,7 @@ CREATE PROCEDURE p (a INTEGER DEFAULT 1) LANGUAGE SQL BEGIN ATOMIC CALL q(a); EN
 --                                                    ^^^^^ keyword.other.verb.begin.sql
 --                                                          ^^^^^^ keyword.other.sql
 --                                                                 ^^^^ keyword.other.verb.sql
---                                                                      ^ support.function.sql
+--                                                                      ^ variable.function.sql
 --                                                                       ^ punctuation.section.arguments.begin.sql
 --                                                                        ^ meta.column-name.sql
 --                                                                         ^ punctuation.section.arguments.end.sql
@@ -6873,7 +6873,7 @@ CREATE PROCEDURE p () CALL q();
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^^ keyword.other.verb.sql
---                         ^ support.function.sql
+--                         ^ variable.function.sql
 --                          ^ punctuation.section.arguments.begin.sql
 --                           ^ punctuation.section.arguments.end.sql
 --                            ^ punctuation.terminator.statement.sql
@@ -11176,7 +11176,7 @@ CREATE TABLE t (a INT DEFAULT s.t::m());
 --                                     ^ - meta.statement - meta.table - meta.group
 --                            ^ meta.database-name.sql
 --                              ^ support.type.sql
---                                 ^ support.function.sql
+--                                 ^ variable.function.sql
 
 -- CREATE TABLE <table name> ( <column definition> , ... ) (reserved words are no column names)
 CREATE TABLE t (both int, array int);
@@ -16430,7 +16430,7 @@ UPDATE t SET a = 2 * f(3 * b, 4 * c), d = (e) * 5;
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                 ^ keyword.operator.arithmetic.sql
---                   ^ support.function.sql
+--                   ^ variable.function.sql
 --                    ^ punctuation.section.arguments.begin.sql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ keyword.operator.arithmetic.sql
@@ -18132,7 +18132,7 @@ SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP /* c */ now() u;
 --                                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
 --                                                           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
 --                                                             ^ - meta.statement
---                                                      ^^^ support.function.sql
+--                                                      ^^^ variable.function.sql
 --                                                            ^ meta.table-name.sql
 
 -- <array aggregate function> , <extract expression> , <cast specification>
@@ -25230,7 +25230,7 @@ SELECT "T"::"m"(1) FROM t;
 --     ^^^ support.type.sql
 --     ^ punctuation.definition.identifier.begin.sql
 --        ^^ punctuation.accessor.double-colon.sql
---          ^^^ support.function.sql
+--          ^^^ variable.function.sql
 --             ^ punctuation.section.arguments.begin.sql
 
 -- SELECT <schema name> . <delimited type name> :: <method name> ( 1 ) FROM <table name>
@@ -25245,7 +25245,7 @@ SELECT s."T"::m(1) FROM t;
 --      ^ punctuation.accessor.dot.sql
 --       ^^^ support.type.sql
 --          ^^ punctuation.accessor.double-colon.sql
---            ^ support.function.sql
+--            ^ variable.function.sql
 
 -- SELECT <delimited identifier> FROM <delimited identifier>
 SELECT "a""b" FROM "t""""u";
@@ -26402,7 +26402,7 @@ SELECT a LIKE CONCAT('\%_', b) ESCAPE '\', c LIKE UPPER('d_') ESCAPE '!', e LIKE
 --                                                            ^^^^^^ keyword.operator.comparison.sql
 --                                                                               ^^^^^^ support.function.sql
 --                                                                                       ^ string.quoted.single.sql constant.other.wildcard.percent.sql
---                                                                                           ^^^^^^^ support.function.sql
+--                                                                                           ^^^^^^^ variable.function.sql
 --                                                                                                      ^^^ string.quoted.single.sql - constant
 --                                                                                                           ^^^^ string.quoted.single.sql - constant
 --                                                                                                                  ^^^^^^ keyword.operator.comparison.sql
@@ -26936,7 +26936,7 @@ SELECT udty::m, s.t::m(1) FROM a;
 --     ^^^^ support.type.sql - storage
 --              ^ meta.database-name.sql
 --                ^ support.type.sql
---                   ^ support.function.sql
+--                   ^ variable.function.sql
 
 -- <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <descriptor name> (incomplete)
 ALLOCATE;
@@ -27379,7 +27379,7 @@ SELECT * FROM f /* c */ (1) AS y, t /* c */ , u;
 --                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
 --                                             ^ - meta.statement
---            ^ support.function.sql
+--            ^ variable.function.sql
 --                      ^ punctuation.section.arguments.begin.sql
 --                             ^ meta.table-name.sql
 --                                ^ meta.table-name.sql
@@ -27718,6 +27718,119 @@ SELECT FETCH PTF s FROM c;
 --                       ^ - meta.statement
 --           ^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- SELECT <built-in function> , <user function> , <look-alike name> FROM <table name>
+SELECT abs(a), my_abs(a), abs_(a), ceil (a) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                        ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                               ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                 ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                         ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                ^ - meta.statement
+--     ^^^ support.function.sql
+--             ^^^^^^ variable.function.sql
+--                        ^^^^ variable.function.sql
+--                                 ^^^^ support.function.sql
+
+-- SELECT * FROM <table function>
+SELECT * FROM my_rows(1) AS r, abs(1) AS s, s.abs(1) AS u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                             ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                   ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                            ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                  ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                       ^ - meta.statement
+--            ^^^^^^^ variable.function.sql
+--                             ^^^ support.function.sql
+--                                            ^^^ variable.function.sql
+
+-- CREATE DOMAIN <domain name> CHECK ( <built-in function> AND <user function> )
+CREATE DOMAIN d AS int CHECK (abs(VALUE) > my_check(VALUE));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                           ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                            ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                               ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                      ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                                         ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                         ^ - meta.statement - meta.domain - meta.group
+--                            ^^^ support.function.sql
+--                                ^^^^^ variable.language.sql
+--                                         ^^^^^^^^ variable.function.sql
+--                                                  ^^^^^ variable.language.sql
+
+-- CALL <routine name>
+CALL my_proc(1);
+-- <- meta.statement.call.sql - meta.function-call.identifier
+--^^^ meta.statement.call.sql - meta.function-call.identifier
+--   ^^^^^^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--          ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--             ^ - meta.statement - meta.group - meta.function-call.arguments
+--   ^^^^^^^ variable.function.sql
+
+-- SELECT <built-in function> ( ) [ , ... ] (all listed ones: none is a user function)
+SELECT abs(), acos(), any(), any_value(), array_agg(), array_max_cardinality(), asin();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT atan(), avg(), btrim(), cardinality(), cast(), ceil(), ceiling(), char_length();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT character_length(), classifier(), coalesce(), collect(), convert(), corr(), cos();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT cosh(), count(), covar_pop(), covar_samp(), cume_dist(), current_catalog();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_date(), current_default_transform_group(), current_path(), current_role();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_schema(), current_time(), current_timestamp(), current_user();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT dense_rank(), deref(), descriptor(), element(), every(), exists(), exp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT extract(), first(), first_value(), floor(), fusion(), graph_table(), greatest();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT grouping(), intersection(), json(), json_array(), json_arrayagg(), json_exists();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_object(), json_objectagg(), json_query(), json_scalar(), json_serialize();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT json_table(), json_table_primitive(), json_value(), lag(), last(), last_value();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT lead(), least(), left(), listagg(), ln(), localtime(), localtimestamp(), log();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT log10(), lower(), lpad(), ltrim(), match_number(), max(), min(), mod(), next();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT normalize(), nth_value(), ntile(), nullif(), occurrences_regex(), octet_length();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT overlay(), percent_rank(), percentile_cont(), percentile_disc(), period();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT permute(), position(), position_regex(), power(), prev(), rank(), regr_avgx();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regr_avgy(), regr_count(), regr_intercept(), regr_r2(), regr_slope(), regr_sxx();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT regr_sxy(), regr_syy(), right(), row(), row_number(), rpad(), rtrim();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT session_user(), set(), sin(), sinh(), some(), specifictype(), sqrt(), stddev_pop();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT stddev_samp(), substring(), substring_regex(), sum(), system_user(), tan(), tanh();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT translate(), translate_regex(), treat(), trim(), trim_array(), unique(), unnest();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT upper(), user(), value_of(), var_pop(), var_samp(), width_bucket(), xmlagg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
 
 -- ----------------------------------------------------------------------------
 -- SET statements

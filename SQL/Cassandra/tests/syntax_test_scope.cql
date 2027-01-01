@@ -314,9 +314,9 @@ SELECT (x).m(1), f(1) . g(2) FROM t;
 --                          ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
 --                                 ^ - meta.statement
 --        ^ punctuation.accessor.dot.sql
---         ^ support.function.sql
+--         ^ variable.function.sql
 --                    ^ punctuation.accessor.dot.sql
---                      ^ support.function.sql
+--                      ^ variable.function.sql
 
 -- <direct invocation>: a method is no built-in type or function of the same name
 SELECT (x).char(1) * 2 FROM t;
@@ -328,7 +328,7 @@ SELECT (x).char(1) * 2 FROM t;
 --             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                           ^ - meta.statement
---         ^^^^ support.function.sql - storage
+--         ^^^^ variable.function.sql - storage
 --                 ^ keyword.operator.arithmetic.sql - constant
 
 -- <field reference>: a reserved word behind a dot is no method name
@@ -7897,7 +7897,7 @@ SELECT f((set<int>) {1}, (int) ?), (map <text, int>) :m FROM t WHERE v = (vector
 --                                                                                          ^^^^^^ meta.statement.select.sql meta.brackets.cql
 --                                                                                                ^ - meta.statement - meta.brackets
 --^^^^ keyword.other.verb.sql
---     ^ support.function.sql
+--     ^ variable.function.sql
 --      ^ punctuation.section.arguments.begin.sql
 --       ^ punctuation.section.group.begin.sql
 --        ^^^ storage.type.cql
@@ -8309,6 +8309,87 @@ SELECT * FROM t WITH;
 --              ^^^^ keyword.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
+-- SELECT <built-in function> , <user function> , <look-alike name> FROM <table name>
+SELECT abs(a), my_abs(a), abs_(a), exp (a) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                      ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                        ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                               ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                                 ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                        ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                               ^ - meta.statement
+--     ^^^ support.function.sql
+--             ^^^^^^ variable.function.sql
+--                        ^^^^ variable.function.sql
+--                                 ^^^ support.function.sql
+
+-- SELECT * FROM <table name> WHERE <custom index expression>
+SELECT my_expr(a) FROM t WHERE expr(i, 'q');
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--               ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                             ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                 ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                         ^ - meta.statement - meta.group - meta.function-call.arguments
+--     ^^^^^^^ variable.function.sql
+--                             ^^^^ support.function.sql
+
+-- SELECT <built-in function> ( ) [ , ... ] (all listed ones: none is a user function)
+SELECT abs(), ascii_as_blob(), avg(), bigint_as_blob(), blob_as_ascii(), blob_as_bigint();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT blob_as_boolean(), blob_as_counter(), blob_as_date(), blob_as_decimal();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT blob_as_double(), blob_as_duration(), blob_as_float(), blob_as_inet();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT blob_as_int(), blob_as_smallint(), blob_as_text(), blob_as_time();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT blob_as_timestamp(), blob_as_timeuuid(), blob_as_tinyint(), blob_as_uuid();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT blob_as_varchar(), blob_as_varint(), boolean_as_blob(), cast(), collection_avg();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT collection_count(), collection_max(), collection_min(), collection_sum(), count();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT counter_as_blob(), current_date(), current_time(), current_timestamp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT current_timeuuid(), date_as_blob(), decimal_as_blob(), double_as_blob();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT duration_as_blob(), entries(), exp(), expr(), float_as_blob(), floor();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT format_bytes(), format_time(), from_json(), fromjson(), full(), inet_as_blob();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT int_as_blob(), json(), keys(), length(), log(), log10(), map_keys(), map_values();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mask_default(), mask_hash(), mask_inner(), mask_null(), mask_outer();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT mask_replace(), max(), max_timeuuid(), maxtimeuuid(), maxwritetime(), min();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT min_timeuuid(), mintimeuuid(), now(), octet_length(), regexp(), round();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT similarity_cosine(), similarity_dot_product(), similarity_euclidean();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT smallint_as_blob(), sum(), text_as_blob(), time_as_blob(), timestamp_as_blob();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT timeuuid_as_blob(), tinyint_as_blob(), to_date(), to_json(), to_timestamp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT to_unix_timestamp(), todate(), tojson(), token(), totimestamp(), tounixtimestamp();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT ttl(), uuid(), uuid_as_blob(), values(), varchar_as_blob(), varint_as_blob();
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - variable.function
+SELECT writetime();
+--     ^^^^^^^^^^^ - variable.function
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
@@ -8714,7 +8795,7 @@ UPDATE t SET a = 7 % 3, b = c % f(2 % 1) WHERE d = 1;
 --                        ^ keyword.operator.assignment.sql
 --                          ^ meta.column-name.sql
 --                            ^ keyword.operator.arithmetic.sql
---                              ^ support.function.sql
+--                              ^ variable.function.sql
 --                               ^ punctuation.section.arguments.begin.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ keyword.operator.arithmetic.sql

@@ -389,8 +389,11 @@ contexts:
       set: maybe-domain-check-regex-argument-list
     # (the remaining ones keep their argument lists, VALUE is a name there)
     - include: built-in-bracketed-scalar-function-call
+    - match: \b{{builtin_functions}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-domain-check-argument-list
     - match: ''
-      set: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+      set: [maybe-domain-check-argument-list, function-call-name-meta, inside-unquoted-identifier-part]
 
   maybe-domain-check-argument-list:
     - meta_content_scope: meta.function-call.identifier.sql
@@ -3825,16 +3828,9 @@ contexts:
   inside-call-routine-name:
     - meta_include_prototype: false
     - include: never-function-name
-    - match: '{{qualifier_begin}}'
-      set: qualified-function-call-name
     - match: '{{identifier_begin}}'
-      set: [routine-name-meta, identifier-part]
+      set: qualified-function-call-name
     - include: else-pop
-
-  routine-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: support.function.sql
-    - include: maybe-further-identifier
 
   call-qualifier-meta:
     # (not namespace-qualifier, which clears the scope of the name, too)
@@ -5592,12 +5588,12 @@ contexts:
   inside-static-method-invocation:
     - match: '::'
       scope: punctuation.accessor.double-colon.sql
-      set: maybe-static-method-name
+      set: maybe-method-name
     - include: else-pop
 
-  maybe-static-method-name:
+  maybe-method-name:
     - match: '{{identifier_begin}}'
-      set: [maybe-function-call-argument-list, routine-name-meta, identifier-part]
+      set: [maybe-function-call-argument-list, function-call-name-meta, identifier-part]
     - include: else-pop
 
   user-defined-type-name-meta:
@@ -6255,11 +6251,6 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  function-call-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.function.sql
-    - include: maybe-further-identifier
-
   function-calls:
     # <function call> ::= <aggregate function> | <routine invocation> | ...
     # (the built-in functions document their own productions)
@@ -6304,7 +6295,7 @@ contexts:
     - meta_include_prototype: false
     - include: built-in-bracketed-function-call
     - match: ''
-      set: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+      set: [maybe-function-call-argument-list, function-call-name-meta, inside-unquoted-identifier-part]
 
   built-in-bracketed-function-call:
     # calls of built-in functions which require a bracket: only contexts reached
@@ -6314,6 +6305,7 @@ contexts:
     # placeholders passes that lookahead, too
     - include: built-in-aggregate-function-call
     - include: built-in-bracketed-scalar-function-call
+    - include: built-in-listed-function-call
 
   built-in-aggregate-function-call:
     # <aggregate function> ::= COUNT ( * ) [ <aggregate filter clause> ]
@@ -6880,6 +6872,16 @@ contexts:
       scope: punctuation.separator.arguments.sql
       pop: 1
     - include: else-pop
+
+  built-in-listed-function-call:
+    - match: \b{{builtin_functions}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-function-call-argument-list
+
+  function-call-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.function.sql
+    - include: maybe-further-identifier
 
   maybe-function-call-argument-list:
     - meta_include_prototype: false
@@ -7820,17 +7822,14 @@ contexts:
       set:
         - maybe-table-alias
         - maybe-graph-table-argument-list
-    - match: '{{qualifier_begin}}'
-      set:
-        - maybe-table-alias
-        - maybe-function-call-argument-list
-        - qualified-function-call-name
+    - match: \b{{builtin_functions}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: [maybe-table-alias, maybe-function-call-argument-list]
     - match: ''
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
-        - routine-name-meta
-        - field-identifier
+        - qualified-function-call-name
 
   table-name-not-function-call:
     - meta_include_prototype: false
@@ -10325,9 +10324,7 @@ contexts:
         1: punctuation.accessor.dot.sql
       push:
         - maybe-operator
-        - maybe-function-call-argument-list
-        - routine-name-meta
-        - identifier-part
+        - maybe-method-name
     - match: \.
       scope: punctuation.accessor.dot.sql
       push: [maybe-operator, column-name-meta, field-identifier]
@@ -12542,6 +12539,31 @@ variables:
     | min | percentile_(?: cont | disc )
     | regr_(?: avgx | avgy | count | intercept | r2 | slope | sxx | sxy | syy )
     | some | stddev_(?: pop | samp ) | sum | var_(?: pop | samp ) | xmlagg )
+  # built-in functions without rules of their own (see the completions)
+  builtin_functions: |-
+    (?xi: abs | acos | any | any_value | array_agg | array_max_cardinality
+    | asin | atan | avg | btrim | cardinality | cast | ceil | ceiling
+    | char_length | character_length | classifier | coalesce | collect
+    | convert | corr | cos | cosh | count | covar_pop | covar_samp | cume_dist
+    | current_(?: catalog | date | default_transform_group | path | role
+      | schema | time | timestamp | user )
+    | dense_rank | deref | descriptor | element | every | exists | exp
+    | extract | first | first_value | floor | fusion | graph_table | greatest
+    | grouping | intersection | json
+    | json_(?: array | arrayagg | exists | object | objectagg | query | scalar
+      | serialize | table | table_primitive | value )
+    | lag | last | last_value | lead | least | left | listagg | ln | localtime
+    | localtimestamp | log | log10 | lower | lpad | ltrim | match_number | max
+    | min | mod | next | normalize | nth_value | ntile | nullif
+    | occurrences_regex | octet_length | overlay | percent_rank
+    | percentile_cont | percentile_disc | period | permute | position
+    | position_regex | power | prev | rank
+    | regr_(?: avgx | avgy | count | intercept | r2 | slope | sxx | sxy | syy )
+    | right | row | row_number | rpad | rtrim | session_user | set | sin | sinh
+    | some | specifictype | sqrt | stddev_pop | stddev_samp | substring
+    | substring_regex | sum | system_user | table | tan | tanh | translate
+    | translate_regex | treat | trim | trim_array | unique | unnest | upper
+    | user | value_of | var_pop | var_samp | width_bucket | xmlagg )
   builtin_scalar_functions: |-
     (?xi: current_(?: catalog | date | default_transform_group | path | schema
       | time(?:stamp)? )
