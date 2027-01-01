@@ -49,7 +49,11 @@ contexts:
     # the host removes the backslash of an escaped quote: it is a quote of SQL
     - match: \\\n
       scope: constant.character.escape.newline.js
-    - match: \\(?![`'"])(?:u\{\h+\}|u\h{4}|x\h\h|.)
+    # an escaped backslash of SQL; a lone one is left to SQL, which may escape
+    # a quote or a token of a regular expression with it
+    - match: (?:\\\\){2}
+      scope: constant.character.escape.js
+    - match: \\(?![`'"\\])(?:u\{\h+\}|u\h{4}|x\h\h|.)
       scope: constant.character.escape.js
 
   template-backtick-escapes:

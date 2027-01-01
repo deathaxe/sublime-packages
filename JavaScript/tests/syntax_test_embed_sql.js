@@ -72,6 +72,24 @@ FROM t`
 /*^^ keyword.other.sql
 /*    ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
 
+/* a backslash of the SQL, doubled for JavaScript, escapes a quote of the SQL */
+var sql = sql`SELECT E'b\\'c', 'd\\', x FROM t`
+/*                   ^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.string.sql */
+/*                           ^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.string.sql */
+/*                             ^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.string.sql */
+/*                                  ^^^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.string.sql */
+/*                      ^^^ constant.character.escape.sql */
+/*                                    ^ meta.column-name.sql */
+/*                                      ^^^^ keyword.other.sql */
+/*                                            ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* escapes of a regular expression of the SQL */
+var sql = sql`SELECT a FROM t WHERE a ~ '\\(\\d+' AND b = 1`
+/*                                       ^^^ constant.character.escape */
+/*                                          ^^^ keyword.control.character-class */
+/*                                                ^^^ keyword.operator.logical.sql */
+/*                                                         ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
 /* ---------------------------------------------------------------------------- */
 /* Interpolation */
 /* ---------------------------------------------------------------------------- */
