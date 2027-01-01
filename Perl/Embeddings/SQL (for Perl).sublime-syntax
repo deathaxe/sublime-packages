@@ -1,0 +1,73 @@
+%YAML 1.2
+---
+# SQL within interpolating heredocs
+scope: source.sql.interpolated.perl
+version: 2
+hidden: true
+
+extends: Packages/SQL/SQL.sublime-syntax
+
+contexts:
+
+  prototype:
+    - meta_prepend: true
+    - include: perl-escapes
+    - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
+    - include: perl-interpolations
+
+  comment-prototype:
+    - meta_prepend: true
+    - include: perl-escapes
+    - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
+    - include: perl-interpolations
+
+  identifier-prototype:
+    - meta_prepend: true
+    - include: perl-escapes
+    - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
+    - include: perl-interpolations
+
+  string-prototype:
+    - meta_prepend: true
+    - include: perl-escapes
+    - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
+    - include: perl-string-interpolations
+
+  perl-escapes:
+    # quotes and backslashes are escaped for SQL, see the variables
+    # https://perldoc.perl.org/perlop#Quote-and-Quote-like-Operators
+    - match: \\(?:x\{\h*\}|x\h{1,2}|N\{[^}]*\}|[0-7]{1,3}|[^\\'"])
+      scope: constant.character.escape.perl
+
+  perl-interpolations:
+    # hashes are not interpolated, `%` is an operator or a wildcard
+    - match: (?={{perl_variable_begin}})
+      push:
+        - - meta_scope: meta.interpolation.perl
+          - include: arrow-before-item-access
+          - include: Packages/Perl/Perl.sublime-syntax#maybe-item-access
+        - Packages/Perl/Perl.sublime-syntax#variables-interpolation-body
+
+  perl-string-interpolations:
+    - match: (?={{perl_variable_begin}})
+      push:
+        - - clear_scopes: 1  # remove 'string'
+          - meta_scope: meta.interpolation.perl
+          - include: arrow-before-item-access
+          - include: Packages/Perl/Perl.sublime-syntax#maybe-item-access
+        - Packages/Perl/Perl.sublime-syntax#variables-interpolation-body
+
+  arrow-before-item-access:
+    - match: ->(?=[\[{])
+      scope: punctuation.accessor.arrow.perl
+
+variables:
+  # the host may escape quotes
+  double_quote: \\?"
+  # an SQL backslash is escaped by the host, too
+  backslash: \\\\
+  perl_variable_begin: '[$@][{\w:^$]'
+  # an interpolation or a placeholder may stand for a name
+  # (keeps dialects from reading them as operators, too)
+  interpolation_start: |-
+    (?x: {{perl_variable_begin}} | %(?:\d+\$)?[-+\#0]*\d*(?:\.\d+)?[bcdeEfFgGiosuxX] )

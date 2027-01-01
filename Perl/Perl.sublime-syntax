@@ -980,13 +980,20 @@ contexts:
         4: punctuation.definition.tag.end.perl
       set: [string-heredoc-json, string-heredoc-expr]
     # embedded sql
-    - match: \s*((['"]?)(\s*SQL)(\2))
+    - match: \s*((')(\s*SQL)('))
       captures:
         1: meta.tag.heredoc.perl
         2: punctuation.definition.tag.begin.perl
         3: entity.name.tag.heredoc.sql.perl
         4: punctuation.definition.tag.end.perl
       set: [string-heredoc-sql, string-heredoc-expr]
+    - match: \s*((\"?)(\s*SQL)(\2))
+      captures:
+        1: meta.tag.heredoc.perl
+        2: punctuation.definition.tag.begin.perl
+        3: entity.name.tag.heredoc.sql.perl
+        4: punctuation.definition.tag.end.perl
+      set: [string-heredoc-sql-interpolated, string-heredoc-expr]
     # embedded xml
     - match: \s*((['"]?)(\s*XML)(\2))
       captures:
@@ -1072,6 +1079,15 @@ contexts:
       embed: scope:source.sql
       escape: (?=^ *SQL$)
 
+  string-heredoc-sql-interpolated:
+    - meta_content_scope: source.sql.embedded.perl
+    - match: ^\3$
+      scope: meta.tag.heredoc.perl entity.name.tag.heredoc.sql.perl
+      pop: true
+    - match: ''
+      embed: scope:source.sql.interpolated.perl
+      escape: (?=^ *SQL$)
+
   string-heredoc-xml:
     - meta_content_scope: text.xml.embedded.perl
     - match: ^\3$
@@ -1135,13 +1151,20 @@ contexts:
         4: punctuation.definition.tag.end.perl
       set: [string-indented-heredoc-json, string-heredoc-expr]
     # embedded sql
-    - match: \s*((['"]?)(\s*SQL)(\2))
+    - match: \s*((')(\s*SQL)('))
       captures:
         1: meta.tag.heredoc.perl
         2: punctuation.definition.tag.begin.perl
         3: entity.name.tag.heredoc.sql.perl
         4: punctuation.definition.tag.end.perl
       set: [string-indented-heredoc-sql, string-heredoc-expr]
+    - match: \s*((\"?)(\s*SQL)(\2))
+      captures:
+        1: meta.tag.heredoc.perl
+        2: punctuation.definition.tag.begin.perl
+        3: entity.name.tag.heredoc.sql.perl
+        4: punctuation.definition.tag.end.perl
+      set: [string-indented-heredoc-sql-interpolated, string-heredoc-expr]
     # embedded xml
     - match: \s*((['"]?)(\s*XML)(\2))
       captures:
@@ -1227,6 +1250,17 @@ contexts:
       pop: true
     - match: ''
       embed: scope:source.sql
+      escape: (?=^ *SQL$)
+
+  string-indented-heredoc-sql-interpolated:
+    - meta_content_scope: source.sql.embedded.perl
+    - match: ^[ \t]*(\3)$
+      scope: meta.tag.heredoc.perl
+      captures:
+        1: entity.name.tag.heredoc.sql.perl
+      pop: true
+    - match: ''
+      embed: scope:source.sql.interpolated.perl
       escape: (?=^ *SQL$)
 
   string-indented-heredoc-xml:
@@ -1820,6 +1854,17 @@ contexts:
         1: punctuation.definition.placeholder.perl
         2: punctuation.separator.decimal.perl
     - include: merge-conflict-markers
+
+  sql-placeholders:
+    # like literal-common, but without the space flag, so that modulo
+    # operators and wildcards of LIKE patterns are left alone
+    # https://perldoc.perl.org/functions/sprintf
+    - match: '%%'
+      scope: constant.character.escape.perl
+    - match: (%)(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[bcdeEfFgGiosuxX](?![[:alnum:]])
+      scope: constant.other.placeholder.perl
+      captures:
+        1: punctuation.definition.placeholder.perl
 
 ###[ REGEXP ]#################################################################
 
