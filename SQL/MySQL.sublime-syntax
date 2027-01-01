@@ -6559,6 +6559,10 @@ contexts:
     - match: \?[>|]
       scope: constant.other.assertion.regexp.sql
       pop: 1
+    # recursion, subroutine calls and references by name (PCRE2)
+    - match: \?(?:R|[+-]?\d+|(?:&|P[>=])\w+)
+      scope: keyword.other.backref-and-recursion.regexp.sql
+      pop: 1
 
 ###[ LITERAL STRINGS ]#########################################################
 
