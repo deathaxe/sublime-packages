@@ -4450,6 +4450,9 @@ contexts:
     # partition parameters
     - match: \b(?i:current|history)\b
       scope: storage.modifier.mysql
+    # (MariaDB) PARTITION <partition name> DEFAULT: the default partition
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
     - include: mysql-values
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql

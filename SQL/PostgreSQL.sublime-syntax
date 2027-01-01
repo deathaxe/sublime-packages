@@ -1462,7 +1462,11 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set: pgsql-inside-partition-bound-for-clause
-    - include: maybe-default-constant
+    # the default partition takes the place of a bound specification
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   pgsql-inside-partition-bound-for-clause:
     - match: \b(?i:values)\b
@@ -3964,7 +3968,7 @@ contexts:
     - include: pgsql-parameter-group
     - include: pgsql-with-parameter-group-clauses
     - match: \b(?i:binary|csv)\b
-      scope: constant.language.psql
+      scope: storage.modifier.psql
     - match: \b(?i:freeze|header)\b
       scope: variable.parameter.sql
     - match: \b(?i:delimiters?|encoding|escape|null|quote)\b
@@ -4003,7 +4007,7 @@ contexts:
     # <copy source> ::= <file name> | PROGRAM <command> | STDIN | STDOUT
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:program)\b
-      scope: constant.language.psql
+      scope: keyword.other.psql
     - match: \b(?i:stdin|stdout)\b
       scope: constant.language.psql
       pop: 1
@@ -4013,7 +4017,7 @@ contexts:
     # (COPY BINARY <table name>: before version 7.3)
     - meta_include_prototype: false
     - match: \b(?i:binary)\b
-      scope: constant.language.psql
+      scope: storage.modifier.psql
     - include: expect-table-name
 
 ###[ CURSOR STATEMENTS ]#######################################################

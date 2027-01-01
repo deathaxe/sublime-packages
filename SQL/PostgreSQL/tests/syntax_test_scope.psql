@@ -5871,7 +5871,7 @@ ALTER TABLE t ATTACH PARTITION p DEFAULT;
 --            ^^^^^^ keyword.other.verb.sql
 --                   ^^^^^^^^^ keyword.other.noun.sql
 --                             ^ meta.table-name.sql
---                               ^^^^^^^ constant.language.default.sql
+--                               ^^^^^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> DETACH PARTITION <partition name> CONCURRENTLY
@@ -6903,6 +6903,15 @@ ALTER TABLE n ATTACH PARTITION p FOR VALUES FROM (MAXVALUE) TO (MINVALUE);
 --                                                ^^^^^^^^ constant.language.psql
 --                                                              ^^^^^^^^ constant.language.psql
 --                                                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ATTACH PARTITION <partition name> (incomplete)
+ALTER TABLE t ATTACH PARTITION p;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                              ^ - meta.statement - meta.table
+--                   ^^^^^^^^^ keyword.other.noun.sql
+--                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
@@ -9476,7 +9485,7 @@ COPY t FROM PROGRAM 'zcat data.gz';
 --^^ keyword.other.verb.sql
 --   ^ meta.table-name.sql
 --     ^^^^ keyword.other.sql
---          ^^^^^^^ constant.language.psql
+--          ^^^^^^^ keyword.other.psql
 --                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^ string.quoted.single.sql
 --                        ^^^^^^^ string.quoted.single.sql
@@ -9530,7 +9539,7 @@ COPY (SELECT 1) TO PROGRAM 'gzip > f.gz';
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
 --              ^^ keyword.other.sql
---                 ^^^^^^^ constant.language.psql
+--                 ^^^^^^^ keyword.other.psql
 --                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^^^^ string.quoted.single.sql
 --                               ^ string.quoted.single.sql
@@ -9567,7 +9576,7 @@ COPY t FROM PROGRAM 'cat f' (FREEZE);
 --                         ^ meta.statement.copy.sql - meta.string - meta.group
 --                          ^^^^^^^^ meta.statement.copy.sql meta.group.sql
 --                                  ^ - meta.statement - meta.group
---          ^^^^^^^ constant.language.psql
+--          ^^^^^^^ keyword.other.psql
 --                           ^^^^^^ variable.parameter.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> ) WITH ( <parameter name> = <value> )
@@ -9625,7 +9634,7 @@ COPY t FROM STDIN WITH DELIMITER ',' NULL AS '' CSV HEADER QUOTE AS '"' ESCAPE '
 --                               ^^^ string.quoted.single.sql
 --                                   ^^^^ variable.parameter.sql
 --                                        ^^ keyword.operator.assignment.as.sql
---                                              ^^^ constant.language.psql
+--                                              ^^^ storage.modifier.psql
 --                                                  ^^^^^^ variable.parameter.sql
 --                                                         ^^^^^ variable.parameter.sql
 --                                                               ^^ keyword.operator.assignment.as.sql
@@ -9642,7 +9651,7 @@ COPY t TO 'f' CSV FORCE QUOTE a, b FORCE NOT NULL c FORCE NULL * FREEZE;
 --                                                                     ^ - meta.statement
 --     ^^ keyword.other.sql
 --        ^^^ string.quoted.single.sql
---            ^^^ constant.language.psql
+--            ^^^ storage.modifier.psql
 --                ^^^^^ variable.parameter.sql
 --                      ^^^^^ variable.parameter.sql
 --                            ^ meta.column-name.sql
@@ -9665,10 +9674,10 @@ COPY BINARY t FROM 'f' BINARY WHERE header = quote;
 --                 ^^^ meta.statement.copy.sql meta.string.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.string
 --                                                ^ - meta.statement
---   ^^^^^^ constant.language.psql
+--   ^^^^^^ storage.modifier.psql
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.sql
---                     ^^^^^^ constant.language.psql
+--                     ^^^^^^ storage.modifier.psql
 --                            ^^^^^ keyword.other.sql
 --                                  ^^^^^^ meta.column-name.sql
 --                                           ^^^^^ meta.column-name.sql
@@ -9682,7 +9691,7 @@ COPY BINARY t FROM STDIN USING DELIMITERS ',' WITH NULL AS '';
 --                                                         ^^ meta.statement.copy.sql meta.string.sql
 --                                                           ^ - meta.statement - meta.string
 --^^ keyword.other.verb.sql
---   ^^^^^^ constant.language.psql
+--   ^^^^^^ storage.modifier.psql
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ constant.language.psql
@@ -9750,7 +9759,7 @@ COPY /* c */ t TO STDOUT FORCE QUOTE /* d */ a CSV;
 --           ^ meta.table-name.sql
 --                                   ^^ comment.block.sql - meta.column-name
 --                                           ^ meta.column-name.sql
---                                             ^^^ constant.language.psql
+--                                             ^^^ storage.modifier.psql
 
 -- COPY <table name> TO 'x' WITH BINARY DELIMITER AS 'x' NULL AS 'x'
 COPY t TO 'x' WITH BINARY DELIMITER AS 'x' NULL AS 'x';
@@ -9763,7 +9772,7 @@ COPY t TO 'x' WITH BINARY DELIMITER AS 'x' NULL AS 'x';
 --                                                 ^^^ meta.statement.copy.sql meta.string.sql
 --                                                    ^ - meta.statement - meta.string
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ constant.language.psql
+--                 ^^^^^^ storage.modifier.psql
 --                        ^^^^^^^^^ variable.parameter.sql
 --                                  ^^ keyword.operator.assignment.as.sql
 --                                         ^^^^ variable.parameter.sql
@@ -9793,7 +9802,7 @@ COPY t FROM 'x' BINARY CSV ESCAPE AS 'x' FORCE NOT NULL c;
 --                                   ^^^ meta.statement.copy.sql meta.string.sql
 --                                      ^^^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.string
 --                                                       ^ - meta.statement
---              ^^^^^^ constant.language.psql
+--              ^^^^^^ storage.modifier.psql
 --                                ^^ keyword.operator.assignment.as.sql
 --                                       ^^^^^ variable.parameter.sql
 --                                             ^^^ variable.parameter.sql
@@ -18365,7 +18374,7 @@ CREATE TABLE p PARTITION OF t DEFAULT;
 --             ^^^^^^^^^ keyword.other.sql
 --                       ^^ keyword.other.sql
 --                          ^ meta.table-name.sql
---                            ^^^^^^^ constant.language.default.sql
+--                            ^^^^^^^ keyword.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLE <table name> PARTITION OF <parent table>
@@ -18985,7 +18994,7 @@ CREATE FOREIGN TABLE t PARTITION OF p DEFAULT SERVER s;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                    ^ - meta.statement - meta.table
 --                                  ^ meta.table-name.sql
---                                    ^^^^^^^ constant.language.default.sql
+--                                    ^^^^^^^ keyword.other.sql
 --                                            ^^^^^^ keyword.other.noun.sql
 --                                                   ^ meta.other-name.sql
 

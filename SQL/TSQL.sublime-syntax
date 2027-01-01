@@ -4791,8 +4791,23 @@ contexts:
     - include: tsql-from-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push: tsql-inside-admin-with-clause
+      push: tsql-inside-alter-assembly-with-clause
     - include: inside-alter-other-statement
+
+  tsql-inside-alter-assembly-with-clause:
+    # <assembly option> ::= PERMISSION_SET = <permission set>
+    #   | VISIBILITY = { ON | OFF } | UNCHECKED DATA
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-assembly-transact-sql
+    - match: \b(?i:unchecked)\b
+      scope: storage.modifier.tsql
+      push: tsql-maybe-unchecked-data-keyword
+    - include: tsql-inside-admin-with-clause
+
+  tsql-maybe-unchecked-data-keyword:
+    - match: \b(?i:data)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL ALTER AUDIT STATEMENTS ]##############################################
 
@@ -5457,7 +5472,7 @@ contexts:
 
   tsql-maybe-start-population-value:
     - match: \b(?i:full|incremental|update)\b
-      scope: constant.language.tsql
+      scope: keyword.other.tsql
     - include: else-pop
 
 ###[ DDL ALTER KEY STATEMENTS ]################################################
@@ -9246,7 +9261,7 @@ contexts:
       scope: keyword.other.sql
     # ALTER RESOURCES, ALTER SETTINGS
     - match: \b(?i:resources|settings)\b
-      scope: constant.language.sql
+      scope: keyword.other.noun.sql
     # (DATABASE and SCHEMA alone are schemas and end the object type)
     - match: \b{{privilege_target_words}}\b
       scope: keyword.other.noun.sql
@@ -9347,7 +9362,9 @@ contexts:
   tsql-maybe-list-keyword:
     - match: \b(?i:list)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-option-value
+      set:
+        - tsql-with-other-assignment
+        - maybe-equals-assignment-operator
     - include: else-pop
 
   tsql-maybe-with-group-assignment:
@@ -9400,6 +9417,10 @@ contexts:
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
       push: tsql-maybe-partition-column-group
+    # BEGIN ATOMIC WITH ( TRANSACTION ISOLATION LEVEL = <level> , ... )
+    - match: \b(?i:transaction)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-isolation-keyword
     # see <table option>: CLUSTERED COLUMNSTORE INDEX [ ORDER ( ... ) ] | HEAP
     #   | CLUSTERED INDEX ( <index column name> [ , ... ] )
     - match: \b(?i:clustered)\b(?=\s+(?i:columnstore|index)\b)
@@ -9540,6 +9561,12 @@ contexts:
     - include: literals-and-variables
     - include: reserved-words
     - include: index-names
+
+  tsql-maybe-isolation-keyword:
+    - match: \b(?i:isolation)\b
+      scope: variable.parameter.sql
+      pop: 1
+    - include: else-pop
 
   tsql-maybe-ledger-view-value:
     - match: '{{equal_operators}}'
