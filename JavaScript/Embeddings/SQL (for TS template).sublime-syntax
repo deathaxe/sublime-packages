@@ -14,21 +14,27 @@ contexts:
     - meta_prepend: true
     - include: literal-string-template-end-ahead
     - include: scope:source.ts.plain#text-interpolations
+    - include: template-escapes
 
   comment-prototype:
     - meta_prepend: true
     - include: literal-string-template-end-ahead
     - include: scope:source.ts.plain#text-interpolations
+    - include: template-escapes
+    - include: template-backtick-escapes
 
   identifier-prototype:
     - meta_prepend: true
     - include: literal-string-template-end-ahead
     - include: scope:source.ts.plain#text-interpolations
+    - include: template-escapes
 
   string-prototype:
     - meta_prepend: true
     - include: literal-string-template-end-ahead
     - include: scope:source.ts.plain#string-interpolations
+    - include: template-escapes
+    - include: template-backtick-escapes
 
   backtick-quoted-identifier-part:
     - match: \\\`
@@ -43,11 +49,30 @@ contexts:
       pop: 1
     - include: identifier-prototype
 
+  template-escapes:
+    # the host removes the backslash of an escaped quote: it is a quote of SQL
+    - match: \\\n
+      scope: constant.character.escape.newline.js
+    - match: \\(?![`'"])(?:u\{\h+\}|u\h{4}|x\h\h|.)
+      scope: constant.character.escape.js
+
+  template-backtick-escapes:
+    # a backtick of the text (in SQL code it quotes an identifier)
+    - match: \\`
+      scope: constant.character.escape.js
+
   literal-string-template-end-ahead:
     # include leading whitespace, so the template's end rule can consume it
     - match: (?=\s*`)
       pop: 1
 
 variables:
-  # backticks of quoted identifiers are escaped in template strings
-  identifier_begin: (?=['"\w]|\\`)
+  # the host may escape quotes; backticks of quoted identifiers have to be
+  backtick_quote: \\`
+  double_quote: \\?"
+  single_quote: \\?'
+  # an SQL backslash is escaped by the host, too
+  backslash: \\\\
+
+  # an interpolation may stand for a name
+  interpolation_start: \$\{

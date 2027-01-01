@@ -1,6 +1,78 @@
 /* SYNTAX TEST "Packages/JavaScript/TypeScript.sublime-syntax" */
 
 /* ---------------------------------------------------------------------------- */
+/* Escapes */
+/* ---------------------------------------------------------------------------- */
+
+/* escapes of the template are JavaScript, also within SQL strings */
+var sql = sql`SELECT 'a\nb\x41\u00e9\`' FROM t`
+/*                     ^^ meta.string.sql string.quoted.single.sql constant.character.escape.js */
+/*                        ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.js */
+/*                            ^^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.js */
+/*                                  ^^ meta.string.sql string.quoted.single.sql constant.character.escape.js */
+/*                                      ^^^^ keyword.other.sql */
+/*                                            ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* between the words of a statement and in comments */
+var sql = sql`SELECT a\n\t FROM t /* b\t */`
+/*                    ^^ constant.character.escape.js */
+/*                      ^^ constant.character.escape.js */
+/*                         ^^^^ keyword.other.sql */
+/*                                    ^^ comment.block.sql constant.character.escape.js */
+
+/* an escaped quote is a quote of the SQL, as the host removes the backslash */
+var sql = sql`SELECT \'x\', 'it\'\'s' FROM t`
+/*                   ^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.string.sql */
+/*                        ^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.string.sql */
+/*                          ^^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.string.sql */
+/*                                    ^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.string.sql */
+/*                   ^^ punctuation.definition.string.begin.sql */
+/*                      ^^ punctuation.definition.string.end.sql */
+/*                             ^^^^ constant.character.escape.sql */
+/*                                    ^^^^ keyword.other.sql */
+var sql = sql`SELECT 'don\'t, SELECT 1`
+/*                                    ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* an escaped dollar starts no interpolation */
+var sql = sql`SELECT '\${x}' FROM t`
+/*            ^^^^^^^^^^^^^^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.interpolation */
+/*                    ^^ meta.string.sql string.quoted.single.sql constant.character.escape.js */
+
+/* escaped double quotes and backslashes of the SQL */
+var sql = sql`SELECT \"a\" FROM t WHERE b = '\\\\' AND c = 1`
+/*                   ^^ punctuation.definition */
+/*                      ^^ punctuation.definition */
+/*                                           ^^^^ constant.character.escape */
+/*                                                 ^^^ keyword.operator.logical.sql */
+/*                                                          ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* escapes ahead of names and backticks within comments */
+var sql = sql`SELECT a FROM \n t /* \` */ WHERE b = 1`
+/*                          ^^ constant.character.escape.js */
+/*                             ^ meta.table-name.sql */
+/*                                  ^^ comment.block.sql constant.character.escape.js */
+/*                                        ^^^^^ keyword.other.sql */
+/*                                                   ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* an escape between two statements */
+var sql = sql`SELECT 1;\t\x0a SELECT 2`
+/*                     ^^ constant.character.escape.js */
+/*                       ^^^^ constant.character.escape.js */
+/*                            ^^^^^^ keyword.other.verb.sql */
+
+/* an escape within a name in escaped double quotes */
+var sql = sql`SELECT a AS \"b\u00e9c\" FROM t`
+/*                           ^^^^^^ constant.character.escape.js */
+/*                                     ^^^^ keyword.other.sql */
+
+/* a line continuation of the template */
+var sql = sql`SELECT a \
+/*                     ^ constant.character.escape.newline.js */
+FROM t`
+/*^^ keyword.other.sql
+/*    ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* ---------------------------------------------------------------------------- */
 /* Interpolation */
 /* ---------------------------------------------------------------------------- */
 
@@ -43,6 +115,13 @@ var sql = sql`SELECT a -- ${c}
 FROM t /* ${x} */`
 /*        ^^^^ comment.block.sql meta.interpolation.js */
 /*               ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+
+/* an expression as a name of a column definition */
+var sql = sql`CREATE TABLE ${t} (${c} int, d ${ty})`
+/*                         ^^^^ meta.table.sql meta.interpolation.js */
+/*                               ^^^^ meta.column-name.sql meta.interpolation.js */
+/*                                    ^^^ storage.type.sql */
+/*                                           ^^^^^ meta.interpolation.js */
 
 /* ---------------------------------------------------------------------------- */
 /* Tagged templates */
@@ -87,4 +166,4 @@ WHERE   f.a IS NULL
     `
 /* <- meta.string.template.js string.quoted.other.js - source.sql.embedded */
 /*  ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
-/*   ^ - meta.string */
+/*   ^ - meta.string.sql */
