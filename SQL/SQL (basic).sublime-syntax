@@ -403,7 +403,7 @@ contexts:
   inside-domain-check-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: as-data-type-clauses
     - include: char-length-units-clauses
     - match: \b{{special_function_argument_keywords}}\b
@@ -422,7 +422,7 @@ contexts:
   inside-domain-check-extract-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: extract-keywords
     - include: domain-check-operands
     - include: expressions
@@ -437,7 +437,7 @@ contexts:
   inside-domain-check-json-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: json-argument-keywords
     - include: domain-check-operands
     - include: expressions
@@ -455,7 +455,7 @@ contexts:
   inside-domain-check-regex-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: regex-argument-keywords
     - include: domain-check-operands
     - include: expressions
@@ -618,7 +618,7 @@ contexts:
       set:
         - role-meta
         - inside-create-role-statement
-        - maybe-role-name-declaration-list
+        - maybe-role-name-declaration-sequence
         - expect-role-name-declaration
         - maybe-if-exists-clause
 
@@ -637,7 +637,7 @@ contexts:
       set: expect-role-name
     - include: else-pop
 
-  maybe-role-name-declaration-list:
+  maybe-role-name-declaration-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-role-name-declaration
@@ -1595,7 +1595,7 @@ contexts:
     # hook for lists of routines in dialect DROP FUNCTION | PROCEDURE statements
     - include: else-pop
 
-  function-name-separators:
+  function-name-sequence:
     # used by PostgreSQL and T-SQL
     # <function name> [ <data type list> ] [ , ... ] (lists of routines,
     # e.g. DROP FUNCTION f ( int ), g in PostgreSQL, T-SQL)
@@ -1678,7 +1678,7 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - role-meta
-        - maybe-role-name-list
+        - maybe-role-name-sequence
         - expect-role-name
         - maybe-if-exists-clause
 
@@ -1694,7 +1694,7 @@ contexts:
       set:
         - schema-meta
         - inside-drop-schema-statement
-        - maybe-database-name-list
+        - maybe-database-name-sequence
         - expect-database-name
         - maybe-if-exists-clause
 
@@ -2079,7 +2079,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push:
-        - maybe-further-add-action-list
+        - maybe-add-action-sequence
         - inside-alter-table-add-action
     - match: \b(?i:drop){{alter_clause_lookahead}}\b
       scope: keyword.other.verb.sql
@@ -2265,11 +2265,11 @@ contexts:
         - maybe-other-name
         - maybe-table-period-keyword
 
-  maybe-further-add-action-list:
+  maybe-add-action-sequence:
     # hook for dialects with a list of actions after one ADD
     - include: else-pop
 
-  further-add-actions:
+  add-action-sequence:
     # used by Cassandra and T-SQL
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -2486,7 +2486,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push:
-        - maybe-table-reference-list
+        - maybe-table-reference-sequence
         - maybe-table-reference
 
   maybe-delete-from-keyword:
@@ -2998,7 +2998,7 @@ contexts:
     # of DELETE and UPDATE statements
     - match: (?=\S)
       set:
-        - maybe-further-target-list
+        - maybe-target-sequence
         - maybe-table-alias
         - maybe-for-portion-of
         - expect-target-table-name
@@ -3042,7 +3042,7 @@ contexts:
     - include: function-calls
     - include: else-pop
 
-  maybe-further-target-list:
+  maybe-target-sequence:
     # hook for statements with multiple tables (MySQL)
     - include: else-pop
 
@@ -3143,7 +3143,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push:
-        - maybe-table-reference-list
+        - maybe-table-reference-sequence
         - maybe-table-reference
 
 ###[ DML GROUP BY CLAUSES ]####################################################
@@ -3413,10 +3413,10 @@ contexts:
     - match: \b{{window_keywords}}\b
       scope: keyword.other.sql
       push:
-        - maybe-window-definition-list
+        - maybe-window-definition-sequence
         - maybe-window-definition
 
-  maybe-window-definition-list:
+  maybe-window-definition-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: maybe-window-definition
@@ -3740,7 +3740,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-grantee
     - include: inside-access-control-statement
 
@@ -3768,7 +3768,7 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
-        - maybe-grant-with-option-list
+        - maybe-grant-with-option-sequence
         - inside-grant-with-clause
     - include: pop-before-reserved-word
     # see <grant role statement>, <revoke role statement>
@@ -4496,7 +4496,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [maybe-variable-declaration-separator, expect-variable-name]
+      set: [maybe-variable-declaration-sequence, expect-variable-name]
 
   maybe-fetch-orientation:
     # <fetch orientation> ::= NEXT | PRIOR | FIRST | LAST
@@ -4551,13 +4551,13 @@ contexts:
       scope: entity.name.handler.sql
       set:
         - routine-body
-        - maybe-condition-value-list
+        - maybe-condition-value-sequence
         - condition-value
         - maybe-handler-for-keyword
     - include: pop-before-reserved-word
     - include: variable-declarations
 
-  maybe-condition-value-list:
+  maybe-condition-value-sequence:
     # <condition value list> ::= <condition value> [ { , <condition value> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value-list
     - match: ','
@@ -4574,16 +4574,16 @@ contexts:
     - match: '{{declaration_begin}}'
       push:
         - variable-declaration-type
-        - maybe-variable-declaration-separator
+        - maybe-variable-declaration-sequence
         - expect-variable-name
 
-  maybe-variable-declaration-separator:
+  maybe-variable-declaration-sequence:
     - meta_include_prototype: false
     - include: comments
-    - include: variable-name-separators
+    - include: variable-name-sequence
     - include: else-pop
 
-  variable-name-separators:
+  variable-name-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-variable-name
@@ -5118,7 +5118,7 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set:
-        - maybe-other-name-list
+        - maybe-other-name-sequence
         - maybe-other-name
     - include: else-pop
 
@@ -5645,7 +5645,7 @@ contexts:
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-other-name-list
+        - maybe-other-name-sequence
         - maybe-other-name
     # CHARACTER SET, PROPERTY GRAPH (PostgreSQL), target tables
     - match: \b(?i:character|property|table)\b
@@ -5661,7 +5661,7 @@ contexts:
       set: expect-grantee
     - include: else-pop
 
-  maybe-grant-with-option-list:
+  maybe-grant-with-option-sequence:
     # (more than one option is a vendor extension, not ISO)
     # https://www.postgresql.org/docs/current/sql-grant.html
     - match: ','
@@ -5690,10 +5690,10 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       push:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-grantee
 
-  maybe-grantee-list:
+  maybe-grantee-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-grantee
@@ -6370,7 +6370,7 @@ contexts:
   inside-listagg-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     # <listagg overflow clause> ::= ON OVERFLOW <overflow behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-overflow-clause
     - match: \b(?i:on)\b
@@ -6696,7 +6696,7 @@ contexts:
   inside-regex-function-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: regex-argument-keywords
     - include: expressions
 
@@ -6730,7 +6730,7 @@ contexts:
   inside-special-function-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: named-arguments
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
@@ -6762,7 +6762,7 @@ contexts:
   inside-transcoding-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: named-arguments
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -6906,7 +6906,7 @@ contexts:
   inside-function-call-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: named-arguments
     # <array aggregate function> ::=
     #   ARRAY_AGG ( <expression> [ ORDER BY <sort specification list> ] )
@@ -6937,7 +6937,7 @@ contexts:
   inside-json-function-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: function-call-argument-separators
+    - include: function-call-argument-sequence
     - include: json-function-arguments
 
   function-call-argument-list-end:
@@ -6946,7 +6946,7 @@ contexts:
       pop: 1
     - include: pop-before-terminator
 
-  function-call-argument-separators:
+  function-call-argument-sequence:
     - match: ','
       scope: punctuation.separator.arguments.sql
       push: maybe-wildcard-identifier
@@ -7281,12 +7281,12 @@ contexts:
     - match: \b(?i:group)\b
       scope: variable.parameter.sql
       set:
-        - maybe-group-specification-list
+        - maybe-group-specification-sequence
         - maybe-group-specification-for-type
         - expect-group-name
     - include: else-pop
 
-  maybe-group-specification-list:
+  maybe-group-specification-sequence:
     # <multiple group specification> ::= <group specification> [ { , <group specification> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-group-specification
     - match: ','
@@ -7742,11 +7742,11 @@ contexts:
 
 ###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
-  maybe-table-reference-list:
-    - include: further-table-references
+  maybe-table-reference-sequence:
+    - include: table-reference-sequence
     - include: else-pop
 
-  further-table-references:
+  table-reference-sequence:
     # what continues a list of tables: dialects prepend join clauses
     # <table reference list> ::= <table or subquery> [ { , <table or subquery> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
@@ -7797,7 +7797,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-statement-end
-    - include: further-table-references
+    - include: table-reference-sequence
     # nested joins: a JOIN b JOIN c ON ... ON ...
     # see <join condition>
     # (expressions take USING and its list)
@@ -10681,7 +10681,7 @@ contexts:
     - meta_content_scope: meta.window-name.sql
     - include: maybe-further-identifier
 
-  index-name-separators:
+  index-name-sequence:
     # used by PostgreSQL and T-SQL
     # <index name> [ , ... ] (lists of indexes, e.g. DROP INDEX a, b in PostgreSQL, T-SQL)
     - match: ','
@@ -10726,7 +10726,7 @@ contexts:
     - meta_content_scope: meta.column-name.sql
     - include: maybe-further-identifier
 
-  maybe-database-name-list:
+  maybe-database-name-sequence:
     # used by ANSI SQL, PostgreSQL and T-SQL
     # <database name> [ , ... ] (after the first name)
     - match: ','
@@ -10747,11 +10747,11 @@ contexts:
     - meta_content_scope: meta.database-name.sql
     - include: maybe-further-identifier
 
-  maybe-other-name-list:
-    - include: other-name-separators
+  maybe-other-name-sequence:
+    - include: other-name-sequence
     - include: else-pop
 
-  other-name-separators:
+  other-name-sequence:
     # <name> [ , ... ] (lists of objects, e.g. DROP VIEW a, b in MySQL, PostgreSQL, T-SQL)
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -10766,17 +10766,17 @@ contexts:
       set: [other-name-meta, schema-qualified-identifier]
     - include: else-pop
 
-  maybe-role-name-list:
+  maybe-role-name-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-role-name
     - include: else-pop
 
   maybe-table-name-sequence:
-    - include: table-name-separators
+    - include: table-name-sequence
     - include: else-pop
 
-  table-name-separators:
+  table-name-sequence:
     # <table name> [ , ... ] (lists of tables, e.g. DROP TABLE a, b in MySQL, PostgreSQL)
     - match: ','
       scope: punctuation.separator.sequence.sql

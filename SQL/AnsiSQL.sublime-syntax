@@ -361,7 +361,7 @@ contexts:
     - match: \b(?i:path)\b
       scope: keyword.other.sql
       push:
-        - maybe-database-name-list
+        - maybe-database-name-sequence
         - expect-database-name
     - include: character-set-clauses
 
@@ -1187,7 +1187,7 @@ contexts:
 
 ###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
-  further-table-references:
+  table-reference-sequence:
     - meta_prepend: true
     - include: join-clauses
 

@@ -856,7 +856,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-publication-except-group
     # next publication object, or the next table of a TABLE list
-    - include: pgsql-publication-object-separators
+    - include: pgsql-publication-object-sequence
     - include: create-with-clauses
     - include: pgsql-publication-tables
     - include: else-pop
@@ -878,7 +878,7 @@ contexts:
     - include: pgsql-publication-tables
     - include: comma-separators
 
-  pgsql-publication-object-separators:
+  pgsql-publication-object-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: pgsql-inside-create-publication-for-clause
@@ -916,7 +916,7 @@ contexts:
     - match: \b(?i:current_schema)\b
       scope: variable.language.sql
     # next publication object, or the next schema
-    - include: pgsql-publication-object-separators
+    - include: pgsql-publication-object-sequence
     - include: create-with-clauses
     - include: database-names
     - include: else-pop
@@ -950,7 +950,7 @@ contexts:
     - match: \b(?i:admin|role|user)\b
       scope: variable.parameter.sql
       push:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-grantee
     # VALID UNTIL <timestamp>
     - match: \b(?i:valid)\b
@@ -967,7 +967,7 @@ contexts:
     - match: \b(?i:group|role)\b
       scope: variable.parameter.sql
       set:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-grantee
     - include: else-pop
 
@@ -1313,7 +1313,7 @@ contexts:
     - match: \b(?i:publication)\b
       scope: keyword.other.noun.sql
       push:
-        - maybe-other-name-list
+        - maybe-other-name-sequence
         - maybe-other-name
     - match: \b(?i:refresh)\b
       scope: keyword.other.verb.sql
@@ -1771,7 +1771,7 @@ contexts:
     # DROP <object type> [ IF EXISTS ] <other name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropdomain.html
     - meta_prepend: true
-    - include: other-name-separators
+    - include: other-name-sequence
 
 ###[ DDL DROP ACCESS METHOD STATEMENTS ]#######################################
 
@@ -1825,14 +1825,14 @@ contexts:
     - match: \b(?i:aggregate)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-maybe-aggregate-signature-list
+        - pgsql-maybe-aggregate-signature-sequence
         - function-meta
         - maybe-function-signature
         - expect-function-signature-name
         - maybe-if-exists-clause
 
-  pgsql-maybe-aggregate-signature-list:
-    - include: function-name-separators
+  pgsql-maybe-aggregate-signature-sequence:
+    - include: function-name-sequence
     - include: else-pop
 
 ###[ DDL DROP CONVERSION STATEMENTS ]##########################################
@@ -1894,7 +1894,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropfunction.html
     - meta_prepend: true
-    - include: function-name-separators
+    - include: function-name-sequence
 
   inside-function-signature:
     # see <aggregate signature>: *
@@ -1923,7 +1923,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropindex.html
     - meta_prepend: true
-    - include: index-name-separators
+    - include: index-name-sequence
 
 ###[ DDL DROP LANGUAGE STATEMENTS ]############################################
 
@@ -1964,7 +1964,7 @@ contexts:
         - maybe-if-exists-clause
     - match: (?=\S)
       set:
-        - pgsql-maybe-operator-signature-list
+        - pgsql-maybe-operator-signature-sequence
         - maybe-data-type-list
         - pgsql-maybe-operator-name
         - maybe-if-exists-clause
@@ -1973,7 +1973,7 @@ contexts:
     - include: pgsql-access-method-clauses
     - include: else-pop
 
-  pgsql-maybe-operator-signature-list:
+  pgsql-maybe-operator-signature-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
@@ -2013,7 +2013,7 @@ contexts:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-role-name
     - include: else-pop
 
@@ -2110,7 +2110,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droptable.html
     - meta_prepend: true
-    - include: table-name-separators
+    - include: table-name-sequence
 
 ###[ DDL DROP TABLESPACE STATEMENTS ]##########################################
 
@@ -2574,7 +2574,7 @@ contexts:
     - match: \b(?i:role|user)\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-grantee
     - include: else-pop
 
@@ -2582,7 +2582,7 @@ contexts:
     - match: \b(?i:schema)\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-database-name-list
+        - maybe-database-name-sequence
         - expect-database-name
     - include: else-pop
 
@@ -2893,7 +2893,7 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-grantee-list
+        - maybe-grantee-sequence
         - expect-role-name
     - include: else-pop
 
@@ -3227,7 +3227,7 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push:
-        - maybe-other-name-list
+        - maybe-other-name-sequence
         - maybe-other-name
     - match: \b(?i:replace)\b
       scope: keyword.other.verb.sql
@@ -3235,7 +3235,7 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
-        - maybe-other-name-list
+        - maybe-other-name-sequence
         - maybe-other-name
     - include: pgsql-definition-lists
     - include: inside-alter-common-statement
@@ -3617,7 +3617,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-truncate.html
     - meta_prepend: true
     - include: wildcard-identifiers
-    - include: table-name-separators
+    - include: table-name-sequence
     - include: behaviors
 
 ###[ DML CLAUSES ]#############################################################
@@ -4831,7 +4831,7 @@ contexts:
     - match: \b(?i:schema)\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-database-name-list
+        - maybe-database-name-sequence
         - expect-database-name
     - include: else-pop
 
@@ -4842,7 +4842,7 @@ contexts:
     - match: \b(?i:server|wrapper)\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-other-name-list
+        - maybe-other-name-sequence
         - maybe-other-name
     - include: else-pop
 
@@ -4852,7 +4852,7 @@ contexts:
     - match: \b(?i:object)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-maybe-large-object-oid-list
+        - pgsql-maybe-large-object-oid-sequence
         - pgsql-maybe-unsigned-integer
     # see <abbreviated grant object>
     - match: \b(?i:objects)\b
@@ -4860,7 +4860,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  pgsql-maybe-large-object-oid-list:
+  pgsql-maybe-large-object-oid-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: pgsql-maybe-unsigned-integer
@@ -5557,7 +5557,7 @@ contexts:
 
 ###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
-  further-table-references:
+  table-reference-sequence:
     - meta_prepend: true
     - include: join-clauses
 

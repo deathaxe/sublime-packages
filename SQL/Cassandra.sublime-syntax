@@ -319,10 +319,10 @@ contexts:
       scope: storage.modifier.cql
       set: cql-maybe-compact-storage-keyword
 
-  maybe-further-add-action-list:
+  maybe-add-action-sequence:
     # see <alter table instruction>
     - meta_prepend: true
-    - include: further-add-actions
+    - include: add-action-sequence
 
 ###[ DDL ALTER TYPE STATEMENTS ]###############################################
 
