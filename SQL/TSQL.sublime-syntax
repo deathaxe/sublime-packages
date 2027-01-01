@@ -3359,21 +3359,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DDL CREATE XML SCHEMA COLLECTION STATEMENTS ]#############################
-
-  tsql-maybe-create-schema-collection-keyword:
-    - match: \b(?i:collection)\b
-      scope: keyword.other.noun.sql
-      set:
-        - inside-create-common-statement
-        - expect-other-creation-name
-    - include: else-pop
-
-  tsql-xml-schema-collection-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.xml-schema-collection.sql
-    - include: immediately-pop
-
 ###[ DDL CREATE XML STATEMENTS ]###############################################
 
   tsql-create-xml:
@@ -3424,6 +3409,21 @@ contexts:
         - tsql-maybe-create-schema-collection-keyword
     - match: (?=\S)
       fail: tsql-create-xml
+
+###[ DDL CREATE XML SCHEMA COLLECTION STATEMENTS ]#############################
+
+  tsql-maybe-create-schema-collection-keyword:
+    - match: \b(?i:collection)\b
+      scope: keyword.other.noun.sql
+      set:
+        - inside-create-common-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-xml-schema-collection-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.xml-schema-collection.sql
+    - include: immediately-pop
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
@@ -4596,23 +4596,6 @@ contexts:
     - include: alter-sequence
     - include: alter-view
 
-  tsql-alter-authorization:
-    # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <other name>
-    #   TO { <role name> | SCHEMA OWNER }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-authorization-transact-sql
-    - match: \b(?i:authorization)\b
-      scope: keyword.other.sql
-      set: tsql-inside-alter-authorization-statement
-
-  tsql-inside-alter-authorization-statement:
-    # see <alter authorization statement>: TO SCHEMA OWNER
-    - match: \b(?i:(to)\s+(schema)\s+(owner))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.noun.sql
-        3: keyword.other.noun.sql
-    - include: inside-grant-statement
-
   tsql-alter-target-prefixes:
     - match: (?=\b(?i:database)\b)
       pop: 1
@@ -4776,75 +4759,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-alter-server
 
-  tsql-alter-trigger:
-    # <alter trigger statement> ::= ALTER TRIGGER [ <schema name> . ] <trigger name>
-    #   ON { <table name> | <view name> | ALL SERVER | DATABASE }
-    #   [ WITH <trigger option> [ , ... ] ]
-    #   { FOR | AFTER | INSTEAD OF }
-    #   { INSERT | UPDATE | DELETE | <event type> | <event group> } [ , ... ]
-    #   [ NOT FOR REPLICATION ]
-    #   AS <statement> [ ; ] [ ... ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-trigger-transact-sql
-    - match: \b(?i:trigger)\b
-      scope: keyword.other.noun.sql
-      set:
-        - trigger-meta
-        - inside-create-trigger-statement
-        - maybe-other-name
-
-  tsql-partition-object:
-    # <alter partition function statement> ::=
-    #   ALTER PARTITION FUNCTION <partition function name> ( )
-    #   { SPLIT RANGE ( <expression> ) | MERGE RANGE ( <expression> ) }
-    # <drop partition function statement> ::= DROP PARTITION FUNCTION <partition function name>
-    # <drop partition scheme statement> ::= DROP PARTITION SCHEME <partition scheme name>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-partition-function-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-function-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-scheme-transact-sql
-    - match: (?=\b(?i:partition)\b)
-      pop: 1
-      branch_point: tsql-partition-object
-      branch:
-        - tsql-maybe-partition-object-function
-        - tsql-maybe-partition-object-scheme
-        - tsql-maybe-partition-keyword
-
-  tsql-maybe-partition-object-function:
-    - match: \b(?i:partition)\b
-      scope: meta.partition-function.sql keyword.other.noun.sql
-      set: tsql-maybe-partition-object-function-noun
-    - match: (?=\S)
-      fail: tsql-partition-object
-
-  tsql-maybe-partition-object-function-noun:
-    - meta_content_scope: meta.partition-function.sql
-    - match: \b(?i:function)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-partition-function-meta
-        - tsql-inside-partition-object-statement
-        - maybe-other-name
-    - match: (?=\S)
-      fail: tsql-partition-object
-
-  tsql-maybe-partition-object-scheme:
-    - match: \b(?i:partition)\b
-      scope: meta.partition-scheme.sql keyword.other.noun.sql
-      set: tsql-maybe-partition-object-scheme-noun
-    - match: (?=\S)
-      fail: tsql-partition-object
-
-  tsql-maybe-partition-object-scheme-noun:
-    - meta_content_scope: meta.partition-scheme.sql
-    - match: \b(?i:scheme)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-partition-scheme-meta
-        - tsql-inside-partition-object-statement
-        - maybe-other-name
-    - match: (?=\S)
-      fail: tsql-partition-object
-
   alter-common:
     # <alter role statement> ::= ALTER ROLE <role name>
     #   { ADD MEMBER <role name> | DROP MEMBER <role name>
@@ -4975,6 +4889,25 @@ contexts:
         - expect-other-creation-name
         - maybe-equals-assignment-operator
     - include: else-pop
+
+###[ DDL ALTER AUTHORIZATION STATEMENTS ]######################################
+
+  tsql-alter-authorization:
+    # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <other name>
+    #   TO { <role name> | SCHEMA OWNER }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-authorization-transact-sql
+    - match: \b(?i:authorization)\b
+      scope: keyword.other.sql
+      set: tsql-inside-alter-authorization-statement
+
+  tsql-inside-alter-authorization-statement:
+    # see <alter authorization statement>: TO SCHEMA OWNER
+    - match: \b(?i:(to)\s+(schema)\s+(owner))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
+    - include: inside-grant-statement
 
 ###[ DDL ALTER AVAILABILITY GROUP STATEMENTS ]#################################
 
@@ -5732,6 +5665,61 @@ contexts:
     - include: tsql-alter-set-option-clause
     - include: inside-alter-common-statement
 
+###[ DDL ALTER PARTITION STATEMENTS ]##########################################
+
+  tsql-partition-object:
+    # <alter partition function statement> ::=
+    #   ALTER PARTITION FUNCTION <partition function name> ( )
+    #   { SPLIT RANGE ( <expression> ) | MERGE RANGE ( <expression> ) }
+    # <drop partition function statement> ::= DROP PARTITION FUNCTION <partition function name>
+    # <drop partition scheme statement> ::= DROP PARTITION SCHEME <partition scheme name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-partition-function-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-function-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-scheme-transact-sql
+    - match: (?=\b(?i:partition)\b)
+      pop: 1
+      branch_point: tsql-partition-object
+      branch:
+        - tsql-maybe-partition-object-function
+        - tsql-maybe-partition-object-scheme
+        - tsql-maybe-partition-keyword
+
+  tsql-maybe-partition-object-function:
+    - match: \b(?i:partition)\b
+      scope: meta.partition-function.sql keyword.other.noun.sql
+      set: tsql-maybe-partition-object-function-noun
+    - match: (?=\S)
+      fail: tsql-partition-object
+
+  tsql-maybe-partition-object-function-noun:
+    - meta_content_scope: meta.partition-function.sql
+    - match: \b(?i:function)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-partition-function-meta
+        - tsql-inside-partition-object-statement
+        - maybe-other-name
+    - match: (?=\S)
+      fail: tsql-partition-object
+
+  tsql-maybe-partition-object-scheme:
+    - match: \b(?i:partition)\b
+      scope: meta.partition-scheme.sql keyword.other.noun.sql
+      set: tsql-maybe-partition-object-scheme-noun
+    - match: (?=\S)
+      fail: tsql-partition-object
+
+  tsql-maybe-partition-object-scheme-noun:
+    - meta_content_scope: meta.partition-scheme.sql
+    - match: \b(?i:scheme)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-partition-scheme-meta
+        - tsql-inside-partition-object-statement
+        - maybe-other-name
+    - match: (?=\S)
+      fail: tsql-partition-object
+
 ###[ DDL ALTER QUEUE STATEMENTS ]##############################################
 
   tsql-alter-queue:
@@ -6482,57 +6470,23 @@ contexts:
     - include: assignment-operators
     - include: else-pop
 
-###[ DML BULK INSERT STATEMENTS ]##############################################
+###[ DDL ALTER TRIGGER STATEMENTS ]############################################
 
-  tsql-bulk-insert-statement:
-    # <bulk insert statement> ::= BULK INSERT <table name> FROM <data file>
-    #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
-    - match: \b(?i:bulk)\b
-      scope: keyword.other.verb.sql
+  tsql-alter-trigger:
+    # <alter trigger statement> ::= ALTER TRIGGER [ <schema name> . ] <trigger name>
+    #   ON { <table name> | <view name> | ALL SERVER | DATABASE }
+    #   [ WITH <trigger option> [ , ... ] ]
+    #   { FOR | AFTER | INSTEAD OF }
+    #   { INSERT | UPDATE | DELETE | <event type> | <event group> } [ , ... ]
+    #   [ NOT FOR REPLICATION ]
+    #   AS <statement> [ ; ] [ ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-trigger-transact-sql
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.noun.sql
       set:
-        - tsql-inside-bulk-insert-statement
-        - expect-table-name
-        - tsql-maybe-bulk-insert-keyword
-
-  tsql-inside-bulk-insert-statement:
-    - meta_scope: meta.statement.bulk-insert.sql
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      push: maybe-single-string
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push: tsql-inside-bulk-insert-with-clause
-    - include: pop-before-statement-end
-
-  tsql-inside-bulk-insert-with-clause:
-    # <bulk insert with clause> ::= WITH ( <bulk insert option> [ [ , ] ... ] )
-    # see <bulk insert statement>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: tsql-inside-bulk-insert-option-group
-    - include: inside-with-clause
-
-  tsql-inside-bulk-insert-option-group:
-    # <bulk insert option> ::= <option name> [ = <literal> ] | ORDER ( ... )
-    # (a literal value ends its option: the comma between options is optional)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
-    - meta_scope: meta.group.sql
-    - match: '{{equal_operators}}'
-      scope: keyword.operator.assignment.sql
-    - include: tsql-inside-with-group
-
-  tsql-maybe-bulk-insert-keyword:
-    - match: \b(?i:insert)\b
-      scope: keyword.other.verb.sql
-      pop: 1
-    - include: else-pop
-
-  tsql-maybe-literal-value:
-    - include: literals-and-variables
-    - include: tsql-option-units
-    - include: else-pop
+        - trigger-meta
+        - inside-create-trigger-statement
+        - maybe-other-name
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
@@ -6596,6 +6550,58 @@ contexts:
     - include: tsql-alter-add-drop-keywords
     - include: inside-alter-common-statement
 
+###[ DML BULK INSERT STATEMENTS ]##############################################
+
+  tsql-bulk-insert-statement:
+    # <bulk insert statement> ::= BULK INSERT <table name> FROM <data file>
+    #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
+    - match: \b(?i:bulk)\b
+      scope: keyword.other.verb.sql
+      set:
+        - tsql-inside-bulk-insert-statement
+        - expect-table-name
+        - tsql-maybe-bulk-insert-keyword
+
+  tsql-inside-bulk-insert-statement:
+    - meta_scope: meta.statement.bulk-insert.sql
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      push: maybe-single-string
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: tsql-inside-bulk-insert-with-clause
+    - include: pop-before-statement-end
+
+  tsql-inside-bulk-insert-with-clause:
+    # <bulk insert with clause> ::= WITH ( <bulk insert option> [ [ , ] ... ] )
+    # see <bulk insert statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-bulk-insert-option-group
+    - include: inside-with-clause
+
+  tsql-inside-bulk-insert-option-group:
+    # <bulk insert option> ::= <option name> [ = <literal> ] | ORDER ( ... )
+    # (a literal value ends its option: the comma between options is optional)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
+    - meta_scope: meta.group.sql
+    - match: '{{equal_operators}}'
+      scope: keyword.operator.assignment.sql
+    - include: tsql-inside-with-group
+
+  tsql-maybe-bulk-insert-keyword:
+    - match: \b(?i:insert)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-literal-value:
+    - include: literals-and-variables
+    - include: tsql-option-units
+    - include: else-pop
+
 ###[ DML COPY STATEMENTS ]#####################################################
 
   tsql-copy-statement:
@@ -6631,7 +6637,35 @@ contexts:
     - meta_prepend: true
     - include: tsql-top-clauses
 
+###[ DML EXPLAIN STATEMENTS ]##################################################
+
+  tsql-explain-statement:
+    # <explain statement> ::= EXPLAIN [ WITH_RECOMMENDATIONS ] <statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/explain-transact-sql
+    - match: \b(?i:explain)\b
+      scope: keyword.other.verb.sql
+      set:
+        - explain-meta
+        - tsql-maybe-explain-target
+
+  tsql-maybe-explain-target:
+    # see <explain statement>: SELECT, INSERT, UPDATE, DELETE and CREATE TABLE AS SELECT
+    - match: \b(?i:with_recommendations)\b
+      scope: storage.modifier.tsql
+    - include: create-statement
+    - include: delete-statement
+    - include: insert-statement
+    - include: select-statement
+    - include: update-statement
+    - include: with-clause
+    - include: else-pop
+
 ###[ DML INSERT STATEMENTS ]###################################################
+
+  maybe-into:
+    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    - meta_prepend: true
+    - include: tsql-top-clauses
 
   inside-insert-statement:
     # <insert statement> ::= [ <with clause> ]
@@ -6674,32 +6708,6 @@ contexts:
     - meta_prepend: true
     - include: tsql-top-clauses
 
-###[ DML SET STATEMENTS ]######################################################
-
-  tsql-maybe-deadlock-priority:
-    # <set deadlock priority statement> ::= SET DEADLOCK_PRIORITY
-    #   { LOW | NORMAL | HIGH | <numeric priority> | <local variable> }
-    # <numeric priority> ::= -10 | -9 | ... | 0 | ... | 9 | 10
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-deadlock-priority-transact-sql
-    - match: \b(?i:high|low|normal)\b
-      scope: constant.language.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-maybe-offset-keyword-list:
-    # see <set offsets statement>
-    - match: \b(?i:execute|from|order|param|procedure|select|statement|table)\b
-      scope: constant.language.tsql
-    - include: comma-separators
-    - include: else-pop
-
-  tsql-maybe-statistics-option-list:
-    # see <set statistics statement>
-    - match: \b(?i:io|profile|time|xml)\b
-      scope: variable.parameter.sql
-    - include: comma-separators
-    - include: else-pop
-
 ###[ DML UPDATE STATEMENTS ]###################################################
 
   dml-update:
@@ -6721,12 +6729,50 @@ contexts:
         - tsql-maybe-statistics-name
         - expect-table-name
 
+###[ DML UPDATE STATISTICS STATEMENTS ]########################################
+
   tsql-maybe-statistics-name:
     - meta_include_prototype: false
     - include: comments
     - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [index-name-meta, schema-qualified-identifier]
+    - include: else-pop
+
+  tsql-maybe-update-statistics-with-clause:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-group
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set: tsql-inside-update-statistics-with-clause
+    - include: else-pop
+
+  tsql-inside-update-statistics-with-clause:
+    # <update statistics with clause> ::= WITH <update statistics option> [ , ... ]
+    # <update statistics option> ::= SAMPLE <n> { PERCENT | ROWS }
+    #   | RESAMPLE [ ON PARTITIONS ( { <expression> | <range> } [ , ... ] ) ] | ...
+    # see <update statistics statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
+    - include: pop-before-statement-end
+    - match: \b(?i:resample)\b
+      scope: storage.modifier.tsql
+      push: tsql-maybe-resample-on-keyword
+    - include: tsql-sample-units
+    # (the sample size precedes the option names, which would take digits)
+    - include: numbers
+    - include: tsql-with-simple-option-list
+
+  tsql-maybe-resample-on-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: tsql-maybe-resample-partitions-keyword
+    - include: else-pop
+
+  tsql-maybe-resample-partitions-keyword:
+    - match: \b(?i:partitions)\b
+      scope: variable.parameter.sql
+      set: tsql-maybe-partitions-group
     - include: else-pop
 
 ###[ DML CLAUSES ]#############################################################
@@ -6750,11 +6796,6 @@ contexts:
       scope: keyword.other.sql
       push: tsql-maybe-with-group
     - include: merge-on-conditions
-
-  maybe-into:
-    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    - meta_prepend: true
-    - include: tsql-top-clauses
 
   set-clause-target-variable:
     # <set clause> ::= ... | <local variable> = <expression>
@@ -6797,42 +6838,6 @@ contexts:
     - match: \b(?i:percent)\b
       scope: keyword.other.sql
     - include: maybe-row-limiting-with-clause
-
-  tsql-maybe-update-statistics-with-clause:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: inside-group
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set: tsql-inside-update-statistics-with-clause
-    - include: else-pop
-
-  tsql-inside-update-statistics-with-clause:
-    # <update statistics with clause> ::= WITH <update statistics option> [ , ... ]
-    # <update statistics option> ::= SAMPLE <n> { PERCENT | ROWS }
-    #   | RESAMPLE [ ON PARTITIONS ( { <expression> | <range> } [ , ... ] ) ] | ...
-    # see <update statistics statement>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
-    - include: pop-before-statement-end
-    - match: \b(?i:resample)\b
-      scope: storage.modifier.tsql
-      push: tsql-maybe-resample-on-keyword
-    - include: tsql-sample-units
-    # (the sample size precedes the option names, which would take digits)
-    - include: numbers
-    - include: tsql-with-simple-option-list
-
-  tsql-maybe-resample-on-keyword:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      set: tsql-maybe-resample-partitions-keyword
-    - include: else-pop
-
-  tsql-maybe-resample-partitions-keyword:
-    - match: \b(?i:partitions)\b
-      scope: variable.parameter.sql
-      set: tsql-maybe-partitions-group
-    - include: else-pop
 
   tsql-sample-units:
     # <sample size> ::= <n> { PERCENT | ROWS }
@@ -6966,6 +6971,99 @@ contexts:
     - meta_scope: entity.name.namespace.tsql
     - include: immediately-pop
 
+###[ ACCESS CONTROL STATEMENTS ]###############################################
+
+  inside-revoke-statement:
+    # <revoke statement> ::= REVOKE [ GRANT OPTION FOR ] <permission> [ , ... ]
+    #   [ ON [ <class type> :: ] <other name> ] { TO | FROM } <role name> [ , ... ]
+    #   [ CASCADE ] [ AS <role name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/revoke-transact-sql
+    - meta_prepend: true
+    - include: to-grantee-clauses
+
+  inside-access-control-statement:
+    # <grant statement> ::= GRANT <access control statement>
+    # <access control statement> ::= <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
+    #   TO <role name> [ , ... ] [ WITH GRANT OPTION ] [ AS <role name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
+    - meta_prepend: true
+    - include: tsql-securable-on-clauses
+    - include: grant-as-clauses
+
+  tsql-securable-on-clauses:
+    # ON [ <class type> :: ] <other name> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
+    # <audit action specification>
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: tsql-qualified-identifier
+
+  tsql-qualified-identifier:
+    # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
+    - meta_include_prototype: false
+    - match: \b(?i:(database|schema))\s*(::)
+      captures:
+        1: keyword.other.noun.sql
+        2: punctuation.accessor.double-colon.tsql
+      set: expect-database-name
+    - match: \b(?i:({{role_object_types}}))\s*(::)
+      captures:
+        1: keyword.other.noun.sql
+        2: punctuation.accessor.double-colon.tsql
+      set: expect-role-name
+    - match: \b(?i:(object))\s*(::)
+      captures:
+        1: keyword.other.noun.sql
+        2: punctuation.accessor.double-colon.tsql
+      set: expect-table-name
+    # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
+    #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
+    # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
+    #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
+    #   EXTERNAL MODEL::<external model name>)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
+    # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
+    # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
+    #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
+    # <class type> of availability groups (AVAILABILITY GROUP)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
+    # <class type> of keys and credentials (ASYMMETRIC KEY | SYMMETRIC KEY
+    #   | DATABASE SCOPED CREDENTIAL)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-asymmetric-key-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-scoped-credential-transact-sql
+    - match: \b{{securable_class_prefixes}}\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:(\w+))\s*(::)
+      captures:
+        1: keyword.other.noun.sql
+        2: punctuation.accessor.double-colon.tsql
+      set: maybe-other-name
+    # securables without class type are objects
+    - include: expect-table-name
+
+  tsql-deny-statement:
+    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
+    #   TO <role name> [ , ... ] [ CASCADE ] [ AS <role name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
+    - match: \b(?i:deny)\b
+      scope: keyword.other.verb.sql
+      set:
+        - tsql-deny-meta
+        - inside-grant-statement
+        - inside-privilege-list
+
+  tsql-deny-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.deny.sql
+    - include: immediately-pop
+
 ###[ ADD STATEMENTS ]##########################################################
 
   tsql-add-statement:
@@ -7077,99 +7175,6 @@ contexts:
     - include: strings
     - include: numbers
     - include: else-pop
-
-###[ ACCESS CONTROL STATEMENTS ]###############################################
-
-  inside-revoke-statement:
-    # <revoke statement> ::= REVOKE [ GRANT OPTION FOR ] <permission> [ , ... ]
-    #   [ ON [ <class type> :: ] <other name> ] { TO | FROM } <role name> [ , ... ]
-    #   [ CASCADE ] [ AS <role name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/revoke-transact-sql
-    - meta_prepend: true
-    - include: to-grantee-clauses
-
-  inside-access-control-statement:
-    # <grant statement> ::= GRANT <access control statement>
-    # <access control statement> ::= <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
-    #   TO <role name> [ , ... ] [ WITH GRANT OPTION ] [ AS <role name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
-    - meta_prepend: true
-    - include: tsql-securable-on-clauses
-    - include: grant-as-clauses
-
-  tsql-securable-on-clauses:
-    # ON [ <class type> :: ] <other name> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
-    # <audit action specification>
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: tsql-qualified-identifier
-
-  tsql-qualified-identifier:
-    # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
-    - meta_include_prototype: false
-    - match: \b(?i:(database|schema))\s*(::)
-      captures:
-        1: keyword.other.noun.sql
-        2: punctuation.accessor.double-colon.tsql
-      set: expect-database-name
-    - match: \b(?i:({{role_object_types}}))\s*(::)
-      captures:
-        1: keyword.other.noun.sql
-        2: punctuation.accessor.double-colon.tsql
-      set: expect-role-name
-    - match: \b(?i:(object))\s*(::)
-      captures:
-        1: keyword.other.noun.sql
-        2: punctuation.accessor.double-colon.tsql
-      set: expect-table-name
-    # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
-    #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
-    # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
-    #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
-    #   EXTERNAL MODEL::<external model name>)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
-    # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
-    # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
-    #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
-    # <class type> of availability groups (AVAILABILITY GROUP)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
-    # <class type> of keys and credentials (ASYMMETRIC KEY | SYMMETRIC KEY
-    #   | DATABASE SCOPED CREDENTIAL)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-asymmetric-key-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-scoped-credential-transact-sql
-    - match: \b{{securable_class_prefixes}}\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:(\w+))\s*(::)
-      captures:
-        1: keyword.other.noun.sql
-        2: punctuation.accessor.double-colon.tsql
-      set: maybe-other-name
-    # securables without class type are objects
-    - include: expect-table-name
-
-  tsql-deny-statement:
-    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
-    #   TO <role name> [ , ... ] [ CASCADE ] [ AS <role name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
-    - match: \b(?i:deny)\b
-      scope: keyword.other.verb.sql
-      set:
-        - tsql-deny-meta
-        - inside-grant-statement
-        - inside-privilege-list
-
-  tsql-deny-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.deny.sql
-    - include: immediately-pop
 
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
@@ -7945,27 +7950,6 @@ contexts:
 
 ###[ PRINT STATEMENTS ]########################################################
 
-  tsql-explain-statement:
-    # <explain statement> ::= EXPLAIN [ WITH_RECOMMENDATIONS ] <statement>
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/explain-transact-sql
-    - match: \b(?i:explain)\b
-      scope: keyword.other.verb.sql
-      set:
-        - explain-meta
-        - tsql-maybe-explain-target
-
-  tsql-maybe-explain-target:
-    # see <explain statement>: SELECT, INSERT, UPDATE, DELETE and CREATE TABLE AS SELECT
-    - match: \b(?i:with_recommendations)\b
-      scope: storage.modifier.tsql
-    - include: create-statement
-    - include: delete-statement
-    - include: insert-statement
-    - include: select-statement
-    - include: update-statement
-    - include: with-clause
-    - include: else-pop
-
   tsql-print-statement:
     # <print statement> ::= PRINT <message> | <local variable> | <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
@@ -7977,6 +7961,36 @@ contexts:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
     - include: expressions
+
+###[ RAISERROR STATEMENTS ]####################################################
+
+  tsql-raiserror-statement:
+    # <raiserror statement> ::= RAISERROR ( { <error number> | <message> | <local variable> }
+    #   , <severity> , <state> [ , <argument> [ , ... ] ] ) [ WITH <raiserror option> [ , ... ] ]
+    # <severity> ::= <unsigned integer>
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
+    - match: \b(?i:raiserror)\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set:
+        - tsql-inside-raiserror-statement
+        - maybe-function-call-argument-list
+
+  tsql-inside-raiserror-statement:
+    - meta_scope: meta.statement.raiserror.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: tsql-maybe-raiserror-option-list
+    - include: pop-before-statement-end
+
+  tsql-maybe-raiserror-option-list:
+    # <raiserror option> ::= LOG | NOWAIT | SETERROR
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
+    - match: \b(?i:log|nowait|seterror)\b
+      scope: storage.modifier.tsql
+    - include: comma-separators
+    - include: else-pop
+
+###[ RENAME STATEMENTS ]#######################################################
 
   tsql-rename-statement:
     # <rename statement> ::= RENAME { OBJECT [ :: ] <table name> | DATABASE [ :: ] <database name> }
@@ -8019,34 +8033,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.rename.sql
     - include: immediately-pop
-
-###[ RAISERROR STATEMENTS ]####################################################
-
-  tsql-raiserror-statement:
-    # <raiserror statement> ::= RAISERROR ( { <error number> | <message> | <local variable> }
-    #   , <severity> , <state> [ , <argument> [ , ... ] ] ) [ WITH <raiserror option> [ , ... ] ]
-    # <severity> ::= <unsigned integer>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
-    - match: \b(?i:raiserror)\b
-      scope: meta.function-call.identifier.sql support.function.sql
-      set:
-        - tsql-inside-raiserror-statement
-        - maybe-function-call-argument-list
-
-  tsql-inside-raiserror-statement:
-    - meta_scope: meta.statement.raiserror.sql
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push: tsql-maybe-raiserror-option-list
-    - include: pop-before-statement-end
-
-  tsql-maybe-raiserror-option-list:
-    # <raiserror option> ::= LOG | NOWAIT | SETERROR
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
-    - match: \b(?i:log|nowait|seterror)\b
-      scope: storage.modifier.tsql
-    - include: comma-separators
-    - include: else-pop
 
 ###[ SERVICE BROKER STATEMENTS ]###############################################
 
@@ -8243,11 +8229,25 @@ contexts:
     - include: tsql-variables
     - include: comma-separators
 
+###[ SET DEADLOCK PRIORITY STATEMENTS ]########################################
+
   tsql-set-deadlock-priority:
     # see <set statement>
     - match: \b(?i:deadlock_priority)\b
       scope: variable.parameter.sql
       set: tsql-maybe-deadlock-priority
+
+  tsql-maybe-deadlock-priority:
+    # <set deadlock priority statement> ::= SET DEADLOCK_PRIORITY
+    #   { LOW | NORMAL | HIGH | <numeric priority> | <local variable> }
+    # <numeric priority> ::= -10 | -9 | ... | 0 | ... | 9 | 10
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-deadlock-priority-transact-sql
+    - match: \b(?i:high|low|normal)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: else-pop
+
+###[ SET IDENTITY INSERT STATEMENTS ]##########################################
 
   tsql-set-identity-insert:
     # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
@@ -8255,6 +8255,8 @@ contexts:
     - match: \b(?i:identity_insert)\b
       scope: variable.parameter.sql
       push: expect-table-name
+
+###[ SET OFFSETS STATEMENTS ]##################################################
 
   tsql-set-offsets:
     # <set offsets statement> ::= SET OFFSETS <offset keyword> [ , ... ] { ON | OFF }
@@ -8265,6 +8267,15 @@ contexts:
       scope: variable.parameter.sql
       push: tsql-maybe-offset-keyword-list
 
+  tsql-maybe-offset-keyword-list:
+    # see <set offsets statement>
+    - match: \b(?i:execute|from|order|param|procedure|select|statement|table)\b
+      scope: constant.language.tsql
+    - include: comma-separators
+    - include: else-pop
+
+###[ SET STATISTICS STATEMENTS ]###############################################
+
   tsql-set-statistics:
     # <set statistics statement> ::= SET STATISTICS <statistics option> [ , ... ] { ON | OFF }
     # <statistics option> ::= IO | TIME | XML | PROFILE
@@ -8273,6 +8284,15 @@ contexts:
       scope: variable.parameter.sql
       push: tsql-maybe-statistics-option-list
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
+
+  tsql-maybe-statistics-option-list:
+    # see <set statistics statement>
+    - match: \b(?i:io|profile|time|xml)\b
+      scope: variable.parameter.sql
+    - include: comma-separators
+    - include: else-pop
+
+###[ SET SWITCHES STATEMENTS ]#################################################
 
   tsql-set-switches:
     # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER

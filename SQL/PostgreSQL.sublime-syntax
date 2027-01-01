@@ -474,6 +474,42 @@ contexts:
       scope: meta.function-call.identifier.sql support.function.sql
       set: pgsql-maybe-domain-check-regexp-argument-list
 
+  pgsql-maybe-domain-check-regexp-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set:
+        - inside-regexp-function-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - pgsql-inside-domain-check-argument
+    - include: else-pop
+
+  pgsql-maybe-domain-check-substring-argument-list:
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set:
+        - inside-domain-check-argument-list
+        - pgsql-maybe-from-pattern-clause
+        - pgsql-inside-domain-check-substring-argument
+    - include: else-pop
+
+  pgsql-inside-domain-check-substring-argument:
+    - match: (?=\b(?i:for|from)\b)
+      pop: 1
+    - include: pgsql-inside-domain-check-argument
+
+  pgsql-inside-domain-check-argument:
+    # (ahead of the operands, which would take the comma)
+    - include: pop-before-next-item
+    - include: domain-check-operands
+    - include: inside-function-call-argument
+
 ###[ DDL CREATE EVENT TRIGGER STATEMENTS ]#####################################
 
   pgsql-create-event-trigger:
@@ -1689,6 +1725,41 @@ contexts:
     - include: pgsql-access-method-clauses
     - include: pgsql-tablespace-clauses
 
+###[ DDL ROUTINE BODIES ]######################################################
+
+  pgsql-dollar-quoted-body:
+    # CREATE FUNCTION ... AS $tag$ <definition> $tag$
+    # DO [ LANGUAGE <language name> ] $tag$ <code> $tag$
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    # https://www.postgresql.org/docs/current/sql-do.html
+    # (the statements of SQL functions, a PL/pgSQL block)
+    - include: statement-terminators
+    - include: pgsql-compile-options
+    - match: (?=\S)
+      push: procedural-statement-list-item
+
+  pgsql-compile-options:
+    # <compile option> ::= # OPTION DUMP | # PRINT_STRICT_PARAMS { ON | OFF }
+    #   | # VARIABLE_CONFLICT { ERROR | USE_VARIABLE | USE_COLUMN }
+    # https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-VAR-SUBST
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-SQL-ONEROW
+    - match: '#'
+      scope: keyword.control.directive.psql punctuation.definition.keyword.psql
+      push: [pgsql-maybe-compile-option-value, pgsql-maybe-compile-option-name]
+
+  pgsql-maybe-compile-option-name:
+    - match: \b(?i:option|print_strict_params|variable_conflict)\b
+      scope: keyword.control.directive.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-compile-option-value:
+    - include: onoff-constants
+    - match: \b(?i:dump|error|use_column|use_variable)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
+
 ###[ DDL DROP STATEMENTS ]#####################################################
 
   maybe-drop-target:
@@ -1794,25 +1865,6 @@ contexts:
         - maybe-if-exists-clause
     - include: else-pop
 
-  pgsql-drop-event-trigger:
-    # <drop event trigger statement> ::= DROP EVENT TRIGGER [ IF EXISTS ] <trigger name>
-    #   [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-dropeventtrigger.html
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
-      set:
-        - trigger-meta
-        - pgsql-maybe-drop-event-trigger-keyword
-
-  pgsql-maybe-drop-event-trigger-keyword:
-    - match: \b(?i:trigger)\b
-      scope: keyword.other.noun.sql
-      set:
-        - inside-drop-trigger-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-    - include: else-pop
-
 ###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
 
   pgsql-drop-aggregate:
@@ -1848,6 +1900,27 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP EVENT TRIGGER STATEMENTS ]#######################################
+
+  pgsql-drop-event-trigger:
+    # <drop event trigger statement> ::= DROP EVENT TRIGGER [ IF EXISTS ] <trigger name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropeventtrigger.html
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      set:
+        - trigger-meta
+        - pgsql-maybe-drop-event-trigger-keyword
+
+  pgsql-maybe-drop-event-trigger-keyword:
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.noun.sql
+      set:
+        - inside-drop-trigger-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+    - include: else-pop
 
 ###[ DDL DROP EXTENSION STATEMENTS ]###########################################
 
@@ -3444,6 +3517,12 @@ contexts:
       set: maybe-group
     - include: else-pop
 
+###[ DML DELETE STATEMENTS ]###################################################
+
+  inside-delete-statement:
+    - meta_prepend: true
+    - include: delete-using-clauses
+
 ###[ DML EXPLAIN STATEMENTS ]##################################################
 
   pgsql-explain-statement:
@@ -3496,12 +3575,6 @@ contexts:
     - include: query-expression-group
     - include: else-pop
 
-###[ DML DELETE STATEMENTS ]###################################################
-
-  inside-delete-statement:
-    - meta_prepend: true
-    - include: delete-using-clauses
-
 ###[ DML INSERT STATEMENTS ]###################################################
 
   insert-statement-end:
@@ -3511,6 +3584,42 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: pgsql-inside-on-conflict-clause
+
+  pgsql-inside-on-conflict-clause:
+    - match: \b(?i:conflict)\b
+      scope: keyword.other.psql
+      set: pgsql-conflict-target
+    - include: else-pop
+
+  pgsql-conflict-target:
+    # <conflict target> ::= ( { <column name> | ( <expression> ) }
+    #   [ COLLATE <collation name> ] [ <operator class name> ] [ , ... ] )
+    #   [ <where search condition clause> ]
+    #   | ON CONSTRAINT <constraint name>
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - match: \b(?i:do)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-conflict-action
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-constraint-clause
+    - match: \b(?i:where)\b
+      scope: keyword.other.sql
+    - include: pop-before-reserved-word-except-call
+    - include: expressions
+
+  pgsql-maybe-conflict-action:
+    # <conflict action> ::= DO NOTHING
+    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <expression> ]
+    #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - match: \b(?i:update)\b
+      scope: keyword.other.verb.sql
+      set: maybe-set-clause-list
+    - include: pgsql-maybe-nothing-keyword
 
   maybe-insert-column-group:
     # INSERT INTO <table name> [ AS <table alias> ]
@@ -3560,35 +3669,10 @@ contexts:
     - match: \b(?i:strict)\b
       scope: storage.modifier.psql
 
-###[ DML SET STATEMENTS ]######################################################
-
-  pgsql-expect-session-authorization-value:
+  pgsql-maybe-into-table:
     - meta_include_prototype: false
-    - include: default-constant
-    - include: expect-role-name
-
-  pgsql-maybe-xml-option:
-    - match: \b(?i:option)\b
-      scope: variable.parameter.sql
-    - match: \b(?i:content|document)\b
-      scope: constant.language.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-set-value:
-    # see <set statement>: { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT
-    - match: \b(?i:to)\b|{{equal_operators}}
-      scope: keyword.operator.assignment.sql
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      set: pgsql-maybe-current-keyword
-    - include: default-constants
-    - include: onoff-constants
-    - include: pop-before-reserved-word
-    - include: comma-separators
-    - include: literals-and-variables
-    - match: '{{identifier_begin}}'
-      push: [column-name-meta, table-qualified-identifier]
+    - include: table-name-clause
+    - include: expect-table-name
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -3646,47 +3730,6 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       push: expect-table-alias-name
 
-  pgsql-inside-on-conflict-clause:
-    - match: \b(?i:conflict)\b
-      scope: keyword.other.psql
-      set: pgsql-conflict-target
-    - include: else-pop
-
-  pgsql-conflict-target:
-    # <conflict target> ::= ( { <column name> | ( <expression> ) }
-    #   [ COLLATE <collation name> ] [ <operator class name> ] [ , ... ] )
-    #   [ <where search condition clause> ]
-    #   | ON CONSTRAINT <constraint name>
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - match: \b(?i:do)\b
-      scope: keyword.other.sql
-      set: pgsql-maybe-conflict-action
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: pgsql-maybe-constraint-clause
-    - match: \b(?i:where)\b
-      scope: keyword.other.sql
-    - include: pop-before-reserved-word-except-call
-    - include: expressions
-
-  pgsql-maybe-conflict-action:
-    # <conflict action> ::= DO NOTHING
-    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <expression> ]
-    #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.sql
-      pop: 1
-    - match: \b(?i:update)\b
-      scope: keyword.other.verb.sql
-      set: maybe-set-clause-list
-    - include: pgsql-maybe-nothing-keyword
-
-  pgsql-maybe-into-table:
-    - meta_include_prototype: false
-    - include: table-name-clause
-    - include: expect-table-name
-
   set-clause-target-name:
     - meta_prepend: true
     # <update target> ::= <column name> [ . <field name> ]...
@@ -3732,6 +3775,40 @@ contexts:
     - include: not-operators
     - match: \b(?i:materialized)\b
       scope: storage.modifier.psql
+
+###[ ASSIGNMENT STATEMENTS ]###################################################
+
+  pgsql-assignment:
+    - meta_scope: meta.statement.assignment.sql
+    - include: pop-before-statement-end
+    - include: dml-clauses
+    - include: expressions
+
+  pgsql-assignment-target:
+    - match: \b(?i:new|old)\b
+      scope: variable.language.transition.sql
+      set: pgsql-maybe-assignment-member
+    - include: expect-variable-name
+
+  pgsql-maybe-assignment-member:
+    - match: \.
+      scope: punctuation.accessor.dot.sql
+      set: expect-column-name
+    - include: else-pop
+
+  pgsql-maybe-assignment-operator:
+    - match: \[
+      scope: punctuation.section.brackets.begin.sql
+      push: pgsql-assignment-subscript
+    - match: '{{assignment_operators}}'
+      scope: keyword.operator.assignment.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-assignment-subscript:
+    - include: brackets-end
+    - include: pop-before-reserved-word-except-call
+    - include: expressions
 
 ###[ CONTROL STATEMENTS ]######################################################
 
@@ -4629,12 +4706,20 @@ contexts:
     - match: '{{configuration_parameter_begin}}'
       set: [pgsql-set-value, variable-name-meta, namespace-qualified-identifier]
 
-  pgsql-set-xml-option:
-    # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
-    # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
-    - match: \b(?i:xml)\b
-      scope: variable.parameter.sql
-      set: pgsql-maybe-xml-option
+  pgsql-set-value:
+    # see <set statement>: { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT
+    - match: \b(?i:to)\b|{{equal_operators}}
+      scope: keyword.operator.assignment.sql
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-current-keyword
+    - include: default-constants
+    - include: onoff-constants
+    - include: pop-before-reserved-word
+    - include: comma-separators
+    - include: literals-and-variables
+    - match: '{{identifier_begin}}'
+      push: [column-name-meta, table-qualified-identifier]
 
   inside-set-session-clause:
     # <set session clause> ::= SESSION AUTHORIZATION { <user name> | DEFAULT }
@@ -4646,6 +4731,28 @@ contexts:
     - match: \b(?i:authorization)\b
       scope: variable.parameter.sql
       set: pgsql-expect-session-authorization-value
+
+  pgsql-expect-session-authorization-value:
+    - meta_include_prototype: false
+    - include: default-constant
+    - include: expect-role-name
+
+###[ SET XML OPTION STATEMENTS ]###############################################
+
+  pgsql-set-xml-option:
+    # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
+    # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
+    - match: \b(?i:xml)\b
+      scope: variable.parameter.sql
+      set: pgsql-maybe-xml-option
+
+  pgsql-maybe-xml-option:
+    - match: \b(?i:option)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:content|document)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
 
 ###[ SHOW STATEMENTS ]#########################################################
 
@@ -5294,107 +5401,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  pgsql-assignment:
-    - meta_scope: meta.statement.assignment.sql
-    - include: pop-before-statement-end
-    - include: dml-clauses
-    - include: expressions
-
-  pgsql-assignment-target:
-    - match: \b(?i:new|old)\b
-      scope: variable.language.transition.sql
-      set: pgsql-maybe-assignment-member
-    - include: expect-variable-name
-
-  pgsql-maybe-assignment-member:
-    - match: \.
-      scope: punctuation.accessor.dot.sql
-      set: expect-column-name
-    - include: else-pop
-
-  pgsql-dollar-quoted-body:
-    # CREATE FUNCTION ... AS $tag$ <definition> $tag$
-    # DO [ LANGUAGE <language name> ] $tag$ <code> $tag$
-    # https://www.postgresql.org/docs/current/sql-createfunction.html
-    # https://www.postgresql.org/docs/current/sql-do.html
-    # (the statements of SQL functions, a PL/pgSQL block)
-    - include: statement-terminators
-    - include: pgsql-compile-options
-    - match: (?=\S)
-      push: procedural-statement-list-item
-
-  pgsql-compile-options:
-    # <compile option> ::= # OPTION DUMP | # PRINT_STRICT_PARAMS { ON | OFF }
-    #   | # VARIABLE_CONFLICT { ERROR | USE_VARIABLE | USE_COLUMN }
-    # https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-VAR-SUBST
-    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-SQL-ONEROW
-    - match: '#'
-      scope: keyword.control.directive.psql punctuation.definition.keyword.psql
-      push: [pgsql-maybe-compile-option-value, pgsql-maybe-compile-option-name]
-
-  pgsql-maybe-compile-option-name:
-    - match: \b(?i:option|print_strict_params|variable_conflict)\b
-      scope: keyword.control.directive.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-maybe-compile-option-value:
-    - include: onoff-constants
-    - match: \b(?i:dump|error|use_column|use_variable)\b
-      scope: constant.language.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-maybe-assignment-operator:
-    - match: \[
-      scope: punctuation.section.brackets.begin.sql
-      push: pgsql-assignment-subscript
-    - match: '{{assignment_operators}}'
-      scope: keyword.operator.assignment.sql
-      pop: 1
-    - include: else-pop
-
-  pgsql-assignment-subscript:
-    - include: brackets-end
-    - include: pop-before-reserved-word-except-call
-    - include: expressions
-
-  pgsql-maybe-domain-check-regexp-argument-list:
-    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_content_scope: meta.function-call.identifier.sql
-    - match: \(
-      scope: punctuation.section.arguments.begin.sql
-      set:
-        - inside-regexp-function-argument-list
-        - maybe-regexp-flags
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-regexp-string
-        - maybe-function-call-argument-separator
-        - pgsql-inside-domain-check-argument
-    - include: else-pop
-
-  pgsql-maybe-domain-check-substring-argument-list:
-    - meta_content_scope: meta.function-call.identifier.sql
-    - match: \(
-      scope: punctuation.section.arguments.begin.sql
-      set:
-        - inside-domain-check-argument-list
-        - pgsql-maybe-from-pattern-clause
-        - pgsql-inside-domain-check-substring-argument
-    - include: else-pop
-
-  pgsql-inside-domain-check-substring-argument:
-    - match: (?=\b(?i:for|from)\b)
-      pop: 1
-    - include: pgsql-inside-domain-check-argument
-
-  pgsql-inside-domain-check-argument:
-    # (ahead of the operands, which would take the comma)
-    - include: pop-before-next-item
-    - include: domain-check-operands
-    - include: inside-function-call-argument
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 

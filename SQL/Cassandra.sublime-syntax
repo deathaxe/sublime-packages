@@ -255,6 +255,30 @@ contexts:
     - match: (?=\b(?i:set)\s*<)
       push: function-signature-item
 
+###[ DDL DROP IDENTITY STATEMENTS ]############################################
+
+  cql-drop-identity:
+    # <drop identity statement> ::= DROP IDENTITY [ IF EXISTS ] <identity>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:identity)\b
+      scope: keyword.other.noun.sql
+      set:
+        - cql-identity-meta
+        - inside-drop-common-statement
+        - cql-maybe-identity
+        - maybe-if-exists-clause
+
+  cql-identity-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.identity.sql
+    - include: immediately-pop
+
+  cql-maybe-identity:
+    # see <identity>
+    - match: (?={{single_quote}})
+      set: maybe-single-string
+    - include: maybe-other-name
+
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   maybe-alter-target:
@@ -395,73 +419,12 @@ contexts:
       scope: keyword.other.noun.sql
       push: expect-column-name
 
-###[ DDL IDENTITY STATEMENTS ]#################################################
-
-  cql-add-identity-statement:
-    # <add identity statement> ::= ADD IDENTITY [ IF NOT EXISTS ] <identity> TO ROLE <identity>
-    # <identity> ::= <identifier> | <string literal>
-    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
-    - match: \b(?i:add)\b(?=\s*(?:\b(?i:identity)\b|$))
-      scope: keyword.other.verb.sql
-      set:
-        - cql-add-meta
-        - pop-before-next-token
-        - cql-maybe-add-target
-
-  cql-add-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.add.sql
-    - include: immediately-pop
-
-  cql-maybe-add-target:
-    - match: \b(?i:identity)\b
-      scope: keyword.other.noun.sql
-      set:
-        - cql-identity-meta
-        - cql-maybe-identity-role-clause
-        - cql-maybe-identity
-        - maybe-if-exists-clause
-    - include: else-pop
-
-  cql-maybe-identity-role-clause:
-    # see <add identity statement>: TO ROLE <identity>
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: cql-maybe-identity-role
-    - include: else-pop
-
-  cql-maybe-identity-role:
-    - match: \b(?i:role)\b
-      scope: keyword.other.noun.sql
-      set: expect-role-name
-    - include: else-pop
+###[ DML BATCH STATEMENTS ]####################################################
 
   cql-batch-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.batch.sql
     - include: immediately-pop
-
-  cql-drop-identity:
-    # <drop identity statement> ::= DROP IDENTITY [ IF EXISTS ] <identity>
-    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
-    - match: \b(?i:identity)\b
-      scope: keyword.other.noun.sql
-      set:
-        - cql-identity-meta
-        - inside-drop-common-statement
-        - cql-maybe-identity
-        - maybe-if-exists-clause
-
-  cql-identity-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.identity.sql
-    - include: immediately-pop
-
-  cql-maybe-identity:
-    # see <identity>
-    - match: (?={{single_quote}})
-      set: maybe-single-string
-    - include: maybe-other-name
 
   cql-inside-batch-statement:
     # see <batch statement>; the modification statements are terminated inside, APPLY BATCH
@@ -505,52 +468,6 @@ contexts:
     - include: cql-update-parameter-clauses
     - include: else-pop
 
-###[ DML TRANSACTION STATEMENTS ]##############################################
-
-  cql-inside-transaction-statement:
-    # see <transaction statement>; the statements inside are terminated, COMMIT TRANSACTION
-    # ends the block
-    - meta_content_scope: meta.block.sql
-    - match: \b(?i:commit)\b
-      scope: keyword.other.verb.sql
-      set:
-        - commit-meta
-        - pop-before-next-token
-        - maybe-transaction-work
-    - include: statement-terminators
-    - match: (?=\S)
-      push: cql-transaction-statement-list-item
-
-  cql-transaction-statement-list-item:
-    # a statement of a transaction (ELSE and END IF follow the statements of a branch)
-    - include: cql-let-statement
-    - include: if-statement
-    - include: psm-control-statement
-    - include: statement-list-item
-
-  cql-let-statement:
-    # <let statement> ::= LET <variable name> = ( <select statement> )
-    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
-    - match: \b(?i:let)\b
-      scope: keyword.declaration.sql
-      set:
-        - cql-inside-let-statement
-        - expect-variable-name
-
-  cql-inside-let-statement:
-    # see <let statement>
-    - meta_scope: meta.statement.declare.sql
-    - include: pop-before-statement-end
-    - include: assignment-operators
-    - include: expressions
-
-  cql-transaction-meta:
-    # (meta.block of the whole transaction lies below; not over TRANSACTION, whose rule
-    # scope names both in order)
-    - meta_include_prototype: false
-    - meta_content_scope: meta.statement.transaction.sql
-    - include: immediately-pop
-
 ###[ DML DELETE STATEMENTS ]###################################################
 
   inside-delete-statement:
@@ -592,6 +509,19 @@ contexts:
         - maybe-single-string
     - include: cql-update-parameter-clauses
 
+  cql-maybe-insert-json-default:
+    # see <json clause>: [ DEFAULT { NULL | UNSET } ]
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+      set: cql-maybe-insert-json-default-value
+    - include: else-pop
+
+  cql-maybe-insert-json-default-value:
+    - match: \b(?i:unset)\b
+      scope: constant.language.unset.cql
+      pop: 1
+    - include: else-pop
+
   inside-insert-columns-and-source:
     - meta_prepend: true
     - include: cql-update-parameter-clauses
@@ -624,6 +554,12 @@ contexts:
       scope: keyword.other.cql
       push: cql-maybe-allow-filtering-keyword
 
+  cql-maybe-allow-filtering-keyword:
+    - match: \b(?i:filtering)\b
+      scope: keyword.other.cql
+      pop: 1
+    - include: else-pop
+
   maybe-select-modifier-list:
     # <select statement> ::= SELECT [ JSON | DISTINCT ]
     #   { <expression> [ AS <column alias> ] [ , ... ] | * }
@@ -651,12 +587,6 @@ contexts:
 
 ###[ DML CLAUSES ]#############################################################
 
-  cql-maybe-allow-filtering-keyword:
-    - match: \b(?i:filtering)\b
-      scope: keyword.other.cql
-      pop: 1
-    - include: else-pop
-
   cql-maybe-ann-keyword:
     - match: \b(?i:ann)\b
       scope: keyword.other.cql
@@ -666,19 +596,6 @@ contexts:
   cql-maybe-ann-of-keyword:
     - match: \b(?i:of)\b
       scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-insert-json-default:
-    # see <json clause>: [ DEFAULT { NULL | UNSET } ]
-    - match: \b(?i:default)\b
-      scope: keyword.other.sql
-      set: cql-maybe-insert-json-default-value
-    - include: else-pop
-
-  cql-maybe-insert-json-default-value:
-    - match: \b(?i:unset)\b
-      scope: constant.language.unset.cql
       pop: 1
     - include: else-pop
 
@@ -725,6 +642,47 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - meta_prepend: true
     - include: cql-arrays
+
+###[ ADD STATEMENTS ]##########################################################
+
+  cql-add-identity-statement:
+    # <add identity statement> ::= ADD IDENTITY [ IF NOT EXISTS ] <identity> TO ROLE <identity>
+    # <identity> ::= <identifier> | <string literal>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:add)\b(?=\s*(?:\b(?i:identity)\b|$))
+      scope: keyword.other.verb.sql
+      set:
+        - cql-add-meta
+        - pop-before-next-token
+        - cql-maybe-add-target
+
+  cql-add-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.add.sql
+    - include: immediately-pop
+
+  cql-maybe-add-target:
+    - match: \b(?i:identity)\b
+      scope: keyword.other.noun.sql
+      set:
+        - cql-identity-meta
+        - cql-maybe-identity-role-clause
+        - cql-maybe-identity
+        - maybe-if-exists-clause
+    - include: else-pop
+
+  cql-maybe-identity-role-clause:
+    # see <add identity statement>: TO ROLE <identity>
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: cql-maybe-identity-role
+    - include: else-pop
+
+  cql-maybe-identity-role:
+    - match: \b(?i:role)\b
+      scope: keyword.other.noun.sql
+      set: expect-role-name
+    - include: else-pop
 
 ###[ CONTROL STATEMENTS ]######################################################
 
@@ -866,6 +824,52 @@ contexts:
   cql-list-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.list.sql
+    - include: immediately-pop
+
+###[ TRANSACTION STATEMENTS ]##################################################
+
+  cql-inside-transaction-statement:
+    # see <transaction statement>; the statements inside are terminated, COMMIT TRANSACTION
+    # ends the block
+    - meta_content_scope: meta.block.sql
+    - match: \b(?i:commit)\b
+      scope: keyword.other.verb.sql
+      set:
+        - commit-meta
+        - pop-before-next-token
+        - maybe-transaction-work
+    - include: statement-terminators
+    - match: (?=\S)
+      push: cql-transaction-statement-list-item
+
+  cql-transaction-statement-list-item:
+    # a statement of a transaction (ELSE and END IF follow the statements of a branch)
+    - include: cql-let-statement
+    - include: if-statement
+    - include: psm-control-statement
+    - include: statement-list-item
+
+  cql-let-statement:
+    # <let statement> ::= LET <variable name> = ( <select statement> )
+    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
+    - match: \b(?i:let)\b
+      scope: keyword.declaration.sql
+      set:
+        - cql-inside-let-statement
+        - expect-variable-name
+
+  cql-inside-let-statement:
+    # see <let statement>
+    - meta_scope: meta.statement.declare.sql
+    - include: pop-before-statement-end
+    - include: assignment-operators
+    - include: expressions
+
+  cql-transaction-meta:
+    # (meta.block of the whole transaction lies below; not over TRANSACTION, whose rule
+    # scope names both in order)
+    - meta_include_prototype: false
+    - meta_content_scope: meta.statement.transaction.sql
     - include: immediately-pop
 
 ###[ EXPRESSIONS ]#############################################################

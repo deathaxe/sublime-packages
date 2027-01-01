@@ -752,6 +752,18 @@ contexts:
         - inside-column-declaration-list
         - maybe-table-element
 
+  mysql-maybe-algorithm-assignment:
+    - match: '{{equal_operators}}'
+      scope: keyword.operator.assignment.sql
+      set: mysql-maybe-algorithm-value
+    - include: else-pop
+
+  mysql-maybe-algorithm-value:
+    - match: \b(?i:merge|temptable|undefined)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
   mysql-maybe-create-view-definer:
     - include: create-materialized-view
     - include: mysql-create-view-definer
@@ -969,6 +981,23 @@ contexts:
     - include: mysql-alter-or-drop-tablespace
     - include: else-pop
 
+###[ DDL ALTER EVENT STATEMENTS ]##############################################
+
+  mysql-alter-event:
+    # <alter event statement> ::= ALTER [ <definer clause> ] EVENT <event name>
+    #   [ ON SCHEDULE <schedule> ] [ ON COMPLETION [ NOT ] PRESERVE ] [ RENAME TO <event name> ]
+    #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
+    #   [ DO <statement> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
+    # https://mariadb.com/docs/server/server-usage/triggers-events/event-scheduler/alter-event
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-event-meta
+        - mysql-inside-create-event-statement
+        - expect-event-name
+        - maybe-if-exists-clause
+
 ###[ DDL ALTER EVENT OR VIEW STATEMENTS ]######################################
 
   mysql-alter-event-or-view:
@@ -1022,23 +1051,6 @@ contexts:
       set:
         - mysql-maybe-alter-view
         - maybe-sql-security-keyword
-
-###[ DDL ALTER EVENT STATEMENTS ]##############################################
-
-  mysql-alter-event:
-    # <alter event statement> ::= ALTER [ <definer clause> ] EVENT <event name>
-    #   [ ON SCHEDULE <schedule> ] [ ON COMPLETION [ NOT ] PRESERVE ] [ RENAME TO <event name> ]
-    #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
-    #   [ DO <statement> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
-    # https://mariadb.com/docs/server/server-usage/triggers-events/event-scheduler/alter-event
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
-      set:
-        - mysql-event-meta
-        - mysql-inside-create-event-statement
-        - expect-event-name
-        - maybe-if-exists-clause
 
 ###[ DDL ALTER INSTANCE STATEMENTS ]###########################################
 
@@ -1098,36 +1110,6 @@ contexts:
     - include: mysql-comment-keywords
     - include: inside-alter-common-statement
 
-###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
-
-  expect-alter-schema-name:
-    # the database name is optional
-    - meta_prepend: true
-    - match: (?=\b(?i:{{database_option_keywords}}|charset|collate|upgrade)\b)
-      pop: 1
-
-  inside-alter-schema-statement:
-    # <alter database statement> ::= ALTER { DATABASE | SCHEMA } [ <database name> ]
-    #   { <alter database option> ... | UPGRADE DATA DIRECTORY NAME }
-    # <alter database option> ::= [ DEFAULT ] CHARACTER SET [ = ] <character set name>
-    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | [ DEFAULT ] ENCRYPTION [ = ] { 'Y' | 'N' }
-    #   | READ ONLY [ = ] { DEFAULT | 0 | 1 }
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-database.html
-    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-database
-    - meta_prepend: true
-    - match: \b(?i:upgrade)\b
-      scope: keyword.other.verb.sql
-      push: mysql-maybe-upgrade-data-directory-name-keyword
-    - include: mysql-schema-options
-
-  mysql-maybe-upgrade-data-directory-name-keyword:
-    - match: \b(?i:data|directory)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:name)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
 ###[ DDL ALTER RESOURCE GROUP STATEMENTS ]#####################################
 
   mysql-alter-resource-group:
@@ -1181,6 +1163,36 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.resource-group.sql
     - include: immediately-pop
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  expect-alter-schema-name:
+    # the database name is optional
+    - meta_prepend: true
+    - match: (?=\b(?i:{{database_option_keywords}}|charset|collate|upgrade)\b)
+      pop: 1
+
+  inside-alter-schema-statement:
+    # <alter database statement> ::= ALTER { DATABASE | SCHEMA } [ <database name> ]
+    #   { <alter database option> ... | UPGRADE DATA DIRECTORY NAME }
+    # <alter database option> ::= [ DEFAULT ] CHARACTER SET [ = ] <character set name>
+    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | [ DEFAULT ] ENCRYPTION [ = ] { 'Y' | 'N' }
+    #   | READ ONLY [ = ] { DEFAULT | 0 | 1 }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-database.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-database
+    - meta_prepend: true
+    - match: \b(?i:upgrade)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-upgrade-data-directory-name-keyword
+    - include: mysql-schema-options
+
+  mysql-maybe-upgrade-data-directory-name-keyword:
+    - match: \b(?i:data|directory)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:name)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL ALTER SERVER STATEMENTS ]#############################################
 
@@ -1973,6 +1985,14 @@ contexts:
       scope: keyword.other.sql
       push: mysql-inside-on-duplicate-key-clause
 
+  mysql-inside-on-duplicate-key-clause:
+    - match: \b(?i:duplicate|key)\b
+      scope: keyword.other.sql
+    - match: \b(?i:update)\b
+      scope: keyword.other.verb.sql
+      set: mysql-insert-set-clause-list
+    - include: else-pop
+
 ###[ DML LOAD STATEMENTS ]#####################################################
 
   mysql-load-statement:
@@ -2219,160 +2239,6 @@ contexts:
     # LOAD XML ... INTO TABLE
     - include: table-name-clause
 
-###[ DML SET STATEMENTS ]######################################################
-
-  mysql-inside-set-character-set-clause:
-    - match: \b(?i:set)\b
-      scope: variable.parameter.sql
-      set: inside-set-names-statement
-    - include: else-pop
-
-  mysql-inside-set-default-role-clause:
-    - match: \b(?i:role)\b
-      scope: variable.parameter.sql
-      set:
-        - mysql-maybe-set-default-role-to
-        - maybe-role-name-sequence
-        - mysql-expect-role-name-or-all
-    - include: else-pop
-
-  mysql-maybe-set-default-role-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-role-name-sequence
-        - expect-role-name
-    - include: mysql-maybe-for-user
-
-  mysql-maybe-set-role-except:
-    - match: \b(?i:except)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-role-name-sequence
-        - expect-role-name
-    - include: else-pop
-
-  mysql-maybe-set-scope-target:
-    - meta_include_prototype: false
-    # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/set-transaction.html
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.noun.sql
-      push: maybe-transaction-characteristics
-    # SET SESSION AUTHORIZATION <role name> (MariaDB)
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-session-authorization
-    - match: \b(?i:authorization)\b(?!\s*{{assignment_operators}})
-      scope: variable.parameter.sql
-      set: expect-role-name
-    # a plain variable behind a modifier, a member behind @@SESSION.
-    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
-      push: expect-variable-name
-    - include: mysql-maybe-set-other-assignment
-
-  mysql-maybe-set-other-assignment:
-    - meta_include_prototype: false
-    - include: comments
-    # <set variable statement> ::= SET <variable> = <expression> [ , <variable> = <expression> ] ...
-    # <variable> ::= <variable name> | <parameter name>
-    #   | { GLOBAL | @@GLOBAL. } <variable name>
-    #   | { PERSIST | @@PERSIST. } <variable name>
-    #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <variable name>
-    #   | [ SESSION | @@SESSION. | @@ ] <variable name>
-    # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
-      push:
-        - mysql-variable-member
-        - namespace-qualified-identifier
-    - include: mysql-set-other-assignment-operator
-    - include: else-pop
-
-  mysql-set-other-assignment-operator:
-    - match: '{{equal_operators}}'
-      scope: keyword.operator.assignment.sql
-      set: mysql-set-other-value
-
-  mysql-set-other-value:
-    # <set variable value> ::= <expression> | DEFAULT | ON | OFF
-    # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - include: pop-before-comma
-    - include: mysql-on-off-constants
-    - include: pop-before-reserved-word
-    - include: default-constants
-    - include: expressions-except-column-names
-
-  mysql-on-off-constants:
-    # see <set variable value> (no variable if assigned to)
-    - match: \b(?i:off|on)\b(?!\s*{{assignment_operators}})
-      scope: constant.language.sql
-
-  mysql-variable-member:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.other.member.sql
-    - include: maybe-further-identifier
-
-  mysql-set-password:
-    # <set password statement> ::= SET PASSWORD [ FOR <role name> ] <set password option>
-    #   [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
-    # <set password option> ::= = <string literal> | TO RANDOM
-    # https://dev.mysql.com/doc/refman/26.10/en/set-password.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-password
-    - match: \b(?i:password)\b
-      scope: variable.parameter.sql
-      set:
-        - mysql-maybe-set-password-option-list
-        - mysql-maybe-set-password-value
-        - mysql-maybe-for-user
-
-  mysql-maybe-set-password-option-list:
-    - match: \b(?i:replace)\b
-      scope: keyword.other.sql
-      push: maybe-single-string
-    - include: mysql-retain-password-clauses
-    - include: else-pop
-
-  mysql-retain-password-clauses:
-    # <retain password clause> ::= RETAIN CURRENT PASSWORD
-    # (ALTER USER, SET PASSWORD)
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:retain)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-retain-current-password-keyword
-
-  mysql-maybe-set-password-value:
-    - match: '{{equal_operators}}'
-      scope: keyword.operator.assignment.sql
-      set: maybe-single-string
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-password-to-random-keyword
-    - include: else-pop
-
-  mysql-maybe-password-to-random-keyword:
-    - match: \b(?i:random)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-set-resource-group:
-    # <set resource group statement> ::= SET RESOURCE GROUP <group name>
-    #   [ FOR <thread id> [ , ... ] ]
-    # <thread id> ::= <unsigned integer>
-    # (the thread list is left to the enclosing statement)
-    # https://dev.mysql.com/doc/refman/26.10/en/set-resource-group.html
-    - match: \b(?i:resource)\b(?=\s+(?i:group)\b|\s*$)
-      scope: variable.parameter.sql
-      set: mysql-maybe-set-resource-group-keyword
-
-  mysql-maybe-set-resource-group-keyword:
-    - match: \b(?i:group)\b
-      scope: variable.parameter.sql
-      set: maybe-other-name
-    - include: else-pop
-
-  mysql-variable-scope-modifiers:
-    - match: \b{{variable_scope_modifiers}}\b
-      scope: storage.modifier.mysql
-
 ###[ DML TABLE STATEMENTS ]####################################################
 
   mysql-table-statement:
@@ -2480,14 +2346,6 @@ contexts:
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
       push: mysql-insert-set-clause-list
-
-  mysql-inside-on-duplicate-key-clause:
-    - match: \b(?i:duplicate|key)\b
-      scope: keyword.other.sql
-    - match: \b(?i:update)\b
-      scope: keyword.other.verb.sql
-      set: mysql-insert-set-clause-list
-    - include: else-pop
 
   mysql-insert-set-clause-list:
     - meta_include_prototype: false
@@ -3746,6 +3604,10 @@ contexts:
     - include: mysql-variable-scope-modifiers
     - include: mysql-on-off-constants
 
+  mysql-variable-scope-modifiers:
+    - match: \b{{variable_scope_modifiers}}\b
+      scope: storage.modifier.mysql
+
   maybe-set-target:
     # see <set variable statement>
     - meta_prepend: true
@@ -3772,6 +3634,54 @@ contexts:
         3: punctuation.accessor.dot.mysql
       set: mysql-maybe-set-other-assignment
 
+  mysql-maybe-set-scope-target:
+    - meta_include_prototype: false
+    # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/set-transaction.html
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.noun.sql
+      push: maybe-transaction-characteristics
+    # SET SESSION AUTHORIZATION <role name> (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-session-authorization
+    - match: \b(?i:authorization)\b(?!\s*{{assignment_operators}})
+      scope: variable.parameter.sql
+      set: expect-role-name
+    # a plain variable behind a modifier, a member behind @@SESSION.
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
+      push: expect-variable-name
+    - include: mysql-maybe-set-other-assignment
+
+  mysql-maybe-set-other-assignment:
+    - meta_include_prototype: false
+    - include: comments
+    # <set variable statement> ::= SET <variable> = <expression> [ , <variable> = <expression> ] ...
+    # <variable> ::= <variable name> | <parameter name>
+    #   | { GLOBAL | @@GLOBAL. } <variable name>
+    #   | { PERSIST | @@PERSIST. } <variable name>
+    #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <variable name>
+    #   | [ SESSION | @@SESSION. | @@ ] <variable name>
+    # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*{{assignment_operators}})
+      push:
+        - mysql-variable-member
+        - namespace-qualified-identifier
+    - include: mysql-set-other-assignment-operator
+    - include: else-pop
+
+  mysql-set-other-assignment-operator:
+    - match: '{{equal_operators}}'
+      scope: keyword.operator.assignment.sql
+      set: mysql-set-other-value
+
+  mysql-set-other-value:
+    # <set variable value> ::= <expression> | DEFAULT | ON | OFF
+    # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
+    - include: pop-before-comma
+    - include: mysql-on-off-constants
+    - include: pop-before-reserved-word
+    - include: default-constants
+    - include: expressions-except-column-names
+
 ###[ SET NAMES STATEMENTS ]####################################################
 
   set-names:
@@ -3794,6 +3704,67 @@ contexts:
     - meta_include_prototype: false
     - include: default-constant
     - include: expect-character-set-name
+
+  mysql-inside-set-character-set-clause:
+    - match: \b(?i:set)\b
+      scope: variable.parameter.sql
+      set: inside-set-names-statement
+    - include: else-pop
+
+###[ SET PASSWORD STATEMENTS ]#################################################
+
+  mysql-set-password:
+    # <set password statement> ::= SET PASSWORD [ FOR <role name> ] <set password option>
+    #   [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
+    # <set password option> ::= = <string literal> | TO RANDOM
+    # https://dev.mysql.com/doc/refman/26.10/en/set-password.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-password
+    - match: \b(?i:password)\b
+      scope: variable.parameter.sql
+      set:
+        - mysql-maybe-set-password-option-list
+        - mysql-maybe-set-password-value
+        - mysql-maybe-for-user
+
+  mysql-maybe-set-password-option-list:
+    - match: \b(?i:replace)\b
+      scope: keyword.other.sql
+      push: maybe-single-string
+    - include: mysql-retain-password-clauses
+    - include: else-pop
+
+  mysql-maybe-set-password-value:
+    - match: '{{equal_operators}}'
+      scope: keyword.operator.assignment.sql
+      set: maybe-single-string
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-password-to-random-keyword
+    - include: else-pop
+
+  mysql-maybe-password-to-random-keyword:
+    - match: \b(?i:random)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+###[ SET RESOURCE GROUP STATEMENTS ]###########################################
+
+  mysql-set-resource-group:
+    # <set resource group statement> ::= SET RESOURCE GROUP <group name>
+    #   [ FOR <thread id> [ , ... ] ]
+    # <thread id> ::= <unsigned integer>
+    # (the thread list is left to the enclosing statement)
+    # https://dev.mysql.com/doc/refman/26.10/en/set-resource-group.html
+    - match: \b(?i:resource)\b(?=\s+(?i:group)\b|\s*$)
+      scope: variable.parameter.sql
+      set: mysql-maybe-set-resource-group-keyword
+
+  mysql-maybe-set-resource-group-keyword:
+    - match: \b(?i:group)\b
+      scope: variable.parameter.sql
+      set: maybe-other-name
+    - include: else-pop
 
 ###[ SET ROLE STATEMENTS ]#####################################################
 
@@ -3819,6 +3790,31 @@ contexts:
       set: mysql-maybe-set-role-except
     - match: \b(?i:default)\b
       scope: constant.language.default.sql
+
+  mysql-maybe-set-role-except:
+    - match: \b(?i:except)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-role-name-sequence
+        - expect-role-name
+    - include: else-pop
+
+  mysql-inside-set-default-role-clause:
+    - match: \b(?i:role)\b
+      scope: variable.parameter.sql
+      set:
+        - mysql-maybe-set-default-role-to
+        - maybe-role-name-sequence
+        - mysql-expect-role-name-or-all
+    - include: else-pop
+
+  mysql-maybe-set-default-role-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-role-name-sequence
+        - expect-role-name
+    - include: mysql-maybe-for-user
 
 ###[ SHOW STATEMENTS ]#########################################################
 
@@ -4339,14 +4335,6 @@ contexts:
       set: expect-role-name
     - include: else-pop
 
-  mysql-maybe-retain-current-password-keyword:
-    - match: \b(?i:current)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:password)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
-
   mysql-maybe-user-assignment:
     - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
@@ -4408,6 +4396,22 @@ contexts:
   mysql-maybe-password-keyword:
     - match: \b(?i:password)\b
       scope: variable.parameter.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-retain-password-clauses:
+    # <retain password clause> ::= RETAIN CURRENT PASSWORD
+    # (ALTER USER, SET PASSWORD)
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    - match: \b(?i:retain)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-retain-current-password-keyword
+
+  mysql-maybe-retain-current-password-keyword:
+    - match: \b(?i:current)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:password)\b
+      scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
 
@@ -4657,20 +4661,6 @@ contexts:
       captures:
         1: keyword.other.sql
         2: keyword.other.sql
-
-###[ ALGORITHM EXPRESSIONS ]###################################################
-
-  mysql-maybe-algorithm-assignment:
-    - match: '{{equal_operators}}'
-      scope: keyword.operator.assignment.sql
-      set: mysql-maybe-algorithm-value
-    - include: else-pop
-
-  mysql-maybe-algorithm-value:
-    - match: \b(?i:merge|temptable|undefined)\b
-      scope: constant.language.sql
-      pop: 1
-    - include: else-pop
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -6334,6 +6324,11 @@ contexts:
     - match: \b{{builtin_constants}}\b
       scope: constant.language.sql
 
+  mysql-on-off-constants:
+    # see <set variable value> (no variable if assigned to)
+    - match: \b(?i:off|on)\b(?!\s*{{assignment_operators}})
+      scope: constant.language.sql
+
   mysql-time-units:
     # <unit> ::= MICROSECOND | SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR
     #   | SECOND_MICROSECOND | MINUTE_MICROSECOND | MINUTE_SECOND | HOUR_MICROSECOND | HOUR_SECOND
@@ -6665,6 +6660,11 @@ contexts:
         1: punctuation.accessor.dot.sql
       set: [mysql-variable-member, namespace-qualified-identifier]
     - include: immediately-pop
+
+  mysql-variable-member:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.other.member.sql
+    - include: maybe-further-identifier
 
   mysql-system-variable-name-meta:
     - meta_include_prototype: false

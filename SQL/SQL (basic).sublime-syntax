@@ -2530,6 +2530,14 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DML EXPLAIN STATEMENTS ]##################################################
+
+  explain-meta:
+    # used by MySQL, PostgreSQL and T-SQL
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.explain.sql
+    - include: immediately-pop
+
 ###[ DML INSERT STATEMENTS ]###################################################
 
   insert-statement:
@@ -2557,6 +2565,14 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: maybe-into
+
+  maybe-into:
+    - meta_include_prototype: false
+    - include: comments
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   inside-insert-statement:
     # see <insert statement>
@@ -2599,6 +2615,18 @@ contexts:
   insert-statement-end:
     - include: pop-before-dml-statement-end
 
+  override-clauses:
+    # <override clause> ::= OVERRIDING USER VALUE | OVERRIDING SYSTEM VALUE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#override-clause
+    - match: \b(?i:overriding)\b
+      scope: keyword.other.sql
+      push: inside-override-clause
+
+  inside-override-clause:
+    - match: \b(?i:system|user)\b
+      scope: storage.modifier.sql
+    - include: maybe-value-keyword
+
   maybe-insert-column-group:
     # see <from subquery>: a column name list or a bracketed query expression
     - match: \(
@@ -2615,6 +2643,12 @@ contexts:
         - maybe-dml-statement
     - match: (?=\S)
       set: inside-target-column-list
+
+  maybe-default-values-keyword:
+    - match: \b(?i:values)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
@@ -3019,12 +3053,6 @@ contexts:
       set: expect-cursor-name
     - include: else-pop
 
-  describe-meta:
-    # used by ANSI and Cassandra
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.describe.sql
-    - include: immediately-pop
-
   expect-target-table-clause:
     # <target table> [ FOR PORTION OF ... ] [ [ AS ] <table alias> ]
     # of DELETE and UPDATE statements
@@ -3077,38 +3105,6 @@ contexts:
   maybe-target-sequence:
     # hook for statements with multiple tables (MySQL)
     - include: else-pop
-
-  explain-meta:
-    # used by MySQL, PostgreSQL and T-SQL
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.explain.sql
-    - include: immediately-pop
-
-  maybe-default-values-keyword:
-    - match: \b(?i:values)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-into:
-    - meta_include_prototype: false
-    - include: comments
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  override-clauses:
-    # <override clause> ::= OVERRIDING USER VALUE | OVERRIDING SYSTEM VALUE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#override-clause
-    - match: \b(?i:overriding)\b
-      scope: keyword.other.sql
-      push: inside-override-clause
-
-  inside-override-clause:
-    - match: \b(?i:system|user)\b
-      scope: storage.modifier.sql
-    - include: maybe-value-keyword
 
   set-clause-list:
     # <set clause list> ::= <set clause> [ { , <set clause> }... ]
@@ -4757,6 +4753,12 @@ contexts:
     - include: descriptor-name-clause
     - include: maybe-other-name
 
+  describe-meta:
+    # used by ANSI and Cassandra
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.describe.sql
+    - include: immediately-pop
+
   execute-statement:
     # <execute statement> ::=
     #   EXECUTE <statement name> [ <result using clause> ] [ <parameter using clause> ]
@@ -5190,20 +5192,6 @@ contexts:
     - match: \b(?i:transaction)\b
       scope: keyword.other.noun.sql
       set: maybe-transaction-characteristics
-
-  transition-variables:
-    # <transition table or variable> ::= OLD [ ROW ] [ AS ] <table alias>
-    #   | NEW [ ROW ] [ AS ] <table alias>
-    #   | OLD TABLE [ AS ] <table alias>
-    #   | NEW TABLE [ AS ] <table alias>
-    # trigger bodies: NEW.<column name> / OLD.<column name> (default names without
-    # REFERENCING are a vendor extension: MySQL, PostgreSQL)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable
-    - match: \b((?i:new|old))\s*(\.)
-      captures:
-        1: variable.language.transition.sql
-        2: punctuation.accessor.dot.sql
-      push: expect-column-name
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
@@ -12317,6 +12305,20 @@ contexts:
     # LIKE patterns, SQL/PGQ label expressions
     - match: '%'
       scope: constant.other.wildcard.percent.sql
+
+  transition-variables:
+    # <transition table or variable> ::= OLD [ ROW ] [ AS ] <table alias>
+    #   | NEW [ ROW ] [ AS ] <table alias>
+    #   | OLD TABLE [ AS ] <table alias>
+    #   | NEW TABLE [ AS ] <table alias>
+    # trigger bodies: NEW.<column name> / OLD.<column name> (default names without
+    # REFERENCING are a vendor extension: MySQL, PostgreSQL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable
+    - match: \b((?i:new|old))\s*(\.)
+      captures:
+        1: variable.language.transition.sql
+        2: punctuation.accessor.dot.sql
+      push: expect-column-name
 
   wildcard-identifiers:
     - match: \*
