@@ -4047,7 +4047,7 @@ ALTER INDEX ix ON t REORGANIZE PARTITION = 2;
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                  ^^^^^^^^^^ keyword.other.verb.sql
---                             ^^^^^^^^^ variable.parameter.sql
+--                             ^^^^^^^^^ keyword.other.noun.sql
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
@@ -4064,7 +4064,7 @@ ALTER INDEX ix ON t REBUILD PARTITION = ALL;
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                  ^^^^^^^ keyword.other.verb.sql
---                          ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^^^^^ keyword.other.noun.sql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^^^ constant.language.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -8133,7 +8133,7 @@ ALTER TABLE t REBUILD PARTITION = ALL;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                   ^ - meta.statement - meta.table
 --            ^^^^^^^ keyword.other.verb.sql
---                    ^^^^^^^^^ variable.parameter.sql - keyword.other.verb
+--                    ^^^^^^^^^ keyword.other.noun.sql - keyword.other.verb
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^ constant.language
 
@@ -8796,7 +8796,7 @@ SELECT * FROM t WITH (NOLOCK, INDEX = 1);
 --                   ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                      ^ - meta.statement - meta.group
 --                    ^^^^^^ storage.modifier.tsql
---                            ^^^^^ variable.parameter.sql
+--                            ^^^^^ keyword.other.noun.sql
 
 -- ALTER INDEX <index name> ON <table name> REBUILD WITH ( <option name> = <value> )
 ALTER INDEX i ON t REBUILD WITH (ONLINE = ON, MAXDOP = 4);
@@ -9361,11 +9361,11 @@ BACKUP DATABASE d FILE = 'f', FILEGROUP = @g, READ_WRITE_FILEGROUPS
 --                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql - meta.string
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^ meta.database-name.sql
---                ^^^^ variable.parameter.sql - meta.column-name
+--                ^^^^ keyword.other.noun.sql - meta.column-name
 --                     ^ keyword.operator.assignment.sql
 --                       ^^^ string.quoted.single.sql
 --                          ^ punctuation.separator.sequence.sql
---                            ^^^^^^^^^ variable.parameter.sql - meta.column-name
+--                            ^^^^^^^^^ keyword.other.noun.sql - meta.column-name
 --                                      ^ keyword.operator.assignment.sql
 --                                        ^^ variable.other.sql
 --                                          ^ punctuation.separator.sequence.sql
@@ -9410,7 +9410,7 @@ BACKUP CERTIFICATE c TO FILE = 'f' WITH FORMAT = 'PFX', PRIVATE KEY (FILE = 'k',
 --     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ meta.other-name.sql
 --                   ^^ keyword.other.sql
---                      ^^^^ variable.parameter.sql
+--                      ^^^^ keyword.other.noun.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^ variable.parameter.sql
 --                                                      ^^^^^^^ keyword.other.noun.sql
@@ -9437,7 +9437,7 @@ BACKUP SERVICE MASTER KEY TO FILE = 'f' ENCRYPTION BY PASSWORD = 'p';
 --             ^^^^^^ keyword.other.noun.sql
 --                    ^^^ keyword.other.noun.sql
 --                        ^^ keyword.other.sql
---                           ^^^^ variable.parameter.sql
+--                           ^^^^ keyword.other.noun.sql
 --                                ^ keyword.operator.assignment.sql
 --                                      ^^^^^^^^^^ keyword.other.tsql
 --                                                 ^^ keyword.other.sql
@@ -15555,7 +15555,7 @@ CREATE TABLE t (a int) WITH (CLUSTERED INDEX (a));
 --                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                               ^ - meta.statement - meta.table - meta.group
 --                           ^^^^^^^^^ storage.modifier.sql
---                                     ^^^^^ variable.parameter.sql
+--                                     ^^^^^ keyword.other.noun.sql
 
 -- CREATE PRIMARY XML INDEX <index name> ON <table name> ( <xml column name> ) ;
 CREATE PRIMARY XML INDEX ix ON t (x);
@@ -32248,11 +32248,11 @@ RESTORE DATABASE d FILE = 'f', FILEGROUP = 'g' FROM DISK = 'x' WITH NORECOVERY;
 --                                                                            ^ - meta.statement
 --      ^^^^^^^^ keyword.other.noun.sql
 --               ^ meta.database-name.sql
---                 ^^^^ variable.parameter.sql - meta.column-name
+--                 ^^^^ keyword.other.noun.sql - meta.column-name
 --                      ^ keyword.operator.assignment.sql
 --                        ^^^ string.quoted.single.sql
 --                           ^ punctuation.separator.sequence.sql
---                             ^^^^^^^^^ variable.parameter.sql - meta.column-name
+--                             ^^^^^^^^^ keyword.other.noun.sql - meta.column-name
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^^^ string.quoted.single.sql
 --                                             ^^^^ keyword.other.sql
@@ -32291,7 +32291,7 @@ RESTORE MASTER KEY FROM FILE = 'f' DECRYPTION BY PASSWORD = 'p' ENCRYPTION BY PA
 --      ^^^^^^ keyword.other.noun.sql
 --             ^^^ keyword.other.noun.sql
 --                 ^^^^ keyword.other.sql
---                      ^^^^ variable.parameter.sql
+--                      ^^^^ keyword.other.noun.sql
 --                                 ^^^^^^^^^^ keyword.other.tsql
 --                                            ^^ keyword.other.sql
 --                                               ^^^^^^^^ storage.type.tsql
@@ -34188,7 +34188,7 @@ WITH (TABLOCK, INDEX(myindex, [anotherindex]))
 --   ^ punctuation.section.group.begin.sql
 --    ^^^^^^^ storage.modifier.tsql
 --           ^ punctuation.separator.sequence
---             ^^^^^ variable.parameter.sql
+--             ^^^^^ keyword.other.noun.sql
 --                  ^ punctuation.section.group.begin
 --                   ^^^^^^^ meta.index-name
 --                          ^ punctuation.separator.sequence
@@ -34248,7 +34248,7 @@ WITH (TABLOCK, INDEX(1))
 --   ^ punctuation.section.group.begin.sql
 --    ^^^^^^^ storage.modifier.tsql
 --           ^ punctuation.separator.sequence.sql
---             ^^^^^ variable.parameter.sql
+--             ^^^^^ keyword.other.noun.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^ meta.number.integer.decimal constant.numeric.value
 --                    ^ punctuation.section.group.end.sql
@@ -37925,7 +37925,7 @@ SELECT a FROM t WITH (NOLOCK, INDEX = (i));
 --                   ^ punctuation.section.group.begin.sql
 --                    ^^^^^^ storage.modifier.tsql
 --                          ^ punctuation.separator.sequence.sql
---                            ^^^^^ variable.parameter.sql
+--                            ^^^^^ keyword.other.noun.sql
 --                                  ^ keyword.operator.assignment.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ meta.index-name.sql
@@ -38146,7 +38146,7 @@ SELECT a FROM t WITH (
     INDEX
 -- <- meta.statement.select.sql meta.group.sql
 --^^^^^^^ meta.statement.select.sql meta.group.sql
---  ^^^^^ variable.parameter.sql
+--  ^^^^^ keyword.other.noun.sql
     = (i),
 -- <- meta.statement.select.sql meta.group.sql - meta.group meta.group
 --^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
@@ -41939,7 +41939,7 @@ WITH (INDEX = IX_ProductReview_ProductID_Name)
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --^^ keyword.other.sql
 --   ^ punctuation.section.group.begin.sql
---    ^^^^^ variable.parameter.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ keyword.operator.assignment
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.index-name
 --                                           ^ punctuation.section.group.end.sql
@@ -41963,7 +41963,7 @@ WITH (INDEX = [AK_Product_Name]) ON PR.ProductID = PP.ProductID
 --                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --^^ keyword.other.sql
 --   ^ punctuation.section.group.begin.sql
---    ^^^^^ variable.parameter.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ keyword.operator.assignment
 --            ^^^^^^^^^^^^^^^^^ meta.index-name
 --            ^ punctuation.definition.identifier.begin

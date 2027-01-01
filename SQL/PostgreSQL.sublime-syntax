@@ -1164,7 +1164,7 @@ contexts:
     # (CREATE DATABASE, CREATE MATERIALIZED VIEW)
     # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - match: \b(?i:tablespace)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: pgsql-maybe-option-other-name
 
   pgsql-maybe-option-other-name:
@@ -4433,7 +4433,7 @@ contexts:
     - include: literals-and-variables
     # options whose value is no boolean
     - match: \b(?i:tablespace)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
     - match: \b{{maintenance_value_options}}\b
       scope: variable.parameter.sql

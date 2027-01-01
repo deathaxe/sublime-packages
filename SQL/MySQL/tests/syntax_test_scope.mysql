@@ -7873,7 +7873,7 @@ ALTER TABLE t ENGINE = InnoDB, ROW_FORMAT = COMPRESSED;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ variable.parameter.sql
+--            ^^^^^^ keyword.other.noun.sql
 --                   ^ keyword.operator.assignment.sql
 --                     ^^^^^^ constant.other.sql
 --                           ^ punctuation.separator.sequence.sql
@@ -8662,7 +8662,7 @@ ALTER TABLE t DISCARD PARTITION p0 TABLESPACE TABLESPACE;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                      ^ - meta.statement - meta.table
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
---                                            ^^^^^^^^^^ - keyword.other.noun
+--                                            ^^^^^^^^^^ keyword.other.noun.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD INDEX <index name> ( <column name> ( <length> ) DESC , <column name> ASC )
@@ -9924,7 +9924,7 @@ ALTER TABLE t ADD c TINYBLOB DEFAULT (a) REFERENCES t ((a), (a)) CHECK (a), ADD 
 --                                                                                                                                                                                                                                                                        ^ - meta.statement - meta.table - meta.group.partitions
 --                  ^^^^^^^^ storage.type.sql
 --                                                                                ^^^^^^^^^^ support.type.sql
---                                                                                                                                                                                                         ^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                                                         ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                                                                                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <tbl name> ADD <column name> REAL UNSIGNED ZEROFILL DEFAULT
@@ -10274,7 +10274,7 @@ ALTER TABLESPACE ts ADD DATAFILE 'ts2.dat' INITIAL_SIZE = 4M WAIT ENGINE = NDB;
 --                                         ^^^^^^^^^^^^ variable.parameter.sql
 --                                                      ^ keyword.operator.assignment.sql
 --                                                           ^^^^ storage.modifier.sql
---                                                                ^^^^^^ variable.parameter.sql
+--                                                                ^^^^^^ keyword.other.noun.sql
 --                                                                       ^ keyword.operator.assignment.sql
 --                                                                            ^ punctuation.terminator.statement.sql
 
@@ -10294,7 +10294,7 @@ ALTER TABLESPACE ts DROP DATAFILE 'ts2.dat' ENGINE NDB;
 --                                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                 ^^^^^^^ string.quoted.single.sql
 --                                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                          ^^^^^^ variable.parameter.sql
+--                                          ^^^^^^ keyword.other.noun.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLESPACE <tablespace name> AUTOEXTEND_SIZE = <value> ENCRYPTION 'N'
@@ -10344,7 +10344,7 @@ ALTER TABLESPACE ts ENGINE NDB
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^^ keyword.other.noun.sql
 --               ^^ meta.other-name.sql
---                  ^^^^^^ variable.parameter.sql
+--                  ^^^^^^ keyword.other.noun.sql
 DROP TABLE t;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table - meta.tablespace
 -- ^^ meta.statement.drop.sql - meta.table - meta.tablespace
@@ -10372,7 +10372,7 @@ ALTER UNDO TABLESPACE ts SET ENGINE = x;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
 --                                     ^ - meta.statement - meta.tablespace
 --                       ^^^ keyword.other.verb.sql
---                           ^^^^^^ variable.parameter.sql
+--                           ^^^^^^ keyword.other.noun.sql
 --                                  ^ keyword.operator.assignment.sql
 --                                    ^ constant.other.sql
 --                                     ^ punctuation.terminator.statement.sql
@@ -18887,7 +18887,7 @@ create table IF NOT EXISTS `testing123` (
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                          ^ - meta.statement - meta.table
--- ^^^^^ variable.parameter.sql
+-- ^^^^^ keyword.other.noun.sql
 --      ^ keyword.operator.assignment.sql
 --              ^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ keyword.operator.assignment.sql
@@ -19105,7 +19105,7 @@ CREATE TABLE foo (col1, col2)
     ENGINE = engine_name,
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^ variable.parameter.sql
+--  ^^^^^^ keyword.other.noun.sql
 --         ^ keyword.operator.assignment.sql
 --                      ^ punctuation.separator.sequence.sql
     STORAGE ENGINE = engine_name,
@@ -19355,7 +19355,7 @@ CREATE TABLE foo (col1, col2)
     TABLESPACE tablespace_name,
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^^^ keyword.other.noun.sql
 --             ^^^^^^^^^^^^^^^ meta.other-name.sql
 --                            ^ punctuation.separator.sequence.sql
     TRANSACTIONAL =  0, -- {0 | 1}
@@ -19561,7 +19561,7 @@ CREATE
             ENGINE = engine_name
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
---          ^^^^^^ variable.parameter.sql
+--          ^^^^^^ keyword.other.noun.sql
 --                 ^ keyword.operator.assignment.sql
             COMMENT = 'comment_text'
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.string
@@ -19604,7 +19604,7 @@ CREATE
             TABLESPACE = tablespace_name
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
---          ^^^^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^^ keyword.other.noun.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^^^^^^^^^^^^^^^ meta.other-name.sql
             NODEGROUP = 32
@@ -19629,7 +19629,7 @@ CREATE
                     ENGINE engine_name
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.group.partitions.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.group.partitions.sql
---                  ^^^^^^ variable.parameter.sql
+--                  ^^^^^^ keyword.other.noun.sql
                     COMMENT 'comment_text'
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.group.partitions.sql - meta.string
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.group.partitions.sql - meta.string
@@ -20098,7 +20098,7 @@ CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB D
 --                                                          ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                            ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                                             ^ punctuation.section.group.end.sql
---                                                               ^^^^^^ variable.parameter.sql
+--                                                               ^^^^^^ keyword.other.noun.sql
 --                                                                     ^ keyword.operator.assignment.sql
 --                                                                             ^^^^^^^ keyword.other.sql
 --                                                                                     ^^^^^^^ keyword.other.noun.sql
@@ -20115,7 +20115,7 @@ CREATE TABLE t (a int) ENGINE=MERGE UNION=(t1,t2) INSERT_METHOD=LAST;
 --                                        ^^^^^^^ meta.statement.create.sql meta.table.sql meta.sequence.tables.sql
 --                                               ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.sequence.tables
 --                                                                  ^ - meta.statement - meta.table
---                     ^^^^^^ variable.parameter.sql
+--                     ^^^^^^ keyword.other.noun.sql
 --                           ^ keyword.operator.assignment.sql
 --                            ^^^^^ constant.other.sql
 --                                  ^^^^^ variable.parameter.sql
@@ -20835,7 +20835,7 @@ CREATE TABLE t (a INT) TABLESPACE ts STORAGE DISK;
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
 --                   ^ punctuation.section.group.end.sql
---                     ^^^^^^^^^^ variable.parameter.sql
+--                     ^^^^^^^^^^ keyword.other.noun.sql
 --                                ^^ meta.other-name.sql
 --                                   ^^^^^^^ variable.parameter.sql
 --                                           ^^^^ constant.language.sql
@@ -21015,7 +21015,7 @@ CREATE TABLE t (a int) INSERT_METHOD = ENGINE = InnoDB;
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                    ^ - meta.statement - meta.table
 --                     ^^^^^^^^^^^^^ variable.parameter.sql
---                                     ^^^^^^ variable.parameter.sql
+--                                     ^^^^^^ keyword.other.noun.sql
 --                                              ^^^^^^ constant.other.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
@@ -21041,7 +21041,7 @@ CREATE TABLE t (a int) TABLESPACE ts STORAGE ENGINE = InnoDB;
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                          ^ - meta.statement - meta.table
 --                                   ^^^^^^^ variable.parameter.sql
---                                           ^^^^^^ variable.parameter.sql
+--                                           ^^^^^^ keyword.other.noun.sql
 --                                                    ^^^^^^ constant.other.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
@@ -21053,7 +21053,7 @@ CREATE TABLE t (a int) ENGINE =;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                    ^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                             ^ - meta.statement - meta.table
---                     ^^^^^^ variable.parameter.sql
+--                     ^^^^^^ keyword.other.noun.sql
 --                            ^ keyword.operator.assignment.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -21387,7 +21387,7 @@ CREATE TABLE t (a int) STORAGE MEMORY ENGINE ndbcluster;
 --                                                     ^ - meta.statement - meta.table
 --                     ^^^^^^^ variable.parameter.sql
 --                             ^^^^^^ constant.language.sql
---                                    ^^^^^^ variable.parameter.sql
+--                                    ^^^^^^ keyword.other.noun.sql
 --                                           ^^^^^^^^^^ constant.other.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
@@ -21399,7 +21399,7 @@ CREATE TABLE t (a int) ENGINE=InnoDB START TRANSACTION;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                    ^ - meta.statement - meta.table
---                     ^^^^^^ variable.parameter.sql
+--                     ^^^^^^ keyword.other.noun.sql
 --                            ^^^^^^ constant.other.sql
 --                                   ^^^^^ storage.modifier.sql
 --                                         ^^^^^^^^^^^ storage.modifier.sql
@@ -22163,7 +22163,7 @@ CREATE TABLESPACE ts ADD DATAFILE 'ts.ibd' ENGINE = InnoDB;
 --                                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                 ^^^^^^ string.quoted.single.sql
 --                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                         ^^^^^^ variable.parameter.sql
+--                                         ^^^^^^ keyword.other.noun.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
@@ -22256,7 +22256,7 @@ CREATE TABLESPACE ts ADD DATAFILE 'ts.dat' USE LOGFILE GROUP lg INITIAL_SIZE 512
 --                                                                                                                                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                                                     ^ string.quoted.single.sql
 --                                                                                                                                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                                                        ^^^^^^ variable.parameter.sql
+--                                                                                                                                        ^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE UNDO (incomplete)
@@ -26182,7 +26182,7 @@ DROP UNDO TABLESPACE ts ENGINE = InnoDB;
 --   ^^^^ keyword.other.noun.sql
 --        ^^^^^^^^^^ keyword.other.noun.sql
 --                   ^^ meta.other-name.sql
---                      ^^^^^^ variable.parameter.sql
+--                      ^^^^^^ keyword.other.noun.sql
 --                             ^ keyword.operator.assignment.sql
 --                                     ^ punctuation.terminator.statement.sql
 

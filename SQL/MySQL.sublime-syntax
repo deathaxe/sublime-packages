@@ -4789,7 +4789,7 @@ contexts:
   mysql-engine-options:
     # ENGINE [ = ] <engine name>
     - match: \b(?i:engine)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: mysql-maybe-engine-name
 
   mysql-maybe-insert-method-value:
@@ -4872,7 +4872,7 @@ contexts:
     # <tablespace clause> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:tablespace)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: mysql-expect-tablespace-name
 
   mysql-expect-tablespace-name:

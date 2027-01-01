@@ -1239,7 +1239,7 @@ CREATE TABLE t (a int) PARTITION BY HASH(a) (PARTITION /* c */ {{ p0 }} ENGINE=M
 --                                                                     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.interpolation
 --                                                                                   ^ - meta.statement - meta.group.partitions - meta.table
 --                                                             ^^^^^^^^ entity.name.struct.partition.sql
---                                                                      ^^^^^^ variable.parameter.sql
+--                                                                      ^^^^^^ keyword.other.noun.sql
 
 -- CREATE TABLE t (a int) SECONDARY_ENGINE = <placeholder>; (comments before names)
 CREATE TABLE t (a int) SECONDARY_ENGINE = /* c */ {{ rapid }};

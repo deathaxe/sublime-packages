@@ -5410,7 +5410,7 @@ contexts:
     - match: \b(?i:abort|disable|pause|rebuild|reorganize|resume)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:partition)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-alter-index-partition-value
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
@@ -6437,7 +6437,7 @@ contexts:
 
   tsql-maybe-rebuild-partition:
     - match: \b(?i:partition)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.noun.sql
     - include: assignment-operators
     - include: else-pop
 
@@ -7177,7 +7177,10 @@ contexts:
     #   | PAGE = <string literal> (RESTORE only)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
-    - match: \b(?i:database_snapshot|disk|file|filegroup|page|tape|url)\b
+    - match: \b(?i:file|filegroup)\b
+      scope: keyword.other.noun.sql
+      push: maybe-equals-assignment-operator
+    - match: \b(?i:database_snapshot|disk|page|tape|url)\b
       scope: variable.parameter.sql
       push: maybe-equals-assignment-operator
     - match: \b(?i:read_write_filegroups)\b
@@ -9406,7 +9409,10 @@ contexts:
       push: tsql-maybe-table-option-index-keyword
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
-    - match: \b(?i:forceseek(?=\s*\()|index\b)
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-index-hint-value
+    - match: \b(?i:forceseek)(?=\s*\()
       scope: variable.parameter.sql
       push: tsql-maybe-index-hint-value
     # see <governor action>
