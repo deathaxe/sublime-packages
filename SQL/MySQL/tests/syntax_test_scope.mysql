@@ -37106,6 +37106,32 @@ SELECT a REGEXP '(?(1)?(2))';
 --                ^^^^ keyword.other.conditional.regexp.sql
 --                    ^ keyword.operator.quantifier.regexp.sql
 
+-- <pattern>: backtracking control verbs and start options (PCRE2)
+SELECT a REGEXP '(*UTF8)(*PRUNE)(*MARK:x)(*:y)(*LIMIT_MATCH=9)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                            ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                             ^ - meta.statement - meta.string
+--                ^^^^^ keyword.control.verb.regexp.sql
+--                       ^^^^^^ keyword.control.verb.regexp.sql
+--                               ^^^^^^^ keyword.control.verb.regexp.sql
+--                                        ^^^ keyword.control.verb.regexp.sql
+--                                             ^^^^^^^^^^^^^^ keyword.control.verb.regexp.sql
+
+-- <pattern>: a group has one kind only
+SELECT a REGEXP '(*F*A)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                     ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                      ^ - meta.statement - meta.string
+--                ^^ keyword.control.verb.regexp.sql
+--                  ^ keyword.operator.quantifier.regexp.sql
+--                   ^ - keyword
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

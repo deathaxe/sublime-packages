@@ -6567,6 +6567,10 @@ contexts:
     - match: \?\((?:<\w+>|[+-]?\w+|R&\w+)\)|\?(?=\(\?)
       scope: keyword.other.conditional.regexp.sql
       pop: 1
+    # backtracking control verbs and start options (PCRE2)
+    - match: \*(?:[A-Z]\w*(?:=\d+)?(?::[^'")]*)?|:[^'")]*)
+      scope: keyword.control.verb.regexp.sql
+      pop: 1
 
 ###[ LITERAL STRINGS ]#########################################################
 
