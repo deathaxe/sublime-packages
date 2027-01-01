@@ -8,3 +8,7 @@ hidden: true
 extends:
   - Packages/SQL/PostgreSQL.sublime-syntax
   - Packages/SQL/Basic/tests/test_embed_sql_escapes.sublime-syntax
+
+# a host whose own strings are closed by backticks
+variables:
+  backtick_quote: \\`

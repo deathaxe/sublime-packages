@@ -214,3 +214,10 @@ UPDATE t SET \"c\".\"f\" = 1;
 --           ^^^^^ meta.column-name.sql - meta.table-name
 --                 ^^^^^ meta.column-name.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- <operator> may contain a backtick, which the host escapes here
+SELECT a <\` b `
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^ meta.statement.select.sql
+--       ^^^ keyword.operator.psql
+--             ^ - keyword.operator
