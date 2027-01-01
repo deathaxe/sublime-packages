@@ -19877,6 +19877,19 @@ SELECT * FROM t WHERE a SIMILAR TO '[a-z][^0-9_%][[:ALPHA:][:digit:]x|(/*]+' AND
 --                                                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                           ^^^ keyword.operator.logical.sql
 
+-- <regular character set> ::= '[' <character enumeration include> ... '^' <character enumeration exclude> ... ']'
+SELECT * FROM t WHERE a SIMILAR TO '[a-z^aeiou][^a^b]^';
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                 ^ meta.statement.select.sql meta.string.like.sql - meta.set.regexp
+--                                  ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.set.regexp.sql
+--                                                   ^^ meta.statement.select.sql meta.string.like.sql - meta.set
+--                                                     ^ - meta.statement - meta.string
+--                                      ^ keyword.operator.logical.regexp.sql
+--                                              ^ keyword.operator.logical.regexp.sql
+--                                                ^ keyword.operator.logical.regexp.sql
+--                                                   ^ - keyword
+
 -- <similar predicate> with a <quote symbol> in a group or set, unterminated at the end of the string
 SELECT * FROM t WHERE a SIMILAR TO '(''|b' OR b SIMILAR TO '[a''' AND c = 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp

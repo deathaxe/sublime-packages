@@ -1469,6 +1469,13 @@ contexts:
     - meta_prepend: true
     - include: similar-unicode-strings
 
+  inside-similar-regexp-set:
+    # <character enumeration include> ... '^' <character enumeration exclude> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-character-set
+    - meta_prepend: true
+    - match: \^
+      scope: keyword.operator.logical.regexp.sql
+
 ###[ OBJECTS ]#################################################################
 
   qualified-column-name-or-function-call:
