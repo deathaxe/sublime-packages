@@ -6941,6 +6941,8 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - meta_prepend: true
+    # a conflict marker looks like an operator, too
+    - include: merge-conflict-markers
     # leave PostgreSQL specific operators to `operators`
     - match: '{{other_operators}}'
       scope: keyword.operator.psql

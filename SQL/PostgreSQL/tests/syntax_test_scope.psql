@@ -29372,6 +29372,48 @@ END WHILE;
 --  ^^^^^ keyword.control.loop.sql
 
 -- ----------------------------------------------------------------------------
+-- Merge Conflict Markers
+-- ----------------------------------------------------------------------------
+
+-- a conflict marker behind an operand is no custom operator
+SELECT a
+-- <- meta.statement.select.sql - meta.block.conflict
+--^^^^^^ meta.statement.select.sql - meta.block.conflict
+<<<<<<< HEAD
+-- <- meta.statement.select.sql meta.block.conflict.begin.diff punctuation.section.block.begin.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.block.conflict.begin.diff
+--      ^^^^ entity.name.section.diff
+    , b
+-- <- meta.statement.select.sql - meta.block.conflict
+--^^^^^^ meta.statement.select.sql - meta.block.conflict
+--    ^ meta.column-name.sql
+||||||| base
+-- <- meta.statement.select.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.block.conflict.separator.diff
+--      ^^^^ entity.name.section.diff
+    , f(c)
+-- <- meta.statement.select.sql - meta.function-call.identifier - meta.block.conflict
+--^^^^ meta.statement.select.sql - meta.function-call.identifier - meta.block.conflict
+--    ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments - meta.block.conflict
+--     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier - meta.block.conflict
+--        ^ meta.statement.select.sql - meta.block.conflict
+=======
+-- <- meta.statement.select.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^ meta.statement.select.sql meta.block.conflict.separator.diff
+    , d.e
+-- <- meta.statement.select.sql - meta.block.conflict
+--^^^^^^^^ meta.statement.select.sql - meta.block.conflict
+>>>>>>> master
+-- <- meta.statement.select.sql meta.block.conflict.end.diff punctuation.section.block.end.diff
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.block.conflict.end.diff
+--      ^^^^^^ entity.name.section.diff
+    ;
+-- <- meta.statement.select.sql
+--^^ meta.statement.select.sql
+--  ^ - meta.statement
+--  ^ punctuation.terminator.statement.sql - keyword.operator
+
+-- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------
 
