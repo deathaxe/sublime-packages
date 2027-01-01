@@ -167,3 +167,31 @@ WHERE   f.a IS NULL
 /* <- meta.string.template.js string.quoted.other.js - source.sql.embedded */
 /*  ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
 /*   ^ - meta.string.sql */
+
+/* ---------------------------------------------------------------------------- */
+/* Template end */
+/* ---------------------------------------------------------------------------- */
+
+/* a template closed on a line of its own, behind an operand */
+var q = sql`SELECT a
+`;
+/* <- meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+/*^ - meta.string */
+
+/* behind a keyword of an unfinished statement */
+var q = sql`LOCK
+`;
+/* <- meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+/*^ - meta.string */
+
+/* within an unclosed group */
+var q = sql`CREATE TABLE t (
+`;
+/* <- meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+/*^ - meta.string */
+
+/* behind the <set clause list> of a <merge when clause> */
+var q = sql`MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN UPDATE SET b = s.b
+`;
+/* <- meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
+/*^ - meta.string */

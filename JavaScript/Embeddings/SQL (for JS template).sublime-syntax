@@ -16,6 +16,15 @@ contexts:
     - include: scope:source.js.plain#text-interpolations
     - include: template-escapes
 
+  comments:
+    # (some contexts skip the prototype, but take comments)
+    - meta_prepend: true
+    - include: literal-string-template-end-ahead
+
+  set-clause-list:
+    - meta_prepend: true
+    - include: literal-string-template-end-ahead
+
   comment-prototype:
     - meta_prepend: true
     - include: literal-string-template-end-ahead
