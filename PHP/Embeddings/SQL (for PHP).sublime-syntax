@@ -18,21 +18,25 @@ contexts:
     - meta_prepend: true
     - include: php-single-quoted-strings
     - include: php-string-single-quoted-escapes
+    - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   comment-prototype:
     - meta_prepend: true
     - include: php-single-quoted-strings
     - include: php-string-single-quoted-escapes
+    - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   identifier-prototype:
     - meta_prepend: true
     - include: php-single-quoted-strings
     - include: php-string-single-quoted-escapes
+    - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   string-prototype:
     - meta_prepend: true
     - include: php-single-quoted-strings
     - include: php-string-single-quoted-escapes
+    - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   php-string-single-quoted-escapes:
     - match: \\[\\']
@@ -48,7 +52,12 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - match: \\\'
-      scope: punctuation.definition.string.begin.sql constant.character.escape.php
+      scope: punctuation.definition.string.end.sql constant.character.escape.php
       pop: true
+    - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
     - match: \\.
       scope: constant.character.escape.sql
+
+variables:
+  # a placeholder may stand for a name
+  interpolation_start: '%(?:\d+\$)?[bcdeEfFgGhHosuxX]'

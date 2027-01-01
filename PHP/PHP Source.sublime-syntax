@@ -2777,6 +2777,17 @@ contexts:
         1: punctuation.definition.placeholder.php
         2: punctuation.separator.decimal.php
 
+  sql-placeholders:
+    # like string-placeholders, but without the space flag, so that modulo
+    # operators and wildcards of LIKE patterns are left alone
+    # https://www.php.net/manual/en/function.sprintf.php
+    - match: '%%'
+      scope: constant.character.escape.php
+    - match: (%)(?:\d+\\?\$)?[-+]?0?\d*(?:\.\d+)?[bcdeEfFgGhHosuxX](?![[:alnum:]])
+      scope: constant.other.placeholder.php
+      captures:
+        1: punctuation.definition.placeholder.php
+
   string-single-quoted-placeholders:
     # https://www.php.net/manual/en/function.printf.php
     # https://www.php.net/manual/en/function.strftime

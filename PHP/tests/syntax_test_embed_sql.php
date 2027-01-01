@@ -266,3 +266,97 @@ SQL;
 // <- entity.name.tag.heredoc
 // ^ punctuation.terminator.statement
 //  ^ meta.heredoc-end
+
+
+/******************************************************************************
+ * SQL Escapes, Placeholders and Interpolated Names
+ *****************************************************************************/
+
+// escaped quotes of a double quoted string are quotes of SQL
+$sql = "SELECT \"a\" FROM t\n WHERE b = \$1";
+//             ^^ punctuation.definition
+//                ^^ punctuation.definition
+//                   ^^^^ keyword.other.sql
+//                         ^^ constant.character.escape.php
+//                            ^^^^^ keyword.other.sql
+//                                      ^ constant.character.escape.php
+//                                         ^ punctuation.definition.string.end.php
+
+// escapes of a double quoted string
+$sql = "SELECT * FROM t WHERE b = 'c\td\x41\u{41}\101' AND c = 1";
+//                                  ^^ constant.character.escape.php
+//                                     ^^^^ constant.character.escape.php
+//                                         ^^^^^^ constant.character.escape.php
+//                                               ^^^^ constant.character.escape.php
+//                                                     ^^^ keyword.operator.logical.sql
+
+// an escaped quote within a string constant
+$sql = "SELECT E'a\\'b' AS c FROM t";
+//                ^^^ constant.character.escape
+//                           ^^^^ keyword.other.sql
+
+// quotes of a single quoted string are closed by escaped quotes
+$sql = 'SELECT \'a\', \'it\'\'s\' FROM t';
+//             ^^ punctuation.definition.string.begin.sql
+//                ^^ punctuation.definition.string.end.sql
+//                                ^^^^ keyword.other.sql
+
+// escapes of a heredoc
+$sql = <<<SQL
+SELECT a\t FROM t
+//      ^^ constant.character.escape.php
+//         ^^^^ keyword.other.sql
+SQL;
+
+// placeholders of a format string
+$sql = "SELECT %s, %d FROM %1\$s WHERE a = '%s' AND b = %02d";
+//             ^^ constant.other.placeholder.php
+//                 ^^ constant.other.placeholder.php
+//                         ^^^^^ meta.table-name.sql constant.other.placeholder.php
+//                                          ^^ constant.other.placeholder.php
+//                                              ^^^ keyword.operator.logical.sql
+//                                                      ^^^^ constant.other.placeholder.php
+
+// a percent sign which is no placeholder
+$sql = "SELECT * FROM t WHERE a LIKE '%abc%' AND b = c % d";
+//                                    ^^^^ - constant.other.placeholder
+//                                                     ^ keyword.operator.arithmetic.sql
+//                                                       ^ - constant.other.placeholder
+
+// placeholders of a single quoted format string
+$sql = 'INSERT INTO %s (a) VALUES (%d, \'%s\')';
+//                  ^^ meta.table-name.sql constant.other.placeholder.php
+//                                 ^^ constant.other.placeholder.php
+//                                       ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.php
+
+// interpolated expressions as names
+$sql = "CREATE TABLE {$t} ({$col} int, d $type)";
+//                   ^ meta.interpolation.php punctuation.section.interpolation.begin.php - meta.braces
+//                         ^^^^^^ meta.column-name.sql meta.interpolation.php
+//                                ^^^ storage.type.sql
+//                                       ^^^^^ meta.interpolation.php
+
+// an interpolated expression is no ODBC escape
+$sql = "SELECT a_{$s} FROM {$table} WHERE b = '{$v}'";
+//                    ^^^^ keyword.other.sql
+//                         ^^^^^^^^ meta.table-name.sql meta.interpolation.php - meta.braces
+//                                             ^^^^ meta.string.sql meta.interpolation.php
+
+// escapes and placeholders within comments
+$sql = "SELECT 1 /* %d \t */";
+//                  ^^ comment.block.sql constant.other.placeholder.php
+//                     ^^ comment.block.sql constant.character.escape.php
+$sql = 'SELECT 1 /* %d */';
+//                  ^^ comment.block.sql constant.other.placeholder.php
+
+// escapes within a name in escaped double quotes
+$sql = "SELECT t.x AS \"a\x41\" FROM t";
+//                       ^^^^ constant.character.escape.php
+//                              ^^^^ keyword.other.sql
+
+// placeholders and escaped percent signs in double quotes
+$sql = 'SELECT "%s", \'%d%%\' FROM t';
+//              ^^ constant.other.placeholder.php
+//                     ^^ constant.other.placeholder.php
+//                       ^^ constant.character.escape.php
+//                            ^^^^ keyword.other.sql
