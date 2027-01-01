@@ -11756,7 +11756,8 @@ contexts:
     - include: regexp-content
 
   maybe-regexp-group-kind:
-    # ( ?# <comment> ) | (?: non-capturing | (?= (?! (?<= (?<! lookarounds | (?i) options
+    # ( ?# <comment> ) | (?: non-capturing | (?= (?! (?<= (?<! lookarounds
+    # | (?i) (?i: options
     - meta_include_prototype: false
     - match: \?#[^)']*
       scope: comment.block.regexp.sql
@@ -11770,7 +11771,7 @@ contexts:
     - match: \?(?::|<?[=!])
       scope: constant.other.assertion.regexp.sql
       pop: 1
-    - match: \?[a-zA-Z-]+
+    - match: \?[a-zA-Z-]+:?
       scope: storage.modifier.mode.regexp.sql
       pop: 1
     - include: else-pop

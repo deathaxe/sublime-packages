@@ -37007,6 +37007,17 @@ SELECT REGEXP_LIKE(a, 'x', 'i#'), REGEXP_LIKE(a, 'y', "m#/*") FROM t;
 --                                                         ^ punctuation.definition.string.end.sql
 --                                                            ^^^^ keyword.other.sql
 
+-- <pattern>: options of a group (ICU, PCRE2)
+SELECT a REGEXP '(?i:d)(?-i)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                          ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                           ^ - meta.statement - meta.string
+--                ^^^ storage.modifier.mode.regexp.sql
+--                      ^^^ storage.modifier.mode.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

@@ -38999,6 +38999,22 @@ SELECT REGEXP_LIKE(a, CONCAT('^', @b, N'c+'), 'i'), REGEXP_COUNT(d, @e) FROM t;
 --                                             ^ string.quoted.single.sql storage.modifier.mode.regexp.sql
 --                                                                  ^^ variable.other.sql
 
+-- <pattern>: options of a group; RE2 has no expanded syntax
+SELECT REGEXP_LIKE(a, '(?i:b)(?x)# c+') FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
+--                               ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                     ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                            ^ - meta.statement
+--                      ^^^ storage.modifier.mode.regexp.sql
+--                               ^^^ - comment
+--                                  ^ keyword.operator.quantifier.regexp.sql
+
 -- SELECT <expression> <bitwise operator> <expression> , ...
 SELECT a & b | c ^ ~d, e << 1 >> 2;
 -- <- meta.statement.select.sql
