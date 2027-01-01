@@ -6571,6 +6571,13 @@ contexts:
     - match: \*(?:[A-Z]\w*(?:=\d+)?(?::[^'")]*)?|:[^'")]*)
       scope: keyword.control.verb.regexp.sql
       pop: 1
+    # (?'name' ...) (PCRE2)
+    - match: (\?{{regexp_name_quote}})([A-Za-z_]\w*)({{regexp_name_quote}})
+      captures:
+        1: punctuation.definition.capture-group-name.begin.regexp.sql
+        2: entity.name.capture-group.regexp.sql
+        3: punctuation.definition.capture-group-name.end.regexp.sql
+      pop: 1
 
 ###[ LITERAL STRINGS ]#########################################################
 
@@ -6825,6 +6832,8 @@ variables:
   regexp_class_escapes: |-
     (?x: [dswDSWhvHVRX] | [pP]\{\w+\} )
   regexp_flags: '[cimnu]'
+  # a quote within a string literal, which may need an escape
+  regexp_name_quote: (?:(?:{{backslash}}|{{single_quote}})?{{single_quote}})
   # https://unicode-org.github.io/icu/userguide/strings/regexp.html#find-and-replace
   # (the string literal reads \\ as the backslash of the replacement)
   regexp_replacement_backref: \$(?:\d+|{{brace_start}}\w+{{brace_end}})

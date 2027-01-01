@@ -37132,6 +37132,39 @@ SELECT a REGEXP '(*F*A)';
 --                  ^ keyword.operator.quantifier.regexp.sql
 --                   ^ - keyword
 
+-- <pattern>: quoted group names (PCRE2), quotes escaped as the string needs it
+SELECT a REGEXP '(?''n''b)(?\'m\'c)', a REGEXP "(?'o'd)";
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                 ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                  ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                             ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                              ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                     ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                      ^ - meta.statement - meta.string
+--                ^^^ punctuation.definition.capture-group-name.begin.regexp.sql
+--                   ^ entity.name.capture-group.regexp.sql
+--                    ^^ punctuation.definition.capture-group-name.end.regexp.sql
+--                         ^^^ punctuation.definition.capture-group-name.begin.regexp.sql
+--                            ^ entity.name.capture-group.regexp.sql
+--                             ^^ punctuation.definition.capture-group-name.end.regexp.sql
+--                                               ^^ punctuation.definition.capture-group-name.begin.regexp.sql
+--                                                 ^ entity.name.capture-group.regexp.sql
+
+-- <pattern>: a group has one kind only
+SELECT a REGEXP "(?'a'?'b')";
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                         ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^ - meta.statement - meta.string
+--                ^^ punctuation.definition.capture-group-name.begin.regexp.sql
+--                    ^ keyword.operator.quantifier.regexp.sql
+--                      ^ - entity
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
