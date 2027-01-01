@@ -6829,7 +6829,8 @@ variables:
     (?x: [1-9]\d* | g(?: -?\d+ | <-?\w+> | {{brace_start}}-?\w+{{brace_end}} )
     | k(?: <\w+> | {{brace_start}}\w+{{brace_end}} ) )
   regexp_character_escapes: |-
-    (?x: 0[0-7]* | u\h{4} | U\h{8} | x\h{2} | x\{\h+\} | [^'"\n] )
+    (?x: 0[0-7]* | c[^'"\n] | N{{brace_start}}[\w -]+{{brace_end}} | u\h{4}
+    | U\h{8} | x\h{2} | x\{\h+\} | [^'"\n] )
   regexp_class_escapes: |-
     (?x: [dswDSWhvHVRX] | [pP]\{\w+\} )
   regexp_flags: '[cimnu]'

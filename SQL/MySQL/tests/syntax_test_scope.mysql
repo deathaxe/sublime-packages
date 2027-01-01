@@ -37177,6 +37177,16 @@ SELECT a REGEXP '\\g1\\g-1\\g{n}\\g<m>\\k{n}';
 --                              ^^^^^^ keyword.other.backref-and-recursion.regexp.sql
 --                                    ^^^^^^ keyword.other.backref-and-recursion.regexp.sql
 
+-- <pattern>: characters by name and control characters (ICU, PCRE2)
+SELECT a REGEXP '\\N{EM DASH}\\cA+';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                 ^ - meta.statement - meta.string
+--               ^^^^^^^^^^^^ constant.character.escape.sql
+--                           ^^^^ constant.character.escape.sql
+--                               ^ keyword.operator.quantifier.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
