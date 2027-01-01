@@ -464,7 +464,7 @@ contexts:
 
 ###[ DDL CREATE DOMAIN STATEMENTS ]############################################
 
-  domain-check-function-call:
+  expect-domain-check-function-call:
     # (the first argument of a function with patterns may be VALUE)
     - meta_prepend: true
     - match: \b(?i:substring)\b
@@ -5085,7 +5085,7 @@ contexts:
     #     SUBSTRING ( <expression> { FROM | , } <pattern> [ { FOR | , } <escape character> ] )
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-    - match: \b(?i:substring)\b
+    - match: \b(?i:substring)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: pgsql-maybe-substring-argument-list
     # <regexp function> ::=
@@ -5103,7 +5103,7 @@ contexts:
     # <regexp flags> ::= <string literal> of the <embedded option>s and the flag g
     # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
     - include: regexp-function-call
-    - match: \b(?i:regexp_replace)\b
+    - match: \b(?i:regexp_replace)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: pgsql-maybe-regexp-replace-argument-list
 
@@ -5160,13 +5160,13 @@ contexts:
     # <element name>, <attribute name> ::= <identifier>
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-PRODUCING-XML
     # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
-    - match: \b(?i:xmlelement|xmlpi)\b
+    - match: \b(?i:xmlelement|xmlpi)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: pgsql-maybe-xml-element-argument-list
-    - match: \b(?i:xmlparse|xmlserialize)\b
+    - match: \b(?i:xmlparse|xmlserialize)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: pgsql-maybe-xml-content-argument-list
-    - match: \b(?i:xmlexists|xmlroot)\b
+    - match: \b(?i:xmlexists|xmlroot)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: pgsql-maybe-xml-argument-list
 

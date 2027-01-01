@@ -1094,7 +1094,7 @@ contexts:
     # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
-    - match: \b(?i:now|tojson|token|ttl|uuid|writetime)\b
+    - match: \b(?i:now|tojson|token|ttl|uuid|writetime)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.cql
       set: maybe-function-call-argument-list
 

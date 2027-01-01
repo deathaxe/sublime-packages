@@ -8816,19 +8816,19 @@ contexts:
     - include: regexp-function-call
     # <patindex function> ::= PATINDEX ( <pattern> , <expression> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql
-    - match: \b(?i:patindex)\b
+    - match: \b(?i:patindex)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: tsql-maybe-patindex-argument-list
     # <try cast function> ::= TRY_CAST ( <expression> AS <data type> [ ( <length> ) ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/try-cast-transact-sql
-    - match: \b(?i:try_cast)\b
+    - match: \b(?i:try_cast)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-cast-argument-list
     # <parse function> ::= { PARSE | TRY_PARSE }
     #   ( <expression> AS <data type> [ USING <culture> ] )
     # <culture> ::= <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/parse-transact-sql
-    - match: \b(?i:(?:try_)?parse)\b
+    - match: \b(?i:(?:try_)?parse)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-cast-argument-list
     # <contains predicate>, <freetext predicate> ::= { CONTAINS | FREETEXT }
@@ -8836,11 +8836,11 @@ contexts:
     #   [ , LANGUAGE <language term> ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/contains-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/freetext-transact-sql
-    - match: \b(?i:contains|freetext)\b
+    - match: \b(?i:contains|freetext)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: tsql-maybe-table-function-argument-list
     # see <convert function>
-    - match: \b(?i:convert)\b
+    - match: \b(?i:convert)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.sql
       set: tsql-maybe-convert-argument-list
     # <ai function> ::= AI_ANALYZE_SENTIMENT ( <text> [ <ai error behavior> ] )
@@ -8862,19 +8862,19 @@ contexts:
     # <request body parameters> ::= <expression>
     # <value> ::= <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-functions-transact-sql
-    - match: \b{{tsql_ai_functions}}\b
+    - match: \b{{tsql_ai_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.tsql
       set: tsql-maybe-ai-function-argument-list
     # <date and time function> ::=
     #   { DATEADD | DATEDIFF | DATEDIFF_BIG | DATENAME | DATEPART | DATETRUNC | DATE_BUCKET }
     #     ( <datepart> , <expression> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql
-    - match: \b(?i:date(?:_bucket|add|diff(?:_big)?|name|part|trunc))\b
+    - match: \b(?i:date(?:_bucket|add|diff(?:_big)?|name|part|trunc))(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: tsql-maybe-datepart-argument-list
     # <getdate function> ::= GETDATE ( )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/getdate-transact-sql
-    - match: \b(?i:getdate)\b
+    - match: \b(?i:getdate)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.scalar.sql
       set: maybe-function-call-argument-list
 

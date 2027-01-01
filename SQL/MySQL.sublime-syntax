@@ -4974,7 +4974,7 @@ contexts:
     # <group concat function> ::= GROUP_CONCAT ( [ DISTINCT ] <expression> [ , ... ]
     #   [ ORDER BY <sort specification list> ] [ SEPARATOR <string literal> ] )
     # https://dev.mysql.com/doc/refman/26.10/en/aggregate-functions.html#function_group-concat
-    - match: \b(?i:group_concat)\b
+    - match: \b(?i:group_concat)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.aggregate.sql
       set: mysql-maybe-group-concat-argument-list
 
@@ -5008,30 +5008,30 @@ contexts:
     # <weight string function> ::= WEIGHT_STRING ( <expression>
     #   [ AS { CHAR | BINARY } ( <length> ) ] ) (arguments like those of CAST)
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_weight-string
-    - match: \b(?i:weight_string)\b
+    - match: \b(?i:weight_string)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-cast-argument-list
     # <timestamp function> ::= { TIMESTAMPADD | TIMESTAMPDIFF } ( <unit> , <expression> ,
     #   <expression> )
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
-    - match: \b(?i:timestampadd|timestampdiff)\b
+    - match: \b(?i:timestampadd|timestampdiff)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: mysql-maybe-timestamp-argument-list
     # <json duality object expression> ::= JSON_DUALITY_OBJECT (
     #   [ WITH <table annotations expression> ] <json duality key value pair> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
-    - match: \b(?i:json_duality_object)\b
+    - match: \b(?i:json_duality_object)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: mysql-maybe-json-duality-object-argument-list
     # <full-text search expression> ::= MATCH ( <column name> [ , ... ] )
     #   AGAINST ( <expression> [ <search modifier> ] )
     # https://dev.mysql.com/doc/refman/26.10/en/fulltext-search.html
-    - match: \b(?i:against)\b
+    - match: \b(?i:against)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: mysql-maybe-against-argument-list
     # see <current role or user in>
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
-    - match: \b(?i:current_role_in|current_user_in)\b
+    - match: \b(?i:current_role_in|current_user_in)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: mysql-maybe-current-user-in-argument-list
 

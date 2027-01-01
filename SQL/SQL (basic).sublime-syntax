@@ -364,17 +364,15 @@ contexts:
     - include: general-values
     - include: built-in-scalar-function-calls
     # see <routine invocation>
-    - match: '{{literal_call_lookahead}}'
-      push: domain-check-function-call
     - match: \b(?={{simple_identifier}}\s*\()
-      push: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+      push: expect-domain-check-function-call
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
         - maybe-domain-check-argument-list
         - function-call-name-meta
         - namespace-qualified-identifier
 
-  domain-check-function-call:
+  expect-domain-check-function-call:
     # a built-in function keeps its argument list, another one may take VALUE
     - meta_include_prototype: false
     - match: \b(?i:{{special_argument_functions}}|cast|treat)\b
@@ -392,9 +390,8 @@ contexts:
       set: maybe-domain-check-regex-argument-list
     # (the remaining ones keep their argument lists, VALUE is a name there)
     - include: built-in-bracketed-scalar-function-call
-    - match: (?={{simple_identifier}}\s*\()
+    - match: ''
       set: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
-    - include: else-pop
 
   maybe-domain-check-argument-list:
     - meta_content_scope: meta.function-call.identifier.sql
@@ -6291,11 +6288,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
-    # (built-in functions have literal names: no placeholder of a host spans them)
-    - match: '{{literal_call_lookahead}}'
-      push: unqualified-function-call
     - match: \b(?={{simple_identifier}}\s*\()
-      push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+      push: expect-unqualified-function-call
     # (qualified routine names and methods look alike)
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
@@ -6303,18 +6297,19 @@ contexts:
         - function-call-name-meta
         - namespace-qualified-identifier
 
-  unqualified-function-call:
+  expect-unqualified-function-call:
     # a built-in function, else a user defined one
     - meta_include_prototype: false
     - include: built-in-bracketed-function-call
-    - include: function-call-names
-    - include: else-pop
+    - match: ''
+      set: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
 
   built-in-bracketed-function-call:
     # calls of built-in functions which require a bracket: only contexts reached
-    # through {{literal_call_lookahead}} include them, so their word lists are
-    # compiled a few times instead of once per expression context; their rules
-    # end at a word boundary and need no lookahead for the bracket
+    # behind the lookahead for a name and its bracket include them, so their word
+    # lists are compiled a few times instead of once per expression context;
+    # their rules check the bracket, as a name with further characters or
+    # placeholders passes that lookahead, too
     - include: built-in-aggregate-function-call
     - include: built-in-bracketed-scalar-function-call
 
@@ -6336,23 +6331,23 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-set-function-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#inverse-distribution-function-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-operation
-    - match: \b(?:{{aggregate_functions}}|{{additional_aggregate_functions}})\b
+    - match: \b(?:{{aggregate_functions}}|{{additional_aggregate_functions}})(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.aggregate.sql
       set: maybe-function-call-argument-list
     # <JSON aggregate function> ::= <JSON object aggregate constructor>
     #   | <JSON array aggregate constructor>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-aggregate-function
-    - match: \b(?i:json_objectagg)\b
+    - match: \b(?i:json_objectagg)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.aggregate.sql
       set: maybe-json-object-argument-list
-    - match: \b(?i:json_arrayagg)\b
+    - match: \b(?i:json_arrayagg)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.aggregate.sql
       set: maybe-json-function-argument-list
     # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <expression> ,
     #   <listagg separator> [ <listagg overflow clause> ] ) <within group specification>
     # <listagg separator> ::= <character string literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-set-function
-    - match: \b(?i:listagg)\b
+    - match: \b(?i:listagg)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.aggregate.sql
       set: maybe-listagg-argument-list
     # <hypothetical set function> ::= <rank function type>
@@ -6434,14 +6429,14 @@ contexts:
     # <subtype operand> ::= <expression>
     # <target subtype> ::= <data type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-treatment
-    - match: \b(?i:cast|treat)\b
+    - match: \b(?i:cast|treat)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-cast-argument-list
     # functions with keyword separated arguments
     # <extract expression> ::= EXTRACT ( <extract field> FROM <extract source> )
     # <extract source> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-expression
-    - match: \b(?i:extract)\b
+    - match: \b(?i:extract)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-extract-argument-list
     # SQL/JSON functions with keyword clauses
@@ -6478,10 +6473,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-exists-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-API-common-syntax
     # https://www.postgresql.org/docs/current/functions-json.html
-    - match: \b(?i:json_object)\b
+    - match: \b(?i:json_object)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-json-object-argument-list
-    - match: \b{{json_functions}}\b
+    - match: \b{{json_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-json-function-argument-list
     # <character position expression> ::= POSITION ( <expression> IN
@@ -6508,7 +6503,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trim-operands
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trim-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-overlay-function
-    - match: \b{{special_argument_functions}}\b
+    - match: \b{{special_argument_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-special-function-argument-list
     # <character transliteration> ::=
@@ -6516,7 +6511,7 @@ contexts:
     # <transcoding> ::= CONVERT ( <expression> USING <transcoding name> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-transliteration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transcoding
-    - match: \b(?i:convert|translate)\b
+    - match: \b(?i:convert|translate)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-transcoding-argument-list
     # <normalize function> ::= NORMALIZE ( <expression>
@@ -6529,12 +6524,12 @@ contexts:
     # <from first or last> ::= FROM FIRST | FROM LAST
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nth-value-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-first-or-last
-    - match: \b(?i:nth_value)\b
+    - match: \b(?i:nth_value)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set:
         - maybe-from-first-or-last-keyword
         - maybe-function-call-argument-list
-    - match: \b(?i:normalize)\b
+    - match: \b(?i:normalize)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-normalize-argument-list
     # <regex substring function> ::= SUBSTRING_REGEX ( <XQuery pattern>
@@ -6558,13 +6553,13 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-occurrences-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-position-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-transliteration
-    - match: \b{{regex_functions}}\b
+    - match: \b{{regex_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-regex-function-argument-list
 
   built-in-user-function-call:
     # see <general value specification>: the user values called with brackets
-    - match: \b{{builtin_user_functions}}\b
+    - match: \b{{builtin_user_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.user.sql
       set: maybe-function-call-argument-list
 
@@ -6777,16 +6772,16 @@ contexts:
   regexp-function-call:
     # used by MySQL, PostgreSQL and T-SQL (<regexp function>)
     # (the functions differ in the position of their flags)
-    - match: \b{{regexp_third_flags_functions}}\b
+    - match: \b{{regexp_third_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-regexp-flags-third-argument-list
-    - match: \b{{regexp_fourth_flags_functions}}\b
+    - match: \b{{regexp_fourth_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-regexp-flags-fourth-argument-list
-    - match: \b{{regexp_fifth_flags_functions}}\b
+    - match: \b{{regexp_fifth_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-regexp-flags-fifth-argument-list
-    - match: \b{{regexp_sixth_flags_functions}}\b
+    - match: \b{{regexp_sixth_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-regexp-flags-sixth-argument-list
 
@@ -6883,16 +6878,6 @@ contexts:
       scope: punctuation.separator.arguments.sql
       pop: 1
     - include: else-pop
-
-  function-call-names:
-    # see user-defined-function-calls
-    - match: (?={{simple_identifier}}\s*\()
-      set: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
-    - match: (?={{identifier_for_lookahead}}\s*\()
-      set:
-        - maybe-function-call-argument-list
-        - function-call-name-meta
-        - namespace-qualified-identifier
 
   function-call-name-meta:
     - meta_include_prototype: false
@@ -10311,10 +10296,8 @@ contexts:
 
   column-name-or-function-call:
     - meta_include_prototype: false
-    # most calls: a name no host interpolates into is consumed at once, which
-    # saves the steps below (dialects and hosts add characters to simple_identifier)
-    - match: '{{literal_call_lookahead}}'
-      set: column-position-function-call
+    - match: (?={{simple_identifier}}\s*\()
+      set: expect-unqualified-function-call
     # (a word which is no name, though it starts no statement or clause: behind the calls,
     # as a function may have such a name)
     - include: never-name
@@ -10323,18 +10306,14 @@ contexts:
     - match: (?=\S)
       set: [column-name-meta, identifier-part]
 
-  column-position-function-call:
-    # a built-in function, else a user defined one in the place of a column
-    - meta_include_prototype: false
-    - include: built-in-bracketed-function-call
-    - match: \b[[:alpha:]_][[:alnum:]_]*
-      scope: meta.function-call.identifier.sql support.function.sql
-      set: maybe-function-call-argument-list
-    - include: else-pop
-
   qualified-column-name-or-function-call:
+    # see user-defined-function-calls
     - meta_include_prototype: false
-    - include: function-call-names
+    - match: (?={{identifier_for_lookahead}}\s*\()
+      set:
+        - maybe-function-call-argument-list
+        - function-call-name-meta
+        - namespace-qualified-identifier
     - match: (?=\S)
       set: [column-name-meta, table-qualified-identifier]
 
@@ -12641,8 +12620,6 @@ variables:
   # one part of it
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}} | {{delimited_identifier}} )
-  # a literal name before a bracket: the gate of the calls of built-in functions
-  literal_call_lookahead: \b(?=[[:alpha:]_][[:alnum:]_]*\s*\()
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a name or of a function call, which may have a reserved word as name

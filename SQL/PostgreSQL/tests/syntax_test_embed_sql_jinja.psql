@@ -909,6 +909,35 @@ CALL /* c */ {{ t }}(1);
 --           ^^^^^^^ support.function.sql
 --   ^^^^^^^ comment.block.sql
 
+-- a built-in name followed by an <output> is the name of another function
+SELECT count{{x}}(1), cast{{x}}(2);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^ meta.statement.select.sql - meta.function-call - meta.interpolation
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.interpolation
+--          ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql meta.interpolation.test
+--               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                  ^^ meta.statement.select.sql - meta.function-call - meta.interpolation
+--                    ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.interpolation
+--                        ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql meta.interpolation.test
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                                ^ - meta.statement
+--     ^^^^^ support.function.sql
+--                    ^^^^ support.function.sql
+
+-- CHECK ( <built-in name><output> ( VALUE ) <comparison predicate part 2> )
+CREATE DOMAIN d AS int CHECK (count{{x}}(VALUE) > 0);
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group - meta.function-call
+--                           ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                            ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.interpolation
+--                                 ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql meta.interpolation.test
+--                                      ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                  ^ - meta.statement
+--                            ^^^^^ support.function.sql
+--                                       ^^^^^ variable.language.sql
+
 -- ALTER DATABASE d RESET <placeholder>; (comments before names)
 ALTER DATABASE d RESET /* c */ {{ work_mem }};
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema - meta.interpolation
