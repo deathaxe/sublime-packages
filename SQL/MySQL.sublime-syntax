@@ -6563,6 +6563,10 @@ contexts:
     - match: \?(?:R|[+-]?\d+|(?:&|P[>=])\w+)
       scope: keyword.other.backref-and-recursion.regexp.sql
       pop: 1
+    # conditional groups (PCRE2); an assertion as condition is a group
+    - match: \?\((?:<\w+>|[+-]?\w+|R&\w+)\)|\?(?=\(\?)
+      scope: keyword.other.conditional.regexp.sql
+      pop: 1
 
 ###[ LITERAL STRINGS ]#########################################################
 

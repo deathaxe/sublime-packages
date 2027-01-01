@@ -37067,6 +37067,45 @@ SELECT a REGEXP '(?R?1)';
 --                ^^ keyword.other.backref-and-recursion.regexp.sql
 --                  ^ keyword.operator.quantifier.regexp.sql
 
+-- <pattern>: conditional groups (PCRE2)
+SELECT a REGEXP '(?(1)b|c)(?(<n>)d)(?(R&n)e)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                          ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                           ^ - meta.statement - meta.string
+--                ^^^^ keyword.other.conditional.regexp.sql
+--                     ^ keyword.operator.alternation.regexp.sql
+--                         ^^^^^^ keyword.other.conditional.regexp.sql
+--                                  ^^^^^^ keyword.other.conditional.regexp.sql
+
+-- <pattern>: conditional group whose condition is an assertion (PCRE2)
+SELECT a REGEXP '(?(?=f)g)';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                 ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.group.regexp.sql
+--                      ^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                        ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                         ^ - meta.statement - meta.string
+--                ^ keyword.other.conditional.regexp.sql
+--                  ^^ constant.other.assertion.regexp.sql
+
+-- <pattern>: a group has one kind only
+SELECT a REGEXP '(?(1)?(2))';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                     ^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.group.regexp.sql
+--                        ^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                         ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^ - meta.statement - meta.string
+--                ^^^^ keyword.other.conditional.regexp.sql
+--                    ^ keyword.operator.quantifier.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
