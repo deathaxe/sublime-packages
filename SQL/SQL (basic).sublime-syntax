@@ -5089,10 +5089,10 @@ contexts:
     # <external routine name> ::= <identifier> | <character string literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-routine-name
     - match: \b(?i:name)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: maybe-other-name
     - match: \b(?i:security)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: maybe-security-value
     - include: else-pop
 
@@ -5152,7 +5152,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-call-clause
     # settings followed by a value
     - match: \b(?i:parameter)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: maybe-parameter-style-keyword
     - match: \b(?i:dynamic)\b
       scope: variable.parameter.sql
@@ -5174,7 +5174,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-body-reference
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-security-clause
     - match: \b(?i:external)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: maybe-external-body-keyword
     # <transform group specification> ::= TRANSFORM GROUP
     #   { <single group specification> | <multiple group specification> }
@@ -5192,7 +5192,7 @@ contexts:
     # <language clause> ::= LANGUAGE <language name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#language-clause
     - match: \b(?i:language)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: maybe-function-language-name
 
   maybe-function-language-name:
@@ -5219,7 +5219,7 @@ contexts:
   maybe-parameter-style-keyword:
     # PARAMETER STYLE { SQL | GENERAL | JAVA }
     - match: \b(?i:style)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: maybe-parameter-style-value
     - include: else-pop
 
@@ -5288,12 +5288,12 @@ contexts:
     # <sql security clause> ::= SQL SECURITY { INVOKER | DEFINER }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rights-clause
     - match: \b(?i:sql)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       push: maybe-sql-security-keyword
 
   maybe-sql-security-keyword:
     - match: \b(?i:security)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: maybe-security-value
     - include: else-pop
 

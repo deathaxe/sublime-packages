@@ -2317,7 +2317,7 @@ CREATE FUNCTION f (a int) CALLED ON NULL INPUT RETURNS int LANGUAGE java AS 'ret
 --                                       ^^^^^ storage.modifier.sql
 --                                             ^^^^^^^ keyword.other.sql
 --                                                     ^^^ storage.type.sql
---                                                         ^^^^^^^^ variable.parameter.sql
+--                                                         ^^^^^^^^ keyword.other.sql
 --                                                                  ^^^^ constant.other.sql
 --                                                                       ^^ keyword.operator.assignment.as.sql
 --                                                                          ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2368,7 +2368,7 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                       ^^^^^ storage.modifier.sql
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^^ storage.type.sql
---                                          ^^^^^^^^ variable.parameter.sql
+--                                          ^^^^^^^^ keyword.other.sql
 --                                                   ^^^^ constant.other.sql
 --                                                        ^^ keyword.operator.assignment.as.sql
 --                                                           ^^ string.quoted.dollar.sql punctuation.definition.string.begin.sql
@@ -2446,7 +2446,7 @@ CREATE FUNCTION f () CALLED ON NULL INPUT RETURNS int LANGUAGE;
 --                                  ^^^^^ storage.modifier.sql
 --                                        ^^^^^^^ keyword.other.sql
 --                                                ^^^ storage.type.sql
---                                                    ^^^^^^^^ variable.parameter.sql
+--                                                    ^^^^^^^^ keyword.other.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

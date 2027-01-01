@@ -259,7 +259,7 @@ contexts:
 
   mysql-inside-create-library-statement:
     - match: \b(?i:language)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: mysql-inside-create-library-language-clause
     - include: mysql-inside-create-library-common-statement
 
@@ -788,7 +788,7 @@ contexts:
   mysql-create-view-security:
     # see <sql security clause>
     - match: \b(?i:sql)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-create-view
         - maybe-sql-security-keyword
@@ -1035,7 +1035,7 @@ contexts:
 
   mysql-alter-view-security:
     - match: \b(?i:sql)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-alter-view
         - maybe-sql-security-keyword
@@ -4620,7 +4620,7 @@ contexts:
       scope: keyword.other.sql
       push: mysql-maybe-library-reference-list
     - match: \b(?i:language)\b
-      scope: variable.parameter.sql
+      scope: keyword.other.sql
       set: mysql-inside-function-language-clause
 
   mysql-inside-function-language-clause:

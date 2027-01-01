@@ -1837,7 +1837,7 @@ ALTER FUNCTION f LANGUAGE SQL RESTRICT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.procedure-name.sql
---               ^^^^^^^^ variable.parameter.sql
+--               ^^^^^^^^ keyword.other.sql
 --                        ^^^ constant.other.sql
 --                            ^^^^^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -4811,7 +4811,7 @@ CREATE FUNCTION s.f (x INTEGER) RETURNS INTEGER LANGUAGE SQL RETURN x + 1;
 --                            ^ punctuation.section.group.end.sql
 --                              ^^^^^^^ keyword.other.sql
 --                                      ^^^^^^^ storage.type.sql
---                                              ^^^^^^^^ variable.parameter.sql
+--                                              ^^^^^^^^ keyword.other.sql
 --                                                       ^^^ constant.other.sql
 --                                                           ^^^^^^ keyword.control.flow.return.sql
 --                                                                  ^ meta.column-name.sql
@@ -4903,8 +4903,8 @@ CREATE FUNCTION f () RETURNS INTEGER NOT DETERMINISTIC READS SQL DATA PARAMETER 
 --                                                     ^^^^^ storage.modifier.sql
 --                                                           ^^^ storage.modifier.sql
 --                                                               ^^^^ storage.modifier.sql
---                                                                    ^^^^^^^^^ variable.parameter.sql
---                                                                              ^^^^^ variable.parameter.sql
+--                                                                    ^^^^^^^^^ keyword.other.sql
+--                                                                              ^^^^^ keyword.other.sql
 --                                                                                    ^^^ constant.language.sql
 --                                                                                        ^^^^^^ keyword.control.flow.return.sql
 --                                                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -5147,10 +5147,10 @@ CREATE FUNCTION f ( a INT AS LOCATOR , b INT RESULT , c INT DEFAULT 1 ) RETURNS 
 --                                                                                            ^^^^^^^ storage.type.sql
 --                                                                                                        ^^ keyword.operator.assignment.as.sql
 --                                                                                                           ^^^^^^^ storage.modifier.sql
---                                                                                                                   ^^^^^^^^ variable.parameter.sql
+--                                                                                                                   ^^^^^^^^ keyword.other.sql
 --                                                                                                                            ^^^ constant.other.sql
---                                                                                                                                ^^^ variable.parameter.sql
---                                                                                                                                    ^^^^^^^^ variable.parameter.sql
+--                                                                                                                                ^^^ keyword.other.sql
+--                                                                                                                                    ^^^^^^^^ keyword.other.sql
 --                                                                                                                                             ^^^^^^^ constant.language.sql
 --                                                                                                                                                     ^^^^^^ keyword.control.flow.return.sql
 
@@ -5172,7 +5172,7 @@ CREATE FUNCTION f () RETURNS INT CAST FROM TIMESTAMP WITH TIME ZONE LANGUAGE C;
 --                                                   ^^^^ keyword.other.sql
 --                                                        ^^^^ storage.modifier.sql
 --                                                             ^^^^ storage.modifier.sql
---                                                                  ^^^^^^^^ variable.parameter.sql
+--                                                                  ^^^^^^^^ keyword.other.sql
 
 -- CREATE FUNCTION <routine name> ( ) RETURNS <data type> AS LOCATOR <SQL routine body>
 CREATE FUNCTION f ( ) RETURNS BLOB AS LOCATOR RETURN NULL ;
@@ -5206,10 +5206,10 @@ CREATE FUNCTION f ( ) RETURNS INT LANGUAGE JAVA PARAMETER STYLE JAVA EXTERNAL TR
 --                    ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                                                                              ^ - meta.statement - meta.function
---                                              ^^^^^^^^^ variable.parameter.sql
---                                                        ^^^^^ variable.parameter.sql
+--                                              ^^^^^^^^^ keyword.other.sql
+--                                                        ^^^^^ keyword.other.sql
 --                                                              ^^^^ constant.language.sql
---                                                                   ^^^^^^^^ variable.parameter.sql
+--                                                                   ^^^^^^^^ keyword.other.sql
 --                                                                            ^^^^^^^^^ keyword.other.noun.sql
 --                                                                                      ^^^^^ keyword.other.noun.sql
 --                                                                                            ^ meta.group-name.sql
@@ -5645,7 +5645,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE ADA EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                           ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^ constant.other.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -5661,7 +5661,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE COBOL EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                             ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^^^ constant.other.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
@@ -5678,7 +5678,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE FORTRAN EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                               ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^^^^^ constant.other.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -5694,7 +5694,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE M EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                         ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION ... LANGUAGE MUMPS EXTERNAL NAME <external routine name>
@@ -5709,7 +5709,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE MUMPS EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                             ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^^^ constant.other.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
@@ -5726,7 +5726,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE PASCAL EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                              ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^^^^ constant.other.sql
 --                                                              ^ punctuation.terminator.statement.sql
 
@@ -5742,7 +5742,7 @@ CREATE FUNCTION f () RETURNS INT LANGUAGE PLI EXTERNAL NAME x;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                           ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^ constant.other.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -5758,9 +5758,9 @@ CREATE FUNCTION f () RETURNS INT EXTERNAL NAME x EXTERNAL SECURITY DEFINER;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                                        ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
---                                               ^^^^^^^^ variable.parameter.sql
---                                                        ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
+--                                               ^^^^^^^^ keyword.other.sql
+--                                                        ^^^^^^^^ keyword.other.sql
 --                                                                 ^^^^^^^ constant.language.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
@@ -5776,8 +5776,8 @@ CREATE FUNCTION f () RETURNS INT EXTERNAL SECURITY INVOKER;
 --                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                        ^ - meta.statement - meta.function
---                               ^^^^^^^^ variable.parameter.sql
---                                        ^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^^ keyword.other.sql
+--                                        ^^^^^^^^ keyword.other.sql
 --                                                 ^^^^^^^ constant.language.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
@@ -6475,7 +6475,7 @@ CREATE PROCEDURE p (a INTEGER DEFAULT 1) LANGUAGE SQL BEGIN ATOMIC CALL q(a); EN
 --                            ^^^^^^^ keyword.other.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
---                                       ^^^^^^^^ variable.parameter.sql
+--                                       ^^^^^^^^ keyword.other.sql
 --                                                ^^^ constant.other.sql
 --                                                    ^^^^^ keyword.other.verb.begin.sql
 --                                                          ^^^^^^ keyword.other.sql
@@ -7562,12 +7562,12 @@ CREATE PROCEDURE p ( a INT ) LANGUAGE C EXTERNAL NAME 'lib!p' PARAMETER STYLE GE
 --                                                    ^^^^^^^ meta.statement.create.sql meta.function.sql meta.string.sql - meta.function.parameters - meta.group
 --                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.string
 --                                                                                                                                                                               ^ - meta.statement - meta.function
---                           ^^^^^^^^ variable.parameter.sql
---                                      ^^^^^^^^ variable.parameter.sql
---                                               ^^^^ variable.parameter.sql
+--                           ^^^^^^^^ keyword.other.sql
+--                                      ^^^^^^^^ keyword.other.sql
+--                                               ^^^^ keyword.other.sql
 --                                                    ^^^^^^^ string.quoted.single.sql
---                                                            ^^^^^^^^^ variable.parameter.sql
---                                                                      ^^^^^ variable.parameter.sql
+--                                                            ^^^^^^^^^ keyword.other.sql
+--                                                                      ^^^^^ keyword.other.sql
 --                                                                            ^^^^^^^ constant.language.sql
 --                                                                                    ^^^^^^^^^ keyword.other.noun.sql
 --                                                                                              ^^^^^ keyword.other.noun.sql
@@ -7579,8 +7579,8 @@ CREATE PROCEDURE p ( a INT ) LANGUAGE C EXTERNAL NAME 'lib!p' PARAMETER STYLE GE
 --                                                                                                                        ^^^ keyword.other.sql
 --                                                                                                                            ^^^^ keyword.other.noun.sql
 --                                                                                                                                   ^^ support.type.sql
---                                                                                                                                      ^^^^^^^^ variable.parameter.sql
---                                                                                                                                               ^^^^^^^^ variable.parameter.sql
+--                                                                                                                                      ^^^^^^^^ keyword.other.sql
+--                                                                                                                                               ^^^^^^^^ keyword.other.sql
 --                                                                                                                                                        ^^^^^^^^^^^^^^ constant.language.sql
 --                                                                                                                                                                       ^^^^^^^ constant.language.sql
 
@@ -7594,8 +7594,8 @@ CREATE PROCEDURE p ( ) LANGUAGE C EXTERNAL NAME p_impl ;
 --                 ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                                                     ^ - meta.statement - meta.function
---                                ^^^^^^^^ variable.parameter.sql
---                                         ^^^^ variable.parameter.sql
+--                                ^^^^^^^^ keyword.other.sql
+--                                         ^^^^ keyword.other.sql
 --                                              ^^^^^^ meta.other-name.sql
 
 -- CREATE PROCEDURE <routine name> ( ) MODIFIES SQL DATA DYNAMIC RESULT SETS <maximum returned result sets>
@@ -12039,7 +12039,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --                                                                           ^^^^ keyword.other.sql
 --                                                                                ^^ keyword.operator.assignment.as.sql
 --                                                                                   ^^^^^^ storage.modifier.sql
---                                                                                          ^^^^^^^^ variable.parameter.sql
+--                                                                                          ^^^^^^^^ keyword.other.sql
 --                                                                                                   ^^^ constant.other.sql
 --                                                                                                       ^^^^^^^^^^^^^ storage.modifier.sql
 --                                                                                                                     ^ punctuation.separator.sequence.sql

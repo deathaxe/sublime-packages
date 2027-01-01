@@ -5074,12 +5074,17 @@ contexts:
   pgsql-function-attributes:
     # see <function attribute>
     # attributes followed by a value
-    - match: \b(?i:cost|external|rows)\b
+    - match: \b(?i:external)\b
+      scope: keyword.other.sql
+    - match: \b(?i:cost|rows)\b
       scope: variable.parameter.sql
     - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
     - include: not-operators
-    - match: \b(?i:parallel|security)\b
+    - match: \b(?i:security)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-function-attribute-keyword
+    - match: \b(?i:parallel)\b
       scope: variable.parameter.sql
       push: pgsql-maybe-function-attribute-keyword
     - match: \b(?i:support)\b

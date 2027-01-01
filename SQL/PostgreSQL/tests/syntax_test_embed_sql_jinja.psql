@@ -544,7 +544,7 @@ CREATE FUNCTION {{ f }} ({{ a }} INTEGER) RETURNS {{ type }} LANGUAGE sql AS 'SE
 --                       ^^^^^^^ variable.parameter.sql
 --                               ^^^^^^^ storage.type.sql
 --                                                ^^^^^^^^^^ support.type.sql
---                                                           ^^^^^^^^ variable.parameter.sql
+--                                                           ^^^^^^^^ keyword.other.sql
 
 -- output as commented table
 COMMENT ON CONSTRAINT c ON {{ t }} IS 'a';

@@ -504,7 +504,7 @@ CREATE FUNCTION {{ f }} (/* c */ IN /* c */ {{ a }} INTEGER) RETURNS /* c */ {{ 
 --                                          ^^^^^^^ variable.parameter.sql
 --                                                  ^^^^^^^ storage.type.sql
 --                                                                           ^^^^^^^^^^ support.type.sql
---                                                                                      ^^^^^^^^ variable.parameter.sql
+--                                                                                      ^^^^^^^^ keyword.other.sql
 
 -- outputs in a <set clause list>
 UPDATE t SET /* c */ ({{ a }}, b) = ({{ x }}, 2);
@@ -1049,7 +1049,7 @@ CREATE PROCEDURE p ( ) LANGUAGE /* c */ {{ C }} EXTERNAL NAME p_impl ;
 --                                             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.interpolation
 --                                                                   ^ - meta.statement - meta.function
 --                                      ^^^^^^^ constant.other.sql
---                                              ^^^^^^^^ variable.parameter.sql
+--                                              ^^^^^^^^ keyword.other.sql
 
 -- CREATE PROCEDURE p (OUT <placeholder> INTEGER) SET a = 1; (comments before names)
 CREATE PROCEDURE p (OUT /* c */ {{ a }} INTEGER) SET a = 1;

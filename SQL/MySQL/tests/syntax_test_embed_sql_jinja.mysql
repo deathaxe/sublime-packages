@@ -1061,7 +1061,7 @@ CREATE /* c */ LIBRARY /* c */ {{ lib1 }} LANGUAGE JAVASCRIPT AS $$ export const
 --                                                               ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql meta.block.mysql
 --                                                                                       ^ - meta.statement - meta.library - meta.block
 --                             ^^^^^^^^^^ entity.name.struct.other.sql
---                                        ^^^^^^^^ variable.parameter.sql
+--                                        ^^^^^^^^ keyword.other.sql
 
 -- CREATE PROCEDURE <placeholder>(IN a INT) LANGUAGE JAVASCRIPT AS "console.log(""a"")"; (comments before names)
 CREATE /* c */ PROCEDURE /* c */ {{ p }}(IN a INT) LANGUAGE JAVASCRIPT AS "console.log(""a"")";

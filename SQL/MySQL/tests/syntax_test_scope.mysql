@@ -6086,8 +6086,8 @@ ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_
 --                                                                                             ^ - meta.statement - meta.view
 --                                                        ^^^^^^^^^^^^^^^^^^^ support.function.sql
 -- ^^ keyword.other.verb.sql
---    ^^^ variable.parameter.sql
---        ^^^^^^^^ variable.parameter.sql
+--    ^^^ keyword.other.sql
+--        ^^^^^^^^ keyword.other.sql
 --                 ^^^^^^^ constant.language.sql
 --                         ^^^^ keyword.other.noun.sql
 --                              ^^^^^^^ keyword.other.noun.sql
@@ -6321,10 +6321,10 @@ USING (lib1 b)
 --          ^ meta.other-name.sql
 --           ^ punctuation.section.group.end.sql
 SQL SECURITY INVOKER;
--- <- meta.statement.alter.sql meta.function.sql variable.parameter.sql - meta.group
+-- <- meta.statement.alter.sql meta.function.sql keyword.other.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group
 --                  ^ - meta.statement - meta.function
---  ^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^ keyword.other.sql
 --           ^^^^^^^ constant.language.sql
 --                  ^ punctuation.terminator.statement.sql
 
@@ -11230,8 +11230,8 @@ ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v A
 --                          ^^^^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
 --                                    ^^^^^^^^^^^^ variable.language.sql
---                                                 ^^^ variable.parameter.sql
---                                                     ^^^^^^^^ variable.parameter.sql
+--                                                 ^^^ keyword.other.sql
+--                                                     ^^^^^^^^ keyword.other.sql
 --                                                              ^^^^^^^ constant.language.sql
 --                                                                      ^^^^ keyword.other.noun.sql
 --                                                                           ^ meta.other-name.sql
@@ -11341,8 +11341,8 @@ ALTER DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --              ^^^^^ meta.role-name.sql
 --                   ^ meta.role-name.sql punctuation.accessor.at.sql
 --                    ^^^^^^^^^ meta.role-name.sql
---                              ^^^ variable.parameter.sql
---                                  ^^^^^^^^ variable.parameter.sql
+--                              ^^^ keyword.other.sql
+--                                  ^^^^^^^^ keyword.other.sql
 --                                           ^^^^^^^ constant.language.sql
 --                                                   ^^^^ keyword.other.noun.sql
 --                                                        ^ meta.other-name.sql
@@ -11397,8 +11397,8 @@ ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEF
 --                                       ^^^^^^^ variable.parameter.sql
 --                                               ^ keyword.operator.assignment.sql
 --                                                 ^^^^^^^^^^^^ variable.language.sql
---                                                              ^^^ variable.parameter.sql
---                                                                  ^^^^^^^^ variable.parameter.sql
+--                                                              ^^^ keyword.other.sql
+--                                                                  ^^^^^^^^ keyword.other.sql
 --                                                                           ^^^^^^^ constant.language.sql
 --                                                                                   ^^^^ keyword.other.noun.sql
 --                                                                                        ^ meta.other-name.sql
@@ -11433,7 +11433,7 @@ ALTER MATERIALIZED SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --                                                ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                                        ^ - meta.statement - meta.view
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^ variable.parameter.sql
+--                 ^^^ keyword.other.sql
 --                                      ^^^^ keyword.other.noun.sql
 --                                           ^ meta.other-name.sql
 
@@ -13481,7 +13481,7 @@ CREATE AGGREGATE FUNCTION
 -- <- meta.statement.create.sql meta.function.return-value.sql
 -- ^ meta.statement.create.sql meta.function.return-value.sql
 --  ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---  ^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^ keyword.other.sql
 --           ^^^ constant.other.sql
 
 -- <characteristic> ::= NOT DETERMINISTIC
@@ -13525,14 +13525,14 @@ CREATE AGGREGATE FUNCTION
     SQL SECURITY DEFINER
 -- <- meta.statement.create.sql meta.function.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---  ^^^ variable.parameter.sql
---      ^^^^^^^^ variable.parameter.sql
+--  ^^^ keyword.other.sql
+--      ^^^^^^^^ keyword.other.sql
 --               ^^^^^^^ constant.language.sql
     SQL SECURITY INVOKER
 -- <- meta.statement.create.sql meta.function.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---  ^^^ variable.parameter.sql
---      ^^^^^^^^ variable.parameter.sql
+--  ^^^ keyword.other.sql
+--      ^^^^^^^^ keyword.other.sql
 --               ^^^^^^^ constant.language.sql
 
 -- <characteristic> ::= COMMENT <string literal>
@@ -13929,7 +13929,7 @@ CREATE FUNCTION foo(n INTEGER) RETURNS INTEGER NO SQL LANGUAGE JAVASCRIPT
 --                                     ^^^^^^^ storage.type.sql
 --                                             ^^ storage.modifier.sql
 --                                                ^^^ storage.modifier.sql
---                                                    ^^^^^^^^ variable.parameter.sql
+--                                                    ^^^^^^^^ keyword.other.sql
 --                                                             ^^^^^^^^^^ constant.other.sql
 USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$;
 -- <- meta.statement.create.sql meta.function.sql keyword.other.sql - meta.block - meta.group
@@ -14051,13 +14051,13 @@ CREATE FUNCTION f() RETURNS INT CONTAINS
 SQL SQL
 -- <- meta.statement.create.sql meta.function.sql storage.modifier.sql
 -- ^^^^ meta.statement.create.sql meta.function.sql
---  ^^^ variable.parameter.sql
+--  ^^^ keyword.other.sql
 SECURITY DEFINER RETURN 1;
 -- <- meta.statement.create.sql meta.function.sql - meta.function.body
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --               ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                       ^ - meta.statement - meta.function.body
--- ^^^^^ variable.parameter.sql
+-- ^^^^^ keyword.other.sql
 --       ^^^^^^^ constant.language.sql
 --               ^^^^^^ keyword.control.flow.return.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -14087,7 +14087,7 @@ CREATE FUNCTION f(n INT) RETURNS INT LANGUAGE JAVASCRIPT DETERMINISTIC COMMENT '
 --                     ^ punctuation.section.group.end.sql
 --                       ^^^^^^^ keyword.other.sql
 --                               ^^^ storage.type.sql
---                                   ^^^^^^^^ variable.parameter.sql
+--                                   ^^^^^^^^ keyword.other.sql
 --                                            ^^^^^^^^^^ constant.other.sql
 --                                                       ^^^^^^^^^^^^^ storage.modifier.sql
 --                                                                     ^^^^^^^ variable.parameter.sql
@@ -14734,8 +14734,8 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 --                ^^^^^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^^ constant.language.sql
---                                  ^^^ variable.parameter.sql
---                                      ^^^^^^^^ variable.parameter.sql
+--                                  ^^^ keyword.other.sql
+--                                      ^^^^^^^^ keyword.other.sql
 --                                               ^^^^^^^ constant.language.sql
 --                                                       ^^^^ keyword.other.noun.sql
 --                                                            ^^^^^^^^^^ keyword.other.noun.sql
@@ -14949,7 +14949,7 @@ CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ 
 --                           ^^^^^ meta.database-name.sql
 --                                ^ punctuation.accessor.dot.sql
 --                                 ^^^^ entity.name.struct.other.sql
---                                      ^^^^^^^^ variable.parameter.sql
+--                                      ^^^^^^^^ keyword.other.sql
 --                                               ^^^^^^^^^^ constant.other.sql
 --                                                          ^^^^^^^ variable.parameter.sql
 --                                                                  ^ string.quoted.double.sql punctuation.definition.string.begin.sql
@@ -14973,7 +14973,7 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
 --             ^^^^^^^ meta.database-name.sql
 --                    ^ punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
---                          ^^^^^^^^ variable.parameter.sql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^^^^ constant.other.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^ string.quoted.dollar.sql punctuation.definition.string.begin.sql
@@ -14991,7 +14991,7 @@ CREATE LIBRARY lib1 LANGUAGE JAVASCRIPT AS $$ export const a = 1 $$;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
 --             ^^^^ entity.name.struct.other.sql
---                  ^^^^^^^^ variable.parameter.sql
+--                  ^^^^^^^^ keyword.other.sql
 --                           ^^^^^^^^^^ constant.other.sql
 --                                      ^^ keyword.operator.assignment.as.sql
 --                                         ^^ punctuation.section.block.begin.mysql
@@ -15021,7 +15021,7 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS 'AGFzbQ==';
 --             ^^^^^^^ meta.database-name.sql
 --                    ^ punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
---                          ^^^^^^^^ variable.parameter.sql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^^^^ constant.other.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -15041,7 +15041,7 @@ CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
 --             ^^^^^^^ meta.database-name.sql
 --                    ^ punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
---                          ^^^^^^^^ variable.parameter.sql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^^^^ constant.other.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^ storage.type.string.sql - string
@@ -15290,7 +15290,7 @@ CREATE DEFINER = CURRENT_USER PACKAGE IF NOT EXISTS d.p COMMENT 'x' SQL SECURITY
 --                                                                                       ^^ meta.statement.create.sql meta.package.sql meta.block.sql
 --                            ^^^^^^^ keyword.other.noun.sql
 --                                                      ^^^^^^^ variable.parameter.sql
---                                                                      ^^^^^^^^ variable.parameter.sql
+--                                                                      ^^^^^^^^ keyword.other.sql
 --                                                                                       ^^ keyword.operator.assignment.as.sql
   PROCEDURE g;
 -- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
@@ -15593,8 +15593,8 @@ CREATE PROCEDURE
     SQL SECURITY INVOKER
 -- <- meta.statement.create.sql meta.function.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---  ^^^ variable.parameter.sql
---      ^^^^^^^^ variable.parameter.sql
+--  ^^^ keyword.other.sql
+--      ^^^^^^^^ keyword.other.sql
 --               ^^^^^^^ constant.language.sql
     COMMENT 'my procedure'
 -- <- meta.statement.create.sql meta.function.sql
@@ -15694,7 +15694,7 @@ CREATE PROCEDURE bar(IN n INT) LANGUAGE JAVASCRIPT AS $js$ console.log(n) $js$;
 --                      ^ variable.parameter.sql
 --                        ^^^ storage.type.sql
 --                           ^ punctuation.section.group.end.sql
---                             ^^^^^^^^ variable.parameter.sql
+--                             ^^^^^^^^ keyword.other.sql
 --                                      ^^^^^^^^^^ constant.other.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^^^^ punctuation.section.block.begin.mysql
@@ -15741,8 +15741,8 @@ CREATE DEFINER = CURRENT_USER PROCEDURE p() SQL SECURITY INVOKER SELECT 1;
 --                                      ^ entity.name.function.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ punctuation.section.group.end.sql
---                                          ^^^ variable.parameter.sql
---                                              ^^^^^^^^ variable.parameter.sql
+--                                          ^^^ keyword.other.sql
+--                                              ^^^^^^^^ keyword.other.sql
 --                                                       ^^^^^^^ constant.language.sql
 --                                                               ^^^^^^ keyword.other.verb.sql
 --                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -15773,7 +15773,7 @@ CREATE PROCEDURE p () MODIFIES SQL DATA COMMENT 'c' LANGUAGE SQL BEGIN END;
 --                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ string.quoted.single.sql
 --                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                  ^^^^^^^^ variable.parameter.sql
+--                                                  ^^^^^^^^ keyword.other.sql
 --                                                           ^^^ constant.other.sql
 --                                                               ^^^^^ keyword.other.verb.begin.sql
 --                                                                     ^^^ keyword.other.verb.end.sql
@@ -23422,8 +23422,8 @@ CREATE DEFINER = admin@localhost SQL SECURITY DEFINER VIEW v AS SELECT 1;
 --               ^^^^^ meta.role-name.sql
 --                    ^ meta.role-name.sql punctuation.accessor.at.sql
 --                     ^^^^^^^^^ meta.role-name.sql
---                               ^^^ variable.parameter.sql
---                                   ^^^^^^^^ variable.parameter.sql
+--                               ^^^ keyword.other.sql
+--                                   ^^^^^^^^ keyword.other.sql
 --                                            ^^^^^^^ constant.language.sql
 --                                                    ^^^^ keyword.other.noun.sql
 --                                                         ^ entity.name.struct.other.sql
@@ -23506,8 +23506,8 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --     ^^^^^^^^^ variable.parameter.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^^^^^^ constant.language.sql
---                           ^^^ variable.parameter.sql
---                               ^^^^^^^^ variable.parameter.sql
+--                           ^^^ keyword.other.sql
+--                               ^^^^^^^^ keyword.other.sql
 --                                        ^^^^^^^ constant.language.sql
 --                                                ^^^^ keyword.other.noun.sql
 --                                                     ^ entity.name.struct.other.sql
@@ -23539,14 +23539,14 @@ CREATE SQL
 -- <- meta.statement.create.sql keyword.other.verb.sql
 -- ^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^ variable.parameter.sql
+--     ^^^ keyword.other.sql
 SECURITY INVOKER VIEW v AS SELECT 1;
--- <- meta.statement.create.sql variable.parameter.sql - meta.statement.select - meta.view
+-- <- meta.statement.create.sql keyword.other.sql - meta.statement.select - meta.view
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
 --               ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                         ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                 ^ - meta.statement
--- ^^^^^ variable.parameter.sql
+-- ^^^^^ keyword.other.sql
 --       ^^^^^^^ constant.language.sql
 --               ^^^^ keyword.other.noun.sql
 --                    ^ entity.name.struct.other.sql
@@ -23572,8 +23572,8 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 --                                 ^^^^^ meta.role-name.sql
 --                                      ^ meta.role-name.sql punctuation.accessor.at.sql
 --                                       ^^^^^^^^^ meta.role-name.sql
---                                                 ^^^ variable.parameter.sql
---                                                     ^^^^^^^^ variable.parameter.sql
+--                                                 ^^^ keyword.other.sql
+--                                                     ^^^^^^^^ keyword.other.sql
 --                                                              ^^^^^^^ constant.language.sql
 --                                                                      ^^^^ keyword.other.noun.sql
 --                                                                           ^ entity.name.struct.other.sql
@@ -23588,8 +23588,8 @@ CREATE DEFINER SQL SECURITY INVOKER VIEW v;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
 --                                  ^^^^^^ meta.statement.create.sql meta.view.sql
 --                                        ^ - meta.statement - meta.view
---             ^^^ variable.parameter.sql
---                 ^^^^^^^^ variable.parameter.sql
+--             ^^^ keyword.other.sql
+--                 ^^^^^^^^ keyword.other.sql
 --                          ^^^^^^^ constant.language.sql
 --                                  ^^^^ keyword.other.noun.sql
 --                                        ^ punctuation.terminator.statement.sql
@@ -23687,7 +23687,7 @@ CREATE MATERIALIZED SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --                                                 ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                         ^ - meta.statement - meta.view
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
---                  ^^^ variable.parameter.sql
+--                  ^^^ keyword.other.sql
 --                                       ^^^^ keyword.other.noun.sql
 --                                            ^ entity.name.struct.other.sql
 
@@ -23714,8 +23714,8 @@ DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
 -- ^^^^ variable.parameter.sql
 --      ^ keyword.operator.assignment.sql
 --        ^^^^^^^^^^^^ variable.language.sql
---                     ^^^ variable.parameter.sql
---                         ^^^^^^^^ variable.parameter.sql
+--                     ^^^ keyword.other.sql
+--                         ^^^^^^^^ keyword.other.sql
 --                                  ^^^^^^^ constant.language.sql
 --                                          ^^^^ keyword.other.noun.sql
 --                                               ^ entity.name.struct.other.sql
