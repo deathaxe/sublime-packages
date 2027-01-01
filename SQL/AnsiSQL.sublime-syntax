@@ -682,26 +682,6 @@ contexts:
     - include: host-parameter-names
     - include: else-pop
 
-###[ DML CLAUSES ]#############################################################
-
-  dml-clauses:
-    - meta_prepend: true
-    - include: join-clauses
-    - include: select-into-clauses
-
-###[ DML WINDOW CLAUSES ]######################################################
-
-  inside-window-specification:
-    # see <window specification details>
-    - meta_prepend: true
-    - include: row-pattern-clauses
-
-  maybe-existing-window-name:
-    # (MEASURES starts the <window frame clause>)
-    - meta_prepend: true
-    - match: (?=\b(?i:measures)\b)
-      pop: 1
-
 ###[ CONNECTION STATEMENTS ]###################################################
 
   connect-statement:
@@ -1086,6 +1066,208 @@ contexts:
         - maybe-group-specification-for-type
     - include: else-pop
 
+###[ DDL ROUTINE CHARACTERISTIC CLAUSES ]######################################
+
+  routine-characteristics:
+    - meta_prepend: true
+    # <polymorphic table function body> ::= [ <PTF private parameters> ]
+    #   [ DESCRIBE WITH <specific routine designator> ]
+    #   [ START WITH <specific routine designator> ] FULFILL WITH <specific routine designator>
+    #   [ FINISH WITH <specific routine designator> ]
+    # <PTF private parameters> ::= PRIVATE [ DATA ] ( [ <SQL parameter declaration> [ , ... ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#polymorphic-table-function-body
+    - match: \b(?i:(private)(?:\s+(data))?)\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push: maybe-function-parameter-list
+    - match: \b(?i:(describe|finish|fulfill|start)\s+(with))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push: inside-cast-with-clause
+
+  maybe-generic-table-option-list:
+    # <pass through option> ::= PASS THROUGH | NO PASS THROUGH
+    # <generic table semantics> ::= WITH ROW SEMANTICS
+    #   | WITH SET SEMANTICS [ <generic table pruning> ]
+    # <generic table pruning> ::= PRUNE ON EMPTY | KEEP ON EMPTY
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pass-through-option
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-semantics
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-pruning
+    - match: \b(?i:empty|keep|no|on|pass|prune|row|semantics|set|through|with)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+###[ DDL ROUTINE PARAMETER CLAUSES ]###########################################
+
+  inside-function-parameter-list:
+    - meta_prepend: true
+    # <generic table parameter type> ::= TABLE [ <pass through option> ]
+    #   [ <generic table semantics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-parameter-type
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      push: maybe-generic-table-option-list
+
+  expect-parameter-name:
+    - meta_prepend: true
+    - include: unnamed-parameters
+
+###[ DDL ROUTINE RETURN CLAUSES ]##############################################
+
+  expect-returns-type:
+    - meta_prepend: true
+    # <returns type> ::= ONLY PASS THROUGH (of polymorphic table functions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-clause
+    - match: \b(?i:(only)\s+(pass)\s+(through))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+        3: keyword.other.sql
+      pop: 1
+
+###[ DML CLAUSES ]#############################################################
+
+  dml-clauses:
+    - meta_prepend: true
+    - include: join-clauses
+    - include: select-into-clauses
+
+###[ QUERY JOIN CLAUSES ]######################################################
+
+  partitioned-join-clauses:
+    # <partitioned join clause> ::= PARTITION BY ( <column reference> [ , ... ] )
+    # <partitioned join table> ::= <table factor> <partitioned join clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#partitioned-join-table
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-column-name-list
+        - maybe-by-keyword
+
+###[ QUERY TABLE REFERENCE CLAUSES ]###########################################
+
+  table-reference-sequence:
+    - meta_prepend: true
+    - include: join-clauses
+
+  maybe-table-reference:
+    # <data change delta table> ::= { FINAL | NEW | OLD } TABLE ( <data change statement> )
+    # <data change statement> ::= <delete statement> | <insert statement>
+    #   | <merge statement> | <update statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-change-delta-table
+    - meta_prepend: true
+    # <JSON table primitive> ::= JSON_TABLE_PRIMITIVE ( <JSON API common syntax>
+    #   COLUMNS ( <JSON table column definition> [ , ... ] ) { ERROR | EMPTY } ON ERROR )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-primitive
+    - match: \b(?i:json_table_primitive)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set:
+        - maybe-table-alias
+        - maybe-json-function-argument-list
+    - match: \b(?i:(final|new|old)\s+(table))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.noun.sql
+      set:
+        - maybe-table-alias
+        - maybe-data-change-group
+
+  maybe-data-change-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-data-change-group
+    - include: else-pop
+
+  inside-data-change-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    # (statements replace their context)
+    - match: (?=\b(?i:delete|insert|merge|update)\b)
+      push: maybe-data-change-statement
+    - include: pop-before-statement-end
+
+  maybe-data-change-statement:
+    - include: delete-statement
+    - include: insert-statement
+    - include: merge-statement
+    - include: update-statement
+    - include: else-pop
+
+  table-function-call:
+    - meta_prepend: true
+    - include: json-table-function
+
+  maybe-table-alias:
+    - meta_prepend: true
+    - include: partitioned-join-clauses
+
+###[ QUERY WINDOW CLAUSES ]####################################################
+
+  inside-window-specification:
+    # see <window specification details>
+    - meta_prepend: true
+    - include: row-pattern-clauses
+
+  maybe-existing-window-name:
+    # (MEASURES starts the <window frame clause>)
+    - meta_prepend: true
+    - match: (?=\b(?i:measures)\b)
+      pop: 1
+
+###[ ACCESS CONTROL CLAUSES ]##################################################
+
+  user-privileges:
+    - meta_prepend: true
+    - include: select-privileges
+
+  select-privileges:
+    # <action> ::= ... | SELECT ( <privilege method list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#action
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.sql
+      push: maybe-privilege-method-list
+
+  maybe-privilege-method-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-privilege-method-list
+    - include: else-pop
+
+  inside-privilege-method-list:
+    # <privilege method list> ::= <specific routine designator> [ , ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privilege-method-list
+    # (or a <column name list>)
+    - meta_scope: meta.group.sql
+    - match: \b{{routine_type_modifiers}}\b
+      scope: keyword.other.noun.sql
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-for-type-clause
+        - function-meta
+        - maybe-function-signature
+        - expect-function-signature-name
+    - include: inside-column-name-list
+
+###[ AS CLAUSES ]##############################################################
+
+  maybe-as-table-name-clause:
+    - include: as-table-name-clause
+    - include: else-pop
+
+###[ JSON CLAUSES ]############################################################
+
+  inside-json-table-column-definition:
+    - meta_prepend: true
+    # <JSON table primitive chaining column> ::= <column name> FOR CHAINING
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-primitive-chaining-column
+    - match: \b(?i:(for)\s+(chaining))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+
 ###[ EXPRESSIONS ]#############################################################
 
   expressions-except-column-names:
@@ -1132,41 +1314,6 @@ contexts:
     # (the subquery is a group of the enclosing expression)
     - match: \b(?i:table)\b
       scope: keyword.other.noun.sql
-
-###[ ACCESS CONTROL EXPRESSIONS ]##############################################
-
-  user-privileges:
-    - meta_prepend: true
-    - include: select-privileges
-
-  select-privileges:
-    # <action> ::= ... | SELECT ( <privilege method list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#action
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.sql
-      push: maybe-privilege-method-list
-
-  maybe-privilege-method-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-privilege-method-list
-    - include: else-pop
-
-  inside-privilege-method-list:
-    # <privilege method list> ::= <specific routine designator> [ , ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privilege-method-list
-    # (or a <column name list>)
-    - meta_scope: meta.group.sql
-    - match: \b{{routine_type_modifiers}}\b
-      scope: keyword.other.noun.sql
-    - match: \b{{routine_types}}\b
-      scope: keyword.other.noun.sql
-      push:
-        - maybe-for-type-clause
-        - function-meta
-        - maybe-function-signature
-        - expect-function-signature-name
-    - include: inside-column-name-list
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
@@ -1241,63 +1388,6 @@ contexts:
     - include: reserved-words
     - include: table-names
 
-###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
-
-  routine-characteristics:
-    - meta_prepend: true
-    # <polymorphic table function body> ::= [ <PTF private parameters> ]
-    #   [ DESCRIBE WITH <specific routine designator> ]
-    #   [ START WITH <specific routine designator> ] FULFILL WITH <specific routine designator>
-    #   [ FINISH WITH <specific routine designator> ]
-    # <PTF private parameters> ::= PRIVATE [ DATA ] ( [ <SQL parameter declaration> [ , ... ] ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#polymorphic-table-function-body
-    - match: \b(?i:(private)(?:\s+(data))?)\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-      push: maybe-function-parameter-list
-    - match: \b(?i:(describe|finish|fulfill|start)\s+(with))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-      push: inside-cast-with-clause
-
-  inside-function-parameter-list:
-    - meta_prepend: true
-    # <generic table parameter type> ::= TABLE [ <pass through option> ]
-    #   [ <generic table semantics> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-parameter-type
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      push: maybe-generic-table-option-list
-
-  expect-parameter-name:
-    - meta_prepend: true
-    - include: unnamed-parameters
-
-  maybe-generic-table-option-list:
-    # <pass through option> ::= PASS THROUGH | NO PASS THROUGH
-    # <generic table semantics> ::= WITH ROW SEMANTICS
-    #   | WITH SET SEMANTICS [ <generic table pruning> ]
-    # <generic table pruning> ::= PRUNE ON EMPTY | KEEP ON EMPTY
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pass-through-option
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-semantics
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-pruning
-    - match: \b(?i:empty|keep|no|on|pass|prune|row|semantics|set|through|with)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  expect-returns-type:
-    - meta_prepend: true
-    # <returns type> ::= ONLY PASS THROUGH (of polymorphic table functions)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-clause
-    - match: \b(?i:(only)\s+(pass)\s+(through))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-        3: keyword.other.sql
-      pop: 1
-
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   maybe-after-group:
@@ -1306,73 +1396,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-value-expression
     - meta_prepend: true
     - include: interval-qualifier
-
-###[ TABLE REFERENCE EXPRESSIONS ]#############################################
-
-  table-reference-sequence:
-    - meta_prepend: true
-    - include: join-clauses
-
-  maybe-table-reference:
-    # <data change delta table> ::= { FINAL | NEW | OLD } TABLE ( <data change statement> )
-    # <data change statement> ::= <delete statement> | <insert statement>
-    #   | <merge statement> | <update statement>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-change-delta-table
-    - meta_prepend: true
-    # <JSON table primitive> ::= JSON_TABLE_PRIMITIVE ( <JSON API common syntax>
-    #   COLUMNS ( <JSON table column definition> [ , ... ] ) { ERROR | EMPTY } ON ERROR )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-primitive
-    - match: \b(?i:json_table_primitive)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.sql
-      set:
-        - maybe-table-alias
-        - maybe-json-function-argument-list
-    - match: \b(?i:(final|new|old)\s+(table))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.noun.sql
-      set:
-        - maybe-table-alias
-        - maybe-data-change-group
-
-  maybe-data-change-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-data-change-group
-    - include: else-pop
-
-  inside-data-change-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    # (statements replace their context)
-    - match: (?=\b(?i:delete|insert|merge|update)\b)
-      push: maybe-data-change-statement
-    - include: pop-before-statement-end
-
-  maybe-data-change-statement:
-    - include: delete-statement
-    - include: insert-statement
-    - include: merge-statement
-    - include: update-statement
-    - include: else-pop
-
-  table-function-call:
-    - meta_prepend: true
-    - include: json-table-function
-
-  maybe-table-alias:
-    - meta_prepend: true
-    - include: partitioned-join-clauses
-
-  partitioned-join-clauses:
-    # <partitioned join clause> ::= PARTITION BY ( <column reference> [ , ... ] )
-    # <partitioned join table> ::= <table factor> <partitioned join clause>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#partitioned-join-table
-    - match: \b(?i:partition)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-column-name-list
-        - maybe-by-keyword
 
 ###[ LIKE PREDICATES ]#########################################################
 
@@ -1414,23 +1437,6 @@ contexts:
   maybe-similar-string:
     - meta_prepend: true
     - include: similar-unicode-strings
-
-###[ AS CLAUSES ]##############################################################
-
-  maybe-as-table-name-clause:
-    - include: as-table-name-clause
-    - include: else-pop
-
-###[ JSON CLAUSES ]############################################################
-
-  inside-json-table-column-definition:
-    - meta_prepend: true
-    # <JSON table primitive chaining column> ::= <column name> FOR CHAINING
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-primitive-chaining-column
-    - match: \b(?i:(for)\s+(chaining))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
 
 ###[ OBJECTS ]#################################################################
 

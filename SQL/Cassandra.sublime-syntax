@@ -585,64 +585,6 @@ contexts:
     - meta_prepend: true
     - include: cql-update-parameter-clauses
 
-###[ DML CLAUSES ]#############################################################
-
-  cql-maybe-ann-keyword:
-    - match: \b(?i:ann)\b
-      scope: keyword.other.cql
-      set: cql-maybe-ann-of-keyword
-    - include: else-pop
-
-  cql-maybe-ann-of-keyword:
-    - match: \b(?i:of)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-ordering-column-name:
-    # (its position tells a column name from ANN, which is no reserved word)
-    - meta_include_prototype: false
-    - include: comments
-    - include: never-qualified-name
-    - match: '{{name_begin}}'
-      set: [column-name-meta, single-identifier]
-    - include: else-pop
-
-  cql-maybe-per-partition-keyword:
-    - match: \b(?i:partition)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  cql-update-parameter-clauses:
-    # <update parameter clause> ::= USING <update parameter> [ AND <update parameter> ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: cql-maybe-update-parameter-list
-    # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
-    # <condition> ::= <simple selection> <operator> <term>
-    # (NOT, EXISTS and the conditions are expressions of the statement)
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
-    - include: if-keywords
-
-  cql-maybe-update-parameter-list:
-    # <update parameter> ::= { TIMESTAMP | TTL } { <unsigned integer> | <bind marker> }
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
-    - match: \b(?i:timestamp|ttl)\b
-      scope: variable.parameter.sql
-    - include: logical-operators
-    - include: numbers
-    - include: cql-variables
-    - include: else-pop
-
-  maybe-set-clause-operator:
-    # <assignment> ::= <simple selection> = <term> | ...
-    # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
-    - meta_prepend: true
-    - include: cql-arrays
-
 ###[ ADD STATEMENTS ]##########################################################
 
   cql-add-identity-statement:
@@ -872,64 +814,188 @@ contexts:
     - meta_content_scope: meta.statement.transaction.sql
     - include: immediately-pop
 
-###[ EXPRESSIONS ]#############################################################
+###[ DDL COLUMN CLAUSES ]######################################################
 
-  expressions-except-names:
-    - meta_append: true
-    - include: cql-arrays
-    - include: cql-dicts-or-sets
+  column-modifiers:
+    - meta_prepend: true
+    # <column definition> ::= <column name> <data type> [ STATIC ] [ NOT NULL ]
+    #   [ <column mask> ] [ <column constraints> ] [ PRIMARY KEY ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#static-column
+    - match: \b(?i:static)\b
+      scope: storage.modifier.cql
+    - include: cql-column-masks
+    - include: cql-column-constraints
 
-  cql-arrays:
-    # <list literal> ::= '[' [ <term> [ , <term> ... ] ] ']'
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
-    - match: \[
-      scope: punctuation.section.brackets.begin.sql
-      push: cql-inside-array
+  cql-column-constraints:
+    # <column constraints> ::= CHECK <column constraint> [ AND <column constraint> ... ]
+    # <column constraint> ::= NOT NULL | <column name> <operator> <term>
+    #   | <function name> [ '(' [ <term> [ , <term> ... ] ] ')' ] [ <operator> <term> ]
+    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/constraints.adoc
+    - match: \b(?i:check)\b
+      scope: keyword.other.verb.sql
+      push: cql-inside-column-constraint
 
-  cql-inside-array:
-    - meta_scope: meta.brackets.cql
-    - include: brackets-end
-    - include: expressions-except-column-names
+  cql-inside-column-constraint:
+    # see <column constraints> (no brackets around: it ends with the column)
+    - include: pop-before-next-item
+    - include: pop-before-terminator
+    - match: (?=\b(?i:primary)\b)
+      pop: 1
+    - include: expressions
 
-  cql-dicts-or-sets:
-    # <map literal> ::= '{' [ <term> : <term> [ , <term> : <term> ... ] ] '}'
-    # <set literal> ::= '{' [ <term> [ , <term> ... ] ] '}'
-    # <udt literal> ::= '{' <identifier> : <term> [ , <identifier> : <term> ... ] '}'
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
-    - match: '{{brace_start}}'
-      scope: punctuation.section.braces.begin.sql
-      push:
-        - cql-inside-dict-or-set
-        - maybe-host-parameter-name
+  cql-column-masks:
+    # <column mask> ::= MASKED <column mask with clause>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
+    - match: \b(?i:masked)\b
+      scope: storage.modifier.cql
+      push: cql-maybe-column-mask-with-clause
 
-  cql-inside-dict-or-set:
-    - meta_scope: meta.braces.cql
-    - include: braces-end
-    # (a colon before a name begins a <bind marker>, unless it follows a key)
+  cql-maybe-column-mask-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set: cql-inside-column-mask-with-clause
+    - include: else-pop
+
+  cql-inside-column-mask-with-clause:
+    # <column mask with clause> ::= WITH { DEFAULT | <function name> ( [ <term> [ , ... ] ] ) }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dynamic-data-masking.html
+    - include: default-constant
+    - include: function-calls
+    - include: else-pop
+
+###[ DDL CONSTRAINT CLAUSES ]##################################################
+
+  maybe-primary-key-column-list:
+    # <primary key> ::= <partition key> [ , <clustering columns> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
+    - meta_prepend: true
+    - match: \(
+      scope: meta.group.partition-key.cql punctuation.section.group.begin.cql
+      set: cql-inside-partition-key
+
+  cql-inside-partition-key:
+    # <partition key> ::= <column name> | ( <column name> [ , <column name> ... ] )
+    # <clustering columns> ::= <column name> [ , <column name> ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#partition-key
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-columns
+    - meta_content_scope: meta.group.partition-key.cql
+    - match: \)
+      scope: meta.group.partition-key.cql punctuation.section.group.end.cql
+      pop: 1
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: cql-inside-partition-key-group
     - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: maybe-host-parameter-name
-    - include: key-value-separators
-    - include: expressions-except-column-names
-    # <udt literal> field names are identifiers
-    - match: '{{simple_identifier_begin}}'
-      push: cql-inside-unquoted-mapping-key
-    - match: (?={{double_quote}})
-      push: [cql-mapping-key-meta, identifier-part]
+      scope: punctuation.separator.sequence.cql
+      set: inside-group
+    - include: reserved-words
+    - include: never-names
+    - include: column-names
 
-  cql-inside-unquoted-mapping-key:
+  cql-inside-partition-key-group:
     - meta_include_prototype: false
-    - meta_scope: meta.mapping.key.cql string.unquoted.cql
-    - include: pop-on-identifier-break
-    - include: string-prototype
+    - include: comments
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: reserved-words
+    - include: never-names
+    - include: column-names
 
-  cql-mapping-key-meta:
+###[ DDL RENAME CLAUSES ]######################################################
+
+  maybe-rename-column-separator:
+    - meta_prepend: true
+    # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
+    - match: \b(?i:and)\b
+      scope: keyword.operator.logical.sql
+      set:
+        - maybe-rename-column-to
+        - expect-column-name
+
+###[ DDL ROUTINE CHARACTERISTIC CLAUSES ]######################################
+
+  expect-function-characteristic-list:
+    # see <create aggregate statement>: SFUNC <function name> STYPE <data type>
+    #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
+    - meta_prepend: true
+    - match: \b(?i:finalfunc|sfunc)\b
+      scope: keyword.other.cql
+      push: expect-function-name
+    - match: \b(?i:stype)\b
+      scope: keyword.other.cql
+      push: expect-type
+    # (the term is an expression of the definition)
+    - match: \b(?i:initcond)\b
+      scope: keyword.other.cql
+
+###[ DML CLAUSES ]#############################################################
+
+  cql-update-parameter-clauses:
+    # <update parameter clause> ::= USING <update parameter> [ AND <update parameter> ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: cql-maybe-update-parameter-list
+    # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
+    # <condition> ::= <simple selection> <operator> <term>
+    # (NOT, EXISTS and the conditions are expressions of the statement)
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
+    - include: if-keywords
+
+  cql-maybe-update-parameter-list:
+    # <update parameter> ::= { TIMESTAMP | TTL } { <unsigned integer> | <bind marker> }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
+    - match: \b(?i:timestamp|ttl)\b
+      scope: variable.parameter.sql
+    - include: logical-operators
+    - include: numbers
+    - include: cql-variables
+    - include: else-pop
+
+###[ DML SET CLAUSES ]#########################################################
+
+  maybe-set-clause-operator:
+    # <assignment> ::= <simple selection> = <term> | ...
+    # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
+    - meta_prepend: true
+    - include: cql-arrays
+
+###[ QUERY ORDER BY CLAUSES ]##################################################
+
+  cql-maybe-ann-keyword:
+    - match: \b(?i:ann)\b
+      scope: keyword.other.cql
+      set: cql-maybe-ann-of-keyword
+    - include: else-pop
+
+  cql-maybe-ann-of-keyword:
+    - match: \b(?i:of)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-ordering-column-name:
+    # (its position tells a column name from ANN, which is no reserved word)
     - meta_include_prototype: false
-    - meta_scope: meta.mapping.key.cql
-    - include: immediately-pop
+    - include: comments
+    - include: never-qualified-name
+    - match: '{{name_begin}}'
+      set: [column-name-meta, single-identifier]
+    - include: else-pop
 
-###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+###[ QUERY ROW LIMITING CLAUSES ]##############################################
+
+  cql-maybe-per-partition-keyword:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+###[ ACCESS CONTROL CLAUSES ]##################################################
 
   inside-grant-on-clause:
     # <grant on clause> ::= ON <resource>
@@ -988,171 +1054,7 @@ contexts:
     - match: \b(?i:describe)\b
       scope: keyword.other.verb.sql
 
-###[ COLUMN EXPRESSIONS ]######################################################
-
-  column-modifiers:
-    - meta_prepend: true
-    # <column definition> ::= <column name> <data type> [ STATIC ] [ NOT NULL ]
-    #   [ <column mask> ] [ <column constraints> ] [ PRIMARY KEY ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#static-column
-    - match: \b(?i:static)\b
-      scope: storage.modifier.cql
-    - include: cql-column-masks
-    - include: cql-column-constraints
-
-  cql-column-constraints:
-    # <column constraints> ::= CHECK <column constraint> [ AND <column constraint> ... ]
-    # <column constraint> ::= NOT NULL | <column name> <operator> <term>
-    #   | <function name> [ '(' [ <term> [ , <term> ... ] ] ')' ] [ <operator> <term> ]
-    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/constraints.adoc
-    - match: \b(?i:check)\b
-      scope: keyword.other.verb.sql
-      push: cql-inside-column-constraint
-
-  cql-inside-column-constraint:
-    # see <column constraints> (no brackets around: it ends with the column)
-    - include: pop-before-next-item
-    - include: pop-before-terminator
-    - match: (?=\b(?i:primary)\b)
-      pop: 1
-    - include: expressions
-
-  cql-column-masks:
-    # <column mask> ::= MASKED <column mask with clause>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
-    - match: \b(?i:masked)\b
-      scope: storage.modifier.cql
-      push: cql-maybe-column-mask-with-clause
-
-  cql-maybe-column-mask-with-clause:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set: cql-inside-column-mask-with-clause
-    - include: else-pop
-
-  cql-inside-column-mask-with-clause:
-    # <column mask with clause> ::= WITH { DEFAULT | <function name> ( [ <term> [ , ... ] ] ) }
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dynamic-data-masking.html
-    - include: default-constant
-    - include: function-calls
-    - include: else-pop
-
-  maybe-primary-key-column-list:
-    # <primary key> ::= <partition key> [ , <clustering columns> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
-    - meta_prepend: true
-    - match: \(
-      scope: meta.group.partition-key.cql punctuation.section.group.begin.cql
-      set: cql-inside-partition-key
-
-  cql-inside-partition-key:
-    # <partition key> ::= <column name> | ( <column name> [ , <column name> ... ] )
-    # <clustering columns> ::= <column name> [ , <column name> ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#partition-key
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-columns
-    - meta_content_scope: meta.group.partition-key.cql
-    - match: \)
-      scope: meta.group.partition-key.cql punctuation.section.group.end.cql
-      pop: 1
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: cql-inside-partition-key-group
-    - match: ','
-      scope: punctuation.separator.sequence.cql
-      set: inside-group
-    - include: reserved-words
-    - include: never-names
-    - include: column-names
-
-  cql-inside-partition-key-group:
-    - meta_include_prototype: false
-    - include: comments
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    - include: reserved-words
-    - include: never-names
-    - include: column-names
-
-###[ FUNCTION CALL EXPRESSIONS ]###############################################
-
-  built-in-bracketed-scalar-function-call:
-    - meta_append: true
-    # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
-    - match: \b(?i:now|tojson|token|ttl|uuid|writetime)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.scalar.cql
-      set: maybe-function-call-argument-list
-
-###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
-
-  expect-function-characteristic-list:
-    # see <create aggregate statement>: SFUNC <function name> STYPE <data type>
-    #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
-    - meta_prepend: true
-    - match: \b(?i:finalfunc|sfunc)\b
-      scope: keyword.other.cql
-      push: expect-function-name
-    - match: \b(?i:stype)\b
-      scope: keyword.other.cql
-      push: expect-type
-    # (the term is an expression of the definition)
-    - match: \b(?i:initcond)\b
-      scope: keyword.other.cql
-
-###[ GROUPS EXPRESSIONS ]######################################################
-
-  groups:
-    # <type hint> ::= ( <data type> ) <term>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
-    # (names of collection types are no reserved words, but types if followed by an element type)
-    - meta_prepend: true
-    - match: '{{type_hint_begin}}'
-      scope: punctuation.section.group.begin.sql
-      push: [inside-group, expect-type]
-
-###[ LIKE PREDICATES ]#########################################################
-
-  maybe-like-string:
-    # (a leading '%' is a wildcard)
-    - meta_prepend: true
-    - match: ({{single_quote}})(%)
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.other.wildcard.percent.sql
-      set: inside-like-single-quoted-string-without-escape
-
-  like-wildcards:
-    # see <like predicate>: '%' is the only wildcard of CQL (at the start or end of
-    # the pattern); '_' is a plain character
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/SASI.html
-    - meta_prepend: true
-    - match: _
-    - match: '%(?!{{single_quote}}(?!{{single_quote}}))'
-
-  maybe-pattern-concatenation:
-    # see <concatenation>; + concatenates strings in CQL
-    # https://issues.apache.org/jira/browse/CASSANDRA-17190
-    - meta_prepend: true
-    - match: \+(?!=)
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
-
-###[ RENAME CLAUSES ]##########################################################
-
-  maybe-rename-column-separator:
-    - meta_prepend: true
-    # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
-    - match: \b(?i:and)\b
-      scope: keyword.operator.logical.sql
-      set:
-        - maybe-rename-column-to
-        - expect-column-name
-
-###[ WITH EXPRESSIONS ]########################################################
+###[ WITH OPTION CLAUSES ]#####################################################
 
   cql-option-list-with-clauses:
     # <option list with clause> ::= WITH { <options> | <role options> | <table options> }
@@ -1256,6 +1158,112 @@ contexts:
       scope: variable.parameter.sql
       pop: 1
     - include: else-pop
+
+###[ EXPRESSIONS ]#############################################################
+
+  expressions-except-names:
+    - meta_append: true
+    - include: cql-arrays
+    - include: cql-dicts-or-sets
+
+  cql-arrays:
+    # <list literal> ::= '[' [ <term> [ , <term> ... ] ] ']'
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
+    - match: \[
+      scope: punctuation.section.brackets.begin.sql
+      push: cql-inside-array
+
+  cql-inside-array:
+    - meta_scope: meta.brackets.cql
+    - include: brackets-end
+    - include: expressions-except-column-names
+
+  cql-dicts-or-sets:
+    # <map literal> ::= '{' [ <term> : <term> [ , <term> : <term> ... ] ] '}'
+    # <set literal> ::= '{' [ <term> [ , <term> ... ] ] '}'
+    # <udt literal> ::= '{' <identifier> : <term> [ , <identifier> : <term> ... ] '}'
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
+    - match: '{{brace_start}}'
+      scope: punctuation.section.braces.begin.sql
+      push:
+        - cql-inside-dict-or-set
+        - maybe-host-parameter-name
+
+  cql-inside-dict-or-set:
+    - meta_scope: meta.braces.cql
+    - include: braces-end
+    # (a colon before a name begins a <bind marker>, unless it follows a key)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-host-parameter-name
+    - include: key-value-separators
+    - include: expressions-except-column-names
+    # <udt literal> field names are identifiers
+    - match: '{{simple_identifier_begin}}'
+      push: cql-inside-unquoted-mapping-key
+    - match: (?={{double_quote}})
+      push: [cql-mapping-key-meta, identifier-part]
+
+  cql-inside-unquoted-mapping-key:
+    - meta_include_prototype: false
+    - meta_scope: meta.mapping.key.cql string.unquoted.cql
+    - include: pop-on-identifier-break
+    - include: string-prototype
+
+  cql-mapping-key-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.mapping.key.cql
+    - include: immediately-pop
+
+###[ FUNCTION CALL EXPRESSIONS ]###############################################
+
+  built-in-bracketed-scalar-function-call:
+    - meta_append: true
+    # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
+    - match: \b(?i:now|tojson|token|ttl|uuid|writetime)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.scalar.cql
+      set: maybe-function-call-argument-list
+
+###[ GROUPS EXPRESSIONS ]######################################################
+
+  groups:
+    # <type hint> ::= ( <data type> ) <term>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
+    # (names of collection types are no reserved words, but types if followed by an element type)
+    - meta_prepend: true
+    - match: '{{type_hint_begin}}'
+      scope: punctuation.section.group.begin.sql
+      push: [inside-group, expect-type]
+
+###[ LIKE PREDICATES ]#########################################################
+
+  maybe-like-string:
+    # (a leading '%' is a wildcard)
+    - meta_prepend: true
+    - match: ({{single_quote}})(%)
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.other.wildcard.percent.sql
+      set: inside-like-single-quoted-string-without-escape
+
+  like-wildcards:
+    # see <like predicate>: '%' is the only wildcard of CQL (at the start or end of
+    # the pattern); '_' is a plain character
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/SASI.html
+    - meta_prepend: true
+    - match: _
+    - match: '%(?!{{single_quote}}(?!{{single_quote}}))'
+
+  maybe-pattern-concatenation:
+    # see <concatenation>; + concatenates strings in CQL
+    # https://issues.apache.org/jira/browse/CASSANDRA-17190
+    - meta_prepend: true
+    - match: \+(?!=)
+      scope: keyword.operator.arithmetic.sql
+      pop: 1
 
 ###[ TYPES ]###################################################################
 

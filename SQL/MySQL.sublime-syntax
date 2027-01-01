@@ -981,23 +981,6 @@ contexts:
     - include: mysql-alter-or-drop-tablespace
     - include: else-pop
 
-###[ DDL ALTER EVENT STATEMENTS ]##############################################
-
-  mysql-alter-event:
-    # <alter event statement> ::= ALTER [ <definer clause> ] EVENT <event name>
-    #   [ ON SCHEDULE <schedule> ] [ ON COMPLETION [ NOT ] PRESERVE ] [ RENAME TO <event name> ]
-    #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
-    #   [ DO <statement> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
-    # https://mariadb.com/docs/server/server-usage/triggers-events/event-scheduler/alter-event
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
-      set:
-        - mysql-event-meta
-        - mysql-inside-create-event-statement
-        - expect-event-name
-        - maybe-if-exists-clause
-
 ###[ DDL ALTER EVENT OR VIEW STATEMENTS ]######################################
 
   mysql-alter-event-or-view:
@@ -1051,6 +1034,23 @@ contexts:
       set:
         - mysql-maybe-alter-view
         - maybe-sql-security-keyword
+
+###[ DDL ALTER EVENT STATEMENTS ]##############################################
+
+  mysql-alter-event:
+    # <alter event statement> ::= ALTER [ <definer clause> ] EVENT <event name>
+    #   [ ON SCHEDULE <schedule> ] [ ON COMPLETION [ NOT ] PRESERVE ] [ RENAME TO <event name> ]
+    #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
+    #   [ DO <statement> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
+    # https://mariadb.com/docs/server/server-usage/triggers-events/event-scheduler/alter-event
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-event-meta
+        - mysql-inside-create-event-statement
+        - expect-event-name
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER INSTANCE STATEMENTS ]###########################################
 
@@ -2298,123 +2298,6 @@ contexts:
     - match: \b(?i:row|values)\b
       scope: keyword.other.sql
       push: maybe-group
-
-###[ DML CLAUSES ]#############################################################
-
-  dml-clauses:
-    - meta_append: true
-    - include: join-clauses
-    - include: mysql-index-hint-lists
-    # <insert statement> ::= INSERT [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ]
-    #   [ INTO ] <table name> [ PARTITION ( <partition name> [ , ... ] ) ]
-    #   [ ( <column name> [ , ... ] ) ]
-    #   { { VALUES | VALUE } ( <expression> [ , ... ] ) [ , ... ] | VALUES <row constructor list>
-    #   | SET <assignment list> | <query expression> | TABLE <table name> }
-    #   [ AS <table alias> [ ( <column alias> [ , ... ] ) ] ]
-    #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
-    - include: mysql-into-clauses
-
-  mysql-into-clauses:
-    # <into clause> ::= <into option> | <values statement>
-    # <into option> ::=
-    #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
-    #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
-    - include: select-into-clauses
-    - include: mysql-values
-
-  maybe-target-sequence:
-    # see <multiple table delete statement>, <multiple table update statement>
-    - meta_prepend: true
-    - include: table-reference-sequence
-
-  mysql-insert-partition-clauses:
-    # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
-    # (<delete statement>, <insert statement>, <replace statement>, <table factor> and
-    # <load data statement>)
-    # https://dev.mysql.com/doc/refman/26.10/en/partitioning-selection.html
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
-      push: mysql-maybe-partition-name-list
-
-  mysql-insert-set-clauses:
-    # <insert set clause> ::= SET <assignment list>
-    # SET <assignment list> of <insert statement> and <replace statement>
-    # <assignment list> ::= <column name> = <expression> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
-    - match: \b(?i:set)\b
-      scope: keyword.other.verb.sql
-      push: mysql-insert-set-clause-list
-
-  mysql-insert-set-clause-list:
-    - meta_include_prototype: false
-    - include: set-clause-list
-
-###[ DML JOIN CLAUSES ]########################################################
-
-  join-clauses:
-    # <join clause> ::=
-    #     <table or subquery> { [ INNER | CROSS ] JOIN | STRAIGHT_JOIN } <table factor>
-    #     [ <join specification> ]
-    #   | <table or subquery> { LEFT | RIGHT }
-    #   [ OUTER ] JOIN <table or subquery> <join specification>
-    #   | <table or subquery> NATURAL [ INNER | { LEFT | RIGHT } [ OUTER ] ] JOIN <table factor>
-    # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
-    - meta_prepend: true
-    - match: \b(?i:straight_join)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-join-condition
-        - maybe-table-reference
-
-###[ DML ROW LIMITING CLAUSES ]################################################
-
-  locking-clauses:
-    - meta_prepend: true
-    # <locking read clause> ::= LOCK IN SHARE MODE
-    # https://dev.mysql.com/doc/refman/26.10/en/innodb-locking-reads.html
-    - match: \b{{locking_read_begin}}
-      scope: keyword.other.sql
-      push: mysql-maybe-in-share-mode-keyword
-
-  inside-locking-clause:
-    # see <locking clause>
-    - meta_prepend: true
-    - include: locking-of-table-clause
-
-  mysql-maybe-in-share-mode-keyword:
-    - match: \b(?i:in|mode|share)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-###[ DML VALUES CLAUSES ]######################################################
-
-  inside-values-clause:
-    # <values clause> ::= <table value constructor>
-    # (MySQL documents VALUES as a statement)
-    - meta_prepend: true
-    - meta_scope: meta.statement.values.sql
-    - include: select-operands
-
-###[ DML WITH CLAUSES ]########################################################
-
-  inside-with-clause:
-    - meta_prepend: true
-    # <other with clause> ::= WITH ROLLUP
-    # <group by clause> ::= GROUP BY <expression> [ , ... ] [ WITH ROLLUP ]
-    # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
-    - match: \b(?i:rollup)\b
-      scope: keyword.other.sql
-      pop: 1
-
-  with-list-element:
-    - meta_prepend: true
-    # <cycle clause> ::= CYCLE <column name list> RESTRICT
-    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/common-table-expressions/with
-    - match: \b(?i:restrict)\b
-      scope: keyword.other.sql
 
 ###[ ACCESS CONTROL STATEMENTS ]###############################################
 
@@ -4263,48 +4146,980 @@ contexts:
     - meta_scope: meta.block.sql
     - include: immediately-pop
 
-###[ EXPRESSIONS ]#############################################################
+###[ DDL COLUMN CLAUSES ]######################################################
 
-  expressions-except-names:
+  inside-column-declaration-list:
     - meta_prepend: true
-    # trigger bodies: NEW.<column name> / OLD.<column name> (also outside of triggers, where NEW
-    # and OLD may be row aliases: INSERT ... AS new ON DUPLICATE KEY UPDATE a = new.a)
-    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
-    - include: transition-variables
-    # see <temporal interval>
-    - include: mysql-intervals
-    - include: mysql-odbc-escapes
-    - match: \b{{expression_keywords}}\b
+    # <json table column> ::= <column name> FOR ORDINALITY
+    #   | <column name> <data type> [ EXISTS ] PATH <string literal>
+    #   [ <JSON table column empty behavior> ON EMPTY ]
+    #   [ <JSON table column error behavior> ON ERROR ]
+    #   | NESTED [ PATH ] <string literal> COLUMNS ( <json table column> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
+    - include: json-behavior-clauses
+    - include: mysql-json-table-paths
+
+  maybe-column-modifier:
+    # see <column attribute>
+    - meta_prepend: true
+    - include: mysql-column-attributes
+
+  mysql-column-attributes:
+    # <column attribute> ::= AUTO_INCREMENT | ASCII | BINARY | UNICODE | SRID <srid>
+    #   | COLUMN_FORMAT { FIXED | DYNAMIC | DEFAULT } | STORAGE { DISK | MEMORY | DEFAULT }
+    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal> | NOT SECONDARY
+    #   | SERIAL DEFAULT VALUE | MASKING POLICY <policy name>
+    #   | EXTERNAL_FORMAT <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
+    # https://dev.mysql.com/doc/refman/26.10/en/numeric-type-syntax.html
+    # https://dev.mysql.com/doc/refman/26.10/en/data-masking-policy-usage.html
+    # https://dev.mysql.com/doc/heatwave/en/mys-hw-exclude-table-columns.html
+    # https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse-table-syntax-sql.html
+    # https://dev.mysql.com/doc/refman/26.10/en/spatial-type-overview.html
+    - include: json-table-column-keywords
+    # see <column definition>: AS ( <expression> ), GENERATED ALWAYS is optional
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-group
+    # (NOT SECONDARY: column-modifiers)
+    - match: \b(?i:{{charset_shorthands}}|auto_increment|secondary)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:srid)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:column_format)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-column-format-value
+    - match: \b(?i:storage)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-storage-media-value
+    - match: \b(?i:external_format|(?:secondary_)?engine_attribute)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-string-option-value
+    - match: \b(?i:serial)\b
+      scope: storage.modifier.sql
+      push: mysql-maybe-serial-default
+    - match: \b(?i:masking)\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-other-name
+        - mysql-maybe-policy-keyword
+
+  mysql-maybe-column-format-value:
+    # { FIXED | DYNAMIC | DEFAULT }
+    - match: \b(?i:dynamic|fixed)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: maybe-default-constant
+
+  mysql-maybe-policy-keyword:
+    # MASKING POLICY (see <column attribute>)
+    - match: \b(?i:policy)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-serial-default:
+    # SERIAL DEFAULT VALUE (see <column attribute>)
+    - match: \b(?i:default)\b
+      scope: storage.modifier.sql
+    - include: maybe-value-keyword
+
+  mysql-maybe-storage-media-value:
+    # { DISK | MEMORY | DEFAULT }
+    - match: \b(?i:disk|memory)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: maybe-default-constant
+
+  column-modifiers:
+    # <column definition> ::=
+    #     <data type> [ NOT NULL | NULL ] [ DEFAULT { <literal> | ( <expression> ) } ]
+    #     [ VISIBLE | INVISIBLE ] [ AUTO_INCREMENT ] [ UNIQUE [ KEY ] ] [ [ PRIMARY ] KEY ]
+    #     [ COMMENT <string literal> ] [ COLLATE <collation name> ] ...
+    #   | <data type> [ COLLATE <collation name> ] [ GENERATED ALWAYS ] AS ( <expression> )
+    #     [ VIRTUAL | STORED ] [ NOT NULL | NULL ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - meta_prepend: true
+    - match: \b(?i:fulltext)\b
       scope: keyword.other.sql
-    # (CHAR ( is no data type in expressions)
-    - match: \b(?i:char)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.string.sql
-      push: mysql-maybe-char-argument-list
-    - match: \b(?i:convert)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.string.sql
-      push: mysql-maybe-convert-argument-list
-    - match: \b(?i:concatenate|lower|translate|upper)\b
-      scope: meta.function-call.identifier.sql support.function.string.sql
-      push: maybe-function-call-argument-list
+    - match: \b(?i:invisible|persistent|visible)\b
+      scope: storage.modifier.sql
+    # (MariaDB system versioned tables: of single columns)
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
+    - match: \b(?i:(with(?:out)?)\s+(system)\s+(versioning))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+        3: storage.modifier.sql
+    # (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - match: \b(?i:ref_system_id)\b
+      scope: variable.parameter.sql
+    - include: mysql-comment-keywords
+
+###[ DDL CONSTRAINT CLAUSES ]##################################################
+
+  maybe-foreign-key-name:
+    # <referential constraint definition> ::= FOREIGN KEY [ <index name> ] ( <column name list> )
+    #   <references specification>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - meta_prepend: true
+    - include: never-qualified-name
+    - match: '{{name_begin}}'
+      set: [index-name-meta, schema-qualified-identifier]
+
+###[ DDL EVENT CLAUSES ]#######################################################
+
+  mysql-event-option-list:
+    - match: \b(?i:do)\b
+      scope: keyword.other.sql
+      set: routine-body
+    - include: mysql-comment-keywords
+    - include: mysql-event-enable-options
+    - include: mysql-event-completion-options
+    - include: mysql-event-rename-options
+    - include: mysql-inside-event-schedule-clause
+
+  mysql-event-completion-options:
+    # <event completion clause> ::= ON COMPLETION [ NOT ] PRESERVE
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-event-on-keyword
+    - match: \b(?i:preserve)\b
+      scope: constant.language.sql
+
+  mysql-maybe-event-on-keyword:
+    # ON COMPLETION | ON SCHEDULE
+    - match: \b(?i:completion|schedule)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-event-enable-options:
+    # <event status clause> ::= ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
+    - match: \b(?i:enable)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:disable)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-disable-on-replica-keyword
+
+  mysql-maybe-disable-on-replica-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+    - match: \b(?i:replica|slave)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-event-rename-options:
+    # RENAME TO <event name> of <alter event statement>
+    - match: \b(?i:rename)\b
+      scope: keyword.other.verb.sql
+      push:
+        - expect-event-name
+        - maybe-to
+
+  mysql-inside-event-schedule-clause:
+    # <event schedule clause> ::= ON SCHEDULE <schedule>
+    # <schedule> ::= AT <timestamp> [ + INTERVAL <interval> ] ...
+    #   | EVERY <interval> [ STARTS <timestamp> [ + INTERVAL <interval> ] ... ]
+    #     [ ENDS <timestamp> [ + INTERVAL <interval> ] ... ]
+    # <timestamp> ::= <expression>
+    # <interval> ::= <quantity> <unit>
+    # <quantity> ::= <expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
+    - match: \b(?i:at|ends|starts)\b
+      scope: keyword.other.sql
+    - match: \b(?i:every)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-interval-value
+    - include: expressions-except-column-names
+
+###[ DDL INDEX CLAUSES ]#######################################################
+
+  mysql-index-algorithm-options:
+    # <index algorithm option> ::= ALGORITHM [ = ] { DEFAULT | INPLACE | COPY }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    - match: \b(?i:algorithm)\b
+      scope: variable.parameter.sql
+
+  mysql-index-clustering-options:
+    # see <index option>
+    - match: \b(?i:clustering)\b
+      scope: variable.parameter.sql
+
+  mysql-index-lock-options:
+    # <index lock option> ::= LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    - match: \b(?i:lock)\b
+      scope: variable.parameter.sql
+
+  mysql-index-other-options:
+    # <index option> ::= KEY_BLOCK_SIZE [ = ] <expression> | <index method clause>
+    #   | WITH PARSER <parser name>
+    #   | COMMENT <string literal> | { VISIBLE | INVISIBLE } | [ NOT ] IGNORED
+    #   | CLUSTERING = { YES | NO } | ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | M [ = ] <unsigned integer> | DISTANCE [ = ] { EUCLIDEAN | COSINE }
+    #   | ADAPTIVE_HASH_INDEX [ = ] { DEFAULT | YES | NO } | COMPLETE_FIELDS [ = ] <unsigned integer>
+    #   | BYTES_FROM_INCOMPLETE_FIELD [ = ] <unsigned integer>
+    #   | FOR_EQUAL_HASH_POINT_TO_LAST_RECORD [ = ] { DEFAULT | YES | NO }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - match: |-
+        (?xi)\b(?: adaptive_hash_index | bytes_from_incomplete_field | complete_fields
+        | for_equal_hash_point_to_last_record )\b
+      scope: variable.parameter.sql
+    - match: \b(?i:key_block_size|(?:secondary_)?engine_attribute)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:ignored|invisible|visible)\b
+      scope: storage.modifier.sql
+    # (of vector indexes, MariaDB)
+    - match: \b(?i:distance|m)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:cosine|euclidean)\b
+      scope: constant.language.sql
+    - include: equals-assignment-operators
+
+  mysql-index-parser-options:
+    # see <index option>
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: mysql-inside-index-parser-with-clause
+
+  mysql-inside-index-parser-with-clause:
+    - match: \b(?i:parser)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: else-pop
+
+  mysql-wait-options:
+    # <wait option> ::= WAIT <unsigned integer> | NOWAIT
+    # https://mariadb.com/docs/server/reference/sql-statements/transactions/wait-and-nowait
+    - match: \b(?i:nowait)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:wait)\b
+      scope: storage.modifier.mysql
+      push: mysql-maybe-wait-timeout
+
+  mysql-maybe-wait-timeout:
+    # see <wait option>
+    - include: number
+    - include: else-pop
+
+###[ DDL PARTITION CLAUSES ]###################################################
+
+  mysql-maybe-partition-declaration-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - mysql-inside-partition-declaration-list
+        - expect-partition-creation-name
+        - mysql-maybe-partition
+    - include: else-pop
+
+  mysql-inside-partition-declaration-list:
+    # <partition definition> ::= PARTITION <partition name>
+    #   [ VALUES { LESS THAN { ( <expression> [ , ... ] ) | MAXVALUE }
+    #     | IN ( <expression> [ , ... ] ) } ]
+    #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ]
+    #   [ DATA DIRECTORY [ = ] <string literal> ] [ INDEX DIRECTORY [ = ] <string literal> ]
+    #   [ MAX_ROWS [ = ] <unsigned integer> ] [ MIN_ROWS [ = ] <unsigned integer> ]
+    #   [ TABLESPACE [ = ] <tablespace name> ] [ ( <subpartition definition> [ , ... ] ) ]
+    # (MariaDB system-versioned tables: PARTITION <partition name> { HISTORY | CURRENT })
+    # <subpartition definition> ::= SUBPARTITION <partition name>
+    #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - meta_scope: meta.group.partitions.sql
+    - include: group-end
+    # partition and subpartition declarations
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - expect-partition-creation-name
+        - mysql-maybe-partition
+    # partition parameters
+    - match: \b(?i:current|history)\b
+      scope: storage.modifier.mysql
+    - include: mysql-values
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      push: maybe-group
+    - match: \b(?i:less)\b
+      scope: keyword.operator.comparison.sql
+      push: mysql-inside-partition-less-than-clause
+    - include: mysql-engine-options
+    - match: \b(?i:max_rows|min_rows|nodegroup)\b
+      scope: variable.parameter.sql
+    - include: mysql-table-option-prefixes
+    - include: mysql-partition-declaration-lists
+    - include: mysql-comment-keywords
+    - include: mysql-tablespaces
+    - include: expressions-except-column-names
+
+  mysql-inside-partition-less-than-clause:
+    - match: \b(?i:than)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-group
+    - include: else-pop
+
+  mysql-partition-declaration-lists:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - mysql-inside-partition-declaration-list
+        - expect-partition-creation-name
+        - mysql-maybe-partition
+
+  mysql-maybe-partition:
+    - meta_include_prototype: false
+    - include: comments
+    - match: \b(?i:(?:sub)?partition)\b
+      scope: keyword.other.noun.sql
+    - include: else-pop
+
+  mysql-maybe-partition-name-list:
+    - include: mysql-partition-name-list
+    - include: else-pop
+
+  mysql-partition-name-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: mysql-inside-partition-name-list
+
+  mysql-inside-partition-name-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.partitions.sql
+    - include: comments
+    - include: group-end
+    - include: comma-separators
+    # PARTITION ( ALL ) (<cache index statement>, <load index statement>)
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
+    - include: reserved-words
+    - include: partition-names
+
+  mysql-partition-options:
+    # <partition options> ::= PARTITION BY
+    #     { [ LINEAR ] HASH ( <expression> )
+    #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] )
+    #     | RANGE { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
+    #     | LIST { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
+    #     | SYSTEM_TIME [ INTERVAL <interval> [ STARTS <expression> ] [ AUTO ]
+    #       | LIMIT <unsigned integer> [ AUTO ] ] }
+    #   [ PARTITIONS <unsigned integer> ]
+    #   [ SUBPARTITION BY { [ LINEAR ] HASH ( <expression> )
+    #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] ) }
+    #     [ SUBPARTITIONS <unsigned integer> ] ]
+    #   [ ( <partition definition> [ , ... ] ) ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    # https://dev.mysql.com/doc/refman/26.10/en/partitioning-types.html
+    # partition keywords
+    - match: \b(?i:(?:sub)?partition)\b
+      scope: keyword.other.noun.sql
+      push: maybe-by-keyword
+    - match: \b(?i:limit|starts|(?:sub)?partitions|system_time)\b
+      scope: keyword.other.sql
+    - match: \b(?i:auto)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:columns)\b
+      scope: keyword.other.sql
+      push: maybe-column-name-list
+    # partition arguments
+    - match: \b(?i:linear)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:hash|list|range)\b
+      scope: support.function.sql
+      push: maybe-group
+    - match: \b(?i:key)\b
+      scope: support.function.sql
+      push:
+        - maybe-column-name-list
+        - mysql-maybe-partition-key-algorithm
+
+  mysql-maybe-partition-key-algorithm:
+    # [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ]
+    - include: mysql-index-algorithm-options
+    - include: equals-assignment-operators
+    - include: numbers
+    - include: else-pop
+
+###[ DDL ROUTINE BODY CLAUSES ]################################################
+
+  mysql-expect-javascript-function-body:
+    - match: (?=\S)
+      set: [function-body-meta, mysql-maybe-javascript-routine-body]
+
+  mysql-maybe-javascript-routine-body:
+    # <javascript routine body> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $
+    #   | ' <code> ' | " <code> "
+    # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
+    # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
+    #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
+    - match: ({{dollar_quote}}(\w*){{dollar_quote}})
+      scope: meta.block.mysql punctuation.section.block.begin.mysql
+      set: mysql-inside-javascript-routine-body
+    - match: '{{single_quote}}'
+      scope: meta.block.mysql punctuation.section.block.begin.mysql
+      set: mysql-inside-single-quoted-javascript-routine-body
+    - match: '{{double_quote}}'
+      scope: meta.block.mysql punctuation.section.block.begin.mysql
+      set: mysql-inside-double-quoted-javascript-routine-body
+    - include: else-pop
+
+  mysql-inside-double-quoted-javascript-routine-body:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.block.mysql source.js.embedded.sql
+    - include: mysql-double-quoted-string-escapes
+    - match: '{{double_quote}}'
+      scope: meta.block.mysql punctuation.section.block.end.mysql
+      pop: 1
+
+  mysql-inside-javascript-routine-body:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.block.mysql source.js.embedded.sql
+    - match: '{{dollar_quote}}\2{{dollar_quote}}'
+      scope: meta.block.mysql punctuation.section.block.end.mysql
+      pop: 1
+
+  mysql-inside-single-quoted-javascript-routine-body:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.block.mysql source.js.embedded.sql
+    - include: single-quoted-string-escapes
+    - match: '{{single_quote}}'
+      scope: meta.block.mysql punctuation.section.block.end.mysql
+      pop: 1
+
+###[ DDL ROUTINE CHARACTERISTIC CLAUSES ]######################################
+
+  expect-function-characteristic-list:
+    # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
+    #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
+    #   | SQL SECURITY { DEFINER | INVOKER } | USING ( [ <library reference> [ , ... ] ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-procedure.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function
+    - meta_prepend: true
+    # <routine body> ::= <statement> | AS <javascript routine body>
+    #   (a single statement, a parenthesized query expression or a BEGIN ... END
+    #   compound statement)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    - match: (?=\()
+      set: [function-body-meta, routine-body]
+    - include: mysql-soname-keywords
     - match: \b(?i:using)\b
       scope: keyword.other.sql
-    # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
-    - match: \b(?i:columns)(?=\s*\()
+      push: mysql-maybe-library-reference-list
+    - match: \b(?i:language)\b
+      scope: variable.parameter.sql
+      set: mysql-inside-function-language-clause
+
+  mysql-inside-function-language-clause:
+    - meta_include_prototype: false
+    - include: comments
+    - match: \b(?i:javascript)\b
+      scope: constant.other.sql
+      set: mysql-expect-javascript-function-characteristic-list
+    - match: (?=\S)
+      set:
+        - expect-function-characteristic-list
+        - maybe-function-language-name
+
+  mysql-expect-javascript-function-characteristic-list:
+    # <javascript routine characteristics> ::= [ <characteristic> ... ] AS <javascript routine body>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-expect-javascript-function-body
+    - include: expect-function-characteristic-list
+
+  mysql-maybe-library-reference-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: mysql-inside-library-reference-list
+    - include: else-pop
+
+  mysql-inside-library-reference-list:
+    # <library reference> ::= [ <database name> . ] <library name> [ [ AS ] <table alias> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - include: comments
+    - include: group-end
+    - include: comma-separators
+    - include: reserved-words
+    - match: '{{declaration_begin}}'
+      push:
+        - mysql-maybe-library-alias-clause
+        - maybe-other-name
+
+  mysql-maybe-library-alias-clause:
+    - meta_include_prototype: false
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-maybe-library-alias
+    - include: mysql-maybe-library-alias
+
+  mysql-maybe-library-alias:
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{name_begin}}'
+      set: [other-name-meta, single-identifier]
+    - include: else-pop
+
+  mysql-soname-keywords:
+    # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
+    #   <function name> RETURNS { STRING | INTEGER | REAL | DECIMAL } SONAME <string literal>
+    # see <install plugin statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
+    - match: \b(?i:soname)\b
       scope: keyword.other.sql
-      push: maybe-column-declaration-list
 
-  next-value-expressions:
+###[ DDL ROUTINE PARAMETER CLAUSES ]###########################################
+
+  maybe-parameter-modifier:
+    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
+    # https://mariadb.com/docs/server/server-usage/stored-routines/stored-procedures/create-procedure
     - meta_prepend: true
-    # <previous value expression> ::= PREVIOUS VALUE FOR <sequence name> (MariaDB)
-    # https://mariadb.com/docs/server/reference/sql-structure/sequences/sequence-functions/previous-value-for-sequence_name
-    - match: \b(?i:(previous)\s+(value))\b
-      captures:
-        1: keyword.other.mysql
-        2: keyword.other.mysql
-      push: inside-next-value-expression
+    - match: \b(?i:in)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-in-out-keyword
 
-###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+  mysql-maybe-in-out-keyword:
+    - match: \b(?i:out)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+###[ DDL TABLE ELEMENT CLAUSES ]###############################################
+
+  maybe-table-element:
+    - meta_prepend: true
+    # <index definition> ::= { INDEX | KEY } [ <index name> ] [ <index method clause> ]
+    #     ( <key part> [ , ... ] ) [ <index option> ... ]
+    #   | { FULLTEXT | SPATIAL } [ INDEX | KEY ] [ <index name> ] ( <key part> [ , ... ] )
+    #     [ <index option> ... ]
+    #   | [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ] [ <index name> ]
+    #     [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - include: constraint-clauses
+    # NESTED [ PATH ] <string literal> COLUMNS ( ... ) (see <json table column>)
+    - match: \b(?i:nested)\b(?=\s*(?:{{single_quote}}|{{double_quote}}|\b(?i:path)\b|$))
+      scope: keyword.other.sql
+      set:
+        - mysql-inside-json-table-nested-clause
+        - mysql-maybe-json-path-string
+    - include: mysql-alter-table-add-primary-key
+    - include: mysql-alter-table-add-index-key
+    - match: \b(?i:unique)\b
+      scope: keyword.other.sql
+      set: mysql-alter-table-add-index-kind
+    # <vector index> (MariaDB; VECTOR is no reserved word)
+    - match: \b(?i:vector)(?=\s+(?i:index|key)\b)
+      scope: keyword.other.noun.sql
+      set: mysql-alter-table-add-index-kind
+    - match: \b{{ddl_target_index_modifiers}}\b
+      scope: keyword.other.noun.sql
+      set: mysql-alter-table-add-index-kind
+
+###[ DDL TABLE OPTION CLAUSES ]################################################
+
+  mysql-table-options:
+    # <table options> ::= <table option> [ [ , ] <table option> ] ...
+    # <table option> ::= AUTOEXTEND_SIZE [ = ] <expression> | AUTO_INCREMENT [ = ] <expression>
+    #   | [ DEFAULT ] CHARACTER SET [ = ] <character set name>
+    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | COMMENT [ = ] <string literal>
+    #   | ENGINE [ = ] <engine name> | ROW_FORMAT [ = ] <row format> | <tablespace clause>
+    #   | UNION [ = ] ( <table name> [ , ... ] ) | <insert method option>
+    #   | COMPRESSION [ = ] <string literal> | ENCRYPTION [ = ] <string literal>
+    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE [ = ] { <engine name> | NULL } | STORAGE { DISK | MEMORY }
+    #   | START TRANSACTION | ...
+    # <row format> ::= DEFAULT | DYNAMIC | FIXED | COMPRESSED | REDUNDANT | COMPACT | PAGE
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - include: equals-assignment-operators
+    - include: mysql-comment-keywords
+    - include: mysql-size-literals
+    # table options with special treatment
+    - include: mysql-tablespaces
+    - include: like-clauses
+    - match: \b(?i:union)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-table-name-list
+    # <insert method option> ::= INSERT_METHOD [ = ] { NO | FIRST | LAST }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - match: \b(?i:insert_method)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-insert-method-value
+    - match: \b(?i:secondary_engine)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-secondary-engine-name
+    - match: \b(?i:start)\b
+      scope: storage.modifier.sql
+      push: mysql-maybe-start-transaction-keyword
+    # common table options
+    - include: mysql-engine-options
+    - match: \b(?i:charset)\b
+      scope: variable.parameter.sql
+      push: mysql-character-set-value
+    - include: mysql-collate-options
+    - match: \b{{table_parameters}}\b
+      scope: variable.parameter.sql
+    - include: mysql-table-option-prefixes
+    # [ DEFAULT ] CHARACTER SET | CHARSET | COLLATE
+    # (DEFAULT is a value otherwise)
+    - match: \b(?i:default)\b(?=\s+(?i:char(?:acter)?|charset|collate)\b)
+      scope: variable.parameter.sql
+    - match: \b(?i:char(?:acter)?)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-table-option-keyword
+    - match: \b(?i:compact|compressed|dynamic|fixed|page|redundant)\b
+      scope: constant.language.sql
+
+  mysql-engine-options:
+    # ENGINE [ = ] <engine name>
+    - match: \b(?i:engine)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-engine-name
+
+  mysql-maybe-insert-method-value:
+    - include: equals-assignment-operators
+    - match: \b(?i:first|last|no)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-secondary-engine-name:
+    # <engine name> | NULL
+    - meta_include_prototype: false
+    - include: null-constant
+    - include: mysql-maybe-engine-name
+
+  mysql-maybe-start-transaction-keyword:
+    # TRANSACTION of the START TRANSACTION table option
+    - match: \b(?i:transaction)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-table-name-list:
+    - match: \(
+      scope: punctuation.section.sequence.begin.sql
+      set: mysql-inside-table-name-list
+    - include: assignment-operators
+    - include: else-pop
+
+  mysql-inside-table-name-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.sequence.tables.sql
+    - include: comments
+    - match: \)
+      scope: punctuation.section.sequence.end.sql
+      pop: 1
+    - include: comma-separators
+    - include: reserved-words
+    - include: table-names
+
+  mysql-table-option-prefixes:
+    # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
+    - match: \b(?i:data|index|storage)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-table-option-keyword
+
+  mysql-maybe-table-option-keyword:
+    - match: \b(?i:engine)\b
+      scope: variable.parameter.sql
+      set: mysql-maybe-engine-name
+    - match: \b(?i:set)\b
+      scope: variable.parameter.sql
+      set: mysql-character-set-value
+    - match: \b(?i:directory)\b
+      scope: variable.parameter.sql
+      pop: 1
+    - include: mysql-maybe-storage-media-value
+
+  mysql-maybe-engine-name:
+    # <engine name> ::= <identifier> | <string literal> (reserved words
+    #   included: ENGINE = MERGE)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
+    - meta_include_prototype: false
+    - include: comments
+    - include: equals-assignment-operators
+    - match: (?={{single_quote}})|{{identifier_begin}}
+      set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
+    - include: else-pop
+
+  mysql-engine-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: constant.other.sql
+    - include: immediately-pop
+
+  mysql-tablespaces:
+    # <tablespace clause> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - match: \b(?i:tablespace)\b
+      scope: variable.parameter.sql
+      push: mysql-expect-tablespace-name
+
+  mysql-expect-tablespace-name:
+    - meta_include_prototype: false
+    - include: comments
+    - include: assignment-operators
+    - match: (?=\S)
+      set:
+        - mysql-maybe-tablespace-storage
+        - maybe-other-name
+
+  mysql-maybe-tablespace-storage:
+    - match: \b(?i:storage)\b
+      scope: variable.parameter.sql
+      set: mysql-maybe-storage-media-value
+    - include: else-pop
+
+###[ DML CLAUSES ]#############################################################
+
+  dml-clauses:
+    - meta_append: true
+    - include: join-clauses
+    - include: mysql-index-hint-lists
+    # <insert statement> ::= INSERT [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ]
+    #   [ INTO ] <table name> [ PARTITION ( <partition name> [ , ... ] ) ]
+    #   [ ( <column name> [ , ... ] ) ]
+    #   { { VALUES | VALUE } ( <expression> [ , ... ] ) [ , ... ] | VALUES <row constructor list>
+    #   | SET <assignment list> | <query expression> | TABLE <table name> }
+    #   [ AS <table alias> [ ( <column alias> [ , ... ] ) ] ]
+    #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
+    - include: mysql-into-clauses
+
+  mysql-insert-partition-clauses:
+    # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
+    # (<delete statement>, <insert statement>, <replace statement>, <table factor> and
+    # <load data statement>)
+    # https://dev.mysql.com/doc/refman/26.10/en/partitioning-selection.html
+    - match: \b(?i:partition)\b
+      scope: keyword.other.noun.sql
+      push: mysql-maybe-partition-name-list
+
+###[ DML SET CLAUSES ]#########################################################
+
+  mysql-insert-set-clauses:
+    # <insert set clause> ::= SET <assignment list>
+    # SET <assignment list> of <insert statement> and <replace statement>
+    # <assignment list> ::= <column name> = <expression> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.sql
+      push: mysql-insert-set-clause-list
+
+  mysql-insert-set-clause-list:
+    - meta_include_prototype: false
+    - include: set-clause-list
+
+###[ DML TARGET CLAUSES ]######################################################
+
+  maybe-target-sequence:
+    # see <multiple table delete statement>, <multiple table update statement>
+    - meta_prepend: true
+    - include: table-reference-sequence
+
+###[ QUERY HINT CLAUSES ]######################################################
+
+  mysql-index-hint-lists:
+    # <index hint list> ::= <index hint> [ [ , ] <index hint> ] ...
+    # <index hint> ::=
+    #     USE { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ] ( [ <index name> [ , ... ] ] )
+    #   | { IGNORE | FORCE } { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ]
+    #     ( <index name> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
+    # (the lookahead leaves e.g. CREATE TABLE ... IGNORE SELECT alone)
+    - match: \b(?i:force|ignore|use)\b(?=\s*(?:(?i:index|key)\b|$))
+      scope: keyword.other.sql
+      push: mysql-maybe-index-hint-noun
+
+  mysql-maybe-index-hint-noun:
+    - match: \b(?i:index|key)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-maybe-index-hint-separator
+        - mysql-maybe-index-name-list
+        - mysql-maybe-index-hint-target
+    - include: else-pop
+
+  mysql-maybe-index-hint-separator:
+    # see <index hint list>
+    - match: ',(?=\s*(?i:(?:force|ignore|use)\s+(?:index|key))\b)'
+      scope: punctuation.separator.sequence.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-index-hint-target:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-index-hint-for-keyword
+    - include: else-pop
+
+  mysql-maybe-index-hint-for-keyword:
+    - match: \b(?i:join)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: group-by-clauses
+    - include: order-by-clauses
+    - include: else-pop
+
+  mysql-maybe-index-name-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: mysql-inside-index-name-list
+    - include: else-pop
+
+  mysql-inside-index-name-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - include: comments
+    - include: group-end
+    - include: comma-separators
+    - include: reserved-words
+    - include: index-names
+
+###[ QUERY JOIN CLAUSES ]######################################################
+
+  join-clauses:
+    # <join clause> ::=
+    #     <table or subquery> { [ INNER | CROSS ] JOIN | STRAIGHT_JOIN } <table factor>
+    #     [ <join specification> ]
+    #   | <table or subquery> { LEFT | RIGHT }
+    #   [ OUTER ] JOIN <table or subquery> <join specification>
+    #   | <table or subquery> NATURAL [ INNER | { LEFT | RIGHT } [ OUTER ] ] JOIN <table factor>
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
+    - meta_prepend: true
+    - match: \b(?i:straight_join)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-join-condition
+        - maybe-table-reference
+
+###[ QUERY LOCKING CLAUSES ]###################################################
+
+  locking-clauses:
+    - meta_prepend: true
+    # <locking read clause> ::= LOCK IN SHARE MODE
+    # https://dev.mysql.com/doc/refman/26.10/en/innodb-locking-reads.html
+    - match: \b{{locking_read_begin}}
+      scope: keyword.other.sql
+      push: mysql-maybe-in-share-mode-keyword
+
+  inside-locking-clause:
+    # see <locking clause>
+    - meta_prepend: true
+    - include: locking-of-table-clause
+
+  mysql-maybe-in-share-mode-keyword:
+    - match: \b(?i:in|mode|share)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+###[ QUERY SELECT CLAUSES ]####################################################
+
+  mysql-into-clauses:
+    # <into clause> ::= <into option> | <values statement>
+    # <into option> ::=
+    #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
+    #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
+    - include: select-into-clauses
+    - include: mysql-values
+
+###[ QUERY TABLE REFERENCE CLAUSES ]###########################################
+
+  table-reference-sequence:
+    - meta_prepend: true
+    - include: join-clauses
+
+  maybe-table-reference:
+    # <escaped table reference> ::= <table or subquery> | { OJ <table or subquery> }
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
+    - meta_prepend: true
+    - match: '{{brace_start}}'
+      scope: punctuation.section.braces.begin.sql
+      set:
+        - mysql-table-braced-subquery-body
+        - mysql-maybe-oj-keyword
+
+  mysql-maybe-oj-keyword:
+    # see <escaped table reference>
+    - match: \b(?i:oj)\b
+      scope: keyword.other.sql
+      set: maybe-table-reference
+    - include: else-pop
+
+  mysql-table-braced-subquery-body:
+    - meta_scope: meta.braces.mysql
+    - include: braces-end
+    - include: join-clauses
+
+  table-function-call:
+    - meta_prepend: true
+    # <json table> ::= JSON_TABLE ( <expression> , <json path> <json table columns clause> )
+    #   [ AS ] <table alias>
+    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
+    - match: \b(?i:json_table)\b
+      scope: meta.function-call.identifier.sql support.function.mysql
+      set:
+        - maybe-table-alias
+        - maybe-function-call-argument-list
+
+  maybe-after-table-name:
+    # <table factor> ::=
+    #     <table name> [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <table alias> ]
+    #     [ <index hint list> ]
+    #   | [ LATERAL ] <query expression group> [ AS ] <table alias> [ ( <column name> [ , ... ] ) ]
+    #   | ( <table or subquery> )
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
+    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
+    - meta_prepend: true
+    - include: mysql-index-hint-lists
+
+  maybe-table-alias:
+    # see <table factor>
+    - meta_prepend: true
+    - include: mysql-insert-partition-clauses
+
+###[ QUERY VALUES CLAUSES ]####################################################
+
+  inside-values-clause:
+    # <values clause> ::= <table value constructor>
+    # (MySQL documents VALUES as a statement)
+    - meta_prepend: true
+    - meta_scope: meta.statement.values.sql
+    - include: select-operands
+
+###[ QUERY WITH CLAUSES ]######################################################
+
+  inside-with-clause:
+    - meta_prepend: true
+    # <other with clause> ::= WITH ROLLUP
+    # <group by clause> ::= GROUP BY <expression> [ , ... ] [ WITH ROLLUP ]
+    # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
+    - match: \b(?i:rollup)\b
+      scope: keyword.other.sql
+      pop: 1
+
+  with-list-element:
+    - meta_prepend: true
+    # <cycle clause> ::= CYCLE <column name list> RESTRICT
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/common-table-expressions/with
+    - match: \b(?i:restrict)\b
+      scope: keyword.other.sql
+
+###[ ACCESS CONTROL CLAUSES ]##################################################
 
   inside-grant-on-clause:
     # <grant on clause> of database level grants: <database name> . *
@@ -4328,6 +5143,55 @@ contexts:
     - include: mysql-user-grant-privileges
     - include: mysql-user-resource-option-names
     - include: numbers
+
+  maybe-grantee-sequence:
+    # <role name> [ <authentication option> ] [ , ... ] (MariaDB GRANT)
+    - meta_prepend: true
+    - include: mysql-authentication-options
+
+  user-privileges:
+    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
+    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
+    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
+    #   | <dynamic privilege> | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - meta_append: true
+    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
+    - match: \b(?i:lock)\b
+      scope: keyword.other.verb.sql
+      push: maybe-privilege-target-keyword
+    - match: \b(?i:show)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-show-privilege-target
+    - match: \b(?i:shutdown)\b
+      scope: keyword.other.verb.sql
+    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
+    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - match: \b{{dynamic_privileges}}\b
+      scope: constant.language.sql
+    - include: mysql-user-grant-privileges
+
+  maybe-privilege-target-keyword:
+    # CREATE TEMPORARY TABLES, LOCK TABLES
+    - meta_prepend: true
+    - match: \b(?i:tables)\b
+      scope: keyword.other.noun.sql
+
+  mysql-maybe-show-privilege-target:
+    # SHOW DATABASES | SHOW VIEW
+    - match: \b(?i:databases|view)\b
+      scope: keyword.other.noun.sql
+    - include: else-pop
+
+  mysql-user-grant-privileges:
+    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
+    - match: \b(?i:(admin|grant)\s+(option))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+
+###[ ACCESS CONTROL USER CLAUSES ]#############################################
 
   mysql-maybe-for-user:
     - match: \b(?i:for)\b
@@ -4385,6 +5249,91 @@ contexts:
       scope: keyword.operator.logical.sql
     - match: \b(?i:authentication|initial)\b
       scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-authentication-options:
+    # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
+    #   | IDENTIFIED BY PASSWORD <string literal>
+    #   | IDENTIFIED { WITH | VIA } <authentication rule> [ OR <authentication rule> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    - match: \b(?i:identified)\b
+      scope: keyword.other.sql
+      push: mysql-inside-user-identified-clause
+
+  mysql-inside-user-identified-clause:
+    - include: mysql-user-auth-by
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-maybe-user-auth-or-sequence
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - match: \b(?i:via)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-maybe-user-auth-sequence
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-maybe-user-auth-sequence:
+    # used by CREATE/ALTER user
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: mysql-maybe-user-auth-or-sequence
+
+  mysql-maybe-user-auth-or-sequence:
+    - match: \b(?i:or)\b
+      scope: keyword.operator.logical.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-maybe-authentication-rule:
+    # <authentication rule> ::= <plugin name>
+    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) }
+    #   | BY <string literal> | BY RANDOM PASSWORD ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user#authentication-options
+    - include: mysql-user-auth-by
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-maybe-authentication-rule-value
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-authentication-rule-value
+    - include: else-pop
+
+  mysql-maybe-authentication-rule-value:
+    - match: \b(?i:password)\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-function-call-argument-list
+    # a password hash may be a hexadecimal literal
+    - include: numbers
+    - include: maybe-single-string
+
+  mysql-user-auth-by:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-user-auth-string
+
+  mysql-maybe-user-auth-string:
+    # <string literal> | RANDOM PASSWORD | PASSWORD <string literal>
+    - match: \b(?i:random)\b
+      scope: storage.modifier.mysql
+      set: mysql-maybe-user-random-password
+    - match: \b(?i:password)\b
+      scope: variable.parameter.sql
+    - include: maybe-single-string
+
+  mysql-maybe-user-random-password:
+    - match: \b(?i:password)\b
+      scope: storage.modifier.sql
+      pop: 1
     - include: else-pop
 
   mysql-maybe-old-password-keyword:
@@ -4530,288 +5479,46 @@ contexts:
       scope: storage.modifier.mysql
     - include: none-constants
 
-  maybe-grantee-sequence:
-    # <role name> [ <authentication option> ] [ , ... ] (MariaDB GRANT)
+###[ CHARACTER SET CLAUSES ]###################################################
+
+  character-set-clauses:
+    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
+    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
     - meta_prepend: true
-    - include: mysql-authentication-options
-
-  mysql-authentication-options:
-    # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
-    #   | IDENTIFIED BY PASSWORD <string literal>
-    #   | IDENTIFIED { WITH | VIA } <authentication rule> [ OR <authentication rule> ] ...
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    - match: \b(?i:identified)\b
+    - match: \b(?i:charset)\b
       scope: keyword.other.sql
-      push: mysql-inside-user-identified-clause
+      push: expect-character-set-name
 
-  mysql-inside-user-identified-clause:
-    - include: mysql-user-auth-by
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-maybe-user-auth-or-sequence
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - match: \b(?i:via)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-maybe-user-auth-sequence
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: else-pop
+  mysql-character-set-value:
+    # [ = ] <character set name>
+    - meta_include_prototype: false
+    - include: assignment-operators
+    - include: expect-character-set-name
 
-  mysql-maybe-user-auth-sequence:
-    # used by CREATE/ALTER user
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: mysql-maybe-user-auth-or-sequence
+###[ COLLATE CLAUSES ]#########################################################
 
-  mysql-maybe-user-auth-or-sequence:
-    - match: \b(?i:or)\b
-      scope: keyword.operator.logical.sql
-      push:
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: else-pop
+  mysql-collation-value:
+    # [ = ] <collation name>
+    - meta_include_prototype: false
+    - include: assignment-operators
+    - include: expect-collation-name
 
-  mysql-maybe-authentication-rule:
-    # <authentication rule> ::= <plugin name>
-    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) }
-    #   | BY <string literal> | BY RANDOM PASSWORD ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user#authentication-options
-    - include: mysql-user-auth-by
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-authentication-rule-value
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-authentication-rule-value
-    - include: else-pop
+###[ COMMENT CLAUSES ]#########################################################
 
-  mysql-maybe-authentication-rule-value:
-    - match: \b(?i:password)\b
-      scope: meta.function-call.identifier.sql support.function.sql
-      set: maybe-function-call-argument-list
-    # a password hash may be a hexadecimal literal
-    - include: numbers
-    - include: maybe-single-string
-
-  mysql-user-auth-by:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-user-auth-string
-
-  mysql-maybe-user-auth-string:
-    # <string literal> | RANDOM PASSWORD | PASSWORD <string literal>
-    - match: \b(?i:random)\b
-      scope: storage.modifier.mysql
-      set: mysql-maybe-user-random-password
-    - match: \b(?i:password)\b
-      scope: variable.parameter.sql
-    - include: maybe-single-string
-
-  mysql-maybe-user-random-password:
-    - match: \b(?i:password)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  user-privileges:
-    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
-    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
-    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
-    #   | <dynamic privilege> | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - meta_append: true
-    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
-    - match: \b(?i:lock)\b
-      scope: keyword.other.verb.sql
-      push: maybe-privilege-target-keyword
-    - match: \b(?i:show)\b
-      scope: keyword.other.verb.sql
-      push: mysql-maybe-show-privilege-target
-    - match: \b(?i:shutdown)\b
-      scope: keyword.other.verb.sql
-    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
-    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - match: \b{{dynamic_privileges}}\b
-      scope: constant.language.sql
-    - include: mysql-user-grant-privileges
-
-  maybe-privilege-target-keyword:
-    # CREATE TEMPORARY TABLES, LOCK TABLES
-    - meta_prepend: true
-    - match: \b(?i:tables)\b
-      scope: keyword.other.noun.sql
-
-  mysql-maybe-show-privilege-target:
-    # SHOW DATABASES | SHOW VIEW
-    - match: \b(?i:databases|view)\b
-      scope: keyword.other.noun.sql
-    - include: else-pop
-
-  mysql-user-grant-privileges:
-    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
-    - match: \b(?i:(admin|grant)\s+(option))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-
-###[ COLUMN EXPRESSIONS ]######################################################
-
-  inside-column-declaration-list:
-    - meta_prepend: true
-    # <json table column> ::= <column name> FOR ORDINALITY
-    #   | <column name> <data type> [ EXISTS ] PATH <string literal>
-    #   [ <JSON table column empty behavior> ON EMPTY ]
-    #   [ <JSON table column error behavior> ON ERROR ]
-    #   | NESTED [ PATH ] <string literal> COLUMNS ( <json table column> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
-    - include: json-behavior-clauses
-    - include: mysql-json-table-paths
-
-  maybe-column-modifier:
-    # see <column attribute>
-    - meta_prepend: true
-    - include: mysql-column-attributes
-
-  mysql-column-attributes:
-    # <column attribute> ::= AUTO_INCREMENT | ASCII | BINARY | UNICODE | SRID <srid>
-    #   | COLUMN_FORMAT { FIXED | DYNAMIC | DEFAULT } | STORAGE { DISK | MEMORY | DEFAULT }
-    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
-    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal> | NOT SECONDARY
-    #   | SERIAL DEFAULT VALUE | MASKING POLICY <policy name>
-    #   | EXTERNAL_FORMAT <string literal>
+  mysql-comment-keywords:
+    # <comment option> ::= COMMENT [ = ] <string literal>
+    #   (column, index, table, routine, event and library options)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
-    # https://dev.mysql.com/doc/refman/26.10/en/numeric-type-syntax.html
-    # https://dev.mysql.com/doc/refman/26.10/en/data-masking-policy-usage.html
-    # https://dev.mysql.com/doc/heatwave/en/mys-hw-exclude-table-columns.html
-    # https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse-table-syntax-sql.html
-    # https://dev.mysql.com/doc/refman/26.10/en/spatial-type-overview.html
-    - include: json-table-column-keywords
-    # see <column definition>: AS ( <expression> ), GENERATED ALWAYS is optional
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: maybe-group
-    # (NOT SECONDARY: column-modifiers)
-    - match: \b(?i:{{charset_shorthands}}|auto_increment|secondary)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:srid)\b
-      scope: variable.parameter.sql
-    - match: \b(?i:column_format)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-column-format-value
-    - match: \b(?i:storage)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-storage-media-value
-    - match: \b(?i:external_format|(?:secondary_)?engine_attribute)\b
+    - match: \b(?i:comment)\b
       scope: variable.parameter.sql
       push: mysql-maybe-string-option-value
-    - match: \b(?i:serial)\b
-      scope: storage.modifier.sql
-      push: mysql-maybe-serial-default
-    - match: \b(?i:masking)\b
-      scope: keyword.other.noun.sql
-      push:
-        - maybe-other-name
-        - mysql-maybe-policy-keyword
 
-  mysql-maybe-column-format-value:
-    # { FIXED | DYNAMIC | DEFAULT }
-    - match: \b(?i:dynamic|fixed)\b
-      scope: constant.language.sql
-      pop: 1
-    - include: maybe-default-constant
+  mysql-maybe-string-option-value:
+    # [ = ] <string literal>
+    - include: equals-assignment-operators
+    - include: maybe-single-string
 
-  mysql-maybe-policy-keyword:
-    # MASKING POLICY (see <column attribute>)
-    - match: \b(?i:policy)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-serial-default:
-    # SERIAL DEFAULT VALUE (see <column attribute>)
-    - match: \b(?i:default)\b
-      scope: storage.modifier.sql
-    - include: maybe-value-keyword
-
-  mysql-maybe-storage-media-value:
-    # { DISK | MEMORY | DEFAULT }
-    - match: \b(?i:disk|memory)\b
-      scope: constant.language.sql
-      pop: 1
-    - include: maybe-default-constant
-
-  column-modifiers:
-    # <column definition> ::=
-    #     <data type> [ NOT NULL | NULL ] [ DEFAULT { <literal> | ( <expression> ) } ]
-    #     [ VISIBLE | INVISIBLE ] [ AUTO_INCREMENT ] [ UNIQUE [ KEY ] ] [ [ PRIMARY ] KEY ]
-    #     [ COMMENT <string literal> ] [ COLLATE <collation name> ] ...
-    #   | <data type> [ COLLATE <collation name> ] [ GENERATED ALWAYS ] AS ( <expression> )
-    #     [ VIRTUAL | STORED ] [ NOT NULL | NULL ] ...
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - meta_prepend: true
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.sql
-    - match: \b(?i:invisible|persistent|visible)\b
-      scope: storage.modifier.sql
-    # (MariaDB system versioned tables: of single columns)
-    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
-    - match: \b(?i:(with(?:out)?)\s+(system)\s+(versioning))\b
-      captures:
-        1: keyword.other.sql
-        2: storage.modifier.sql
-        3: storage.modifier.sql
-    # (MariaDB)
-    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
-    - match: \b(?i:ref_system_id)\b
-      scope: variable.parameter.sql
-    - include: mysql-comment-keywords
-
-  maybe-foreign-key-name:
-    # <referential constraint definition> ::= FOREIGN KEY [ <index name> ] ( <column name list> )
-    #   <references specification>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - meta_prepend: true
-    - include: never-qualified-name
-    - match: '{{name_begin}}'
-      set: [index-name-meta, schema-qualified-identifier]
-
-  maybe-table-element:
-    - meta_prepend: true
-    # <index definition> ::= { INDEX | KEY } [ <index name> ] [ <index method clause> ]
-    #     ( <key part> [ , ... ] ) [ <index option> ... ]
-    #   | { FULLTEXT | SPATIAL } [ INDEX | KEY ] [ <index name> ] ( <key part> [ , ... ] )
-    #     [ <index option> ... ]
-    #   | [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ] [ <index name> ]
-    #     [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
-    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
-    - include: constraint-clauses
-    # NESTED [ PATH ] <string literal> COLUMNS ( ... ) (see <json table column>)
-    - match: \b(?i:nested)\b(?=\s*(?:{{single_quote}}|{{double_quote}}|\b(?i:path)\b|$))
-      scope: keyword.other.sql
-      set:
-        - mysql-inside-json-table-nested-clause
-        - mysql-maybe-json-path-string
-    - include: mysql-alter-table-add-primary-key
-    - include: mysql-alter-table-add-index-key
-    - match: \b(?i:unique)\b
-      scope: keyword.other.sql
-      set: mysql-alter-table-add-index-kind
-    # <vector index> (MariaDB; VECTOR is no reserved word)
-    - match: \b(?i:vector)(?=\s+(?i:index|key)\b)
-      scope: keyword.other.noun.sql
-      set: mysql-alter-table-add-index-kind
-    - match: \b{{ddl_target_index_modifiers}}\b
-      scope: keyword.other.noun.sql
-      set: mysql-alter-table-add-index-kind
+###[ JSON CLAUSES ]############################################################
 
   mysql-inside-json-table-nested-clause:
     - include: mysql-json-table-paths
@@ -4851,74 +5558,46 @@ contexts:
     - match: \w+
       scope: variable.other.member.mysql
 
-###[ EVENT EXPRESSIONS ]#######################################################
+###[ EXPRESSIONS ]#############################################################
 
-  mysql-event-option-list:
-    - match: \b(?i:do)\b
+  expressions-except-names:
+    - meta_prepend: true
+    # trigger bodies: NEW.<column name> / OLD.<column name> (also outside of triggers, where NEW
+    # and OLD may be row aliases: INSERT ... AS new ON DUPLICATE KEY UPDATE a = new.a)
+    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
+    - include: transition-variables
+    # see <temporal interval>
+    - include: mysql-intervals
+    - include: mysql-odbc-escapes
+    - match: \b{{expression_keywords}}\b
       scope: keyword.other.sql
-      set: routine-body
-    - include: mysql-comment-keywords
-    - include: mysql-event-enable-options
-    - include: mysql-event-completion-options
-    - include: mysql-event-rename-options
-    - include: mysql-inside-event-schedule-clause
-
-  mysql-event-completion-options:
-    # <event completion clause> ::= ON COMPLETION [ NOT ] PRESERVE
-    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
-    - match: \b(?i:on)\b
+    # (CHAR ( is no data type in expressions)
+    - match: \b(?i:char)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.string.sql
+      push: mysql-maybe-char-argument-list
+    - match: \b(?i:convert)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.string.sql
+      push: mysql-maybe-convert-argument-list
+    - match: \b(?i:concatenate|lower|translate|upper)\b
+      scope: meta.function-call.identifier.sql support.function.string.sql
+      push: maybe-function-call-argument-list
+    - match: \b(?i:using)\b
       scope: keyword.other.sql
-      push: mysql-maybe-event-on-keyword
-    - match: \b(?i:preserve)\b
-      scope: constant.language.sql
-
-  mysql-maybe-event-on-keyword:
-    # ON COMPLETION | ON SCHEDULE
-    - match: \b(?i:completion|schedule)\b
+    # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
+    - match: \b(?i:columns)(?=\s*\()
       scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
+      push: maybe-column-declaration-list
 
-  mysql-event-enable-options:
-    # <event status clause> ::= ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
-    - match: \b(?i:enable)\b
-      scope: keyword.other.verb.sql
-    - match: \b(?i:disable)\b
-      scope: keyword.other.verb.sql
-      push: mysql-maybe-disable-on-replica-keyword
-
-  mysql-maybe-disable-on-replica-keyword:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-    - match: \b(?i:replica|slave)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-event-rename-options:
-    # RENAME TO <event name> of <alter event statement>
-    - match: \b(?i:rename)\b
-      scope: keyword.other.verb.sql
-      push:
-        - expect-event-name
-        - maybe-to
-
-  mysql-inside-event-schedule-clause:
-    # <event schedule clause> ::= ON SCHEDULE <schedule>
-    # <schedule> ::= AT <timestamp> [ + INTERVAL <interval> ] ...
-    #   | EVERY <interval> [ STARTS <timestamp> [ + INTERVAL <interval> ] ... ]
-    #     [ ENDS <timestamp> [ + INTERVAL <interval> ] ... ]
-    # <timestamp> ::= <expression>
-    # <interval> ::= <quantity> <unit>
-    # <quantity> ::= <expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
-    - match: \b(?i:at|ends|starts)\b
-      scope: keyword.other.sql
-    - match: \b(?i:every)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-interval-value
-    - include: expressions-except-column-names
+  next-value-expressions:
+    - meta_prepend: true
+    # <previous value expression> ::= PREVIOUS VALUE FOR <sequence name> (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-structure/sequences/sequence-functions/previous-value-for-sequence_name
+    - match: \b(?i:(previous)\s+(value))\b
+      captures:
+        1: keyword.other.mysql
+        2: keyword.other.mysql
+      push: inside-next-value-expression
 
   mysql-odbc-escapes:
     # <odbc escape> ::= { <identifier> <expression> }, among them { d | t | ts <string literal> }
@@ -5173,628 +5852,6 @@ contexts:
       scope: keyword.other.sql
       push: expect-character-set-name
 
-###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
-
-  expect-function-characteristic-list:
-    # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
-    #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
-    #   | SQL SECURITY { DEFINER | INVOKER } | USING ( [ <library reference> [ , ... ] ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-procedure.html
-    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function
-    - meta_prepend: true
-    # <routine body> ::= <statement> | AS <javascript routine body>
-    #   (a single statement, a parenthesized query expression or a BEGIN ... END
-    #   compound statement)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    - match: (?=\()
-      set: [function-body-meta, routine-body]
-    - include: mysql-soname-keywords
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-library-reference-list
-    - match: \b(?i:language)\b
-      scope: variable.parameter.sql
-      set: mysql-inside-function-language-clause
-
-  mysql-inside-function-language-clause:
-    - meta_include_prototype: false
-    - include: comments
-    - match: \b(?i:javascript)\b
-      scope: constant.other.sql
-      set: mysql-expect-javascript-function-characteristic-list
-    - match: (?=\S)
-      set:
-        - expect-function-characteristic-list
-        - maybe-function-language-name
-
-  mysql-expect-javascript-function-characteristic-list:
-    # <javascript routine characteristics> ::= [ <characteristic> ... ] AS <javascript routine body>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: mysql-expect-javascript-function-body
-    - include: expect-function-characteristic-list
-
-  mysql-expect-javascript-function-body:
-    - match: (?=\S)
-      set: [function-body-meta, mysql-maybe-javascript-routine-body]
-
-  mysql-maybe-javascript-routine-body:
-    # <javascript routine body> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $
-    #   | ' <code> ' | " <code> "
-    # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
-    # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
-    #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
-    - match: ({{dollar_quote}}(\w*){{dollar_quote}})
-      scope: meta.block.mysql punctuation.section.block.begin.mysql
-      set: mysql-inside-javascript-routine-body
-    - match: '{{single_quote}}'
-      scope: meta.block.mysql punctuation.section.block.begin.mysql
-      set: mysql-inside-single-quoted-javascript-routine-body
-    - match: '{{double_quote}}'
-      scope: meta.block.mysql punctuation.section.block.begin.mysql
-      set: mysql-inside-double-quoted-javascript-routine-body
-    - include: else-pop
-
-  mysql-inside-double-quoted-javascript-routine-body:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.block.mysql source.js.embedded.sql
-    - include: mysql-double-quoted-string-escapes
-    - match: '{{double_quote}}'
-      scope: meta.block.mysql punctuation.section.block.end.mysql
-      pop: 1
-
-  mysql-inside-javascript-routine-body:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.block.mysql source.js.embedded.sql
-    - match: '{{dollar_quote}}\2{{dollar_quote}}'
-      scope: meta.block.mysql punctuation.section.block.end.mysql
-      pop: 1
-
-  mysql-inside-single-quoted-javascript-routine-body:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.block.mysql source.js.embedded.sql
-    - include: single-quoted-string-escapes
-    - match: '{{single_quote}}'
-      scope: meta.block.mysql punctuation.section.block.end.mysql
-      pop: 1
-
-  mysql-maybe-library-reference-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: mysql-inside-library-reference-list
-    - include: else-pop
-
-  mysql-inside-library-reference-list:
-    # <library reference> ::= [ <database name> . ] <library name> [ [ AS ] <table alias> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - include: comments
-    - include: group-end
-    - include: comma-separators
-    - include: reserved-words
-    - match: '{{declaration_begin}}'
-      push:
-        - mysql-maybe-library-alias-clause
-        - maybe-other-name
-
-  mysql-maybe-library-alias-clause:
-    - meta_include_prototype: false
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-library-alias
-    - include: mysql-maybe-library-alias
-
-  mysql-maybe-library-alias:
-    - meta_include_prototype: false
-    - include: comments
-    - match: '{{name_begin}}'
-      set: [other-name-meta, single-identifier]
-    - include: else-pop
-
-  mysql-soname-keywords:
-    # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
-    #   <function name> RETURNS { STRING | INTEGER | REAL | DECIMAL } SONAME <string literal>
-    # see <install plugin statement>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
-    - match: \b(?i:soname)\b
-      scope: keyword.other.sql
-
-  maybe-parameter-modifier:
-    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
-    # https://mariadb.com/docs/server/server-usage/stored-routines/stored-procedures/create-procedure
-    - meta_prepend: true
-    - match: \b(?i:in)\b
-      scope: storage.modifier.sql
-      set: mysql-maybe-in-out-keyword
-
-  mysql-maybe-in-out-keyword:
-    - match: \b(?i:out)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-###[ INDEX EXPRESSIONS ]#######################################################
-
-  mysql-index-algorithm-options:
-    # <index algorithm option> ::= ALGORITHM [ = ] { DEFAULT | INPLACE | COPY }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    - match: \b(?i:algorithm)\b
-      scope: variable.parameter.sql
-
-  mysql-index-clustering-options:
-    # see <index option>
-    - match: \b(?i:clustering)\b
-      scope: variable.parameter.sql
-
-  mysql-index-lock-options:
-    # <index lock option> ::= LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    - match: \b(?i:lock)\b
-      scope: variable.parameter.sql
-
-  mysql-index-other-options:
-    # <index option> ::= KEY_BLOCK_SIZE [ = ] <expression> | <index method clause>
-    #   | WITH PARSER <parser name>
-    #   | COMMENT <string literal> | { VISIBLE | INVISIBLE } | [ NOT ] IGNORED
-    #   | CLUSTERING = { YES | NO } | ENGINE_ATTRIBUTE [ = ] <string literal>
-    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
-    #   | M [ = ] <unsigned integer> | DISTANCE [ = ] { EUCLIDEAN | COSINE }
-    #   | ADAPTIVE_HASH_INDEX [ = ] { DEFAULT | YES | NO } | COMPLETE_FIELDS [ = ] <unsigned integer>
-    #   | BYTES_FROM_INCOMPLETE_FIELD [ = ] <unsigned integer>
-    #   | FOR_EQUAL_HASH_POINT_TO_LAST_RECORD [ = ] { DEFAULT | YES | NO }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
-    - match: |-
-        (?xi)\b(?: adaptive_hash_index | bytes_from_incomplete_field | complete_fields
-        | for_equal_hash_point_to_last_record )\b
-      scope: variable.parameter.sql
-    - match: \b(?i:key_block_size|(?:secondary_)?engine_attribute)\b
-      scope: variable.parameter.sql
-    - match: \b(?i:ignored|invisible|visible)\b
-      scope: storage.modifier.sql
-    # (of vector indexes, MariaDB)
-    - match: \b(?i:distance|m)\b
-      scope: variable.parameter.sql
-    - match: \b(?i:cosine|euclidean)\b
-      scope: constant.language.sql
-    - include: equals-assignment-operators
-
-  mysql-index-parser-options:
-    # see <index option>
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push: mysql-inside-index-parser-with-clause
-
-  mysql-inside-index-parser-with-clause:
-    - match: \b(?i:parser)\b
-      scope: keyword.other.noun.sql
-      set: maybe-other-name
-    - include: else-pop
-
-  mysql-wait-options:
-    # <wait option> ::= WAIT <unsigned integer> | NOWAIT
-    # https://mariadb.com/docs/server/reference/sql-statements/transactions/wait-and-nowait
-    - match: \b(?i:nowait)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:wait)\b
-      scope: storage.modifier.mysql
-      push: mysql-maybe-wait-timeout
-
-  mysql-maybe-wait-timeout:
-    # see <wait option>
-    - include: number
-    - include: else-pop
-
-###[ PARTITION EXPRESSIONS ]###################################################
-
-  mysql-maybe-partition-declaration-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - mysql-inside-partition-declaration-list
-        - expect-partition-creation-name
-        - mysql-maybe-partition
-    - include: else-pop
-
-  mysql-inside-partition-declaration-list:
-    # <partition definition> ::= PARTITION <partition name>
-    #   [ VALUES { LESS THAN { ( <expression> [ , ... ] ) | MAXVALUE }
-    #     | IN ( <expression> [ , ... ] ) } ]
-    #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ]
-    #   [ DATA DIRECTORY [ = ] <string literal> ] [ INDEX DIRECTORY [ = ] <string literal> ]
-    #   [ MAX_ROWS [ = ] <unsigned integer> ] [ MIN_ROWS [ = ] <unsigned integer> ]
-    #   [ TABLESPACE [ = ] <tablespace name> ] [ ( <subpartition definition> [ , ... ] ) ]
-    # (MariaDB system-versioned tables: PARTITION <partition name> { HISTORY | CURRENT })
-    # <subpartition definition> ::= SUBPARTITION <partition name>
-    #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ] ...
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - meta_scope: meta.group.partitions.sql
-    - include: group-end
-    # partition and subpartition declarations
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - expect-partition-creation-name
-        - mysql-maybe-partition
-    # partition parameters
-    - match: \b(?i:current|history)\b
-      scope: storage.modifier.mysql
-    - include: mysql-values
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-      push: maybe-group
-    - match: \b(?i:less)\b
-      scope: keyword.operator.comparison.sql
-      push: mysql-inside-partition-less-than-clause
-    - include: mysql-engine-options
-    - match: \b(?i:max_rows|min_rows|nodegroup)\b
-      scope: variable.parameter.sql
-    - include: mysql-table-option-prefixes
-    - include: mysql-partition-declaration-lists
-    - include: mysql-comment-keywords
-    - include: mysql-tablespaces
-    - include: expressions-except-column-names
-
-  mysql-inside-partition-less-than-clause:
-    - match: \b(?i:than)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-group
-    - include: else-pop
-
-  mysql-partition-declaration-lists:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push:
-        - mysql-inside-partition-declaration-list
-        - expect-partition-creation-name
-        - mysql-maybe-partition
-
-  mysql-maybe-partition:
-    - meta_include_prototype: false
-    - include: comments
-    - match: \b(?i:(?:sub)?partition)\b
-      scope: keyword.other.noun.sql
-    - include: else-pop
-
-  mysql-maybe-partition-name-list:
-    - include: mysql-partition-name-list
-    - include: else-pop
-
-  mysql-partition-name-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: mysql-inside-partition-name-list
-
-  mysql-inside-partition-name-list:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.partitions.sql
-    - include: comments
-    - include: group-end
-    - include: comma-separators
-    # PARTITION ( ALL ) (<cache index statement>, <load index statement>)
-    - match: \b(?i:all)\b
-      scope: keyword.other.sql
-    - include: reserved-words
-    - include: partition-names
-
-  mysql-partition-options:
-    # <partition options> ::= PARTITION BY
-    #     { [ LINEAR ] HASH ( <expression> )
-    #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] )
-    #     | RANGE { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
-    #     | LIST { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
-    #     | SYSTEM_TIME [ INTERVAL <interval> [ STARTS <expression> ] [ AUTO ]
-    #       | LIMIT <unsigned integer> [ AUTO ] ] }
-    #   [ PARTITIONS <unsigned integer> ]
-    #   [ SUBPARTITION BY { [ LINEAR ] HASH ( <expression> )
-    #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] ) }
-    #     [ SUBPARTITIONS <unsigned integer> ] ]
-    #   [ ( <partition definition> [ , ... ] ) ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    # https://dev.mysql.com/doc/refman/26.10/en/partitioning-types.html
-    # partition keywords
-    - match: \b(?i:(?:sub)?partition)\b
-      scope: keyword.other.noun.sql
-      push: maybe-by-keyword
-    - match: \b(?i:limit|starts|(?:sub)?partitions|system_time)\b
-      scope: keyword.other.sql
-    - match: \b(?i:auto)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:columns)\b
-      scope: keyword.other.sql
-      push: maybe-column-name-list
-    # partition arguments
-    - match: \b(?i:linear)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:hash|list|range)\b
-      scope: support.function.sql
-      push: maybe-group
-    - match: \b(?i:key)\b
-      scope: support.function.sql
-      push:
-        - maybe-column-name-list
-        - mysql-maybe-partition-key-algorithm
-
-  mysql-maybe-partition-key-algorithm:
-    # [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ]
-    - include: mysql-index-algorithm-options
-    - include: equals-assignment-operators
-    - include: numbers
-    - include: else-pop
-
-###[ TABLE EXPRESSIONS ]#######################################################
-
-  mysql-table-options:
-    # <table options> ::= <table option> [ [ , ] <table option> ] ...
-    # <table option> ::= AUTOEXTEND_SIZE [ = ] <expression> | AUTO_INCREMENT [ = ] <expression>
-    #   | [ DEFAULT ] CHARACTER SET [ = ] <character set name>
-    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | COMMENT [ = ] <string literal>
-    #   | ENGINE [ = ] <engine name> | ROW_FORMAT [ = ] <row format> | <tablespace clause>
-    #   | UNION [ = ] ( <table name> [ , ... ] ) | <insert method option>
-    #   | COMPRESSION [ = ] <string literal> | ENCRYPTION [ = ] <string literal>
-    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
-    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
-    #   | SECONDARY_ENGINE [ = ] { <engine name> | NULL } | STORAGE { DISK | MEMORY }
-    #   | START TRANSACTION | ...
-    # <row format> ::= DEFAULT | DYNAMIC | FIXED | COMPRESSED | REDUNDANT | COMPACT | PAGE
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - include: equals-assignment-operators
-    - include: mysql-comment-keywords
-    - include: mysql-size-literals
-    # table options with special treatment
-    - include: mysql-tablespaces
-    - include: like-clauses
-    - match: \b(?i:union)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-table-name-list
-    # <insert method option> ::= INSERT_METHOD [ = ] { NO | FIRST | LAST }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - match: \b(?i:insert_method)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-insert-method-value
-    - match: \b(?i:secondary_engine)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-secondary-engine-name
-    - match: \b(?i:start)\b
-      scope: storage.modifier.sql
-      push: mysql-maybe-start-transaction-keyword
-    # common table options
-    - include: mysql-engine-options
-    - match: \b(?i:charset)\b
-      scope: variable.parameter.sql
-      push: mysql-character-set-value
-    - include: mysql-collate-options
-    - match: \b{{table_parameters}}\b
-      scope: variable.parameter.sql
-    - include: mysql-table-option-prefixes
-    # [ DEFAULT ] CHARACTER SET | CHARSET | COLLATE
-    # (DEFAULT is a value otherwise)
-    - match: \b(?i:default)\b(?=\s+(?i:char(?:acter)?|charset|collate)\b)
-      scope: variable.parameter.sql
-    - match: \b(?i:char(?:acter)?)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-table-option-keyword
-    - match: \b(?i:compact|compressed|dynamic|fixed|page|redundant)\b
-      scope: constant.language.sql
-
-  mysql-engine-options:
-    # ENGINE [ = ] <engine name>
-    - match: \b(?i:engine)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-engine-name
-
-  mysql-maybe-insert-method-value:
-    - include: equals-assignment-operators
-    - match: \b(?i:first|last|no)\b
-      scope: constant.language.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-secondary-engine-name:
-    # <engine name> | NULL
-    - meta_include_prototype: false
-    - include: null-constant
-    - include: mysql-maybe-engine-name
-
-  mysql-maybe-start-transaction-keyword:
-    # TRANSACTION of the START TRANSACTION table option
-    - match: \b(?i:transaction)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-table-name-list:
-    - match: \(
-      scope: punctuation.section.sequence.begin.sql
-      set: mysql-inside-table-name-list
-    - include: assignment-operators
-    - include: else-pop
-
-  mysql-inside-table-name-list:
-    - meta_include_prototype: false
-    - meta_scope: meta.sequence.tables.sql
-    - include: comments
-    - match: \)
-      scope: punctuation.section.sequence.end.sql
-      pop: 1
-    - include: comma-separators
-    - include: reserved-words
-    - include: table-names
-
-  mysql-table-option-prefixes:
-    # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
-    - match: \b(?i:data|index|storage)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-table-option-keyword
-
-  mysql-maybe-table-option-keyword:
-    - match: \b(?i:engine)\b
-      scope: variable.parameter.sql
-      set: mysql-maybe-engine-name
-    - match: \b(?i:set)\b
-      scope: variable.parameter.sql
-      set: mysql-character-set-value
-    - match: \b(?i:directory)\b
-      scope: variable.parameter.sql
-      pop: 1
-    - include: mysql-maybe-storage-media-value
-
-  mysql-maybe-engine-name:
-    # <engine name> ::= <identifier> | <string literal> (reserved words
-    #   included: ENGINE = MERGE)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
-    - meta_include_prototype: false
-    - include: comments
-    - include: equals-assignment-operators
-    - match: (?={{single_quote}})|{{identifier_begin}}
-      set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
-    - include: else-pop
-
-  mysql-engine-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: constant.other.sql
-    - include: immediately-pop
-
-  mysql-tablespaces:
-    # <tablespace clause> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - match: \b(?i:tablespace)\b
-      scope: variable.parameter.sql
-      push: mysql-expect-tablespace-name
-
-  mysql-expect-tablespace-name:
-    - meta_include_prototype: false
-    - include: comments
-    - include: assignment-operators
-    - match: (?=\S)
-      set:
-        - mysql-maybe-tablespace-storage
-        - maybe-other-name
-
-  mysql-maybe-tablespace-storage:
-    - match: \b(?i:storage)\b
-      scope: variable.parameter.sql
-      set: mysql-maybe-storage-media-value
-    - include: else-pop
-
-###[ TABLE REFERENCE EXPRESSIONS ]#############################################
-
-  table-reference-sequence:
-    - meta_prepend: true
-    - include: join-clauses
-
-  maybe-table-reference:
-    # <escaped table reference> ::= <table or subquery> | { OJ <table or subquery> }
-    # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
-    - meta_prepend: true
-    - match: '{{brace_start}}'
-      scope: punctuation.section.braces.begin.sql
-      set:
-        - mysql-table-braced-subquery-body
-        - mysql-maybe-oj-keyword
-
-  mysql-maybe-oj-keyword:
-    # see <escaped table reference>
-    - match: \b(?i:oj)\b
-      scope: keyword.other.sql
-      set: maybe-table-reference
-    - include: else-pop
-
-  mysql-table-braced-subquery-body:
-    - meta_scope: meta.braces.mysql
-    - include: braces-end
-    - include: join-clauses
-
-  table-function-call:
-    - meta_prepend: true
-    # <json table> ::= JSON_TABLE ( <expression> , <json path> <json table columns clause> )
-    #   [ AS ] <table alias>
-    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
-    - match: \b(?i:json_table)\b
-      scope: meta.function-call.identifier.sql support.function.mysql
-      set:
-        - maybe-table-alias
-        - maybe-function-call-argument-list
-
-  maybe-after-table-name:
-    # <table factor> ::=
-    #     <table name> [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <table alias> ]
-    #     [ <index hint list> ]
-    #   | [ LATERAL ] <query expression group> [ AS ] <table alias> [ ( <column name> [ , ... ] ) ]
-    #   | ( <table or subquery> )
-    # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
-    - meta_prepend: true
-    - include: mysql-index-hint-lists
-
-  maybe-table-alias:
-    # see <table factor>
-    - meta_prepend: true
-    - include: mysql-insert-partition-clauses
-
-###[ INDEX HINTS ]#############################################################
-
-  mysql-index-hint-lists:
-    # <index hint list> ::= <index hint> [ [ , ] <index hint> ] ...
-    # <index hint> ::=
-    #     USE { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ] ( [ <index name> [ , ... ] ] )
-    #   | { IGNORE | FORCE } { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ]
-    #     ( <index name> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
-    # (the lookahead leaves e.g. CREATE TABLE ... IGNORE SELECT alone)
-    - match: \b(?i:force|ignore|use)\b(?=\s*(?:(?i:index|key)\b|$))
-      scope: keyword.other.sql
-      push: mysql-maybe-index-hint-noun
-
-  mysql-maybe-index-hint-noun:
-    - match: \b(?i:index|key)\b
-      scope: keyword.other.noun.sql
-      set:
-        - mysql-maybe-index-hint-separator
-        - mysql-maybe-index-name-list
-        - mysql-maybe-index-hint-target
-    - include: else-pop
-
-  mysql-maybe-index-hint-separator:
-    # see <index hint list>
-    - match: ',(?=\s*(?i:(?:force|ignore|use)\s+(?:index|key))\b)'
-      scope: punctuation.separator.sequence.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-index-hint-target:
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-index-hint-for-keyword
-    - include: else-pop
-
-  mysql-maybe-index-hint-for-keyword:
-    - match: \b(?i:join)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: group-by-clauses
-    - include: order-by-clauses
-    - include: else-pop
-
-  mysql-maybe-index-name-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: mysql-inside-index-name-list
-    - include: else-pop
-
-  mysql-inside-index-name-list:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - include: comments
-    - include: group-end
-    - include: comma-separators
-    - include: reserved-words
-    - include: index-names
-
 ###[ LIKE PREDICATES ]#########################################################
 
   like-any-escape-strings:
@@ -5947,45 +6004,6 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set: mysql-inside-double-quoted-string
 
-###[ CHARACTER SET CLAUSES ]###################################################
-
-  character-set-clauses:
-    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
-    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
-    - meta_prepend: true
-    - match: \b(?i:charset)\b
-      scope: keyword.other.sql
-      push: expect-character-set-name
-
-  mysql-character-set-value:
-    # [ = ] <character set name>
-    - meta_include_prototype: false
-    - include: assignment-operators
-    - include: expect-character-set-name
-
-###[ COLLATE CLAUSES ]#########################################################
-
-  mysql-collation-value:
-    # [ = ] <collation name>
-    - meta_include_prototype: false
-    - include: assignment-operators
-    - include: expect-collation-name
-
-###[ COMMENT CLAUSES ]#########################################################
-
-  mysql-comment-keywords:
-    # <comment option> ::= COMMENT [ = ] <string literal>
-    #   (column, index, table, routine, event and library options)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - match: \b(?i:comment)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-string-option-value
-
-  mysql-maybe-string-option-value:
-    # [ = ] <string literal>
-    - include: equals-assignment-operators
-    - include: maybe-single-string
-
 ###[ VALUES ]##################################################################
 
   maybe-general-value:
@@ -6046,62 +6064,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
     - match: \b{{charset_shorthands}}\b
       scope: storage.modifier.sql
-
-  mysql-intervals:
-    # <temporal interval> ::= INTERVAL <expression> <unit>
-    # <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
-    # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#function_interval
-    # (a comma in the bracket, maybe lines later, makes it the function)
-    # (the branches scope the consumed word by their meta scopes: cheaper than a
-    # lookahead, which is tried at every token)
-    - match: \b(?i:interval)\b
-      branch_point: mysql-interval
-      branch:
-        - mysql-temporal-interval
-        - mysql-interval-function
-
-  mysql-interval-function:
-    # see <interval function>
-    - meta_include_prototype: false
-    - meta_scope: meta.function-call.identifier.sql support.function.sql
-    - match: ''
-      set: maybe-function-call-argument-list
-
-  mysql-temporal-interval:
-    # see <temporal interval>
-    - meta_include_prototype: false
-    - meta_scope: storage.type.sql
-    - match: ''
-      set: mysql-maybe-temporal-interval-group
-
-  mysql-maybe-temporal-interval-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - mysql-maybe-interval-value
-        - mysql-inside-temporal-interval-group
-        - maybe-dml-statement
-    - match: (?=\S)
-      set: mysql-maybe-interval-value
-
-  mysql-inside-temporal-interval-group:
-    - meta_scope: meta.group.sql
-    - match: ','
-      fail: mysql-interval
-    - include: inside-group
-
-  mysql-maybe-interval-value:
-    # see <temporal interval>: an <expression> up to its <unit> (also of EVERY)
-    - match: \b{{time_units}}\b(?!\s*\()
-      scope: keyword.other.unit.sql
-      pop: 1
-    - include: pop-before-next-item
-    # (no unit follows the INTERVAL of CAST ( ... AT TIME ZONE INTERVAL <string> AS ... ))
-    - include: pop-before-as
-    - include: pop-before-reserved-word-except-call
-    - include: expressions
-    - include: else-pop
 
 ###[ OBJECTS ]#################################################################
 
@@ -6337,6 +6299,64 @@ contexts:
     # (no qualifier of a column name, e.g. month.price)
     - match: \b{{time_units}}(?!\()\b(?!\s*\.)
       scope: keyword.other.unit.sql
+
+###[ LITERAL INTERVALS ]#######################################################
+
+  mysql-intervals:
+    # <temporal interval> ::= INTERVAL <expression> <unit>
+    # <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
+    # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#function_interval
+    # (a comma in the bracket, maybe lines later, makes it the function)
+    # (the branches scope the consumed word by their meta scopes: cheaper than a
+    # lookahead, which is tried at every token)
+    - match: \b(?i:interval)\b
+      branch_point: mysql-interval
+      branch:
+        - mysql-temporal-interval
+        - mysql-interval-function
+
+  mysql-interval-function:
+    # see <interval function>
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.identifier.sql support.function.sql
+    - match: ''
+      set: maybe-function-call-argument-list
+
+  mysql-temporal-interval:
+    # see <temporal interval>
+    - meta_include_prototype: false
+    - meta_scope: storage.type.sql
+    - match: ''
+      set: mysql-maybe-temporal-interval-group
+
+  mysql-maybe-temporal-interval-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - mysql-maybe-interval-value
+        - mysql-inside-temporal-interval-group
+        - maybe-dml-statement
+    - match: (?=\S)
+      set: mysql-maybe-interval-value
+
+  mysql-inside-temporal-interval-group:
+    - meta_scope: meta.group.sql
+    - match: ','
+      fail: mysql-interval
+    - include: inside-group
+
+  mysql-maybe-interval-value:
+    # see <temporal interval>: an <expression> up to its <unit> (also of EVERY)
+    - match: \b{{time_units}}\b(?!\s*\()
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: pop-before-next-item
+    # (no unit follows the INTERVAL of CAST ( ... AT TIME ZONE INTERVAL <string> AS ... ))
+    - include: pop-before-as
+    - include: pop-before-reserved-word-except-call
+    - include: expressions
+    - include: else-pop
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
 
