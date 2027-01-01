@@ -3014,8 +3014,6 @@ contexts:
     #   | DETACH PARTITION <partition name> [ CONCURRENTLY | FINALIZE ] }
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
-    # (CLUSTER <table name>; is a statement, unlike CLUSTER ON)
-    - include: pop-before-line-statement
     - include: wildcard-identifiers
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.sql
@@ -7189,28 +7187,6 @@ variables:
     | {{loop_condition_keywords}} | abort | begin | declare | end )
   conditional_keywords: |-
     (?xi: els(?: e | eif | if ) | if | then )
-  line_statement_begin: |-
-    (?xi: (?: analy[sz]e | checkpoint | cluster | repack | vacuum ) \s*
-      {{statement_terminator}}
-    | (?: analy[sz]e | close | cluster | deallocate | execute | fetch | listen
-      | lock | notify | release | reset | savepoint | show | unlisten
-      | vacuum ) \s+ {{line_name}} \s* {{statement_terminator}}
-    | (?: call | execute ) \s+ {{line_name}} \s* \(
-    | comment \s+ on \s+ \w+ \s+ (?: \w | {{double_quote}} )
-    | copy \s+ {{line_name}} \s+ (?: from | to ) \s+
-      (?: {{single_quote}} | (?: stdin | stdout ) \b )
-    | copy \s* \( \s* select \b
-    | explain \s* (?: \(
-      | (?: analy[sz]e | create | declare | delete | execute | insert | merge
-        | select | update | values | verbose | with ) \b )
-    | (?: fetch | move ) \s+ (?: \w+ \s+ ){0,2} (?: from | in ) \s+
-      {{line_name}} \s* {{statement_terminator}}
-    | import \s+ foreign \b | load \s+ {{single_quote}} | lock \s+ table \b
-    | prepare \s+ {{line_name}} \s* (?: \( [^)]* \) \s* )? as \b
-    | reassign \s+ owned \b | refresh \s+ materialized \b
-    | reindex \s+ (?: database | index | schema | system | table ) \b
-    | release \s+ savepoint \b | start \s+ transaction \b | unlisten \s* \*
-    | wait \s+ for \b )
   loop_condition_keywords: (?i:while)
   loop_keywords: (?i:loop)
   # every word is a label behind AS

@@ -1233,8 +1233,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
     - meta_prepend: true
-    # (ANALYZE TABLE, IMPORT TABLE, ... are statements, unlike ANALYZE PARTITION)
-    - include: pop-before-line-statement
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push: mysql-alter-table-add-target
@@ -4414,8 +4412,6 @@ contexts:
     - include: else-pop
 
   mysql-user-option-list:
-    # (UNLOCK TABLES and REPLACE INTO are no options)
-    - include: pop-before-line-statement
     - include: mysql-user-account-options
     - include: mysql-user-default-role-options
     - include: mysql-user-password-options
@@ -7000,44 +6996,6 @@ variables:
     | order | outer | returning | right | union | where | window )
   conditional_keywords: |-
     (?xi: else(?:if)? | if | then )
-  # the language of the base one, ordered to compile to a far smaller automaton
-  # with MySQL's identifiers (the line statement heads hold it several times)
-  line_name: |-
-    (?xi: (?! (?: asc | desc )\b ) {{identifier_part_for_lookahead}}
-      (?: \s* \. \s* {{identifier_part_for_lookahead}} )* )
-  line_statement_begin: |-
-    (?xi: (?: analyze | optimize | repair ) \s+
-      (?: (?: local | no_write_to_binlog ) \s+ )? tables? \b
-    | backup \s+ (?: lock | stage | unlock ) \b
-    | (?: binlog | help ) \s+ {{single_quote}} | cache \s+ index \b
-    | call \s+ {{line_name}} \s* (?: \( | {{statement_terminator}} )
-    | clone \s+ (?: instance | local ) \b
-    | (?: close | execute | goto | iterate | leave | open | savepoint | signal
-      | use ) \s+ {{line_name}} \s* {{statement_terminator}}
-    | deny \s+ (?: all | alter | create | delete | drop | execute | insert
-      | select | update ) \b
-    | execute \s+ (?: (?: immediate | local ) \b | {{line_name}} \s+ using \b )
-    | fetch \s+ (?: (?: next \s+ )? from \s+ )? {{line_name}} \s+ into \b
-    | flush \s+ (?: (?: local | no_write_to_binlog ) \s+ )? (?: binary | engine
-      | error | general | hosts | logs | privileges | relay | slow | status
-      | tables? | user_resources ) \b
-    | get \s+ (?: (?: current | stacked ) \s+ )? diagnostics \b
-    | handler \s+ {{line_name}} \s+ (?: close | open | read ) \b
-    | import \s+ table \b
-    | (?: install | uninstall ) \s+ (?: component | plugin | soname ) \b
-    | kill \s+ (?: \d | connection \b | query \b )
-    | load \s+ (?: data | index | xml ) \b
-    | prepare \s+ (?: local \s+ )? {{line_name}} \s+ from \b
-    | purge \s+ (?: binary | master ) \s+ logs \b
-    | replace \s+ (?: (?: delayed | low_priority ) \s+ )? into \b
-    | reset \s+ (?: binary | master | persist | replica | slave ) \b
-    | resignal \s* (?: {{statement_terminator}} | (?: set | sqlstate ) \b )
-    | signal \s+ (?: sqlstate \b | {{line_name}} \s+ set \b )
-    | start \s+ (?: group_replication | replica | slave | transaction ) \b
-    | stop \s+ (?: group_replication | replica | slave ) \b
-    | unlock \s+ (?: instance | tables ) \b
-    | xa \s+ (?: begin | commit | end | prepare | recover | rollback | start )
-      \b )
   loop_condition_keywords: (?i:while)
   loop_keywords: |-
     (?xi: do | loop | repeat )
@@ -7094,9 +7052,13 @@ variables:
     (?xi: for | loop | repeat | while )
   # (MERGE: base)
   routine_body_begin: |-
-    (?xi: begin | call | case | close | declare | delete | fetch | if | insert
-    | iterate | leave | loop | merge | open | repeat | replace | resignal
-    | return | select | set | signal | update | while | with )
+    (?xi: analyze | backup | begin | binlog | cache | call | case | clone
+    | close | deallocate | declare | delete | deny | execute | fetch | flush
+    | get | goto | handler | help | if | import | insert | install | iterate
+    | kill | leave | load | loop | merge | open | optimize | prepare | purge
+    | repair | repeat | replace | reset | resignal | return | savepoint
+    | select | set | signal | start | stop | uninstall | unlock | update | use
+    | while | with | xa )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 

@@ -17314,6 +17314,16 @@ CREATE PROCEDURE p ;1 /*a*/ @a int AS SELECT 1;
 GO
 -- <- keyword.control.flow.go.tsql
 
+-- CREATE PROCEDURE <name> WITH <stray operator> EXECUTE AS OWNER (EXECUTE AS begins no body)
+CREATE PROCEDURE p WITH - EXECUTE AS OWNER;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.statement.execute - meta.function.identifier
+--                        ^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function - meta.statement.create
+--                                        ^ - meta.statement - meta.function
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------

@@ -727,8 +727,6 @@ contexts:
         - maybe-if-exists-clause
 
   inside-create-sequence-statement:
-    # (START TRANSACTION and CACHE INDEX are no options)
-    - include: pop-before-line-statement
     - include: as-data-type-clauses
     - include: sequence-options
     - include: inside-create-common-statement
@@ -2036,7 +2034,6 @@ contexts:
         - maybe-if-exists-clause
 
   inside-alter-sequence-statement:
-    - include: pop-before-line-statement
     - include: as-data-type-clauses
     - include: sequence-options
     - include: sign-operators
@@ -2116,7 +2113,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-action
     # <alter column data type clause> ::= SET DATA TYPE <data type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-data-type-clause
-    - include: pop-before-line-statement
     - match: \b(?i:drop|set)\b
       scope: keyword.other.verb.sql
       push: inside-alter-column-action
@@ -7015,9 +7011,6 @@ contexts:
     # <SQL routine body> ::= <statement> (a single statement or a labeled
     # compound statement)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-body
-    # (a statement beginning a line is the body, not the end of the definition)
-    - match: ^(?=\s*{{line_statement_begin}})
-      set: [function-body-meta, routine-body]
     - match: |-
         (?x)(?=
           \b{{routine_body_begin}}\b
@@ -12324,7 +12317,6 @@ contexts:
 
   pop-before-query-end:
     # a query goes on with set operations and ends before the trailing clauses of views
-    - include: pop-before-line-statement
     - match: |-
         (?x)(?=
           {{statement_terminator}}
@@ -12335,7 +12327,6 @@ contexts:
       pop: 1
 
   pop-before-reserved-word:
-    - include: pop-before-line-statement
     - match: |-
         (?x)(?=
           {{statement_terminator}}
@@ -12346,7 +12337,6 @@ contexts:
 
   pop-before-reserved-word-except-call:
     # (contexts with a meta scope or a closing word must not end at functions like LEFT ( ... ))
-    - include: pop-before-line-statement
     - match: |-
         (?x)(?=
           {{statement_terminator}}
@@ -12369,7 +12359,6 @@ contexts:
   pop-before-dml-statement-end:
     # INSERT, UPDATE and DELETE statements end with a terminator or with the first
     # keyword of the next statement
-    - include: pop-before-line-statement
     - match: |-
         (?x)(?=
           {{statement_terminator}}
@@ -12377,12 +12366,6 @@ contexts:
         | \b(?: {{dml_statement_end}}
             | {{additional_select_statement_end}}
             | {{additional_insert_statement_end}} )\b )
-      pop: 1
-
-  pop-before-line-statement:
-    # an unterminated statement ends before a line beginning another one (heads of
-    # statements tell their verbs apart from names spelled alike)
-    - match: ^(?=\s*{{line_statement_begin}})
       pop: 1
 
   pop-before-query:
@@ -12830,25 +12813,6 @@ variables:
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
   flow_keywords: |-
     (?xi: continue | exit | return )
-  # a name within a statement head (ASC and DESC follow names spelled like verbs)
-  line_name: '(?!(?i:asc|desc)\b){{identifier_for_lookahead}}'
-  # statement heads ending an unterminated statement at the beginning of a line:
-  # a verb which is no reserved word, and what follows it in a statement only
-  # (dialects override the list)
-  line_statement_begin: |-
-    (?xi: (?: allocate | deallocate ) \s+
-      (?: descriptor | prepare | sql \s+ descriptor ) \b
-    | call \s+ {{line_name}} \s* (?: \( | {{statement_terminator}} )
-    | (?: close | disconnect | execute | open | savepoint ) \s+ {{line_name}}
-      \s* {{statement_terminator}}
-    | connect \s+ to \b | describe \s+ (?: input | output ) \b
-    | execute \s+ (?: immediate \b | {{line_name}} \s+ (?: into | using ) \b )
-    | (?: free | hold ) \s+ locator \b
-    | get \s+ (?: descriptor | diagnostics | sql \s+ descriptor ) \b
-    | prepare \s+ {{line_name}} \s+ from \b | release \s+ savepoint \b
-    | return \s+
-      (?: \d | {{single_quote}} | {{line_name}} \s* {{statement_terminator}} )
-    | start \s+ transaction \b )
   # words which are no names behind AS
   never_labels: '{{never_names}}'
   # words which are no function, type, parameter or role names (PostgreSQL takes
@@ -12972,9 +12936,11 @@ variables:
     (?xi: tran(?:saction)? | work )
   # BEGIN of a compound statement (not of a transaction)
   routine_body_begin: |-
-    (?xi: begin | call | case | delete | if | insert | iterate | leave | loop
-    | merge | repeat | resignal | return | select | set | signal | update
-    | while )
+    (?xi: allocate | begin | call | case | close | connect | deallocate
+    | delete | describe(?!\s+with) | disconnect | execute(?!\s+as) | free | get
+    | hold | if | insert | iterate | leave | loop | merge | open | prepare
+    | release | repeat | resignal | return | savepoint | select | set | signal
+    | start(?!\s+with) | update | while )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: |-
     (?xi: {{statement_terminator}}

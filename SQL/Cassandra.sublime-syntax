@@ -1529,8 +1529,6 @@ variables:
   # reserved words, its clauses begin with these
   clause_begin: |-
     (?xi: from | full | group | limit | on | order | where )
-  # (CQL reserves all its statement verbs)
-  line_statement_begin: (?!x)x
   # words which are no names (reserved_keywords.txt)
   never_names: |-
     (?xi: add | allow | alter | and | apply | asc | authorize | batch | begin

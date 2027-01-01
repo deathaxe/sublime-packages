@@ -10354,19 +10354,44 @@ contexts:
 
 ###[ PROTOTYPES ]##############################################################
 
+  pop-before-query-end:
+    - meta_prepend: true
+    - include: tsql-pop-before-line-statement
+
   pop-before-reserved-word:
     - meta_prepend: true
+    - include: tsql-pop-before-line-statement
     # (clauses end before labels beginning a line, others may be an incomplete `SERVICE::`)
     - match: (?=^\s*{{simple_identifier}}:(?!:))
       pop: 1
 
+  pop-before-reserved-word-except-call:
+    - meta_prepend: true
+    - include: tsql-pop-before-line-statement
+
   pop-before-dml-statement-end:
     - meta_prepend: true
+    - include: tsql-pop-before-line-statement
     - include: tsql-pop-before-label-definition
 
   tsql-pop-before-label-definition:
     # (statements without terminator end before a label)
     - match: (?=\b{{simple_identifier}}:(?!:))
+      pop: 1
+
+  tsql-pop-before-line-statement:
+    # statements need no terminator: one ends before a line beginning another one,
+    # whose verb is no reserved word (verbs followed by what tells them from names)
+    - match: |-
+        (?xi) ^ (?= \s*
+          (?: copy \s+ into \b
+          | deallocate \s+ (?: global \s+ )? @?{{simple_identifier}} \s*
+            {{statement_terminator}}
+          | explain \s+ (?: delete | insert | select | update
+            | with (?: _recommendations \b | \b (?! \s* \( ) ) )
+          | (?: get | move ) \s+ conversation \b | receive \s+ top \b
+          | rename \s+ (?: database | object ) \b
+          | send \s+ on \s+ conversation \b ) )
       pop: 1
 
   tsql-pop-before-go:
@@ -10691,14 +10716,6 @@ variables:
     (?xi: cross | except | fetch | from | full | group | having | inner
     | intersect | join | left | offset | on | order | outer | right | union
     | where | window )
-  line_statement_begin: |-
-    (?xi: copy \s+ into \b
-    | deallocate \s+ (?: global \s+ )? @?{{line_name}} \s*
-      {{statement_terminator}}
-    | explain \s+ (?: delete | insert | select | update
-      | with (?: _recommendations \b | \b (?! \s* \( ) ) )
-    | (?: get | move ) \s+ conversation \b | receive \s+ top \b
-    | rename \s+ (?: database | object ) \b | send \s+ on \s+ conversation \b )
   # words which are no names (the reserved keywords)
   never_names: |-
     (?xi: add | all | alter | and | any | as | asc | authorization | backup
