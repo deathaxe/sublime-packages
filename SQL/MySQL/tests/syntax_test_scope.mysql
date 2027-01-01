@@ -37247,6 +37247,132 @@ SELECT a REGEXP '[[:^alpha:]]+';
 --                          ^ punctuation.definition.set.end.regexp.sql
 --                           ^ keyword.operator.quantifier.regexp.sql
 
+-- <pattern> in expanded syntax: (?x) and # comments up to \n (ICU, PCRE2)
+SELECT a REGEXP '(?x) b+ # c (d[\n e* \\# [#] # f\\ng\n h+', i FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group - meta.set
+--                                        ^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--                                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                                                         ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                   ^ - meta.statement
+--                ^^ storage.modifier.mode.regexp.sql
+--                     ^ keyword.operator.quantifier.regexp.sql
+--                       ^ comment.line.number-sign.regexp.sql punctuation.definition.comment.regexp.sql
+--                         ^^^^^ comment.line.number-sign.regexp.sql
+--                              ^^ constant.character.escape.sql - comment
+--                                  ^ keyword.operator.quantifier.regexp.sql
+--                                    ^^^ constant.character.escape.sql - comment
+--                                         ^ - comment
+--                                              ^^^^^ comment.line.number-sign.regexp.sql
+--                                                       ^ keyword.operator.quantifier.regexp.sql - comment
+--                                                           ^ meta.column-name.sql
+
+-- expanded syntax in groups, ending with the string literal
+SELECT a REGEXP '(?x)( b # )c\n d+)e # f', g REGEXP '(?x)( # h', i FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                 ^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                       ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                  ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                   ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                            ^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                                             ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                       ^ - meta.statement
+--                   ^ punctuation.section.group.begin.regexp.sql
+--                       ^^^^ comment.line.number-sign.regexp.sql
+--                               ^ keyword.operator.quantifier.regexp.sql - comment
+--                                ^ punctuation.section.group.end.regexp.sql
+--                                   ^^^ comment.line.number-sign.regexp.sql
+--                                      ^ punctuation.definition.string.end.sql - comment
+--                                                         ^^^ comment.line.number-sign.regexp.sql
+--                                                            ^ punctuation.definition.string.end.sql - comment
+--                                                               ^ meta.column-name.sql
+
+-- expanded syntax in double-quoted string literals
+SELECT a REGEXP "(?x)( b # \"c""d)\n d+ \\#)e # x\\ny\n h*", j FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                          ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                         ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                   ^ - meta.statement
+--                ^^ storage.modifier.mode.regexp.sql
+--                   ^ punctuation.section.group.begin.regexp.sql
+--                       ^^^^^^^^^ comment.line.number-sign.regexp.sql
+--                       ^ punctuation.definition.comment.regexp.sql
+--                                    ^ keyword.operator.quantifier.regexp.sql - comment
+--                                      ^^^ constant.character.escape.sql - comment
+--                                            ^^^^^^^ comment.line.number-sign.regexp.sql
+--                                                       ^ keyword.operator.quantifier.regexp.sql - comment
+--                                                        ^ punctuation.definition.string.end.sql - comment
+--                                                           ^ meta.column-name.sql
+
+-- expanded syntax: a comment in a double-quoted group ends with the literal
+SELECT a REGEXP "(?x) # f", b REGEXP "(?x)( # i", j FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                   ^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                        ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                   ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                    ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                             ^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                              ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                        ^ - meta.statement
+--                    ^^^ comment.line.number-sign.regexp.sql
+--                       ^ punctuation.definition.string.end.sql - comment
+--                                          ^^^ comment.line.number-sign.regexp.sql
+--                                             ^ punctuation.definition.string.end.sql - comment
+--                                                ^ meta.column-name.sql
+
+-- expanded syntax: comments end with the line
+SELECT a REGEXP '(?x) # c
+    d+ # g' FROM t;
+-- <- meta.statement.select.sql meta.string.regexp.sql
+-- ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--         ^^^^^^^ meta.statement.select.sql - meta.string
+--                ^ - meta.statement
+--   ^ keyword.operator.quantifier.regexp.sql - comment
+--     ^^^ comment.line.number-sign.regexp.sql
+
+-- expanded syntax: comments end with the line, in double-quoted string literals
+SELECT a REGEXP "(?x) # e
+    f* # h" FROM t;
+-- <- meta.statement.select.sql meta.string.regexp.sql
+-- ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--         ^^^^^^^ meta.statement.select.sql - meta.string
+--                ^ - meta.statement
+--   ^ keyword.operator.quantifier.regexp.sql - comment
+--     ^^^ comment.line.number-sign.regexp.sql
+
+-- (?-x) and # without (?x) are no comments
+SELECT a REGEXP '(?i-x)# b+', c REGEXP '# d+', e REGEXP '(?x)# f' FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                     ^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                     ^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                           ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                      ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                       ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                           ^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                               ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                      ^ - meta.statement
+--                     ^^^ - comment
+--                        ^ keyword.operator.quantifier.regexp.sql
+--                                      ^^^ - comment
+--                                         ^ keyword.operator.quantifier.regexp.sql
+--                                                           ^ comment.line.number-sign.regexp.sql punctuation.definition.comment.regexp.sql
+
 -- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
 SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

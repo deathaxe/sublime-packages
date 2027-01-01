@@ -828,6 +828,53 @@ SELECT a REGEXP '\\Q{x}/**/', b REGEXP "\\Q{y}/**/" FROM t;
 --                                         ^^^ constant.other.placeholder.test
 --                                            ^^^^ - comment
 
+-- <pattern> in expanded syntax: placeholders in the pattern, groups and comments
+SELECT a REGEXP '(?x){a}/**/({b}/**/) # {c}/**/', b REGEXP "(?x){d}/**/({e}/**/) # {f}/**/" FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--               ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                   ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                   ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                              ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                         ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                          ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                              ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                                     ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                                              ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                                                         ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                ^ - meta.statement
+--                   ^^^ constant.other.placeholder.test
+--                      ^^^^ - comment
+--                           ^^^ constant.other.placeholder.test
+--                              ^^^^ - comment
+--                                      ^^^ comment.line.number-sign.regexp.sql constant.other.placeholder.test
+--                                         ^^^^ - comment.block
+--                                                              ^^^ constant.other.placeholder.test
+--                                                                 ^^^^ - comment
+--                                                                      ^^^ constant.other.placeholder.test
+--                                                                         ^^^^ - comment
+--                                                                                 ^^^ comment.line.number-sign.regexp.sql constant.other.placeholder.test
+--                                                                                    ^^^^ - comment.block
+
+-- <pattern>: no SQL comments at its start
+SELECT a REGEXP '/**/y', b REGEXP "/**/z", c REGEXP '(?x)#' FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                     ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                       ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                  ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                   ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                       ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                         ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                ^ - meta.statement
+--               ^^^^ - comment
+--                                 ^^^^ - comment
+--                                                       ^ comment.line.number-sign.regexp.sql
+
 -- <match type> with placeholders
 SELECT REGEXP_LIKE(a, 'x', '{f}'), REGEXP_LIKE(a, 'y', "{g}") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

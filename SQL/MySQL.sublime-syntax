@@ -6498,11 +6498,13 @@ contexts:
       set:
         - maybe-adjacent-regexp-string
         - inside-regexp-escape-string
+        - mysql-maybe-regexp-prefix
     - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
         - maybe-adjacent-regexp-string
         - mysql-inside-double-quoted-regexp-string
+        - mysql-maybe-double-quoted-regexp-prefix
 
   mysql-inside-double-quoted-regexp-string:
     - meta_include_prototype: false
@@ -6512,6 +6514,30 @@ contexts:
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
+    - include: mysql-double-quoted-regexp-content
+
+  mysql-maybe-double-quoted-regexp-prefix:
+    # see mysql-maybe-regexp-prefix
+    - meta_include_prototype: false
+    - match: (?={{regexp_expanded_prefix}})
+      set: [mysql-double-quoted-expanded-regexp, regexp-prefix]
+    - include: immediately-pop
+
+  mysql-double-quoted-expanded-regexp:
+    - meta_include_prototype: false
+    - include: string-prototype
+    - include: mysql-double-quoted-expanded-regexp-content
+    - include: mysql-pop-before-double-quote
+
+  mysql-double-quoted-expanded-regexp-content:
+    - match: \#
+      scope: punctuation.definition.comment.regexp.sql
+      push: mysql-inside-double-quoted-regexp-comment
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - mysql-inside-double-quoted-expanded-regexp-group
+        - maybe-regexp-group-kind
     - include: mysql-double-quoted-regexp-content
 
   mysql-double-quoted-regexp-content:
@@ -6560,10 +6586,68 @@ contexts:
     - include: regexp-set-subtractions
     - include: regexp-set-content
 
+  mysql-inside-double-quoted-expanded-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: string-prototype
+    - include: mysql-double-quoted-expanded-regexp-content
+    - include: mysql-pop-before-double-quote
+
+  mysql-inside-double-quoted-regexp-comment:
+    # see inside-regexp-comment
+    - meta_include_prototype: false
+    - meta_scope: comment.line.number-sign.regexp.sql
+    - match: \n
+      pop: 1
+    - match: (?={{backslash}}n)
+      pop: 1
+    - include: string-prototype
+    - include: string-escapes
+    - include: mysql-pop-before-double-quote
+
   mysql-pop-before-double-quote:
     # groups and sets of a pattern end with the string literal, at the latest
     - include: mysql-double-quoted-string-escapes
     - match: (?={{double_quote}})
+      pop: 1
+
+  mysql-maybe-regexp-prefix:
+    # (?x): expanded syntax, whose # starts a comment
+    # https://unicode-org.github.io/icu/userguide/strings/regexp.html#flag-options
+    - meta_include_prototype: false
+    - match: (?={{regexp_expanded_prefix}})
+      set: [mysql-expanded-regexp, regexp-prefix]
+    - include: immediately-pop
+
+  mysql-expanded-regexp:
+    - meta_include_prototype: false
+    - include: string-prototype
+    - include: mysql-expanded-regexp-content
+    - include: pop-before-pattern-end
+
+  mysql-expanded-regexp-content:
+    - include: regexp-comments
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - mysql-inside-expanded-regexp-group
+        - maybe-regexp-group-kind
+    - include: regexp-escape-string-content
+
+  mysql-inside-expanded-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: string-prototype
+    # (before the end of the pattern, which reads \\ as a string escape)
+    - include: mysql-expanded-regexp-content
+    - include: pop-before-pattern-end
+
+  inside-regexp-comment:
+    # '\n' is a newline, which ends the comment, '\\n' is not
+    - meta_prepend: true
+    - match: (?={{backslash}}n)
       pop: 1
 
   maybe-regexp-group-kind:
@@ -6848,6 +6932,8 @@ variables:
     | U\h{8} | x\h{2} | x\{\h+\} | [^'"\n] )
   regexp_class_escapes: |-
     (?x: [dswDSWhvHVRX] | [pP]\{\w+\} )
+  # (?x) (?ix) (?x-i), but no (?-x)
+  regexp_expanded_prefix: \(\?[a-z]*x[a-z]*(?:-[a-wyz]+)?\)
   regexp_flags: '[cimnu]'
   # a quote within a string literal, which may need an escape
   regexp_name_quote: (?:(?:{{backslash}}|{{single_quote}})?{{single_quote}})
