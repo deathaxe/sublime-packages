@@ -6726,6 +6726,33 @@ LIST SUPERUSERS;
 --             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- Merge Conflict Markers
+-- ----------------------------------------------------------------------------
+
+-- conflict markers inside a <character string literal>
+SELECT 'x
+<<<<<<< HEAD
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.begin.diff punctuation.section.block.begin.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.begin.diff
+--      ^^^^ entity.name.section.diff
+a
+||||||| base
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+--      ^^^^ entity.name.section.diff
+b
+=======
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+c
+>>>>>>> master
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.end.diff punctuation.section.block.end.diff
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.end.diff
+--      ^^^^^^ entity.name.section.diff
+';
+-- <- meta.statement.select.sql meta.string.sql
+
+-- ----------------------------------------------------------------------------
 -- PIPE statements
 -- ----------------------------------------------------------------------------
 

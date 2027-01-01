@@ -12212,7 +12212,9 @@ contexts:
     - match: '{{string_escape}}'
       scope: constant.character.escape.sql
 
-  string-prototype: []
+  string-prototype:
+    # literals span lines, so a conflict may be inside of one
+    - include: merge-conflict-markers
 
   maybe-unicode-escape-specifier:
     # <Unicode escape specifier> ::= [ UESCAPE ' <Unicode escape character> ' ]

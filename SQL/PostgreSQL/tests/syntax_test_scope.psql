@@ -29413,6 +29413,99 @@ SELECT a
 --  ^ - meta.statement
 --  ^ punctuation.terminator.statement.sql - keyword.operator
 
+-- conflict markers inside a <character string literal>
+SELECT 'x
+<<<<<<< HEAD
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.begin.diff punctuation.section.block.begin.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.begin.diff
+--      ^^^^ entity.name.section.diff
+a
+||||||| base
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+--      ^^^^ entity.name.section.diff
+b
+=======
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+c
+>>>>>>> master
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.end.diff punctuation.section.block.end.diff
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.end.diff
+--      ^^^^^^ entity.name.section.diff
+';
+-- <- meta.statement.select.sql meta.string.sql
+
+-- conflict markers inside a string with C-style escapes
+SELECT E'x
+<<<<<<< HEAD
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.begin.diff punctuation.section.block.begin.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.begin.diff
+--      ^^^^ entity.name.section.diff
+a
+||||||| base
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+--      ^^^^ entity.name.section.diff
+b
+=======
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+c
+>>>>>>> master
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql meta.block.conflict.end.diff punctuation.section.block.end.diff
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.end.diff
+--      ^^^^^^ entity.name.section.diff
+';
+-- <- meta.statement.select.sql meta.string.sql
+
+-- conflict markers inside a dollar-quoted string constant
+SELECT $$x
+<<<<<<< HEAD
+-- <- meta.statement.select.sql meta.string.sql string.quoted.dollar.sql meta.block.conflict.begin.diff punctuation.section.block.begin.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.begin.diff
+--      ^^^^ entity.name.section.diff
+a
+||||||| base
+-- <- meta.statement.select.sql meta.string.sql string.quoted.dollar.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+--      ^^^^ entity.name.section.diff
+b
+=======
+-- <- meta.statement.select.sql meta.string.sql string.quoted.dollar.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.separator.diff
+c
+>>>>>>> master
+-- <- meta.statement.select.sql meta.string.sql string.quoted.dollar.sql meta.block.conflict.end.diff punctuation.section.block.end.diff
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql meta.block.conflict.end.diff
+--      ^^^^^^ entity.name.section.diff
+$$;
+-- <- meta.statement.select.sql meta.string.sql
+--^ - meta.statement - meta.string
+
+-- conflict markers inside the <pattern> of a <like predicate>
+SELECT a LIKE 'x
+<<<<<<< HEAD
+-- <- meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.block.conflict.begin.diff punctuation.section.block.begin.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.block.conflict.begin.diff
+--      ^^^^ entity.name.section.diff
+a
+||||||| base
+-- <- meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.block.conflict.separator.diff
+--      ^^^^ entity.name.section.diff
+b
+=======
+-- <- meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.block.conflict.separator.diff punctuation.section.block.diff
+--^^^^^^ meta.statement.select.sql meta.string.like.sql meta.block.conflict.separator.diff
+c
+>>>>>>> master
+-- <- meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.block.conflict.end.diff punctuation.section.block.end.diff
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.block.conflict.end.diff
+--      ^^^^^^ entity.name.section.diff
+';
+-- <- meta.statement.select.sql meta.string.like.sql
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------
