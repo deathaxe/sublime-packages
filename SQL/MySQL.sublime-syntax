@@ -1064,7 +1064,9 @@ contexts:
     - match: \b(?i:no)\b
       scope: keyword.other.sql
       push: mysql-maybe-rollback-keyword
-    - match: \b{{alter_instance_keywords}}\b
+    - match: \b{{alter_instance_objects}}\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:error|for|on)\b
       scope: keyword.other.sql
     - include: inside-alter-common-statement
 
@@ -1120,9 +1122,9 @@ contexts:
 
   mysql-maybe-upgrade-data-directory-name-keyword:
     - match: \b(?i:data|directory)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:name)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -1846,14 +1848,7 @@ contexts:
     # see <delete history statement>: SYSTEM_TIME
     - match: \b(?i:system_time)\b
       scope: keyword.other.sql
-      set: mysql-maybe-system-time-unit-keyword
-    - include: else-pop
-
-  mysql-maybe-system-time-unit-keyword:
-    # see <delete history statement>: TIMESTAMP | TRANSACTION
-    - match: \b(?i:timestamp|transaction)\b
-      scope: keyword.other.sql
-      pop: 1
+      set: maybe-system-time-unit-keyword
     - include: else-pop
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
@@ -1939,7 +1934,7 @@ contexts:
       scope: keyword.other.noun.sql
       set: expect-database-name
     - match: \b(?i:connection)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-number
     - include: else-pop
 
@@ -1997,7 +1992,7 @@ contexts:
 
   mysql-maybe-load-target:
     - match: \b(?i:data|xml)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-load-infile-clause
     - match: \b(?i:index)\b
       scope: keyword.other.noun.sql
@@ -2526,7 +2521,7 @@ contexts:
     # <load data statement>)
     # https://dev.mysql.com/doc/refman/26.10/en/partitioning-selection.html
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: mysql-maybe-partition-name-list
 
   mysql-insert-set-clauses:
@@ -2858,7 +2853,9 @@ contexts:
       push: expect-role-name
     - match: \b(?i:data|directory)\b
       scope: variable.parameter.sql
-    - match: \b(?i:by|identified|instance|local|no|require|ssl)\b
+    - match: \b(?i:instance)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:by|identified|local|no|require|ssl)\b
       scope: keyword.other.sql
     # <role name> : <port number>
     - match: (:)(\d+)
@@ -2977,7 +2974,9 @@ contexts:
 
   mysql-inside-shutdown-wait-clause:
     # see <shutdown wait clause>: FOR ALL { SLAVES | REPLICAS }
-    - match: \b(?i:all|for|replicas|slaves)\b
+    - match: \b(?i:replicas|slaves)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:all|for)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -3338,13 +3337,13 @@ contexts:
     - match: \b(?i:local|no_write_to_binlog)\b
       scope: storage.modifier.mysql
     - match: \b{{flush_options}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # (MariaDB)
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/flush-commands/flush
     - match: \b(?i:(query)\s+(cache))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
     - match: \b(?i:tables?)\b
       scope: keyword.other.noun.sql
       push: mysql-inside-flush-tables-statement
@@ -3765,8 +3764,8 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/reset
     - match: \b(?i:(query)\s+(cache))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
     - match: \b(?i:master)\b
       scope: keyword.other.sql
     - match: \b(?i:persist)\b
@@ -3774,7 +3773,9 @@ contexts:
       set:
         - expect-variable-name
         - maybe-if-exists-clause
-    - match: \b(?i:and|gtids)\b
+    - match: \b(?i:gtids)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:and)\b
       scope: keyword.other.sql
     - include: mysql-maybe-replication-target
 
@@ -3783,7 +3784,9 @@ contexts:
     #   | PURGE BINARY LOGS
     # (MariaDB: CHANGE MASTER, { START | STOP } ALL { SLAVES | REPLICAS })
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/replication-statements/start-replica
-    - match: \b(?:(?i:all)|{{replication_targets}})\b
+    - match: \b{{replication_targets}}\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:all|to)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -3856,7 +3859,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-procedure-code.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-function-code.html
     - match: \b(?i:code)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-function-name
     # <show parse tree statement> ::= SHOW PARSE_TREE <select statement>
     # https://dev.mysql.com/doc/refman/26.10/en/show-parse-tree.html
@@ -3867,7 +3870,7 @@ contexts:
     #   [ FOR QUERY <unsigned integer> ] [ LIMIT <row count> [ OFFSET <row count> ] ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-profile.html
     - match: \b(?i:profile)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-profile-type-list
     - match: \b(?i:all|extended|full|global|session)\b
       scope: storage.modifier.mysql
@@ -3888,9 +3891,9 @@ contexts:
     # <show table status statement> ::= SHOW TABLE STATUS [ { FROM | IN } <database name> ]
     #   [ <like or where> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-table-status.html
-    - match: \b{{show_object_targets}}\b
-      scope: keyword.other.noun.sql
     - match: \b{{show_targets}}\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:soname)\b
       scope: keyword.other.sql
     - match: \b(?i:from|in)\b
       scope: keyword.other.sql
@@ -3905,7 +3908,9 @@ contexts:
     - match: \b{{profile_types}}\b
       scope: constant.language.sql
     - include: comma-separators
-    - match: \b(?i:for|query)\b
+    - match: \b(?i:query)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:for)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -4002,7 +4007,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-grants.html
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-grants
     - match: \b(?i:grants)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-show-grants-using
         - mysql-maybe-for-user
@@ -4894,7 +4899,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
     - match: \b(?i:replica|slave)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -6701,9 +6706,8 @@ variables:
 
 ###[ DATA DEFINITION ]#########################################################
 
-  alter_instance_keywords: |-
-    (?xi: binlog | error | for | innodb | key | keyring | master | on
-    | redo_log | tls )
+  alter_instance_objects: |-
+    (?xi: binlog | innodb | key | keyring | master | redo_log | tls )
   # ALTER <object> starts a new statement; else it alters a part of a table
   # (`event`, `user`, ... may be column names, followed by SET | DROP)
   alter_statement_lookahead: |-
@@ -7083,21 +7087,20 @@ variables:
     | privileges | relay | slow | status | user_resources )
   replication_targets: |-
     (?xi: binary | filter | group_replication | logs | master | replica(?: s )?
-    | replication | slave(?: s )? | source | to )
+    | replication | slave(?: s )? | source )
   profile_types: |-
     (?xi: all | block | context | cpu | faults | io | ipc | memory | page
     | source | swaps | switches )
-  show_object_targets: |-
-    (?xi: body | character | charset | collation | databases | engines | event
-    | events | function | library | package | plugins | procedure | schemas
-    | set | storage | table | tables | triggers )
   show_targets: |-
-    (?xi: authors | binary | binlog | client_statistics | contributors | errors
-    | hosts | index_statistics | locales | log | logs | master | mutex | open
-    | privileges | processlist | profiles | query_response_time | relay
-    | relaylog | replica | replicas | slave | slaves | soname | status
-    | table_statistics | user_statistics | variables | warnings
-    | wsrep_membership | wsrep_status )
+    (?xi: authors | binary | binlog | body | character | charset
+    | client_statistics | collation | contributors | databases | engines
+    | errors | event | events | function | hosts | index_statistics | library
+    | locales | log | logs | master | mutex | open | package | plugins
+    | privileges | procedure | processlist | profiles | query_response_time
+    | relay | relaylog | replica | replicas | schemas | set | slave | slaves
+    | status | storage | table | table_statistics | tables | triggers
+    | user_statistics | variables | warnings | wsrep_membership
+    | wsrep_status )
 
 ###[ QUERIES ]#################################################################
 

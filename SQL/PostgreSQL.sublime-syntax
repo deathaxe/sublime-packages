@@ -2548,7 +2548,7 @@ contexts:
 
   pgsql-maybe-default-privileges-keyword:
     - match: \b(?i:privileges)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-inside-alter-default-privileges-statement
     - include: else-pop
 
@@ -4450,7 +4450,10 @@ contexts:
 
   pgsql-maybe-discard-target:
     # see <discard statement>
-    - match: \b(?i:all|plans|sequences|temp(?:orary)?)\b
+    - match: \b(?i:plans|sequences|temp(?:orary)?)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - match: \b(?i:all)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop

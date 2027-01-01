@@ -1264,7 +1264,7 @@ GET DESCRIPTOR /* c */ {{ d }} VALUE 1 /* c */ {{ t }} = TYPE;
 --                                                    ^^^^^^^ meta.statement.get.sql - meta.interpolation
 --                                                           ^ - meta.statement
 --                     ^^^^^^^ meta.other-name.sql
---                             ^^^^^ keyword.other.sql
+--                             ^^^^^ keyword.other.noun.sql
 --                                             ^^^^^^^ variable.other.sql
 --                                                     ^ keyword.operator.assignment.sql
 

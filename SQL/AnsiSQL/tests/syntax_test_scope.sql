@@ -1643,7 +1643,7 @@ ALLOCATE DESCRIPTOR d ;
 -- <- meta.statement.allocate.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql
 --                    ^ - meta.statement
---       ^^^^^^^^^^ keyword.other.sql
+--       ^^^^^^^^^^ keyword.other.noun.sql
 --                  ^ meta.other-name.sql
 
 -- ALLOCATE SQL DESCRIPTOR <scope option> <simple value specification> WITH MAX <occurrences>
@@ -1651,8 +1651,8 @@ ALLOCATE SQL DESCRIPTOR GLOBAL :d WITH MAX 10 ;
 -- <- meta.statement.allocate.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql
 --                                            ^ - meta.statement
---       ^^^ keyword.other.sql
---           ^^^^^^^^^^ keyword.other.sql
+--       ^^^ keyword.other.noun.sql
+--           ^^^^^^^^^^ keyword.other.noun.sql
 --                      ^^^^^^ storage.modifier.sql
 --                             ^^ variable.parameter.sql
 --                             ^ punctuation.definition.variable.sql
@@ -1996,7 +1996,7 @@ ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (e
 --                                                     ^^^^^ keyword.other.noun.sql
 --                                                           ^ entity.name.label.sql
 --                                                             ^^^ keyword.other.verb.sql
---                                                                 ^^^^^^^^^^ keyword.other.sql
+--                                                                 ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                            ^ punctuation.section.group.begin.sql
 --                                                                             ^^^^^ meta.column-name.sql
 --                                                                                  ^ punctuation.section.group.end.sql
@@ -2138,7 +2138,7 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --                                                          ^^^^^ keyword.other.noun.sql
 --                                                                ^ entity.name.label.sql
 --                                                                  ^^^^ keyword.other.verb.sql
---                                                                       ^^^^^^^^^^ keyword.other.sql
+--                                                                       ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                                  ^ punctuation.section.group.begin.sql
 --                                                                                   ^^^^^ meta.column-name.sql
 --                                                                                        ^ punctuation.section.group.end.sql
@@ -3851,9 +3851,9 @@ COPY d VALUE 'x' (NAME) TO d VALUE 'x';
 --                     ^^^^^^^^^^^^ meta.statement.copy.sql - meta.group - meta.string
 --                                 ^^^ meta.statement.copy.sql meta.string.sql
 --                                    ^ - meta.statement - meta.string
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --                      ^^ keyword.other.sql
---                           ^^^^^ keyword.other.sql
+--                           ^^^^^ keyword.other.noun.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3889,7 +3889,7 @@ COPY ITEMS VALUE (NAME, TYPE) TO ITEMS VALUE (DATA);
 --                                                 ^ - meta.statement - meta.group
 --^^ keyword.other.verb.sql
 --   ^^^^^ meta.other-name.sql
---         ^^^^^ keyword.other.sql
+--         ^^^^^ keyword.other.noun.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^^^^ constant.language.sql
 --                    ^ punctuation.separator.sequence.sql
@@ -3897,7 +3897,7 @@ COPY ITEMS VALUE (NAME, TYPE) TO ITEMS VALUE (DATA);
 --                          ^ punctuation.section.group.end.sql
 --                            ^^ keyword.other.sql
 --                               ^^^^^ meta.other-name.sql
---                                     ^^^^^ keyword.other.sql
+--                                     ^^^^^ keyword.other.noun.sql
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^^^^ constant.language.sql
 --                                                ^ punctuation.section.group.end.sql
@@ -5526,7 +5526,7 @@ CREATE FUNCTION f (t TABLE PASS THROUGH WITH SET SEMANTICS PRUNE ON EMPTY) RETUR
 --                                                                        ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
 --                                                                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                                                                                      ^ - meta.statement - meta.function.return-value
---                   ^^^^^ keyword.other.sql
+--                   ^^^^^ keyword.other.noun.sql
 --                         ^^^^ keyword.other.sql
 --                              ^^^^^^^ keyword.other.sql
 --                                      ^^^^ keyword.other.sql
@@ -12396,8 +12396,8 @@ DEALLOCATE SQL DESCRIPTOR 'd' ;
 --                        ^^^ meta.statement.deallocate.sql meta.string.sql
 --                           ^ meta.statement.deallocate.sql - meta.string
 --                            ^ - meta.statement
---         ^^^ keyword.other.sql
---             ^^^^^^^^^^ keyword.other.sql
+--         ^^^ keyword.other.noun.sql
+--             ^^^^^^^^^^ keyword.other.noun.sql
 --                        ^^^ string.quoted.single.sql
 
 -- ----------------------------------------------------------------------------
@@ -12993,7 +12993,7 @@ DESCRIBE s USING DESCRIPTOR d ;
 --                            ^ - meta.statement
 --       ^ meta.other-name.sql
 --         ^^^^^ keyword.other.sql
---               ^^^^^^^^^^ keyword.other.sql
+--               ^^^^^^^^^^ keyword.other.noun.sql
 --                          ^ meta.other-name.sql
 
 -- DESCRIBE INPUT <SQL statement name> USING SQL DESCRIPTOR <descriptor name> WITH NESTING
@@ -13004,8 +13004,8 @@ DESCRIBE INPUT s USING SQL DESCRIPTOR d WITH NESTING ;
 --       ^^^^^ keyword.other.sql
 --             ^ meta.other-name.sql
 --               ^^^^^ keyword.other.sql
---                     ^^^ keyword.other.sql
---                         ^^^^^^^^^^ keyword.other.sql
+--                     ^^^ keyword.other.noun.sql
+--                         ^^^^^^^^^^ keyword.other.noun.sql
 --                                      ^^^^ keyword.other.sql
 --                                           ^^^^^^^ keyword.other.sql
 
@@ -13019,7 +13019,7 @@ DESCRIBE OUTPUT CURSOR c STRUCTURE USING DESCRIPTOR d WITHOUT NESTING ;
 --                     ^ meta.cursor-name.sql
 --                       ^^^^^^^^^ keyword.other.sql
 --                                 ^^^^^ keyword.other.sql
---                                       ^^^^^^^^^^ keyword.other.sql
+--                                       ^^^^^^^^^^ keyword.other.noun.sql
 --                                                    ^^^^^^^ keyword.other.sql
 --                                                            ^^^^^^^ keyword.other.sql
 
@@ -13817,10 +13817,10 @@ EXECUTE STMT INTO DESCRIPTOR DESCR USING DESCRIPTOR DESCR;
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^^^^ meta.other-name.sql
 --                                 ^^^^^ keyword.other.sql
---                                       ^^^^^^^^^^ keyword.other.sql
+--                                       ^^^^^^^^^^ keyword.other.noun.sql
 --                                                  ^^^^^ meta.other-name.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
@@ -13832,12 +13832,12 @@ EXECUTE STMT INTO SQL DESCRIPTOR DESCR USING SQL DESCRIPTOR DESCR;
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^ keyword.other.sql
---                    ^^^^^^^^^^ keyword.other.sql
+--                ^^^ keyword.other.noun.sql
+--                    ^^^^^^^^^^ keyword.other.noun.sql
 --                               ^^^^^ meta.other-name.sql
 --                                     ^^^^^ keyword.other.sql
---                                           ^^^ keyword.other.sql
---                                               ^^^^^^^^^^ keyword.other.sql
+--                                           ^^^ keyword.other.noun.sql
+--                                               ^^^^^^^^^^ keyword.other.noun.sql
 --                                                          ^^^^^ meta.other-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -13850,7 +13850,7 @@ EXECUTE STMT INTO DESCRIPTOR what USING CURRENT_CATALOG;
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^^^^^^^^^^^^^ variable.language.sql
@@ -13881,7 +13881,7 @@ EXECUTE STMT INTO DESCRIPTOR what USING COLLATION FOR ('values');
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^^^^^^^ keyword.other.sql
@@ -13902,7 +13902,7 @@ EXECUTE STMT INTO DESCRIPTOR what USING ?;
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^ variable.parameter.sql
@@ -14012,7 +14012,7 @@ EXECUTE STMT INTO DESCRIPTOR what USING :host INDICATOR :param;
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^^^ variable.parameter.sql
@@ -14031,7 +14031,7 @@ EXECUTE STMT INTO DESCRIPTOR what USING own INDICATOR own;
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^ meta.other-name.sql
@@ -14256,7 +14256,7 @@ FREE LOCATOR :a , :b ;
 -- <- meta.statement.free.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.free.sql
 --                   ^ - meta.statement
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^^ variable.parameter.sql
 --           ^ punctuation.definition.variable.sql
 --              ^ punctuation.separator.sequence.sql
@@ -14272,7 +14272,7 @@ GET DESCRIPTOR d :n = COUNT ;
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                          ^ - meta.statement
---  ^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.other-name.sql
 --               ^^ variable.parameter.sql
 --               ^ punctuation.definition.variable.sql
@@ -14285,10 +14285,10 @@ GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                                 ^ - meta.statement
---  ^^^ keyword.other.sql
---      ^^^^^^^^^^ keyword.other.sql
+--  ^^^ keyword.other.noun.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ meta.other-name.sql
---                   ^^^^^ keyword.other.sql
+--                   ^^^^^ keyword.other.noun.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^^ variable.parameter.sql
 --                           ^ punctuation.definition.variable.sql
@@ -14321,10 +14321,10 @@ GET
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^ meta.statement.get.sql
 SQL
--- <- meta.statement.get.sql keyword.other.sql
+-- <- meta.statement.get.sql keyword.other.noun.sql
 --^ meta.statement.get.sql
 DESCRIPTOR d :n = COUNT;
--- <- meta.statement.get.sql keyword.other.sql
+-- <- meta.statement.get.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                     ^ - meta.statement
 --                     ^ punctuation.terminator.statement.sql
@@ -14334,7 +14334,7 @@ GET DIAGNOSTICS :n = NUMBER , :r = ROW_COUNT ;
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                           ^ - meta.statement
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^ variable.parameter.sql
 --              ^ punctuation.definition.variable.sql
 --                 ^ keyword.operator.assignment.sql
@@ -14352,8 +14352,8 @@ GET STACKED DIAGNOSTICS CONDITION 1 :s = RETURNED_SQLSTATE , :m = MESSAGE_TEXT ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                                                             ^ - meta.statement
 --  ^^^^^^^ keyword.other.sql
---          ^^^^^^^^^^^ keyword.other.sql
---                      ^^^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^ keyword.other.noun.sql
+--                      ^^^^^^^^^ keyword.other.noun.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^^ variable.parameter.sql
 --                                       ^^^^^^^^^^^^^^^^^ variable.language.diagnostics.sql
@@ -14366,11 +14366,11 @@ GET CURRENT DIAGNOSTICS :a = ALL CONDITION 1 ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                           ^ - meta.statement
 --  ^^^^^^^ keyword.other.sql
---          ^^^^^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^ keyword.other.noun.sql
 --                      ^^ variable.parameter.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^^^ keyword.other.sql
---                               ^^^^^^^^^ keyword.other.sql
+--                               ^^^^^^^^^ keyword.other.noun.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- GET DIAGNOSTICS <all info target> = ALL STATEMENT
@@ -14378,11 +14378,11 @@ GET DIAGNOSTICS :a = ALL STATEMENT ;
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                 ^ - meta.statement
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
 --                   ^^^ keyword.other.sql
---                       ^^^^^^^^^ keyword.other.sql
+--                       ^^^^^^^^^ keyword.other.noun.sql
 
 -- GET DIAGNOSTICS <target> = <item name> , ... (reserved words are no variable names)
 GET DIAGNOSTICS abs = ROW_COUNT, acos = MORE;
@@ -15120,7 +15120,7 @@ HOLD LOCATOR :a ;
 -- <- meta.statement.hold.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^ meta.statement.hold.sql
 --              ^ - meta.statement
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^^ variable.parameter.sql
 --           ^ punctuation.definition.variable.sql
 
@@ -15884,7 +15884,7 @@ PIPE ROW d ;
 -- <- meta.statement.pipe.sql keyword.other.verb.sql
 --^^^^^^^^^ meta.statement.pipe.sql
 --         ^ - meta.statement
---   ^^^ keyword.other.sql
+--   ^^^ keyword.other.noun.sql
 --       ^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
@@ -17471,7 +17471,7 @@ SELECT * FROM FINAL TABLE (INSERT INTO t (a) VALUES (1)) AS x;
 --                                                      ^^^^^ meta.statement.select.sql - meta.group
 --                                                           ^ - meta.statement
 --            ^^^^^ keyword.other.sql
---                  ^^^^^ keyword.other.sql
+--                  ^^^^^ keyword.other.noun.sql
 --                         ^^^^^^ keyword.other.verb.sql
 --                                     ^ meta.table-name.sql
 --                                                       ^^ keyword.operator.assignment.as.sql
@@ -17518,7 +17518,7 @@ SELECT * FROM FINAL TABLE;
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                       ^ - meta.statement
---                  ^^^^^ keyword.other.sql
+--                  ^^^^^ keyword.other.noun.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- <data change delta table> ::= FINAL TABLE <unfinished> <select statement>
@@ -25039,7 +25039,7 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 --                                                                                                                                                                                 ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                                                                                   ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                                                                                         ^ - meta.statement
---                        ^^^^^ keyword.other.sql
+--                        ^^^^^ keyword.other.noun.sql
 --                              ^ punctuation.section.group.begin.sql
 --                                ^ meta.table-name.sql
 --                                  ^ punctuation.section.group.end.sql
@@ -25054,7 +25054,7 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 --                                                                         ^^^^^ keyword.other.sql
 --                                                                               ^^ keyword.other.sql
 --                                                                                  ^ meta.column-name.sql
---                                                                                      ^^^^^ keyword.other.sql
+--                                                                                      ^^^^^ keyword.other.noun.sql
 --                                                                                              ^^^^^^ keyword.other.verb.sql
 --                                                                                                         ^^^^ keyword.other.sql
 --                                                                                                              ^^^^ keyword.control.conditional.when.sql
@@ -28124,7 +28124,7 @@ SET DESCRIPTOR d COUNT = 2 ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                         ^ - meta.statement
---  ^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.other-name.sql
 --               ^^^^^ variable.language.descriptor.sql
 --                     ^ keyword.operator.assignment.sql
@@ -28136,9 +28136,9 @@ SET SQL DESCRIPTOR d VALUE :i TYPE = 4 , DATA = :v ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                 ^ - meta.statement
---  ^^^ keyword.other.sql
---      ^^^^^^^^^^ keyword.other.sql
---                   ^^^^^ keyword.other.sql
+--  ^^^ keyword.other.noun.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
+--                   ^^^^^ keyword.other.noun.sql
 --                         ^^ variable.parameter.sql
 --                         ^ punctuation.definition.variable.sql
 --                            ^^^^ variable.language.descriptor.sql

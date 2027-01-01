@@ -4885,7 +4885,7 @@ contexts:
         - inside-get-diagnostics-statement
         - maybe-diagnostics-keyword
     - match: \b(?i:diagnostics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: inside-get-diagnostics-statement
 
   inside-get-diagnostics-statement:
@@ -4912,7 +4912,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: pop-before-statement-end
-    - match: \b(?i:all|condition|statement)\b
+    - match: \b(?i:condition|statement)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:all)\b
       scope: keyword.other.sql
     - match: |-
         (?x)\b(?: {{statement_information_items}} | {{condition_information_items}}
@@ -4926,7 +4928,7 @@ contexts:
     - match: \b(?i:current|stacked)\b
       scope: keyword.other.sql
     - match: \b(?i:diagnostics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -8127,6 +8129,11 @@ contexts:
     # (the range modifiers of BETWEEN precede the point in time)
     - match: \b(?i:asymmetric|symmetric)\b
       scope: keyword.operator.comparison.sql
+    - include: maybe-system-time-unit-keyword
+
+  maybe-system-time-unit-keyword:
+    # [ TIMESTAMP | TRANSACTION ] <point in time> (T-SQL and MariaDB)
+    # (also of <delete history statement>)
     - match: \b(?i:timestamp|transaction)\b
       scope: storage.type.sql
       set: else-pop
@@ -9429,9 +9436,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-statement
     # [ SQL ] DESCRIPTOR <descriptor name> <get | set descriptor information>
     - match: \b(?i:sql)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:descriptor)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - inside-descriptor-information
         - maybe-descriptor-name
@@ -9457,7 +9464,7 @@ contexts:
     - include: comments
     - include: pop-before-statement-end
     - match: \b(?i:value)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?:{{descriptor_header_items}}|{{descriptor_items}})\b
       scope: variable.language.descriptor.sql
     - include: assignment-operators
@@ -9472,9 +9479,9 @@ contexts:
     # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#using-descriptor
     - match: \b(?i:sql)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:descriptor)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-descriptor-name
 
   maybe-descriptor-name:

@@ -505,7 +505,9 @@ contexts:
   tsql-inside-availability-group-statement:
     # FOR, DATABASE, REPLICA ON, AVAILABILITY GROUP ON, LISTENER and WITH of CREATE | ALTER
     # AVAILABILITY GROUP
-    - match: \b(?i:for|on|replica)\b
+    - match: \b(?i:replica)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:for|on)\b
       scope: keyword.other.sql
     - match: \b(?i:database)\b
       scope: keyword.other.noun.sql
@@ -1606,7 +1608,7 @@ contexts:
   tsql-maybe-source-stoplist-value:
     - meta_include_prototype: false
     - match: \b(?i:system)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-system-stoplist-keyword
     - include: maybe-other-name
 
@@ -1764,7 +1766,7 @@ contexts:
         - tsql-maybe-fulltext-index-column-group
         - expect-table-name
     - match: \b(?i:key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-key-index-keyword
     - include: tsql-option-list-with-clauses
     - include: inside-create-index-statement
@@ -1793,7 +1795,7 @@ contexts:
     # <language term> ::= <literal>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-type-column-keyword
     - match: \b(?i:language|statistical_semantics)\b
       scope: keyword.other.sql
@@ -1802,7 +1804,7 @@ contexts:
 
   tsql-maybe-type-column-keyword:
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-column-name
     - include: else-pop
 
@@ -2701,7 +2703,7 @@ contexts:
     # see <create database statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
     - match: \b(?i:copy|snapshot)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:of)\b
       scope: keyword.other.sql
       set: expect-database-name
@@ -2885,7 +2887,7 @@ contexts:
 
   tsql-maybe-security-predicate-keyword:
     - match: \b(?i:block|filter)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:predicate)\b
       scope: keyword.other.noun.sql
       set:
@@ -4607,8 +4609,8 @@ contexts:
     - match: \b(?i:(to)\s+(schema)\s+(owner))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.sql
-        3: keyword.other.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
     - include: inside-grant-statement
 
   tsql-alter-target-prefixes:
@@ -5085,7 +5087,7 @@ contexts:
     - match: \b(?i:remove)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:key|private)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: inside-alter-other-statement
 
 ###[ DDL ALTER CONFIGURATION STATEMENTS ]######################################
@@ -5626,7 +5628,7 @@ contexts:
       scope: keyword.other.verb.sql
     # see <alter column encryption key statement>: { ADD | DROP } VALUE ( <option> [ , ... ] )
     - match: \b(?i:value)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-with-group
     # see <alter asymmetric key statement>: REMOVE PRIVATE KEY
     - match: \b(?i:(remove)\s+(private)\s+(key))\b
@@ -5655,7 +5657,7 @@ contexts:
     # see <alter external language statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-language-transact-sql
     - match: \b(?i:platform)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
     # (the platform as in <file specification>: PLATFORM = WINDOWS, a generic option value)
     - match: \b(?i:linux|windows)\b
       scope: constant.language.tsql
@@ -5848,7 +5850,7 @@ contexts:
 
   tsql-maybe-reset-statistics-keyword:
     - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -5914,7 +5916,7 @@ contexts:
 
   tsql-inside-alter-role-member-clause:
     - match: \b(?i:member)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-role-name
     - include: else-pop
 
@@ -8088,7 +8090,7 @@ contexts:
 
   tsql-maybe-timer-keyword:
     - match: \b(?i:timer)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -9428,7 +9430,7 @@ contexts:
     - match: \b(?i:(use)\s+(model))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.sql
+        2: keyword.other.noun.sql
       push:
         - tsql-maybe-model-parameters-keyword
         - maybe-other-name

@@ -569,7 +569,7 @@ contexts:
         - maybe-drop-behavior
         - maybe-label-definition-name
     - match: \b(?i:properties)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
         - inside-graph-properties-clause
@@ -677,7 +677,7 @@ contexts:
     #   | <dynamic parameter specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-reference
     - match: \b(?i:locator)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: comma-separators
     - include: host-parameter-names
     - include: else-pop
@@ -873,7 +873,7 @@ contexts:
 
   maybe-copy-value:
     - match: \b(?i:value)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-copy-descriptor-option-list
         - maybe-simple-value
@@ -962,7 +962,7 @@ contexts:
 
   maybe-pipe-row-keyword:
     - match: \b(?i:row)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -1082,7 +1082,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-proper
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - inside-table-argument
         - maybe-as-table-name-clause
@@ -1161,7 +1161,7 @@ contexts:
     #   [ <generic table semantics> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-parameter-type
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-generic-table-option-list
 
   expect-parameter-name:
@@ -1223,7 +1223,7 @@ contexts:
     - match: \b(?i:(final|new|old)\s+(table))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.sql
+        2: keyword.other.noun.sql
       set:
         - maybe-table-alias
         - maybe-data-change-group

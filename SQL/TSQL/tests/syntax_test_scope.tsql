@@ -77,7 +77,7 @@ SELECT AI_GENERATE_EMBEDDINGS(c USE MODEL m PARAMETERS p), AI_GENERATE_EMBEDDING
 --                                                                                                     ^ - meta.statement
 --     ^^^^^^^^^^^^^^^^^^^^^^ support.function.tsql
 --                              ^^^ keyword.other.sql
---                                  ^^^^^ keyword.other.sql
+--                                  ^^^^^ keyword.other.noun.sql
 --                                        ^ meta.other-name.sql
 --                                          ^^^^^^^^^^ keyword.other.sql
 --                                                     ^ meta.column-name.sql
@@ -1148,8 +1148,8 @@ ALTER AUTHORIZATION ON OBJECT::t TO SCHEMA OWNER;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                              ^ - meta.statement
 --                               ^^ keyword.other.sql
---                                  ^^^^^^ keyword.other.sql
---                                         ^^^^^ keyword.other.sql
+--                                  ^^^^^^ keyword.other.noun.sql
+--                                         ^^^^^ keyword.other.noun.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1202,7 +1202,7 @@ ALTER AVAILABILITY GROUP ag MODIFY REPLICA ON 'srv' WITH (SECONDARY_ROLE (ALLOW_
 --                                                                                                ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.group meta.group - meta.string
 --                                                                                                 ^ - meta.statement - meta.availability-group - meta.group
 --                          ^^^^^^ keyword.other.verb.sql
---                                 ^^^^^^^ keyword.other.sql
+--                                 ^^^^^^^ keyword.other.noun.sql
 --                                         ^^ keyword.other.sql
 --                                            ^^^^^ string.quoted.single.sql
 --                                                  ^^^^ keyword.other.sql
@@ -1217,7 +1217,7 @@ ALTER AVAILABILITY GROUP ag REMOVE REPLICA ON 'srv';
 --                                            ^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.string.sql
 --                                                 ^ - meta.statement - meta.availability-group
 --                          ^^^^^^ keyword.other.verb.sql
---                                 ^^^^^^^ keyword.other.sql
+--                                 ^^^^^^^ keyword.other.noun.sql
 --                                         ^^ keyword.other.sql
 --                                            ^^^^^ string.quoted.single.sql
 
@@ -1542,7 +1542,7 @@ ADD VALUE
 -- <- meta.statement.alter.sql meta.key.sql keyword.other.verb.sql
 --^^^^^^^ meta.statement.alter.sql meta.key.sql
 --^ keyword.other.verb.sql
---  ^^^^^ keyword.other.sql
+--  ^^^^^ keyword.other.noun.sql
 (
 -- <- meta.statement.alter.sql meta.key.sql meta.group.sql punctuation.section.group.begin.sql
     COLUMN_MASTER_KEY = MyCMK2,
@@ -1583,7 +1583,7 @@ ALTER COLUMN ENCRYPTION KEY MyCEK DROP VALUE (COLUMN_MASTER_KEY = MyCMK);
 --                      ^^^ keyword.other.noun.sql
 --                          ^^^^^ meta.other-name.sql
 --                                ^^^^ keyword.other.verb.sql
---                                     ^^^^^ keyword.other.sql
+--                                     ^^^^^ keyword.other.noun.sql
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                              ^ keyword.operator.assignment.sql
@@ -3582,7 +3582,7 @@ ALTER EXTERNAL LANGUAGE Java REMOVE PLATFORM WINDOWS;
 --             ^^^^^^^^ keyword.other.noun.sql
 --                      ^^^^ meta.other-name.sql
 --                           ^^^^^^ keyword.other.verb.sql
---                                  ^^^^^^^^ keyword.other.tsql
+--                                  ^^^^^^^^ keyword.other.noun.sql
 --                                           ^^^^^^^ constant.language.tsql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -3596,7 +3596,7 @@ ALTER EXTERNAL LANGUAGE l REMOVE PLATFORM;
 --             ^^^^^^^^ keyword.other.noun.sql
 --                      ^ meta.other-name.sql
 --                        ^^^^^^ keyword.other.verb.sql
---                               ^^^^^^^^ keyword.other.tsql
+--                               ^^^^^^^^ keyword.other.noun.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER EXTERNAL LANGUAGE <name> (one word per line)
@@ -4164,8 +4164,8 @@ ALTER FULLTEXT INDEX ON t ADD (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTI
 --                        ^^^ keyword.other.verb.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.column-name.sql
---                               ^^^^ keyword.other.sql
---                                    ^^^^^^ keyword.other.sql
+--                               ^^^^ keyword.other.noun.sql
+--                                    ^^^^^^ keyword.other.noun.sql
 --                                           ^ meta.column-name.sql
 --                                             ^^^^^^^^ keyword.other.sql
 --                                                           ^^^^^^^^^^^^^^^^^^^^^ keyword.other.sql
@@ -4878,7 +4878,7 @@ ALTER RESOURCE GOVERNOR RESET STATISTICS ;
 --                                       ^ - meta.statement - meta.resource-governor
 --             ^^^^^^^^ keyword.other.noun.sql
 --                      ^^^^^ keyword.other.verb.sql
---                            ^^^^^^^^^^ keyword.other.sql
+--                            ^^^^^^^^^^ keyword.other.noun.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER RESOURCE GOVERNOR WITH ( CLASSIFIER_FUNCTION = <schema name> . <function name> ) ;
@@ -4953,7 +4953,7 @@ ALTER
 -- <- meta.statement.alter.sql meta.resource-governor.sql
 --^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
 --            ^ - meta.statement - meta.resource-governor
---  ^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^ keyword.other.noun.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- ALTER RESOURCE GOVERNOR RECONFIGURE (unterminated)
@@ -4988,7 +4988,7 @@ ALTER RESOURCE GOVERNOR RESET STATISTICS
 --^^^^ meta.statement.alter.sql - meta.statement.reconfigure - meta.resource-governor
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.statement.reconfigure
 --                      ^^^^^ keyword.other.verb.sql
---                            ^^^^^^^^^^ keyword.other.sql
+--                            ^^^^^^^^^^ keyword.other.noun.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter - meta.resource-governor
 --^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.resource-governor
@@ -5252,7 +5252,7 @@ ALTER ROLE Sales ADD MEMBER Barry;
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^ meta.role-name.sql
 --               ^^^ keyword.other.verb.sql
---                   ^^^^^^ keyword.other.sql
+--                   ^^^^^^ keyword.other.noun.sql
 --                          ^^^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -5266,7 +5266,7 @@ ALTER ROLE Sales DROP MEMBER Barry;
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^ meta.role-name.sql
 --               ^^^^ keyword.other.verb.sql
---                    ^^^^^^ keyword.other.sql
+--                    ^^^^^^ keyword.other.noun.sql
 --                           ^^^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -5280,7 +5280,7 @@ ALTER ROLE r DROP MEMBER u;
 --    ^^^^ keyword.other.noun.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.verb.sql
---                ^^^^^^ keyword.other.sql
+--                ^^^^^^ keyword.other.noun.sql
 --                       ^ meta.role-name.sql
 --                        ^ punctuation.terminator.statement.sql
 
@@ -5299,7 +5299,7 @@ ALTER ROLE r
     MEMBER
 -- <- meta.statement.alter.sql meta.role.sql
 --^^^^^^^^ meta.statement.alter.sql meta.role.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ keyword.other.noun.sql
     u;
 -- <- meta.statement.alter.sql meta.role.sql
 --^^^ meta.statement.alter.sql meta.role.sql
@@ -5461,7 +5461,7 @@ ALTER SECURITY POLICY rls.SecPol
 --                                ^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql meta.function-call.arguments.sql meta.group.sql
 --                                         ^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.function-call - meta.group
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^ keyword.other.sql
+--      ^^^^^^ keyword.other.noun.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^ variable.namespace.sql
 --                          ^ punctuation.accessor.dot.sql
@@ -5478,7 +5478,7 @@ ALTER SECURITY POLICY rls.SecPol
 -- <- meta.statement.alter.sql meta.security-policy.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --  ^^^^ keyword.other.verb.sql
---       ^^^^^^ keyword.other.sql
+--       ^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ keyword.other.noun.sql
 --                        ^^ keyword.other.sql
 --                           ^^^ meta.database-name.sql
@@ -5493,7 +5493,7 @@ ALTER SECURITY POLICY rls.SecPol
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.function-call - meta.group
 --                                                                    ^ - meta.statement - meta.security-policy
 --  ^^^^^ keyword.other.verb.sql
---        ^^^^^ keyword.other.sql
+--        ^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ keyword.other.noun.sql
 --                        ^^^ variable.namespace.sql
 --                           ^ punctuation.accessor.dot.sql
@@ -5544,7 +5544,7 @@ ALTER SECURITY POLICY pol2 DROP BLOCK PREDICATE ON dbo.t
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                    ^^^^ meta.other-name.sql
 --                         ^^^^ keyword.other.verb.sql
---                              ^^^^^ keyword.other.sql
+--                              ^^^^^ keyword.other.noun.sql
 --                                                 ^^^ meta.database-name.sql
 --                                                    ^ punctuation.accessor.dot.sql
 --                                                     ^ meta.table-name.sql
@@ -5575,7 +5575,7 @@ ALTER SECURITY POLICY pol1 ADD FILTER;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                                   ^ - meta.statement - meta.security-policy
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^ keyword.other.sql
+--                             ^^^^^^ keyword.other.noun.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER SECURITY POLICY <security policy name> DROP FILTER PREDICATE (incomplete)
@@ -6058,7 +6058,7 @@ ALTER SERVER ROLE Production ADD MEMBER Ted;
 --           ^^^^ keyword.other.noun.sql
 --                ^^^^^^^^^^ meta.role-name.sql
 --                           ^^^ keyword.other.verb.sql
---                               ^^^^^^ keyword.other.sql
+--                               ^^^^^^ keyword.other.noun.sql
 --                                      ^^^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
@@ -6072,7 +6072,7 @@ ALTER SERVER ROLE Production DROP MEMBER [adventure-works\roberto0];
 --           ^^^^ keyword.other.noun.sql
 --                ^^^^^^^^^^ meta.role-name.sql
 --                           ^^^^ keyword.other.verb.sql
---                                ^^^^^^ keyword.other.sql
+--                                ^^^^^^ keyword.other.noun.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVER ROLE <server role name> WITH NAME = <new server role name>
@@ -8643,8 +8643,8 @@ ALTER CERTIFICATE c REMOVE PRIVATE KEY;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.certificate.sql
 --                                    ^ - meta.statement - meta.certificate
 --                  ^^^^^^ keyword.other.verb.sql
---                         ^^^^^^^ keyword.other.sql - keyword.other.verb
---                                 ^^^ keyword.other.sql - keyword.other.verb
+--                         ^^^^^^^ keyword.other.noun.sql - keyword.other.verb
+--                                 ^^^ keyword.other.noun.sql - keyword.other.verb
 
 -- ALTER TABLE <table name> ENABLE (incomplete)
 ALTER TABLE t ENABLE
@@ -10057,7 +10057,7 @@ BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120;
 --                                         ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^^^ keyword.other.tsql
+--                 ^^^^^ keyword.other.noun.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^ variable.other.sql
 --                          ^ punctuation.section.group.end.sql
@@ -10076,7 +10076,7 @@ BEGIN CONVERSATION
   TIMER
 -- <- meta.statement.conversation.sql
 --^^^^^ meta.statement.conversation.sql
---^^^^^ keyword.other.tsql
+--^^^^^ keyword.other.noun.sql
   (@h)
 -- <- meta.statement.conversation.sql - meta.group
 --^^^^ meta.statement.conversation.sql meta.group.sql
@@ -10129,7 +10129,7 @@ BEGIN CONVERSATION TIMER (@h);
 --    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
 --                       ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
 --                           ^ - meta.statement - meta.block - meta.group
---                 ^^^^^ keyword.other.tsql
+--                 ^^^^^ keyword.other.noun.sql
 --                       ^ punctuation.section.group.begin.sql
 --                          ^ punctuation.section.group.end.sql
 --                           ^ punctuation.terminator.statement.sql
@@ -10278,7 +10278,7 @@ CONVERSATION TIMER (@h) TIMEOUT = 10;
 --                     ^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
 --                                  ^ - meta.statement - meta.block
 --^^^^^^^^^^ keyword.other.noun.sql
---           ^^^^^ keyword.other.tsql
+--           ^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ variable.other.sql punctuation.definition.variable.sql
 --                   ^ variable.other.sql
@@ -11151,7 +11151,7 @@ CREATE AVAILABILITY GROUP ag WITH (DB_FAILOVER = ON) FOR DATABASE db1, db2 REPLI
 --                                                                ^^^ meta.database-name.sql
 --                                                                   ^ punctuation.separator.sequence.sql
 --                                                                     ^^^ meta.database-name.sql
---                                                                         ^^^^^^^ keyword.other.sql
+--                                                                         ^^^^^^^ keyword.other.noun.sql
 --                                                                                 ^^ keyword.other.sql
 --                                                                                    ^^^^^^ string.quoted.single.sql
 --                                                                                                 ^^^^^^^^^^^^ variable.parameter.sql
@@ -11188,7 +11188,7 @@ FOR
 -- <- meta.statement.create.sql meta.availability-group.sql keyword.other.sql
 --^ meta.statement.create.sql meta.availability-group.sql
 REPLICA
--- <- meta.statement.create.sql meta.availability-group.sql keyword.other.sql
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.noun.sql
 --^^^^^ meta.statement.create.sql meta.availability-group.sql
 ON 'srv1' WITH (PRIMARY_ROLE (READ_ONLY_ROUTING_LIST = ('srv2', 'srv3')))
 -- <- meta.statement.create.sql meta.availability-group.sql keyword.other.sql
@@ -12379,7 +12379,7 @@ CREATE DATABASE s ON (NAME = n, FILENAME = 'f.ss') AS SNAPSHOT OF d;
 --                                                                 ^ - meta.statement - meta.schema
 --              ^ entity.name.struct.database.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
---                                                    ^^^^^^^^ keyword.other.sql
+--                                                    ^^^^^^^^ keyword.other.noun.sql
 --                                                             ^^ keyword.other.sql
 --                                                                ^ meta.database-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
@@ -12414,7 +12414,7 @@ CREATE DATABASE d AS
 --              ^ entity.name.struct.database.sql
 --                ^^ keyword.operator.assignment.as.sql
 COPY
--- <- meta.statement.create.sql meta.schema.sql keyword.other.sql
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.noun.sql
 --^^ meta.statement.create.sql meta.schema.sql
 OF srv.db;
 -- <- meta.statement.create.sql meta.schema.sql keyword.other.sql
@@ -14681,7 +14681,7 @@ CREATE FULLTEXT STOPLIST sl FROM SYSTEM
 --^^^^^ meta.statement.create.sql - meta.fulltext-stoplist
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
 --                          ^^^^ keyword.other.sql
---                               ^^^^^^ keyword.other.sql
+--                               ^^^^^^ keyword.other.noun.sql
 STOPLIST AUTHORIZATION dbo;
 -- <- meta.statement.create.sql meta.fulltext-stoplist.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
@@ -15739,7 +15739,7 @@ CREATE FULLTEXT INDEX ON t KEY INDEX pk;
 --              ^^^^^ keyword.other.noun.sql
 --                    ^^ keyword.other.sql
 --                       ^ meta.table-name.sql
---                         ^^^ keyword.other.sql
+--                         ^^^ keyword.other.noun.sql
 --                             ^^^^^ keyword.other.noun.sql
 --                                   ^^ meta.index-name.sql
 
@@ -15765,8 +15765,8 @@ CREATE FULLTEXT INDEX ON t (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTICS,
 --                                                                                                   ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.string
 --                         ^ punctuation.section.group.begin.sql
 --                          ^ meta.column-name.sql
---                            ^^^^ keyword.other.sql
---                                 ^^^^^^ keyword.other.sql
+--                            ^^^^ keyword.other.noun.sql
+--                                 ^^^^^^ keyword.other.noun.sql
 --                                        ^ meta.column-name.sql
 --                                          ^^^^^^^^ keyword.other.sql
 --                                                   ^^^^ constant.numeric.value.sql
@@ -15777,7 +15777,7 @@ CREATE FULLTEXT INDEX ON t (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTICS,
 --                                                                                          ^^^^^^^^^ string.quoted.single.sql
 --                                                                                                   ^ punctuation.section.group.end.sql
 KEY INDEX pk ON (cat, FILEGROUP fg)
--- <- meta.statement.create.sql meta.index.sql keyword.other.sql - meta.group
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql - meta.group
 --^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --              ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --  ^^^^^ keyword.other.noun.sql
@@ -18104,7 +18104,7 @@ ADD FILTER PREDICATE [rls].[fn_securitypredicate]([CustomerId])
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.function-call - meta.group
 --                         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.identifier.sql - meta.group
 --                                               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.arguments.sql meta.group.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ keyword.other.noun.sql
 --         ^^^^^^^^^ keyword.other.noun.sql
 --                   ^^^^^ variable.namespace.sql
 --                        ^ punctuation.accessor.dot.sql
@@ -18137,7 +18137,7 @@ CREATE SECURITY POLICY rls.SecPol
 --                                                ^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.arguments.sql meta.group.sql
 --                                                          ^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.function-call - meta.group
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^ keyword.other.sql
+--      ^^^^^^ keyword.other.noun.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^ variable.namespace.sql
 --                          ^ punctuation.accessor.dot.sql
@@ -18156,7 +18156,7 @@ CREATE SECURITY POLICY rls.SecPol
 --                                               ^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.arguments.sql meta.group.sql
 --                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.function-call - meta.group
 --  ^^^ keyword.other.verb.sql
---      ^^^^^ keyword.other.sql
+--      ^^^^^ keyword.other.noun.sql
 --            ^^^^^^^^^ keyword.other.noun.sql
 --                      ^^^ variable.namespace.sql
 --                         ^ punctuation.accessor.dot.sql
@@ -20946,7 +20946,7 @@ ALTER ROLE "db_datareader" ADD MEMBER "some-name-here";
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^^^^^^^^^^ meta.role-name.sql
 --                         ^^^ keyword.other.verb.sql
---                             ^^^^^^ keyword.other.sql
+--                             ^^^^^^ keyword.other.noun.sql
 --                                    ^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                    ^ punctuation.definition.identifier.begin.sql
 --                                                   ^ punctuation.definition.identifier.end.sql

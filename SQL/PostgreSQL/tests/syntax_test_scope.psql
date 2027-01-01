@@ -378,7 +378,7 @@ ALLOCATE DESCRIPTOR d ;
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql
 --                    ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
---       ^^^^^^^^^^ keyword.other.sql
+--       ^^^^^^^^^^ keyword.other.noun.sql
 --                  ^ meta.other-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -913,7 +913,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA s, t GRANT SELECT ON TABLES TO
 --                                                                                     ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.sql
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^ keyword.other.noun.sql
 --                                ^^^^^ meta.role-name.sql
@@ -938,7 +938,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS FROM PUBLIC;
 --                                                          ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.sql
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^^^^ keyword.other.verb.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^ keyword.other.sql
@@ -963,7 +963,7 @@ ALTER DEFAULT PRIVILEGES FOR;
 --                          ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.sql
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -974,7 +974,7 @@ ALTER DEFAULT PRIVILEGES IN;
 --                         ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.sql
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -1083,7 +1083,7 @@ ALTER DEFAULT PRIVILEGES GRANT ALL PRIVILEGES ON FUNCTIONS TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql
 --                                                             ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^^^ keyword.other.verb.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
@@ -1156,7 +1156,7 @@ ALTER DEFAULT PRIVILEGES GRANT ALL PRIVILEGES ON TYPES TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql
 --                                                         ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^^^ keyword.other.verb.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
@@ -1187,7 +1187,7 @@ ALTER DEFAULT PRIVILEGES GRANT ALL PRIVILEGES ON SEQUENCES TO GROUP r, PUBLIC WI
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql
 --                                                                                             ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^^^ keyword.other.verb.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
@@ -1244,7 +1244,7 @@ ALTER DEFAULT PRIVILEGES GRANT ALL PRIVILEGES ON SCHEMAS TO GROUP r, PUBLIC WITH
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql
 --                                                                                           ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^^^ keyword.other.verb.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
@@ -1262,7 +1262,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL PRIVILEGES ON SEQUENCES FROM GROUP r, PUBLIC
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.revoke
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.revoke.sql
 --                                                                                      ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^^^ keyword.other.noun.sql
 --                                                               ^^^^^ keyword.other.noun.sql
@@ -1277,7 +1277,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL PRIVILEGES ON SCHEMAS FROM GROUP r, PUBLIC C
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.revoke
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.revoke.sql
 --                                                                                    ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^^^ keyword.other.noun.sql
 --                                                             ^^^^^ keyword.other.noun.sql
@@ -1292,7 +1292,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL PRIVILEGES ON LARGE OBJECTS FROM GROUP r, PU
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.revoke
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.revoke.sql
 --                                                                                          ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                   ^^^^^ keyword.other.noun.sql
@@ -1323,7 +1323,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL PRIVILEGES ON TYPES FROM GROUP r, PUBLIC CAS
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.revoke
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.revoke.sql
 --                                                                                  ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^^^ keyword.other.noun.sql
 --                                                           ^^^^^ keyword.other.noun.sql
@@ -1359,7 +1359,7 @@ ALTER DEFAULT PRIVILEGES GRANT ALL PRIVILEGES ON TABLES TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql
 --                                                          ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
 --                                                          ^ punctuation.terminator.statement.sql
@@ -1371,7 +1371,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL PRIVILEGES ON TABLES FROM r;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.revoke
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.revoke.sql
 --                                                             ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^^^ keyword.other.noun.sql
 --                                                             ^ punctuation.terminator.statement.sql
@@ -1383,7 +1383,7 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL PRIVILEGES ON FUNCTIONS FROM r CASCADE;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.revoke
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.revoke.sql
 --                                                                        ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                                  ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                 ^^^^^^^ keyword.other.sql
 --                                                                        ^ punctuation.terminator.statement.sql
@@ -1395,7 +1395,7 @@ ALTER DEFAULT PRIVILEGES GRANT ALL PRIVILEGES ON LARGE OBJECTS TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql
 --                                                                 ^ - meta.statement
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.noun.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                 ^ punctuation.terminator.statement.sql
@@ -21649,7 +21649,7 @@ DISCARD PLANS;
 --^^^^^^^^^^^ meta.statement.maintenance.sql
 --           ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
---      ^^^^^ keyword.other.sql
+--      ^^^^^ keyword.other.noun.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- DISCARD SEQUENCES
@@ -21658,7 +21658,7 @@ DISCARD SEQUENCES;
 --^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
 --               ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
---      ^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- DISCARD TEMPORARY
@@ -21667,7 +21667,7 @@ DISCARD TEMPORARY;
 --^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
 --               ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
---      ^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- DISCARD TEMP
@@ -21676,7 +21676,7 @@ DISCARD TEMP;
 --^^^^^^^^^^ meta.statement.maintenance.sql
 --          ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
---      ^^^^ keyword.other.sql
+--      ^^^^ keyword.other.noun.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- DISCARD
@@ -21691,7 +21691,7 @@ DISCARD
 -- <- meta.statement.maintenance.sql
 --^^^^^ meta.statement.maintenance.sql
 PLANS;
--- <- meta.statement.maintenance.sql keyword.other.sql
+-- <- meta.statement.maintenance.sql keyword.other.noun.sql
 --^^^ meta.statement.maintenance.sql
 --   ^ - meta.statement
 --   ^ punctuation.terminator.statement.sql
@@ -26985,7 +26985,7 @@ GET DESCRIPTOR d :n = COUNT ;
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                          ^ - meta.statement
---  ^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.other-name.sql
 --               ^^ variable.parameter.sql
 --               ^ punctuation.definition.variable.sql
@@ -26998,10 +26998,10 @@ GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
 -- <- meta.statement.get.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                                 ^ - meta.statement
---  ^^^ keyword.other.sql
---      ^^^^^^^^^^ keyword.other.sql
+--  ^^^ keyword.other.noun.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ meta.other-name.sql
---                   ^^^^^ keyword.other.sql
+--                   ^^^^^ keyword.other.noun.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^^ variable.parameter.sql
 --                           ^ punctuation.definition.variable.sql
@@ -27035,7 +27035,7 @@ DO $$ BEGIN GET DIAGNOSTICS n = ROW_COUNT ; GET STACKED DIAGNOSTICS n := PG_EXCE
 --                                                                                                   ^ meta.statement.do.sql - meta.block
 --                                                                                                    ^ - meta.statement
 --          ^^^ keyword.other.verb.sql
---              ^^^^^^^^^^^ keyword.other.sql
+--              ^^^^^^^^^^^ keyword.other.noun.sql
 --                              ^^^^^^^^^ variable.language.diagnostics.sql
 --                                          ^^^ keyword.other.verb.sql
 --                                              ^^^^^^^ keyword.other.sql
