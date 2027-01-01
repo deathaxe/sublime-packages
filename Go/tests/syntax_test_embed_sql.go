@@ -120,6 +120,14 @@ q = `SELECT [a] FROM t WHERE c = @p1 AND d = '%s'`
 //          ^ punctuation.definition.identifier.begin.sql
 //                               ^ punctuation.definition.variable
 
+// verbs and actions within T-SQL strings, delimited names and comments
+//language=t-sql
+q = `SELECT '%s', '{{.a}}' FROM [%s] /* {{.b}} */`
+//           ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.go
+//                 ^^^^^^ meta.string.sql meta.interpolation.go
+//                               ^^ constant.other.placeholder.go
+//                                      ^^^^^^ comment.block.sql meta.interpolation.go
+
 // ----------------------------------------------------------------------------
 // Templates
 // ----------------------------------------------------------------------------
