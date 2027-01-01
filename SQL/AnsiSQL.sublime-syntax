@@ -979,6 +979,113 @@ contexts:
     - include: get-descriptor
     - include: get-diagnostics
 
+###[ SET STATEMENTS ]##########################################################
+
+  maybe-set-target:
+    # see <set statement>
+    - meta_prepend: true
+    - include: set-assignment-target-list
+    - include: set-catalog
+    - include: set-collation
+    - include: set-transform-group
+    - include: set-connection
+    - include: set-constraints
+    - include: set-descriptor
+    - include: set-names
+    - include: set-path
+    - include: set-role
+    - include: set-schema
+    - include: set-scope-modifiers
+    - include: set-time-zone
+    - include: set-transaction
+
+###[ SET CATALOG STATEMENTS ]##################################################
+
+  set-catalog:
+    # <set catalog statement> ::= SET <catalog name characteristic>
+    # <catalog name characteristic> ::= CATALOG <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-catalog-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#catalog-name-characteristic
+    - match: \b(?i:catalog)\b
+      scope: variable.parameter.sql
+      pop: 1
+
+###[ SET COLLATION STATEMENTS ]################################################
+
+  set-collation:
+    # <set session collation statement> ::= SET COLLATION <collation specification>
+    #   [ FOR <character set specification list> ]
+    # <collation specification> ::= <simple value specification>
+    #   | SET NO COLLATION [ FOR <character set specification list> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-collation-statement
+    - match: \b(?i:collation)\b
+      scope: variable.parameter.sql
+      set:
+        - maybe-character-set-for-clause
+        - maybe-simple-value
+    - match: \b(?i:no)\b
+      scope: storage.modifier.sql
+      set: maybe-no-collation-keyword
+
+  maybe-no-collation-keyword:
+    - match: \b(?i:collation)\b
+      scope: variable.parameter.sql
+      set: maybe-character-set-for-clause
+    - include: else-pop
+
+  maybe-character-set-for-clause:
+    # <character set specification list> ::= <character set name>
+    #   [ { , <character set name> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-specification-list
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-other-name-sequence
+        - maybe-other-name
+    - include: else-pop
+
+###[ SET MULTIPLE ASSIGNMENT STATEMENTS ]######################################
+
+  set-assignment-target-list:
+    # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
+    # <assignment target list> ::= ( <assignment target> [ { , <assignment target> }... ] )
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-target-list
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-assignment-target-list
+
+  inside-assignment-target-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - include: comments
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: variable-names
+
+###[ SET TRANSFORM GROUP STATEMENTS ]##########################################
+
+  set-transform-group:
+    # <set transform group statement> ::= SET <transform group characteristic>
+    # <transform group characteristic> ::= DEFAULT TRANSFORM GROUP <expression>
+    #   | TRANSFORM GROUP FOR TYPE <user-defined type name> <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transform-group-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-characteristic
+    - match: \b(?i:default)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:transform)\b
+      scope: variable.parameter.sql
+      set: maybe-set-transform-group-keyword
+
+  maybe-set-transform-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.noun.sql
+      set:
+        - expect-transform-group-name
+        - maybe-group-specification-for-type
+    - include: else-pop
+
 ###[ EXPRESSIONS ]#############################################################
 
   expressions-except-column-names:

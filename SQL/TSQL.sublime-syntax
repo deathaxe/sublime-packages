@@ -6448,6 +6448,7 @@ contexts:
     # anything else: a SET statement following an unterminated ALTER TABLE
     - match: (?=\S)
       set:
+        - set-meta
         - inside-set-statement
         - maybe-set-target
 
@@ -8229,39 +8230,59 @@ contexts:
     # <set statement> ::= SET <set option> { ON | OFF }
     #   | SET <local variable> [ . <property name> ] { = | += | -= | *= | /= | %= | &= | ^= | '|=' }
     #   <expression>
-    # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER
-    #   | SHOWPLAN_ALL | SHOWPLAN_TEXT | SHOWPLAN_XML | XACT_ABORT | ...
-    # <set statistics statement> ::= SET STATISTICS <statistics option> [ , ... ] { ON | OFF }
-    # <statistics option> ::= IO | TIME | XML | PROFILE
-    # <set offsets statement> ::= SET OFFSETS <offset keyword> [ , ... ] { ON | OFF }
-    # <offset keyword> ::= SELECT | FROM | ORDER | TABLE | PROCEDURE | STATEMENT | PARAM
-    #   | EXECUTE
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
     - meta_prepend: true
-    - match: \b{{set_switches}}\b
-      scope: variable.parameter.sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
-    - match: \b(?i:statistics)\b
-      scope: variable.parameter.sql
-      push: tsql-maybe-statistics-option-list
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
-    - match: \b(?i:offsets)\b
-      scope: variable.parameter.sql
-      push: tsql-maybe-offset-keyword-list
-    # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-identity-insert-transact-sql
-    - match: \b(?i:identity_insert)\b
-      scope: variable.parameter.sql
-      push: expect-table-name
-    - match: \b(?i:deadlock_priority)\b
-      scope: variable.parameter.sql
-      set: tsql-maybe-deadlock-priority
+    - include: tsql-set-deadlock-priority
+    - include: tsql-set-identity-insert
+    - include: tsql-set-offsets
+    - include: tsql-set-statistics
+    - include: tsql-set-switches
+    - include: set-transaction
     - include: onoff-constants
     - include: tsql-variables
     - match: =(?!=)
       scope: keyword.operator.assignment.sql
     - include: comma-separators
+
+  tsql-set-deadlock-priority:
+    # see <set statement>
+    - match: \b(?i:deadlock_priority)\b
+      scope: variable.parameter.sql
+      set: tsql-maybe-deadlock-priority
+
+  tsql-set-identity-insert:
+    # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-identity-insert-transact-sql
+    - match: \b(?i:identity_insert)\b
+      scope: variable.parameter.sql
+      push: expect-table-name
+
+  tsql-set-offsets:
+    # <set offsets statement> ::= SET OFFSETS <offset keyword> [ , ... ] { ON | OFF }
+    # <offset keyword> ::= SELECT | FROM | ORDER | TABLE | PROCEDURE | STATEMENT | PARAM
+    #   | EXECUTE
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
+    - match: \b(?i:offsets)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-offset-keyword-list
+
+  tsql-set-statistics:
+    # <set statistics statement> ::= SET STATISTICS <statistics option> [ , ... ] { ON | OFF }
+    # <statistics option> ::= IO | TIME | XML | PROFILE
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-statistics-option-list
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
+
+  tsql-set-switches:
+    # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER
+    #   | SHOWPLAN_ALL | SHOWPLAN_TEXT | SHOWPLAN_XML | XACT_ABORT | ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
+    - match: \b{{set_switches}}\b
+      scope: variable.parameter.sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
 
 ###[ TEXT STATEMENTS ]#########################################################
 

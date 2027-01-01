@@ -40619,6 +40619,115 @@ SET RECOMMENDATIONS ON;
 --                  ^^ constant.language.boolean.true.sql
 --                    ^ punctuation.terminator.statement.sql
 
+-- SET CATALOG <value specification> (no statement of this dialect)
+SET CATALOG 'c';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^^ meta.statement.set.sql - meta.string
+--          ^^^ meta.statement.set.sql meta.string.sql
+--             ^ - meta.statement - meta.string
+--  ^^^^^^^ - variable.parameter
+
+-- SET SCHEMA <value specification> (no statement of this dialect)
+SET SCHEMA 's';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^ meta.statement.set.sql - meta.string
+--         ^^^ meta.statement.set.sql meta.string.sql
+--            ^ - meta.statement - meta.string
+--  ^^^^^^ - variable.parameter
+
+-- SET NAMES <value specification> (no statement of this dialect)
+SET NAMES 'n';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^ meta.statement.set.sql - meta.string
+--        ^^^ meta.statement.set.sql meta.string.sql
+--           ^ - meta.statement - meta.string
+--  ^^^^^ - variable.parameter
+
+-- SET PATH <value specification> (no statement of this dialect)
+SET PATH 'p';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^ meta.statement.set.sql - meta.string
+--       ^^^ meta.statement.set.sql meta.string.sql
+--          ^ - meta.statement - meta.string
+--  ^^^^ - variable.parameter
+
+-- SET TIME ZONE <set time zone value> (no statement of this dialect)
+SET TIME ZONE LOCAL;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--  ^^^^ - variable.parameter
+--       ^^^^ - variable.parameter
+
+-- SET ROLE <role specification> (no statement of this dialect)
+SET ROLE NONE;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^ meta.statement.set.sql
+--           ^ - meta.statement
+--  ^^^^ - variable.parameter
+
+-- SET CONSTRAINTS <constraint name list> { DEFERRED | IMMEDIATE } (no statement of this dialect)
+SET CONSTRAINTS ALL DEFERRED;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                          ^ - meta.statement
+--  ^^^^^^^^^^^ - keyword.other
+--                  ^^^^^^^^ - storage.modifier
+
+-- SET COLLATION <collation specification> (no statement of this dialect)
+SET COLLATION c;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^ meta.statement.set.sql
+--             ^ - meta.statement
+--  ^^^^^^^^^ - variable.parameter
+
+-- SET TRANSFORM GROUP FOR TYPE <type> <value> (no statement of this dialect)
+SET TRANSFORM GROUP FOR TYPE t 'g';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.string
+--                             ^^^ meta.statement.set.sql meta.string.sql
+--                                ^ - meta.statement - meta.string
+--  ^^^^^^^^^ - variable.parameter
+--            ^^^^^ - keyword.other.noun
+
+-- SET CONNECTION <connection object> (no statement of this dialect)
+SET CONNECTION DEFAULT;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                    ^ - meta.statement
+--  ^^^^^^^^^^ - keyword
+
+-- SET DESCRIPTOR <descriptor name> <set descriptor information> (no statement of this dialect)
+SET DESCRIPTOR d COUNT = 2;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                        ^ - meta.statement
+--  ^^^^^^^^^^ - keyword
+
+-- SET SESSION CHARACTERISTICS AS <session characteristic list> (no statement of this dialect)
+SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                                  ^ - meta.statement
+--          ^^^^^^^^^^^^^^^ - keyword
+
+-- SET LOCAL <configuration> (no statement of this dialect)
+SET LOCAL a = 1;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^ meta.statement.set.sql
+--             ^ - meta.statement
+--  ^^^^^ - storage.modifier
+
+-- SET <local variable> = <expression> (behind an unterminated ALTER TABLE)
+ALTER TABLE t
+SET @x = 1;
+-- <- meta.statement.alter.sql meta.table.sql - meta.statement.set
+--^^ meta.statement.alter.sql meta.table.sql - meta.statement.set
+--  ^^^^^^ meta.statement.alter.sql meta.table.sql meta.statement.set.sql
+--        ^ - meta.statement - meta.table
+--   ^ variable.other.sql
+--     ^ keyword.operator.assignment.sql
+
 -- ----------------------------------------------------------------------------
 -- SETUSER statements
 -- ----------------------------------------------------------------------------

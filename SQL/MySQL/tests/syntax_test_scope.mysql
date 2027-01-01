@@ -39804,6 +39804,89 @@ SET SESSION authorization = 1;
 --                           ^ - meta.statement
 --          ^^^^^^^^^^^^^ variable.other.sql
 
+-- SET CATALOG <value specification> (no statement of this dialect)
+SET CATALOG 'c';
+-- <- meta.statement.set.sql - meta.string
+-- ^^^^^^^^^ meta.statement.set.sql - meta.string
+--          ^^^ meta.statement.set.sql meta.string.sql
+--             ^ - meta.statement - meta.string
+--  ^^^^^^^ - variable.parameter
+
+-- SET SCHEMA <value specification> (no statement of this dialect)
+SET SCHEMA 's';
+-- <- meta.statement.set.sql - meta.string
+-- ^^^^^^^^ meta.statement.set.sql - meta.string
+--         ^^^ meta.statement.set.sql meta.string.sql
+--            ^ - meta.statement - meta.string
+--  ^^^^^^ - variable.parameter
+
+-- SET TIME ZONE <set time zone value> (no statement of this dialect)
+SET TIME ZONE LOCAL;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--  ^^^^ - variable.parameter
+--       ^^^^ - variable.parameter
+
+-- SET CONSTRAINTS <constraint name list> { DEFERRED | IMMEDIATE } (no statement of this dialect)
+SET CONSTRAINTS ALL DEFERRED;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                          ^ - meta.statement
+--  ^^^^^^^^^^^ - keyword.other
+--                  ^^^^^^^^ - storage.modifier
+
+-- SET COLLATION <collation specification> (no statement of this dialect)
+SET COLLATION c;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^ meta.statement.set.sql
+--             ^ - meta.statement
+--  ^^^^^^^^^ - variable.parameter
+
+-- SET TRANSFORM GROUP FOR TYPE <type> <value> (no statement of this dialect)
+SET TRANSFORM GROUP FOR TYPE t 'g';
+-- <- meta.statement.set.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.string
+--                             ^^^ meta.statement.set.sql meta.string.sql
+--                                ^ - meta.statement - meta.string
+--  ^^^^^^^^^ - variable.parameter
+--            ^^^^^ - keyword.other.noun
+
+-- SET CONNECTION <connection object> (no statement of this dialect)
+SET CONNECTION DEFAULT;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                    ^ - meta.statement
+--  ^^^^^^^^^^ - keyword
+
+-- SET DESCRIPTOR <descriptor name> <set descriptor information> (no statement of this dialect)
+SET DESCRIPTOR d COUNT = 2;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                        ^ - meta.statement
+--  ^^^^^^^^^^ - keyword
+
+-- SET SESSION CHARACTERISTICS AS <session characteristic list> (no statement of this dialect)
+SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                                  ^ - meta.statement
+--          ^^^^^^^^^^^^^^^ - keyword
+
+-- SET CHARSET <character set name>
+SET CHARSET utf8mb4;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--          ^^^^^^^ constant.other.sql
+
+-- SET CHARACTER SET <character set name>
+SET CHARACTER SET utf8mb4;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
+--                ^^^^^^^ constant.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------

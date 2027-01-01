@@ -8391,6 +8391,33 @@ SELECT writetime();
 --     ^^^^^^^^^^^ - variable.function
 
 -- ----------------------------------------------------------------------------
+-- SET statements
+-- ----------------------------------------------------------------------------
+
+-- SET ROLE <role specification> (no statement of this dialect)
+SET ROLE NONE;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^ meta.statement.set.sql
+--           ^ - meta.statement
+--  ^^^^ - variable.parameter
+
+-- SET SCHEMA <value specification> (no statement of this dialect)
+SET SCHEMA 's';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^ meta.statement.set.sql - meta.string
+--         ^^^ meta.statement.set.sql meta.string.sql
+--            ^ - meta.statement - meta.string
+--  ^^^^^^ - variable.parameter
+
+-- SET TRANSACTION <transaction characteristics> (no statement of this dialect)
+SET TRANSACTION READ ONLY;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
+--  ^^^^^^^^^^^ - keyword
+--              ^^^^ - constant
+
+-- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
 

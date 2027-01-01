@@ -28257,6 +28257,98 @@ SET CATALOG :c INDICATOR :i;
 --                       ^ variable.parameter.sql punctuation.definition.variable.sql
 --                        ^ variable.parameter.sql
 
+-- SET CATALOG <expression> (a catalog spelled like the keyword)
+SET CATALOG catalog;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--          ^^^^^^^ - variable.parameter
+
+-- SET SCHEMA <expression> (a schema spelled like the keyword)
+SET SCHEMA schema;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^ meta.statement.set.sql
+--               ^ - meta.statement
+--         ^^^^^^ - variable.parameter
+
+-- SET NAMES <expression> (a character set spelled like the keyword)
+SET NAMES names;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^ meta.statement.set.sql
+--             ^ - meta.statement
+--        ^^^^^ - variable.parameter
+
+-- SET PATH <expression> (a path spelled like the keyword)
+SET PATH path;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^ meta.statement.set.sql
+--           ^ - meta.statement
+--       ^^^^ - variable.parameter
+
+-- SET CONNECTION <connection name>
+SET CONNECTION c1;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^ meta.statement.set.sql
+--               ^ - meta.statement
+--  ^^^^^^^^^^ keyword.other.sql
+--             ^^ meta.other-name.sql - meta.column-name
+
+-- SET TRANSFORM (incomplete)
+SET TRANSFORM;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^ meta.statement.set.sql
+--           ^ - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- SET NO (incomplete)
+SET NO;
+-- <- meta.statement.set.sql
+--^^^^ meta.statement.set.sql
+--    ^ - meta.statement
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- SET ( <assignment target> (incomplete)
+SET (a;
+-- <- meta.statement.set.sql - meta.group
+--^^ meta.statement.set.sql - meta.group
+--  ^^ meta.statement.set.sql meta.group.sql
+--    ^ - meta.statement - meta.group
+SELECT 3;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--      ^ punctuation.terminator.statement.sql
+
+-- SET ( <assignment target list> ) = <assigned row> (reserved words are no variables)
+SET (from) = 1;
+-- <- meta.statement.set.sql - meta.group
+--^^ meta.statement.set.sql - meta.group
+--  ^^^^^^ meta.statement.set.sql meta.group.sql
+--        ^^^^ meta.statement.set.sql - meta.group
+--            ^ - meta.statement
+--   ^^^^ keyword.other - variable
+
+-- SET ( <assignment target> (unterminated, a statement follows)
+SET (a
+-- <- meta.statement.set.sql - meta.group
+--^^ meta.statement.set.sql - meta.group
+--  ^^ meta.statement.set.sql meta.group.sql
+UPDATE t SET b = 1;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- SET <target> = <expression> (a comment behind the terminator)
 -- ----------------------------------------------------------------------------
 -- START statements
 -- ----------------------------------------------------------------------------

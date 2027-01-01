@@ -40723,7 +40723,7 @@ SET LOCAL search_path TO app, DEFAULT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                   ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --        ^^^^^^^^^^^ variable.other.sql
 --                    ^^ keyword.operator.assignment.sql
 --                       ^^^ meta.column-name.sql
@@ -40774,7 +40774,7 @@ SET SESSION search_path TO DEFAULT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
 --          ^^^^^^^^^^^ variable.other.sql
 --                      ^^ keyword.operator.assignment.sql
 --                         ^^^^^^^ constant.language.default.sql
@@ -40825,7 +40825,7 @@ SET SESSION
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
     AUTHORIZATION bob;
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
@@ -40840,7 +40840,7 @@ SET SESSION AUTHORIZATION DEFAULT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                               ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
 --          ^^^^^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^^^ constant.language.default.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -40851,7 +40851,7 @@ SET SESSION ROLE NONE;
 --^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                   ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
 --          ^^^^ variable.parameter.sql
 --               ^^^^ constant.language.null.sql
 --                   ^ punctuation.terminator.statement.sql
@@ -40862,7 +40862,7 @@ SET LOCAL TIME ZONE LOCAL;
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                       ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --        ^^^^ variable.parameter.sql
 --             ^^^^ variable.parameter.sql
 --                  ^^^^^ constant.language.sql
@@ -40889,7 +40889,7 @@ SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                  ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
 --          ^^^^^^^^^^^^^^^ keyword.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^^^^^ keyword.other.noun.sql
@@ -40903,7 +40903,7 @@ SET LOCAL TRANSACTION READ WRITE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --        ^^^^^^^^^^^ keyword.other.noun.sql
 --                    ^^^^ constant.language.transaction.sql
 --                         ^^^^^ constant.language.transaction.sql
@@ -41014,7 +41014,7 @@ SET LOCAL ROLE r;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- SET LOCAL ROLE NONE
@@ -41022,7 +41022,7 @@ SET LOCAL ROLE NONE;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                 ^ - meta.statement
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- RESET SESSION AUTHORIZATION
@@ -41039,8 +41039,8 @@ SET SESSION SESSION AUTHORIZATION u;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                 ^ - meta.statement
---  ^^^^^^^ storage.modifier.psql
---          ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
+--          ^^^^^^^ storage.modifier.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- SET SESSION SESSION AUTHORIZATION DEFAULT
@@ -41048,8 +41048,8 @@ SET SESSION SESSION AUTHORIZATION DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                       ^ - meta.statement
---  ^^^^^^^ storage.modifier.psql
---          ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
+--          ^^^^^^^ storage.modifier.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- SET LOCAL SESSION AUTHORIZATION <user name>
@@ -41057,7 +41057,7 @@ SET LOCAL SESSION AUTHORIZATION u;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                               ^ - meta.statement
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- SET LOCAL SESSION AUTHORIZATION DEFAULT
@@ -41065,7 +41065,7 @@ SET LOCAL SESSION AUTHORIZATION DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                     ^ - meta.statement
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ storage.modifier.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- SET SESSION TIME ZONE DEFAULT
@@ -41073,7 +41073,7 @@ SET SESSION TIME ZONE DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                           ^ - meta.statement
---  ^^^^^^^ storage.modifier.psql
+--  ^^^^^^^ storage.modifier.sql
 --                    ^^^^^^^ constant.language.default.sql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -41108,6 +41108,45 @@ SET SESSION CHARACTERISTICS AS TRANSACTION;
 --                                        ^ - meta.statement
 --                             ^^^^^^^^^^^ keyword.other.noun.sql
 --                                        ^ punctuation.terminator.statement.sql
+
+-- SET CATALOG <value specification> (no statement of this dialect)
+SET CATALOG 'c';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^^ meta.statement.set.sql - meta.string
+--          ^^^ meta.statement.set.sql meta.string.sql
+--             ^ - meta.statement - meta.string
+--  ^^^^^^^ - variable.parameter
+
+-- SET PATH <value specification> (no statement of this dialect)
+SET PATH 'p';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^ meta.statement.set.sql - meta.string
+--       ^^^ meta.statement.set.sql meta.string.sql
+--          ^ - meta.statement - meta.string
+--  ^^^^ - variable.parameter
+
+-- SET COLLATION <collation specification> (no statement of this dialect)
+SET COLLATION c;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^ meta.statement.set.sql
+--             ^ - meta.statement
+--  ^^^^^^^^^ - variable.parameter
+
+-- SET TRANSFORM GROUP FOR TYPE <type> <value> (no statement of this dialect)
+SET TRANSFORM GROUP FOR TYPE t 'g';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.string
+--                             ^^^ meta.statement.set.sql meta.string.sql
+--                                ^ - meta.statement - meta.string
+--  ^^^^^^^^^ - variable.parameter
+--            ^^^^^ - keyword.other.noun
+
+-- SET CONNECTION <connection object> (ECPG)
+SET CONNECTION DEFAULT;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                    ^ - meta.statement
+--  ^^^^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements

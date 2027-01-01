@@ -1776,6 +1776,7 @@ contexts:
     # anything else: a SET statement following an unterminated ALTER USER
     - match: (?=\S)
       set:
+        - set-meta
         - inside-set-statement
         - maybe-set-target
 
@@ -2220,6 +2221,37 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
+  mysql-inside-set-character-set-clause:
+    - match: \b(?i:set)\b
+      scope: variable.parameter.sql
+      set: inside-set-names-statement
+    - include: else-pop
+
+  mysql-inside-set-default-role-clause:
+    - match: \b(?i:role)\b
+      scope: variable.parameter.sql
+      set:
+        - mysql-maybe-set-default-role-to
+        - maybe-role-name-sequence
+        - mysql-expect-role-name-or-all
+    - include: else-pop
+
+  mysql-maybe-set-default-role-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-role-name-sequence
+        - expect-role-name
+    - include: mysql-maybe-for-user
+
+  mysql-maybe-set-role-except:
+    - match: \b(?i:except)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-role-name-sequence
+        - expect-role-name
+    - include: else-pop
+
   mysql-maybe-set-scope-target:
     - meta_include_prototype: false
     # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
@@ -2278,32 +2310,6 @@ contexts:
     - meta_content_scope: variable.other.member.sql
     - include: maybe-further-identifier
 
-  mysql-set-names-target:
-    # <set names statement> ::= SET NAMES { <character set name> [ COLLATE <collation name> ]
-    #   | DEFAULT }
-    # <set character set statement> ::= SET { CHARACTER SET | CHARSET }
-    #   { <character set name> | DEFAULT }
-    # https://dev.mysql.com/doc/refman/26.10/en/set-names.html
-    # https://dev.mysql.com/doc/refman/26.10/en/set-character-set.html
-    - match: \b(?i:charset|names)\b
-      scope: variable.parameter.sql
-      set: mysql-inside-set-names-clause
-    - match: \b(?i:character)\b
-      scope: variable.parameter.sql
-      set: mysql-inside-set-character-set-clause
-
-  mysql-inside-set-character-set-clause:
-    - match: \b(?i:set)\b
-      scope: variable.parameter.sql
-      set: mysql-inside-set-names-clause
-    - include: else-pop
-
-  mysql-inside-set-names-clause:
-    # { <character set name> | DEFAULT } (COLLATE: the SET expressions)
-    - meta_include_prototype: false
-    - include: default-constant
-    - include: expect-character-set-name
-
   mysql-set-password:
     # <set password statement> ::= SET PASSWORD [ FOR <role name> ] <set password option>
     #   [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
@@ -2361,64 +2367,6 @@ contexts:
     - match: \b(?i:group)\b
       scope: variable.parameter.sql
       set: maybe-other-name
-    - include: else-pop
-
-  mysql-set-role:
-    # <set role statement> ::= SET ROLE { DEFAULT | NONE | ALL | ALL EXCEPT <role name> [ , ... ]
-    #   | <role name> [ , ... ] }
-    # https://dev.mysql.com/doc/refman/26.10/en/set-role.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-role
-    - match: \b(?i:role)\b
-      scope: variable.parameter.sql
-      set:
-        - mysql-set-role-list
-        - maybe-default-constant
-    # <set default role statement> ::=
-    #     SET DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] } TO <role name> [ , ... ]
-    #   | SET DEFAULT ROLE { NONE | <role name> } [ FOR <role name> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/set-default-role.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-default-role
-    - match: \b(?i:default)\b
-      scope: variable.parameter.sql
-      set: mysql-inside-set-default-role-clause
-
-  mysql-inside-set-default-role-clause:
-    - match: \b(?i:role)\b
-      scope: variable.parameter.sql
-      set:
-        - mysql-maybe-set-default-role-to
-        - maybe-role-name-sequence
-        - mysql-expect-role-name-or-all
-    - include: else-pop
-
-  mysql-maybe-set-default-role-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-role-name-sequence
-        - expect-role-name
-    - include: mysql-maybe-for-user
-
-  mysql-set-role-list:
-    # { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ] | <role name> [ , ... ] }
-    # (also WITH ROLE of <grant statement>)
-    - meta_include_prototype: false
-    - match: \b(?i:all)\b
-      scope: constant.language.sql
-      set: mysql-maybe-set-role-except
-    - include: none-constant
-    - include: pop-before-statement-end
-    - match: (?=\S)
-      set:
-        - maybe-role-name-sequence
-        - expect-role-name
-
-  mysql-maybe-set-role-except:
-    - match: \b(?i:except)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-role-name-sequence
-        - expect-role-name
     - include: else-pop
 
   mysql-variable-scope-modifiers:
@@ -3799,14 +3747,21 @@ contexts:
     - include: mysql-on-off-constants
 
   maybe-set-target:
+    # see <set variable statement>
     - meta_prepend: true
+    - include: mysql-set-target-prefixes
+    - include: mysql-set-password
+    - include: mysql-set-resource-group
+    - include: set-names
+    - include: set-path
+    - include: set-role
+    - include: set-transaction
     # <transition variable assignment> ::= SET NEW . <column name> = <expression>
     # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
     - include: transition-variables
-    - include: mysql-set-password
-    - include: mysql-set-role
-    - include: mysql-set-names-target
-    - include: mysql-set-resource-group
+
+  mysql-set-target-prefixes:
+    # see <set variable statement>, <set transaction statement>
     - match: \b{{variable_scope_modifiers}}\b
       scope: storage.modifier.mysql
       set: mysql-maybe-set-scope-target
@@ -3816,6 +3771,54 @@ contexts:
         2: punctuation.definition.variable.mysql
         3: punctuation.accessor.dot.mysql
       set: mysql-maybe-set-other-assignment
+
+###[ SET NAMES STATEMENTS ]####################################################
+
+  set-names:
+    # <set names statement> ::= SET NAMES { <character set name> [ COLLATE <collation name> ]
+    #   | DEFAULT }
+    # <set character set statement> ::= SET { CHARACTER SET | CHARSET }
+    #   { <character set name> | DEFAULT }
+    # https://dev.mysql.com/doc/refman/26.10/en/set-names.html
+    # https://dev.mysql.com/doc/refman/26.10/en/set-character-set.html
+    - meta_prepend: true
+    - match: \b(?i:charset)\b
+      scope: variable.parameter.sql
+      set: inside-set-names-statement
+    - match: \b(?i:character)\b
+      scope: variable.parameter.sql
+      set: mysql-inside-set-character-set-clause
+
+  inside-set-names-statement:
+    # { <character set name> | DEFAULT } (COLLATE: the SET expressions)
+    - meta_include_prototype: false
+    - include: default-constant
+    - include: expect-character-set-name
+
+###[ SET ROLE STATEMENTS ]#####################################################
+
+  set-role:
+    # <set default role statement> ::=
+    #     SET DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] } TO <role name> [ , ... ]
+    #   | SET DEFAULT ROLE { NONE | <role name> } [ FOR <role name> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/set-default-role.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-default-role
+    - meta_prepend: true
+    - match: \b(?i:default)\b
+      scope: variable.parameter.sql
+      set: mysql-inside-set-default-role-clause
+
+  inside-set-role-statement:
+    # <set role statement> ::= SET ROLE { DEFAULT | NONE | ALL | ALL EXCEPT <role name> [ , ... ]
+    #   | <role name> [ , ... ] }
+    # https://dev.mysql.com/doc/refman/26.10/en/set-role.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-role
+    - meta_prepend: true
+    - match: \b(?i:all)\b
+      scope: constant.language.sql
+      set: mysql-maybe-set-role-except
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
 
 ###[ SHOW STATEMENTS ]#########################################################
 
@@ -4325,7 +4328,7 @@ contexts:
     #   { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ] | <role name> [ , ... ] } ]
     # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     - meta_prepend: true
-    - include: mysql-set-role
+    - include: set-role
     - include: mysql-user-grant-privileges
     - include: mysql-user-resource-option-names
     - include: numbers

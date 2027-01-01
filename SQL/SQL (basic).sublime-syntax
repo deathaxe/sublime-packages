@@ -3135,6 +3135,7 @@ contexts:
     # <update target> ::= <column name>
     # <multiple column assignment> ::= <set target list> = <assigned row>
     # <set target list> ::= ( <set target> [ { , <set target> }... ] )
+    # <assigned row> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-column-assignment
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target-list
@@ -4976,22 +4977,19 @@ contexts:
     - match: \b(?i:set)\b{{set_statement_lookahead}}
       scope: keyword.other.verb.sql
       set:
+        - set-meta
         - inside-set-statement
         - maybe-set-target
 
   inside-set-statement:
-    - meta_scope: meta.statement.set.sql
     - include: pop-before-statement-end
-    # <set statement> ::= <singleton variable assignment> | <multiple variable assignment>
+    # <set statement> ::= <singleton variable assignment>
     # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
     # <assignment target> ::= <variable name>
     # <assignment source> ::= <expression>
-    # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
-    # <assigned row> ::= <expression>
     # (SQL/PSM; := is a vendor extension)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
     - match: (?={{non_reserved_begin}}(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
       push: expect-variable-name
     - include: assignment-operators
@@ -5000,119 +4998,24 @@ contexts:
   maybe-set-target:
     - meta_include_prototype: false
     - include: comments
-    # see <multiple variable assignment>
-    # <assignment target list> ::= ( <assignment target> [ { , <assignment target> }... ] )
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-target-list
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-assignment-target-list
-    # <set transaction statement> ::= SET [ LOCAL ] TRANSACTION <transaction characteristics>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transaction-statement
-    - match: \b(?i:local)\b
-      scope: storage.modifier.sql
-    - include: transaction-keyword
-    # <set session characteristics statement> ::=
-    #   SET SESSION CHARACTERISTICS AS <session characteristic list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
-    - match: \b(?i:session)\b
-      scope: storage.modifier.sql
-      set: inside-set-session-clause
-    # <set local time zone statement> ::= SET TIME ZONE <set time zone value>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-local-time-zone-statement
-    - match: \b(?i:time)\b
-      scope: variable.parameter.sql
-      set: inside-set-time-zone-clause
-    # <set role statement> ::= SET ROLE <role specification>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-role-statement
-    # <role specification> ::= <expression> | NONE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-specification
-    - match: \b(?i:role)\b
-      scope: variable.parameter.sql
-      set: expect-set-role-value
-    # <set constraints mode statement> ::=
-    #   SET CONSTRAINTS <constraint name list> { DEFERRED | IMMEDIATE }
-    # <constraint name list> ::= ALL | <constraint name> [ { , <constraint name> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-constraints-mode-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-list
-    - match: \b(?i:constraints)\b
-      scope: keyword.other.noun.sql
-      set: inside-set-constraints-statement
-    # <set schema statement> ::= SET <schema name characteristic>
-    # <schema name characteristic> ::= SCHEMA <expression>
-    # <set catalog statement> ::= SET <catalog name characteristic>
-    # <catalog name characteristic> ::= CATALOG <expression>
-    # <set names statement> ::= SET <character set name characteristic>
-    # <character set name characteristic> ::= NAMES <expression>
-    # <set path statement> ::= SET <SQL-path characteristic>
-    # <SQL-path characteristic> ::= PATH <expression>
-    # <set session user identifier statement> ::= SET SESSION AUTHORIZATION <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-schema-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-characteristic
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-catalog-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#catalog-name-characteristic
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-names-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-name-characteristic
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-path-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-path-characteristic
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-user-identifier-statement
-    - match: \b(?i:catalog|names|path|schema)\b
-      scope: variable.parameter.sql
-      pop: 1
-    # <set transform group statement> ::= SET <transform group characteristic>
-    # <transform group characteristic> ::= DEFAULT TRANSFORM GROUP <expression>
-    #   | TRANSFORM GROUP FOR TYPE <user-defined type name> <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transform-group-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-characteristic
-    - match: \b(?i:default)\b
-      scope: variable.parameter.sql
-    - match: \b(?i:transform)\b
-      scope: variable.parameter.sql
-      set: maybe-set-transform-group-keyword
-    # <set session collation statement> ::= SET COLLATION <collation specification>
-    #   [ FOR <character set specification list> ]
-    # <collation specification> ::= <simple value specification>
-    #   | SET NO COLLATION [ FOR <character set specification list> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-collation-statement
-    - match: \b(?i:collation)\b
-      scope: variable.parameter.sql
-      set:
-        - maybe-character-set-for-clause
-        - maybe-simple-value
-    - match: \b(?i:no)\b
-      scope: storage.modifier.sql
-      set: maybe-no-collation-keyword
-    # <set connection statement> ::= SET CONNECTION <connection object>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-connection-statement
-    - match: \b(?i:connection)\b
-      scope: keyword.other.sql
-      set: maybe-connection-object
-    - include: descriptor-information-clause
+    # see <set statement>
+    # (no statement all dialects have: they include their trees; other words begin
+    # a variable assignment)
     - include: else-pop
 
-  expect-set-role-value:
-    - meta_include_prototype: false
-    - include: none-constant
-    - include: expect-role-name
-
-  inside-assignment-target-list:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - include: comments
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    - include: reserved-words
-    - include: variable-names
-
-  inside-set-constraints-statement:
-    - meta_include_prototype: false
-    - include: comments
-    - include: pop-before-statement-end
-    - include: constraint-check-time
-    - include: all-constants
-    - include: comma-separators
-    - include: reserved-words
-    - include: constraint-names
+  set-scope-modifiers:
+    # used by ANSI SQL and PostgreSQL
+    # <set session characteristics statement> ::=
+    #   SET SESSION CHARACTERISTICS AS <session characteristic list>
+    # <set session user identifier statement> ::= SET SESSION AUTHORIZATION <expression>
+    # see <set transaction statement> (LOCAL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-user-identifier-statement
+    - match: \b(?i:local)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:session)\b
+      scope: storage.modifier.sql
+      push: inside-set-session-clause
 
   inside-set-session-clause:
     # <set session clause> ::= <set session characteristics statement>
@@ -5139,6 +5042,125 @@ contexts:
     - include: transaction-keyword
     - include: else-pop
 
+  set-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.set.sql
+    - include: immediately-pop
+
+###[ SET CONNECTION STATEMENTS ]###############################################
+
+  set-connection:
+    # used by ANSI SQL and PostgreSQL
+    # <set connection statement> ::= SET CONNECTION <connection object>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-connection-statement
+    - match: \b(?i:connection)\b
+      scope: keyword.other.sql
+      set: maybe-connection-object
+
+###[ SET CONSTRAINTS STATEMENTS ]##############################################
+
+  set-constraints:
+    # used by ANSI SQL and PostgreSQL
+    # <set constraints mode statement> ::=
+    #   SET CONSTRAINTS <constraint name list> { DEFERRED | IMMEDIATE }
+    # <constraint name list> ::= ALL | <constraint name> [ { , <constraint name> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-constraints-mode-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-list
+    - match: \b(?i:constraints)\b
+      scope: keyword.other.noun.sql
+      set: inside-set-constraints-statement
+
+  inside-set-constraints-statement:
+    - meta_include_prototype: false
+    - include: comments
+    - include: pop-before-statement-end
+    - include: constraint-check-time
+    - include: all-constants
+    - include: comma-separators
+    - include: reserved-words
+    - include: constraint-names
+
+###[ SET DESCRIPTOR STATEMENTS ]###############################################
+
+  set-descriptor:
+    # used by ANSI SQL and PostgreSQL
+    # see <set descriptor statement> (descriptor-information-clause)
+    - include: descriptor-information-clause
+
+###[ SET NAMES STATEMENTS ]####################################################
+
+  set-names:
+    # used by ANSI SQL and PostgreSQL
+    # <set names statement> ::= SET <character set name characteristic>
+    # <character set name characteristic> ::= NAMES <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-names-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-name-characteristic
+    - match: \b(?i:names)\b
+      scope: variable.parameter.sql
+      set: inside-set-names-statement
+
+  inside-set-names-statement:
+    # hook for the character set (MySQL), an expression elsewhere
+    - include: else-pop
+
+###[ SET PATH STATEMENTS ]#####################################################
+
+  set-path:
+    # used by ANSI SQL and MySQL (MariaDB)
+    # <set path statement> ::= SET <SQL-path characteristic>
+    # <SQL-path characteristic> ::= PATH <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-path-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-path-characteristic
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/set-commands/set-path
+    - match: \b(?i:path)\b
+      scope: variable.parameter.sql
+      pop: 1
+
+###[ SET ROLE STATEMENTS ]#####################################################
+
+  set-role:
+    # used by ANSI SQL and PostgreSQL
+    # <set role statement> ::= SET ROLE <role specification>
+    # <role specification> ::= <expression> | NONE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-role-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-specification
+    - match: \b(?i:role)\b
+      scope: variable.parameter.sql
+      set: inside-set-role-statement
+
+  inside-set-role-statement:
+    # see <role specification>
+    # (a list of roles is MySQL, lenient elsewhere)
+    - meta_include_prototype: false
+    - include: comments
+    - include: none-constant
+    - match: (?=\S)
+      set:
+        - maybe-role-name-sequence
+        - expect-role-name
+
+###[ SET SCHEMA STATEMENTS ]###################################################
+
+  set-schema:
+    # used by ANSI SQL and PostgreSQL
+    # <set schema statement> ::= SET <schema name characteristic>
+    # <schema name characteristic> ::= SCHEMA <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-schema-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-characteristic
+    - match: \b(?i:schema)\b
+      scope: variable.parameter.sql
+      pop: 1
+
+###[ SET TIME ZONE STATEMENTS ]################################################
+
+  set-time-zone:
+    # used by ANSI SQL and PostgreSQL
+    # <set local time zone statement> ::= SET TIME ZONE <set time zone value>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-local-time-zone-statement
+    - match: \b(?i:time)\b
+      scope: variable.parameter.sql
+      set: inside-set-time-zone-clause
+
   inside-set-time-zone-clause:
     - match: \b(?i:zone)\b
       scope: variable.parameter.sql
@@ -5153,30 +5175,13 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-no-collation-keyword:
-    - match: \b(?i:collation)\b
-      scope: variable.parameter.sql
-      set: maybe-character-set-for-clause
-    - include: else-pop
+###[ SET TRANSACTION STATEMENTS ]##############################################
 
-  maybe-character-set-for-clause:
-    # <character set specification list> ::= <character set name>
-    #   [ { , <character set name> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-specification-list
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-other-name-sequence
-        - maybe-other-name
-    - include: else-pop
-
-  maybe-set-transform-group-keyword:
-    - match: \b(?i:group)\b
-      scope: keyword.other.noun.sql
-      set:
-        - expect-transform-group-name
-        - maybe-group-specification-for-type
-    - include: else-pop
+  set-transaction:
+    # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
+    # <set transaction statement> ::= SET [ LOCAL ] TRANSACTION <transaction characteristics>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transaction-statement
+    - include: transaction-keyword
 
   transaction-keyword:
     - match: \b(?i:transaction)\b

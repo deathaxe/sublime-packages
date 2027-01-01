@@ -4609,13 +4609,24 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-set-role.html
     # https://www.postgresql.org/docs/current/sql-set-transaction.html
     - meta_prepend: true
-    - match: \b(?i:local)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:session)\b
-      scope: storage.modifier.psql
-      push: inside-set-session-clause
+    - include: pgsql-set-configuration-parameter
+    - include: pgsql-set-xml-option
+    - include: set-connection
+    - include: set-constraints
+    - include: set-descriptor
+    - include: set-names
+    - include: set-role
+    - include: set-schema
+    - include: set-scope-modifiers
+    - include: set-time-zone
+    - include: set-transaction
+
+  pgsql-set-configuration-parameter:
+    # see <set statement>
     - match: '{{configuration_parameter_begin}}'
       set: [pgsql-set-value, variable-name-meta, namespace-qualified-identifier]
+
+  pgsql-set-xml-option:
     # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
     # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
     - match: \b(?i:xml)\b
