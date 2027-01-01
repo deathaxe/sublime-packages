@@ -1,0 +1,18 @@
+{
+	// BACKUP STAGE
+	"scope": "source.sql.mysql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.mysql & (meta.statement.backup) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BLOCK_COMMIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Block commits"
+		},
+		{
+			"trigger": "BLOCK_DDL",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Block DDL statements"
+		}
+	]
+}

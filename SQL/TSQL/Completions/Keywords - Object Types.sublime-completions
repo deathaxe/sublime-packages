@@ -72,6 +72,11 @@
 			"details": "credential stored in a database"
 		},
 		{
+			"trigger": "DIAGNOSTICS SESSION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "session collecting diagnostic events"
+		},
+		{
 			"trigger": "EDGE",
 			"kind": ["keyword", "n", "Object Type"],
 			"details": "graph edge table"

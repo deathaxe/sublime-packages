@@ -85,6 +85,11 @@
 			"details": "Limit the number of rows, after OFFSET"
 		},
 		{
+			"trigger": "FINAL TABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows of a data change after all its effects"
+		},
+		{
 			"trigger": "FIRST",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "First row; NULLS FIRST"
@@ -167,9 +172,19 @@
 			"details": "Last row; NULLS LAST"
 		},
 		{
+			"trigger": "NEW TABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows as written by a data change"
+		},
+		{
 			"trigger": "NEXT",
 			"kind": ["keyword", "m", "Modifier"],
 			"details": "Next row of a cursor or FETCH"
+		},
+		{
+			"trigger": "OLD TABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows as they were before a data change"
 		},
 		{
 			"trigger": "ORDINALITY",

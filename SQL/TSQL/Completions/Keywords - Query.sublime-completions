@@ -257,6 +257,11 @@
 			"details": "query vector of VECTOR_SEARCH"
 		},
 		{
+			"trigger": "TO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "end of a FOR SYSTEM_TIME FROM ... TO period"
+		},
+		{
 			"trigger": "TOP_N",
 			"kind": ["variable", "o", "Option"],
 			"details": "number of nearest rows of VECTOR_SEARCH"

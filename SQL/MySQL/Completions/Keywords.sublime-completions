@@ -600,6 +600,11 @@
 			"details": "Reload the grant tables"
 		},
 		{
+			"trigger": "FLUSH QUERY CACHE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Defragment the query cache"
+		},
+		{
 			"trigger": "FLUSH TABLES",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Close all or the given tables"
@@ -870,6 +875,18 @@
 			"trigger": "KILL",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Terminate a connection or its running statement"
+		},
+		{
+			"trigger": "KILL QUERY ID",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Stop the statement with a query id"
+		},
+		{
+			"trigger": "KILL USER",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "End the connections of a user"
 		},
 		{
 			"trigger": "LAST",
@@ -1285,6 +1302,11 @@
 			"details": "Remove persisted system variables"
 		},
 		{
+			"trigger": "RESET QUERY CACHE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove all results from the query cache"
+		},
+		{
 			"trigger": "RESET REPLICA",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Forget the replication position"
@@ -1437,6 +1459,18 @@
 			"details": "Display server, database or object information"
 		},
 		{
+			"trigger": "SHOW ALL SLAVES STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Show the state of all replication connections"
+		},
+		{
+			"trigger": "SHOW AUTHORS",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Show the authors of the server"
+		},
+		{
 			"trigger": "SHOW BINARY LOG STATUS",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Show the current binary log position"
@@ -1467,9 +1501,21 @@
 			"details": "List columns of a table"
 		},
 		{
+			"trigger": "SHOW CONTRIBUTORS",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Show the sponsors of the server"
+		},
+		{
 			"trigger": "SHOW CREATE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "Show the statement which creates an object"
+		},
+		{
+			"trigger": "SHOW CREATE PACKAGE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Show the CREATE PACKAGE statement of a package"
 		},
 		{
 			"trigger": "SHOW CREATE TABLE",
@@ -1520,6 +1566,12 @@
 			"trigger": "SHOW OPEN TABLES",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "List tables open in the table cache"
+		},
+		{
+			"trigger": "SHOW PACKAGE STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Show the characteristics of packages"
 		},
 		{
 			"trigger": "SHOW PLUGINS",

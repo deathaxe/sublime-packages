@@ -167,6 +167,11 @@
 			"details": "run a query and discard the result"
 		},
 		{
+			"trigger": "print_strict_params",
+			"kind": ["variable", "o", "Option"],
+			"details": "#print_strict_params: report the parameters of a failed STRICT query"
+		},
+		{
 			"trigger": "RAISE",
 			"kind": ["keyword", "f", "Control Flow"],
 			"details": "report a message or raise an error"
@@ -220,6 +225,11 @@
 			"trigger": "STACKED",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "GET STACKED DIAGNOSTICS"
+		},
+		{
+			"trigger": "variable_conflict",
+			"kind": ["variable", "o", "Option"],
+			"details": "#variable_conflict: resolve names of both a variable and a column"
 		},
 		{
 			"trigger": "WARNING",

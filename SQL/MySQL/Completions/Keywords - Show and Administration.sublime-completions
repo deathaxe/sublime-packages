@@ -39,18 +39,6 @@
 			"details": "Block input and output"
 		},
 		{
-			"trigger": "BLOCK_COMMIT",
-			"kind": ["keyword", "k", "Keyword"],
-			"annotation": "MariaDB",
-			"details": "Block commits"
-		},
-		{
-			"trigger": "BLOCK_DDL",
-			"kind": ["keyword", "k", "Keyword"],
-			"annotation": "MariaDB",
-			"details": "Block DDL statements"
-		},
-		{
 			"trigger": "BUCKETS",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Number of histogram buckets"
@@ -121,6 +109,12 @@
 			"trigger": "DROP HISTOGRAM",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Remove histograms"
+		},
+		{
+			"trigger": "DROP STORAGE",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "MariaDB",
+			"details": "Release the storage of the removed rows"
 		},
 		{
 			"trigger": "ENGINE",
@@ -462,6 +456,12 @@
 			"trigger": "RELAYLOG EVENTS",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "Events of the relay log"
+		},
+		{
+			"trigger": "REUSE STORAGE",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "MariaDB",
+			"details": "Keep the storage of the removed rows"
 		},
 		{
 			"trigger": "SESSION STATUS",

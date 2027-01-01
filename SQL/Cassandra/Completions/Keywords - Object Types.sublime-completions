@@ -1,5 +1,5 @@
 {
-	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.describe | meta.statement.grant | meta.statement.revoke | meta.statement.list | meta.statement.truncate) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.describe | meta.statement.grant | meta.statement.revoke | meta.statement.list | meta.statement.truncate | meta.statement.comment | meta.statement.security-label) - source.sql comment - source.sql string - source.sql meta.interpolation",
 	"completions": [
 		{
 			"trigger": "AGGREGATE",

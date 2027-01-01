@@ -32,6 +32,11 @@
 			"details": "execute on an external data source"
 		},
 		{
+			"trigger": "CALLER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "execute as the caller of the module"
+		},
+		{
 			"trigger": "QUERY NOTIFICATION SUBSCRIPTION",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "end query notification subscriptions"

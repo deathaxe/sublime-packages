@@ -57,6 +57,11 @@
 			"details": "back up the transaction log"
 		},
 		{
+			"trigger": "BACKUP SERVER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "back up all databases of the server"
+		},
+		{
 			"trigger": "BEGIN CATCH",
 			"kind": ["keyword", "f", "Control Flow"],
 			"details": "start the error handler of TRY"
@@ -130,6 +135,11 @@
 			"trigger": "CLOSE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "close a cursor or key"
+		},
+		{
+			"trigger": "CLUSTER BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "cluster a table by columns"
 		},
 		{
 			"trigger": "CLUSTERED",
@@ -277,6 +287,11 @@
 			"details": "DOUBLE PRECISION"
 		},
 		{
+			"trigger": "DROP SIGNATURE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "remove the signature of a module"
+		},
+		{
 			"trigger": "DUMP",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "backup (discontinued syntax)"
@@ -335,6 +350,11 @@
 			"trigger": "EXECUTE AS",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "switch the execution context to another login or user"
+		},
+		{
+			"trigger": "EXECUTE AS CALLER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "switch the execution context back to the caller"
 		},
 		{
 			"trigger": "EXISTS",
@@ -568,6 +588,11 @@
 			"details": "end a session or distributed transaction"
 		},
 		{
+			"trigger": "KILL UOW",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "end a distributed transaction by its unit of work"
+		},
+		{
 			"trigger": "LEFT JOIN",
 			"kind": ["keyword", "c", "Clause"],
 			"details": "all rows of the left table and matches of the right"
@@ -606,6 +631,11 @@
 			"trigger": "MERGE",
 			"kind": ["keyword", "s", "Statement"],
 			"details": "insert, update or delete depending on a join with a source"
+		},
+		{
+			"trigger": "MODIFY BACKUP STORAGE REDUNDANCY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change where the backups of a database are kept"
 		},
 		{
 			"trigger": "MOVE CONVERSATION",
@@ -807,6 +837,11 @@
 			"trigger": "REFERENCES",
 			"kind": ["keyword", "k", "Keyword"],
 			"details": "referenced table of a key"
+		},
+		{
+			"trigger": "RENAME DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "rename a database"
 		},
 		{
 			"trigger": "RENAME OBJECT",
