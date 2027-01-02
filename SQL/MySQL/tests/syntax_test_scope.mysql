@@ -7950,7 +7950,7 @@ ALTER TABLE t PARTITION BY HASH (a) PARTITIONS 4;
 --          ^ variable.name.table.sql
 --            ^^^^^^^^^ keyword.other.noun.sql
 --                      ^^ keyword.other.sql
---                         ^^^^ support.function.sql
+--                         ^^^^ constant.language.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^ variable.name.column.sql
 --                                ^ punctuation.section.group.end.sql
@@ -10101,7 +10101,7 @@ ALTER TABLE t ENCRYPTED = YES, PARTITION BY RANGE (a);
 --                                                ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                                   ^ - meta.statement - meta.table - meta.group
 --                        ^^^ constant.language.boolean.true.sql
---                                          ^^^^^ support.function.sql
+--                                          ^^^^^ constant.language.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <tbl name> REBUILD PARTITION <partition names>, ALTER IF
@@ -10150,7 +10150,7 @@ ALTER TABLE t PARTITION BY LIST (a), OPTIMIZE PARTITION n;
 --                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                                       ^ - meta.statement - meta.table
 --            ^^^^^^^^^ keyword.other.noun.sql
---                         ^^^^ support.function.sql
+--                         ^^^^ constant.language.sql
 --                                            ^^^^^^^^^ keyword.other.noun.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
@@ -10163,7 +10163,7 @@ ALTER TABLE t REPAIR PARTITION n, ADD VECTOR KEY (c);
 --                                               ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                                  ^ - meta.statement - meta.table - meta.group
 --                   ^^^^^^^^^ keyword.other.noun.sql
---                                           ^^^ support.function.sql
+--                                           ^^^ constant.language.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <tbl name> CONVERT TABLE <normal table> TO PARTITION
@@ -19707,7 +19707,7 @@ CREATE
 --                                  ^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                    ^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
---             ^^^^ support.function.sql
+--             ^^^^ constant.language.sql
 --                 ^ punctuation.section.group.begin.sql
 --                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ keyword.operator.arithmetic.sql
@@ -19722,7 +19722,7 @@ CREATE
 --                ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                            ^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
---             ^^^ support.function.sql
+--             ^^^ constant.language.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^^^^ variable.name.column.sql
 --                     ^ punctuation.separator.sequence.sql
@@ -19733,7 +19733,7 @@ CREATE
 -- ^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --           ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --               ^ meta.statement.create.sql meta.table.sql
---      ^^^^^ support.function.sql
+--      ^^^^^ constant.language.sql
 --           ^ punctuation.section.group.begin.sql
 --            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --              ^ punctuation.section.group.end.sql
@@ -19742,7 +19742,7 @@ CREATE
 -- ^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --          ^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --            ^ meta.statement.create.sql meta.table.sql
---      ^^^^ support.function.sql
+--      ^^^^ constant.language.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^ punctuation.section.group.end.sql
         SYSTEM_TIME INTERVAL 10 DAY LIMIT 10
@@ -19772,7 +19772,7 @@ CREATE
 --                 ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                          ^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
---             ^^^^ support.function.sql
+--             ^^^^ constant.language.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ keyword.operator.arithmetic.sql
@@ -19786,7 +19786,7 @@ CREATE
 --                ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                            ^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
---             ^^^ support.function.sql
+--             ^^^ constant.language.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^^^^ variable.name.column.sql
 --                     ^ punctuation.separator.sequence.sql
@@ -20732,13 +20732,13 @@ CREATE TABLE t (a INT) PARTITION BY HASH (a) SUBPARTITION BY KEY (a) SUBPARTITIO
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^^^^^^ keyword.other.noun.sql
 --                               ^^ keyword.other.sql
---                                  ^^^^ support.function.sql
+--                                  ^^^^ constant.language.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
 --                                           ^^^^^^^^^^^^ keyword.other.noun.sql
 --                                                        ^^ keyword.other.sql
---                                                           ^^^ support.function.sql
+--                                                           ^^^ constant.language.sql
 --                                                               ^ punctuation.section.group.begin.sql
 --                                                                ^ variable.name.column.sql
 --                                                                 ^ punctuation.section.group.end.sql
@@ -21021,7 +21021,7 @@ CREATE TABLE t (a INT) PARTITION BY RANGE COLUMNS (a) (PARTITION p0 VALUES LESS 
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^^^^^^ keyword.other.noun.sql
 --                               ^^ keyword.other.sql
---                                  ^^^^^ support.function.sql
+--                                  ^^^^^ constant.language.sql
 --                                        ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.section.group.begin.sql
 --                                                 ^ variable.name.column.sql
@@ -21057,7 +21057,7 @@ CREATE TABLE t (a INT) PARTITION BY KEY ALGORITHM = 2 (a) PARTITIONS 4;
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^^^^^^ keyword.other.noun.sql
 --                               ^^ keyword.other.sql
---                                  ^^^ support.function.sql
+--                                  ^^^ constant.language.sql
 --                                      ^^^^^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -21131,7 +21131,7 @@ CREATE TABLE t (a INT)
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ keyword.other.sql
---   ^^^^ support.function.sql
+--   ^^^^ constant.language.sql
   COLUMNS (a)
 -- <- meta.statement.create.sql meta.table.sql - meta.group
 -- ^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
@@ -22230,10 +22230,10 @@ CREATE TABLE t (c BIT DEFAULT (a) REFERENCES t ((a), (a)) CHECK (a), c BIT DEFAU
 --                                                                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql
 --                                                                                                                                                                                                                                                                                                                                   ^ - meta.statement - meta.table
 --                                                                                                                                                                      ^^ keyword.other.sql
---                                                                                                                                                                         ^^^^ support.function.sql
+--                                                                                                                                                                         ^^^^ constant.language.sql
 --                                                                                                                                                                                               ^^ keyword.other.sql
 --                                                                                                                                                                                                  ^^^^^^ storage.modifier.sql
---                                                                                                                                                                                                         ^^^^ support.function.sql
+--                                                                                                                                                                                                         ^^^^ constant.language.sql
 --                                                                                                                                                                                                                                                                                       ^^^^^^ keyword.other.verb.sql
 --                                                                                                                                                                                                                                                                                              ^^^^^^ keyword.other.verb.sql
 --                                                                                                                                                                                                                                                                                                           ^^ keyword.other.sql

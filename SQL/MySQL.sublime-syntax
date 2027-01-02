@@ -4531,10 +4531,10 @@ contexts:
     - match: \b(?i:linear)\b
       scope: storage.modifier.sql
     - match: \b(?i:hash|list|range)\b
-      scope: support.function.sql
+      scope: constant.language.sql
       push: maybe-group
     - match: \b(?i:key)\b
-      scope: support.function.sql
+      scope: constant.language.sql
       push:
         - maybe-column-name-list
         - mysql-maybe-partition-key-algorithm
