@@ -11316,7 +11316,7 @@ CREATE AVAILABILITY GROUP dag WITH (DISTRIBUTED) AVAILABILITY GROUP ON 'ag1' WIT
 --                                                                                                                 ^^^^^ meta.statement.create.sql meta.availability-group.sql meta.string.sql - meta.group
 --                                                                                                                      ^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group - meta.string
 --                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.string
---                                  ^^^^^^^^^^^ variable.parameter.sql
+--                                  ^^^^^^^^^^^ storage.modifier.tsql
 --                                               ^^^^^^^^^^^^ keyword.other.noun.sql
 --                                                            ^^^^^ keyword.other.noun.sql
 --                                                                  ^^ keyword.other.sql
@@ -11336,6 +11336,16 @@ CREATE AVAILABILITY;
 --                 ^ - meta.statement - meta.availability-group
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- CREATE AVAILABILITY GROUP <group name> WITH ( BASIC ) FOR DATABASE <database name>
+CREATE AVAILABILITY GROUP g WITH (BASIC) FOR DATABASE d;
+-- <- meta.statement.create.sql - meta.availability-group
+--^^^^^ meta.statement.create.sql - meta.availability-group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group
+--                               ^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql
+--                                      ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group
+--                                                     ^ - meta.statement - meta.availability-group
+--                                ^^^^^ storage.modifier.tsql
 
 -- ----------------------------------------------------------------------------
 -- CREATE BROKER PRIORITY statements

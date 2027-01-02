@@ -4795,8 +4795,9 @@ contexts:
     - include: inside-alter-other-statement
 
   tsql-inside-alter-assembly-with-clause:
-    # <assembly option> ::= PERMISSION_SET = <permission set>
-    #   | VISIBILITY = { ON | OFF } | UNCHECKED DATA
+    # <alter assembly with clause> ::= WITH { PERMISSION_SET = { SAFE
+    #   | EXTERNAL_ACCESS | UNSAFE } | VISIBILITY = { ON | OFF } | UNCHECKED DATA }
+    #   [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-assembly-transact-sql
     - match: \b(?i:unchecked)\b
       scope: storage.modifier.tsql
@@ -10914,11 +10915,11 @@ variables:
     | triple_des_3key | unlimited | value | when_supported | windows )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
-    (?xi: {{legacy_table_hints}} | copy_only | dependents | drop_existing
-    | encryption | forcescan | forceseek | heap | holdlock | ignore_dup_key
-    | native_compilation | no | noformat | noinit | norecovery | noskip
-    | pad_index | population | recompile | schemabinding | sort_in_tempdb
-    | statistics_norecompute | view_metadata )
+    (?xi: {{legacy_table_hints}} | basic | copy_only | dependents | distributed
+    | drop_existing | encryption | forcescan | forceseek | heap | holdlock
+    | ignore_dup_key | native_compilation | no | noformat | noinit | norecovery
+    | noskip | pad_index | population | recompile | schemabinding
+    | sort_in_tempdb | statistics_norecompute | view_metadata )
   # <updatability clause> words of cursor declarations
   locking_clause_keywords: |-
     (?xi: browse | json | read_only | update | xml )

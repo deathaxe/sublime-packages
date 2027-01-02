@@ -1402,7 +1402,7 @@ ALTER USER 'u' WITH HASHED PASSWORD 'x' SUPERUSER;
 --          ^ meta.role-name.sql
 --           ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --             ^^^^ keyword.other.sql
---                  ^^^^^^ variable.parameter.sql
+--                  ^^^^^^ storage.modifier.cql
 --                         ^^^^^^^^ variable.parameter.sql
 --                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                   ^ string.quoted.single.sql
@@ -3298,7 +3298,7 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ variable.parameter.sql
+--                 ^^^^^^ storage.modifier.cql
 --                        ^^^^^^^^ variable.parameter.sql
 --                                 ^ keyword.operator.assignment.sql
 --                                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4726,7 +4726,7 @@ CREATE USER u WITH HASHED
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ variable.parameter.sql
+--                 ^^^^^^ storage.modifier.cql
   PASSWORD 'p'
 -- <- meta.statement.create.sql meta.role.sql - meta.string
 --^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string

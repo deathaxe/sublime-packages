@@ -2100,7 +2100,7 @@ contexts:
     - match: \b(?i:optionally)\b
       scope: storage.modifier.mysql
     - match: \b(?i:enclosed|escaped|starting|terminated)\b
-      scope: variable.parameter.sql
+      scope: storage.modifier.mysql
       push: mysql-inside-import-export-by-clause
     - include: numbers
     # a locking clause may follow INTO OUTFILE
@@ -2109,7 +2109,7 @@ contexts:
 
   mysql-inside-import-export-by-clause:
     - match: \b(?i:by)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.mysql
       set: maybe-single-string
     - include: else-pop
 

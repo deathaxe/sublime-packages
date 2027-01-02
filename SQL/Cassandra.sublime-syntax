@@ -1127,7 +1127,7 @@ contexts:
 
   cql-hashed-password-modifiers:
     - match: \b(?i:hashed)\b
-      scope: variable.parameter.sql
+      scope: storage.modifier.cql
 
   cql-maybe-compact-storage-keyword:
     - match: \b(?i:storage)\b

@@ -20043,8 +20043,8 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                     ^^ meta.statement.load.sql meta.string.sql
 -- ^^^^^ keyword.other.mysql
---       ^^^^^^^^^^ variable.parameter.sql
---                  ^^ keyword.other.sql
+--       ^^^^^^^^^^ storage.modifier.mysql
+--                  ^^ storage.modifier.mysql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
   LINES TERMINATED BY '\n%%\n' (joke);
@@ -20055,8 +20055,8 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 --                             ^^^^^^ meta.statement.load.sql meta.group.sql - meta.string
 --                                   ^ - meta.statement - meta.group
 -- ^^^^ keyword.other.mysql
---      ^^^^^^^^^^ variable.parameter.sql
---                 ^^ keyword.other.sql
+--      ^^^^^^^^^^ storage.modifier.mysql
+--                 ^^ storage.modifier.mysql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^ string.quoted.single.sql constant.character.escape.sql
 --                       ^^ string.quoted.single.sql
@@ -29462,8 +29462,8 @@ COLUMNS TERMINATED BY '|'
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                    ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^^ keyword.other.mysql
---      ^^^^^^^^^^ variable.parameter.sql
---                 ^^ keyword.other.sql
+--      ^^^^^^^^^^ storage.modifier.mysql
+--                 ^^ storage.modifier.mysql
 --                    ^^^ string.quoted.single.sql
 --                    ^ punctuation.definition.string.begin.sql
 --                      ^ punctuation.definition.string.end.sql
@@ -29472,8 +29472,8 @@ OPTIONALLY ENCLOSED BY '"'
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                     ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^^^^^ storage.modifier.mysql
---         ^^^^^^^^ variable.parameter.sql
---                  ^^ keyword.other.sql
+--         ^^^^^^^^ storage.modifier.mysql
+--                  ^^ storage.modifier.mysql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ string.quoted.single.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29481,8 +29481,8 @@ ESCAPED BY '"'
 -- <- meta.statement.load.sql
 -- ^^^^^^^^ meta.statement.load.sql - meta.string
 --         ^^^ meta.statement.load.sql meta.string.sql
--- ^^^^ variable.parameter.sql
---      ^^ keyword.other.sql
+-- ^^^^ storage.modifier.mysql
+--      ^^ storage.modifier.mysql
 --         ^^^ string.quoted.single.sql
 --         ^ punctuation.definition.string.begin.sql
 --           ^ punctuation.definition.string.end.sql
@@ -29491,8 +29491,8 @@ LINES TERMINATED BY '\n'
 -- ^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                  ^^^^ meta.statement.load.sql meta.string.sql
 -- ^^ keyword.other.mysql
---    ^^^^^^^^^^ variable.parameter.sql
---               ^^ keyword.other.sql
+--    ^^^^^^^^^^ storage.modifier.mysql
+--               ^^ storage.modifier.mysql
 --                  ^^^^ string.quoted.single.sql
 --                  ^ punctuation.definition.string.begin.sql
 --                   ^^ constant.character.escape.sql
@@ -29644,14 +29644,14 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                                              ^^^ meta.statement.load.sql meta.string.sql
 -- ^^^ keyword.other.mysql
---     ^^^^^^^^^^ variable.parameter.sql
---                ^^ keyword.other.sql
+--     ^^^^^^^^^^ storage.modifier.mysql
+--                ^^ storage.modifier.mysql
 --                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^ string.quoted.single.sql
 --                     ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                       ^^^^^^^^^^ storage.modifier.mysql
---                                  ^^^^^^^^ variable.parameter.sql
---                                           ^^ keyword.other.sql
+--                                  ^^^^^^^^ storage.modifier.mysql
+--                                           ^^ storage.modifier.mysql
 --                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ string.quoted.single.sql
 --                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29755,13 +29755,13 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                          ^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                                       ^^^ meta.statement.load.sql meta.string.sql
 --  ^^^^^^ keyword.other.mysql
---         ^^^^^^^^^^ variable.parameter.sql
---                    ^^ keyword.other.sql
+--         ^^^^^^^^^^ storage.modifier.mysql
+--                    ^^ storage.modifier.mysql
 --                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ string.quoted.single.sql
 --                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                           ^^^^^^^^ variable.parameter.sql
---                                    ^^ keyword.other.sql
+--                           ^^^^^^^^ storage.modifier.mysql
+--                                    ^^ storage.modifier.mysql
 --                                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^ string.quoted.single.sql
 --                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29772,13 +29772,13 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                       ^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
 --                                      ^^^^ meta.statement.load.sql meta.string.sql
 --  ^^^^^ keyword.other.mysql
---        ^^^^^^^^ variable.parameter.sql
---                 ^^ keyword.other.sql
+--        ^^^^^^^^ storage.modifier.mysql
+--                 ^^ storage.modifier.mysql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^ string.quoted.single.sql
 --                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                        ^^^^^^^^^^ variable.parameter.sql
---                                   ^^ keyword.other.sql
+--                        ^^^^^^^^^^ storage.modifier.mysql
+--                                   ^^ storage.modifier.mysql
 --                                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^ string.quoted.single.sql constant.character.escape.sql
 --                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29812,8 +29812,8 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                          ^^^ keyword.other.sql
 --                                              ^^^^^^^ constant.other.sql
 --                                                      ^^^^^^ keyword.other.mysql
---                                                             ^^^^^^^^^^ variable.parameter.sql
---                                                                        ^^ keyword.other.sql
+--                                                             ^^^^^^^^^^ storage.modifier.mysql
+--                                                                        ^^ storage.modifier.mysql
 --                                                                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^ string.quoted.single.sql
 --                                                                             ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29851,14 +29851,14 @@ LOAD DATA LOCAL INFILE 'f' REPLACE INTO TABLE t PARTITION (p1) FIELDS TERMINATED
 --                                                         ^^ meta.partition-name.sql
 --                                                           ^ punctuation.section.group.end.sql
 --                                                             ^^^^^^ keyword.other.mysql
---                                                                    ^^^^^^^^^^ variable.parameter.sql
---                                                                               ^^ keyword.other.sql
+--                                                                    ^^^^^^^^^^ storage.modifier.mysql
+--                                                                               ^^ storage.modifier.mysql
 --                                                                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                   ^ string.quoted.single.sql
 --                                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                      ^^^^^ keyword.other.mysql
---                                                                                            ^^^^^^^^ variable.parameter.sql
---                                                                                                     ^^ keyword.other.sql
+--                                                                                            ^^^^^^^^ storage.modifier.mysql
+--                                                                                                     ^^ storage.modifier.mysql
 --                                                                                                        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                         ^ string.quoted.single.sql
 --                                                                                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29911,13 +29911,13 @@ LOAD
   TERMINATED
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^ meta.statement.load.sql
--- ^^^^^^^^^ variable.parameter.sql
+-- ^^^^^^^^^ storage.modifier.mysql
   BY ',';
 -- <- meta.statement.load.sql
 -- ^^ meta.statement.load.sql - meta.string
 --   ^^^ meta.statement.load.sql meta.string.sql
 --      ^ - meta.statement
--- ^ keyword.other.sql
+-- ^ storage.modifier.mysql
 --   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --    ^ string.quoted.single.sql
 --     ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29944,8 +29944,8 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
 --                                ^^^^^^^ keyword.other.sql
 --                                        ^^^^^^^ constant.other.sql
 --                                                ^^^^^^ keyword.other.mysql
---                                                       ^^^^^^^^^^ variable.parameter.sql
---                                                                  ^^ keyword.other.sql
+--                                                       ^^^^^^^^^^ storage.modifier.mysql
+--                                                                  ^^ storage.modifier.mysql
 --                                                                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                      ^ string.quoted.single.sql
 --                                                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -29992,7 +29992,7 @@ LOAD XML LOCAL INFILE 'f.xml' REPLACE INTO TABLE db.t CHARACTER SET utf8mb4 ROWS
 --                                                                  ^^^^^^^ constant.other.sql
 --                                                                          ^^^^ keyword.other.mysql
 --                                                                               ^^^^^^^^^^ keyword.other.sql
---                                                                                          ^^ keyword.other.sql
+--                                                                                          ^^ storage.modifier.mysql
 --                                                                                                   ^^^^^^ storage.modifier.mysql
 --                                                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                            ^^^^ storage.modifier.mysql
@@ -30153,8 +30153,8 @@ LOAD DATA INFILE 'x' IGNORE INTO TABLE t COLUMNS ESCAPED BY 'x' SET c = (a), c =
 --                                                                                  ^ - meta.statement - meta.group
 --                   ^^^^^^ storage.modifier.mysql
 --                                       ^^^^^^^ keyword.other.mysql
---                                               ^^^^^^^ variable.parameter.sql
---                                                       ^^ keyword.other.sql
+--                                               ^^^^^^^ storage.modifier.mysql
+--                                                       ^^ storage.modifier.mysql
 --                                                                                  ^ punctuation.terminator.statement.sql
 
 -- LOAD XML LOW_PRIORITY INFILE 'x' INTO TABLE <tbl name> IGNORE <number>
@@ -32986,14 +32986,14 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                ^^^ meta.statement.select.sql meta.string.sql
 -- ^^^^^ keyword.other.mysql
---       ^^^^^^^^^^ variable.parameter.sql
---                  ^^ keyword.other.sql
+--       ^^^^^^^^^^ storage.modifier.mysql
+--                  ^^ storage.modifier.mysql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ string.quoted.single.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^^^^^^^^^ storage.modifier.mysql
---                                    ^^^^^^^^ variable.parameter.sql
---                                             ^^ keyword.other.sql
+--                                    ^^^^^^^^ storage.modifier.mysql
+--                                             ^^ storage.modifier.mysql
 --                                                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                 ^ string.quoted.single.sql
 --                                                  ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -33002,8 +33002,8 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                    ^^^^ meta.statement.select.sql meta.string.sql
 -- ^^^^ keyword.other.mysql
---      ^^^^^^^^^^ variable.parameter.sql
---                 ^^ keyword.other.sql
+--      ^^^^^^^^^^ storage.modifier.mysql
+--                 ^^ storage.modifier.mysql
 --                    ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^ string.quoted.single.sql constant.character.escape.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -35565,8 +35565,8 @@ SELECT a FROM t INTO OUTFILE '/x' CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                          ^^^ keyword.other.sql
 --                                              ^^^^^^^ constant.other.sql
 --                                                      ^^^^^^ keyword.other.mysql
---                                                             ^^^^^^^^^^ variable.parameter.sql
---                                                                        ^^ keyword.other.sql
+--                                                             ^^^^^^^^^^ storage.modifier.mysql
+--                                                                        ^^ storage.modifier.mysql
 --                                                                           ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^ string.quoted.single.sql
 --                                                                             ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -35713,13 +35713,13 @@ SELECT a FROM t INTO
   TERMINATED
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^ meta.statement.select.sql
--- ^^^^^^^^^ variable.parameter.sql
+-- ^^^^^^^^^ storage.modifier.mysql
   BY '\n';
 -- <- meta.statement.select.sql
 -- ^^ meta.statement.select.sql - meta.string
 --   ^^^^ meta.statement.select.sql meta.string.sql
 --       ^ - meta.statement
--- ^ keyword.other.sql
+-- ^ storage.modifier.mysql
 --   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --    ^^ string.quoted.single.sql constant.character.escape.sql
 --      ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -42147,19 +42147,19 @@ TABLE employees ORDER BY lname LIMIT 1000
 --                                                     ^^^^^^^^^^^^ meta.statement.table.sql - meta.string
 --                                                                 ^^^^ meta.statement.table.sql meta.string.sql
 --  ^^^^^^ keyword.other.mysql
---         ^^^^^^^^^^ variable.parameter.sql
---                    ^^ keyword.other.sql
+--         ^^^^^^^^^^ storage.modifier.mysql
+--                    ^^ storage.modifier.mysql
 --                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ string.quoted.single.sql
 --                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^^^^^^^^^^ storage.modifier.mysql
---                                      ^^^^^^^^ variable.parameter.sql
---                                               ^^ keyword.other.sql
+--                                      ^^^^^^^^ storage.modifier.mysql
+--                                               ^^ storage.modifier.mysql
 --                                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^ string.quoted.single.sql
 --                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                      ^^^^^^^ variable.parameter.sql
---                                                              ^^ keyword.other.sql
+--                                                      ^^^^^^^ storage.modifier.mysql
+--                                                              ^^ storage.modifier.mysql
 --                                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                  ^^ string.quoted.single.sql constant.character.escape.sql
 --                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -42169,8 +42169,8 @@ TABLE employees ORDER BY lname LIMIT 1000
 --                      ^^^^ meta.statement.table.sql meta.string.sql
 --                          ^ - meta.statement
 --  ^^^^^ keyword.other.mysql
---        ^^^^^^^^^^ variable.parameter.sql
---                   ^^ keyword.other.sql
+--        ^^^^^^^^^^ storage.modifier.mysql
+--                   ^^ storage.modifier.mysql
 --                      ^^^^ string.quoted.single.sql
 --                      ^ punctuation.definition.string.begin.sql
 --                       ^^ constant.character.escape.sql
@@ -42305,8 +42305,8 @@ TABLE t INTO OUTFILE 'x' COLUMNS LINES STARTING BY 'x';
 --                                                 ^^^ meta.statement.table.sql meta.string.sql
 --                                                    ^ - meta.statement - meta.string
 --                       ^^^^^^^ keyword.other.mysql
---                                     ^^^^^^^^ variable.parameter.sql
---                                              ^^ keyword.other.sql
+--                                     ^^^^^^^^ storage.modifier.mysql
+--                                              ^^ storage.modifier.mysql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- TABLE <table name> INTO <variable name>
