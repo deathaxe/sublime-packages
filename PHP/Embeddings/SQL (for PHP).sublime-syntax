@@ -16,48 +16,34 @@ contexts:
 
   prototype:
     - meta_prepend: true
-    - include: php-single-quoted-strings
-    - include: php-string-single-quoted-escapes
+    - include: php-single-quoted-escapes
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   comment-prototype:
     - meta_prepend: true
-    - include: php-single-quoted-strings
-    - include: php-string-single-quoted-escapes
+    - include: php-single-quoted-escapes
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   identifier-prototype:
     - meta_prepend: true
-    - include: php-single-quoted-strings
-    - include: php-string-single-quoted-escapes
+    - include: php-single-quoted-escapes
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
   string-prototype:
     - meta_prepend: true
-    - include: php-single-quoted-strings
-    - include: php-string-single-quoted-escapes
+    - include: php-single-quoted-escapes
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
 
-  php-string-single-quoted-escapes:
-    - match: \\[\\']
+  php-single-quoted-escapes:
+    # quotes are escaped for SQL and backslashes may be, see the variables
+    # https://www.php.net/manual/en/language.types.string.php#language.types.string.syntax.single
+    - match: (?:\\\\){2}
       scope: constant.character.escape.php
 
-  php-single-quoted-strings:
-    # single quoted sql strings use escaped quotes in a single quoted php string
-    - match: \\\'
-      scope: punctuation.definition.string.begin.sql constant.character.escape.php
-      push: php-string-single-quoted-content
-
-  php-string-single-quoted-content:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
-    - match: \\\'
-      scope: punctuation.definition.string.end.sql constant.character.escape.php
-      pop: true
-    - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
-    - match: \\.
-      scope: constant.character.escape.sql
-
 variables:
+  # SQL quotes can't be written without escaping them
+  single_quote: \\'
+  # an SQL backslash may be escaped by the host
+  backslash: \\(?:\\|(?![\\']))
   # a placeholder may stand for a name
   interpolation_start: '%(?:\d+\$)?[bcdeEfFgGhHosuxX]'

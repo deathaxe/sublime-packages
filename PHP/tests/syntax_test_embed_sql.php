@@ -176,15 +176,15 @@ $sql = 'SELECT * FROM users WHERE first_name = \'Eric\'';
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.single.php
 //      ^ keyword.other.verb.sql
 //                                             ^^^^^^^^ meta.string.sql string.quoted.single.sql
-//                                             ^^ constant.character.escape.php
-//                                                   ^^ constant.character.escape.php
+//                                             ^^ punctuation.definition.string.begin.sql
+//                                                   ^^ punctuation.definition.string.end.sql
 //                                                     ^ meta.string.php string.quoted.single.php punctuation.definition.string.end.php - meta.interpolation - string string
 
 $sql = '
     SELECT * FROM users WHERE first_name = \'Eric\'
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.single.php
 //  ^ keyword.other.verb.sql
-//                                         ^^ constant.character.escape.php
+//                                         ^^ punctuation.definition.string.begin.sql
 ';
 // <- meta.string.php string.quoted.single.php punctuation.definition.string.end.php - meta.interpolation - string string
 
@@ -300,6 +300,29 @@ $sql = 'SELECT \'a\', \'it\'\'s\' FROM t';
 //             ^^ punctuation.definition.string.begin.sql
 //                ^^ punctuation.definition.string.end.sql
 //                                ^^^^ keyword.other.sql
+
+// like predicate and escape character of a single quoted string
+$sql = 'SELECT a LIKE \'x!%_\' ESCAPE \'!\' FROM t';
+//                    ^^^^^^^^ meta.string.like.sql
+//               ^^^^ keyword.operator.comparison.sql
+//                    ^^ punctuation.definition.string.begin.sql
+//                       ^^ constant.character.escape.sql
+//                         ^ constant.other.wildcard.underscore.sql
+//                             ^^^^^^ keyword.operator.comparison.sql
+//                                          ^^^^ keyword.other.sql
+
+// a backslash of the SQL, which may or may not be escaped in the host
+$sql = 'SELECT a ~ \'^\d+\', b ~ \'^\\d+\' FROM t';
+//                    ^^ keyword.control.character-class.regexp.sql
+//                                  ^^^ keyword.control.character-class.regexp.sql
+//                                         ^^^^ keyword.other.sql
+
+// escape string constants of a single quoted string
+$sql = 'SELECT E\'a\\nb\', E\'it\\\'s\' FROM t';
+//             ^ storage.type.string.sql
+//                 ^^^ constant.character.escape.sql
+//                              ^^^^ constant.character.escape.sql
+//                                      ^^^^ keyword.other.sql
 
 // escapes of a heredoc
 $sql = <<<SQL
