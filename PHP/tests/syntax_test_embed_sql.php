@@ -324,6 +324,11 @@ $sql = 'SELECT E\'a\\nb\', E\'it\\\'s\' FROM t';
 //                              ^^^^ constant.character.escape.sql
 //                                      ^^^^ keyword.other.sql
 
+// a string constant ending with two backslashes of the SQL
+$sql = 'SELECT E\'\\\\\' AS a FROM t';
+//                       ^^ keyword.operator.assignment.as.sql
+//                            ^^^^ keyword.other.sql
+
 // escapes of a heredoc
 $sql = <<<SQL
 SELECT a\t FROM t

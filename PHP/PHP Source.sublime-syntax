@@ -37,7 +37,7 @@ variables:
   #  2. ST's Regex Compatibility Check marks it as incompatible
   #     as the real usage of the variable is not checked.
   #     It's a false positive as long as (1.) is respected.
-  no_escape_behind: (?<![^\\]\\)(?<![^\\][\\]{3})
+  no_escape_behind: (?<![^\\]\\)(?<![^\\][\\]{3})(?<![^\\][\\]{5})
 
   reserved: |-
     (?xi:
