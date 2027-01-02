@@ -6409,9 +6409,13 @@ contexts:
     - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
       set:
-        - inside-query-expression
+        - inside-explicit-table
         - maybe-wildcard-identifier
         - expect-target-table-name
+
+  inside-explicit-table:
+    # hook: MySQL has a TABLE statement
+    - include: inside-query-expression
 
   maybe-table-name-clause:
     - include: table-name-clause

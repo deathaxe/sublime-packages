@@ -23868,6 +23868,24 @@ CREATE VIEW v AS TABLE u WITH CHECK OPTION;
 --                                  ^^^^^^ keyword.other.sql
 --                                        ^ punctuation.terminator.statement.sql
 
+-- CREATE VIEW <table name> AS TABLE <table name> WITH CHECK OPTION (split over lines)
+CREATE VIEW v AS TABLE u WITH
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
+--               ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.table.sql
+--                       ^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
+--               ^^^^^ keyword.other.noun.sql
+--                     ^ variable.name.table.sql
+--                       ^^^^ keyword.other.sql
+  CHECK OPTION;
+-- <- meta.statement.create.sql meta.view.sql - meta.statement.table
+-- ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
+--            ^ - meta.statement - meta.view
+-- ^^^^ keyword.other.verb.sql
+--      ^^^^^^ keyword.other.sql
+--            ^ punctuation.terminator.statement.sql
+
 -- CREATE VIEW <table name> AS VALUES <row constructor list> WITH LOCAL CHECK OPTION
 CREATE VIEW v AS VALUES ROW(1) WITH LOCAL CHECK OPTION;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
@@ -42411,6 +42429,17 @@ TABLE t INTO v;
 --            ^ - meta.statement
 --      ^^^^ keyword.other.sql
 --            ^ punctuation.terminator.statement.sql
+
+-- TABLE <table name> (without terminator before a SELECT statement)
+TABLE t
+-- <- meta.statement.table.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.table.sql - meta.statement.select
+--    ^ variable.name.table.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql - meta.statement.table
+--      ^ - meta.statement
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- TRUNCATE statements

@@ -20,7 +20,7 @@ contexts:
 
   query-statement:
     - meta_append: true
-    - include: mysql-table-statement
+    - include: explicit-table
 
   other-statement:
     - meta_prepend: true
@@ -1923,7 +1923,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - meta_include_prototype: false
     - include: mysql-replace-statement
-    - include: mysql-table-statement
+    - include: explicit-table
     - include: delete-statement
     - include: insert-statement
     - include: select-statement
@@ -2262,27 +2262,6 @@ contexts:
         - maybe-single-string
     # LOAD XML ... INTO TABLE
     - include: table-name-clause
-
-###[ DML TABLE STATEMENTS ]####################################################
-
-  mysql-table-statement:
-    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
-    #   [ LIMIT <count> [ OFFSET <count> ] ]
-    # https://dev.mysql.com/doc/refman/26.10/en/table.html
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      set:
-        - mysql-inside-table-statement
-        - expect-target-table-name
-
-  mysql-inside-table-statement:
-    - meta_scope: meta.statement.table.sql
-    - include: pop-before-statement-end
-    # (WITH CHECK OPTION of a view)
-    - match: (?=\b(?i:with)\b)
-      pop: 1
-    - include: dml-clauses
-    - include: expressions
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -5088,6 +5067,21 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - include: select-into-clauses
     - include: mysql-values
+
+###[ QUERY TABLE CLAUSES ]#####################################################
+
+  inside-explicit-table:
+    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
+    #   [ LIMIT <count> [ OFFSET <count> ] ]
+    # (MySQL documents TABLE as a statement)
+    # https://dev.mysql.com/doc/refman/26.10/en/table.html
+    - meta_prepend: true
+    - meta_scope: meta.statement.table.sql
+    # (SELECT behind the table name is a new statement)
+    - include: pop-before-query
+    # (WITH CHECK OPTION of a view, which may span lines)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
 
 ###[ QUERY TABLE REFERENCE CLAUSES ]###########################################
 
