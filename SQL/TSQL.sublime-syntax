@@ -9090,6 +9090,7 @@ contexts:
 
   maybe-table-alias:
     - meta_prepend: true
+    - include: tsql-pop-before-label-definition
     - include: tsql-with-table-options
     # (the alias of a pivoted table may be followed by another PIVOT)
     - match: (?=\b(?i:pivot|unpivot)\b)

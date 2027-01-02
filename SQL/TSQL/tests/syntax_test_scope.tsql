@@ -26966,6 +26966,26 @@ lbl5:
 -- <- entity.name.label.sql - meta.statement
 --  ^ punctuation.separator.label.sql
 
+-- <label definition> ::= <label name> : (indented, behind a table name without terminator)
+    SELECT a FROM t
+--  ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--         ^ variable.name.column.sql
+    lbl:
+-- <- meta.statement.select.sql
+--^^ meta.statement.select.sql
+--  ^^^^ - meta.statement
+--  ^^^ entity.name.label.sql
+--     ^ punctuation.separator.label.sql
+    DELETE t
+--  ^^^^^^^^ meta.statement.delete.sql
+--  ^^^^^^ keyword.other.verb.sql
+      lbl2:
+-- <- meta.statement.delete.sql
+--^^^^ meta.statement.delete.sql
+--    ^^^^^ - meta.statement
+--    ^^^^ entity.name.label.sql
+--        ^ punctuation.separator.label.sql
+
 -- <label> : (reserved words are no label names)
 all: SELECT 1;
 -- <- keyword.other.sql - meta.statement
