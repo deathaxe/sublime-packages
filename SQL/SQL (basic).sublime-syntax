@@ -10692,16 +10692,20 @@ contexts:
     # <field reference> ::= <expression> . <field name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
     # see <direct invocation> (method calls on expressions)
-    # (a reserved word is no method name: it ends an incomplete reference)
-    - match: (\.)\s*(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*\()
-      captures:
-        1: punctuation.accessor.dot.sql
-      push:
-        - maybe-operator
-        - maybe-method-name
+    # (methods and fields are told apart behind the dot, as each lookahead in an expression
+    # is tried at all of its tokens)
     - match: \.
       scope: punctuation.accessor.dot.sql
-      push: [maybe-operator, column-name-meta, field-identifier]
+      push: [maybe-operator, method-or-field-name]
+
+  method-or-field-name:
+    # see <field reference>, method calls on expressions
+    # (a reserved word is no method name: it ends an incomplete reference)
+    - meta_include_prototype: false
+    - match: \s*(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*\()
+      set: maybe-method-name
+    - match: ''
+      set: [column-name-meta, field-identifier]
 
   constraint-names:
     # <constraint name> ::= <identifier chain>

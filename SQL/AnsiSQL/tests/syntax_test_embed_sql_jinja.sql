@@ -136,6 +136,19 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                                                             ^^^^^^^ variable.name.column.sql
 --                                                                     ^^^^ keyword.other.sql
 
+-- an output as the name of a field behind a group
+SELECT (a).{{ b }} FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.interpolation
+--^^^^^ meta.statement.select.sql - meta.group - meta.interpolation
+--     ^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--        ^ meta.statement.select.sql - meta.group - meta.interpolation
+--         ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                ^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                       ^ - meta.statement
+--        ^ punctuation.accessor.dot.sql
+--         ^^^^^^^ variable.name.column.sql
+--                 ^^^^ keyword.other.sql
+
 -- outputs as joined tables and values of a <search condition>
 SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN ({{ ids }}) AND b = '{{ d }}';
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation
