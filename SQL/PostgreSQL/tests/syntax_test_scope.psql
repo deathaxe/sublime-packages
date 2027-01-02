@@ -24454,7 +24454,7 @@ DROP FUNCTION f (int) /*a*/ , g /*b*/ (text);
 --              ^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --                   ^^^^^^^^^ meta.statement.drop.sql - meta.function - meta.group
 --                            ^ meta.statement.drop.sql meta.function.identifier.sql
---                             ^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+--                             ^^^^^^^ meta.statement.drop.sql - meta.function - meta.group
 --                                    ^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --                                          ^ - meta.statement - meta.function.parameters - meta.group
 --                    ^^^^^ comment.block.sql

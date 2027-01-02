@@ -69,7 +69,7 @@ contexts:
       set:
         - function-meta
         - expect-function-characteristic-list
-        - maybe-function-signature
+        - maybe-function-definition-signature
         - expect-function-creation-name
         - maybe-if-exists-clause
 

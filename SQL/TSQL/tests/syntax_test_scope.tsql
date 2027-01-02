@@ -30711,13 +30711,13 @@ BEGIN
 --^^^ meta.block.sql
 -- <- meta.block.sql keyword.other.verb.begin.sql
 --^^^ keyword.other.verb.begin.sql
-   DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- TODO: scope this correctly
+   DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- without parameters
 -- <- meta.block.sql - meta.function - meta.statement.drop
 --^ meta.block.sql - meta.function - meta.statement.drop
 -- ^^^^^ meta.block.sql meta.statement.drop.sql - meta.function
 --      ^^^^^^^^^ meta.block.sql meta.statement.drop.sql meta.function.sql
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.drop.sql meta.function.identifier.sql
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.drop.sql meta.function.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.drop.sql - meta.function
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^^^^^ keyword.other.noun.sql
 --               ^^^ variable.name.database.sql

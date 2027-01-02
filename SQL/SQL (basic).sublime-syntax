@@ -1599,6 +1599,25 @@ contexts:
         - expect-function-signature-name
 
   maybe-function-signature:
+    # of routine designators, whose function scope ends with the name: a comment or line
+    # break behind it is outside, though the data type list may still follow
+    # (no prototype: it would take a comment right behind the name)
+    # see <member name> of maybe-function-definition-signature
+    - meta_include_prototype: false
+    - match: (?=\s*(?:$|{{comment_begin}}))
+      push: function-signature-gap
+    # (inline: neither is the whitespace behind the name)
+    - match: (?=\s*(?!\()\S)
+      pop: 1
+    - include: maybe-function-definition-signature
+
+  function-signature-gap:
+    - clear_scopes: 1
+    - match: (?=\S)
+      pop: 1
+
+  maybe-function-definition-signature:
+    # of definitions, whose function scope goes on behind the name
     # <member name> ::= <member name alternatives> [ <data type list> ]
     # <member name alternatives> ::= <function name>
     # see <data type list>
@@ -1607,10 +1626,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-function-signature
-    # (inline: the function scope of a routine designator ends with the name, not with the
-    # whitespace after it; comments may precede the data type list)
-    - match: (?=\s*(?!\(|{{comment_begin}})\S)
-      pop: 1
+    - include: else-pop
 
   inside-function-signature:
     - clear_scopes: 1
@@ -1925,7 +1941,7 @@ contexts:
 
   maybe-alter-function-signature:
     # see <specific routine designator>: <member name> [ <data type list> ]
-    - include: maybe-function-signature
+    - include: maybe-function-definition-signature
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 

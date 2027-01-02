@@ -1855,6 +1855,18 @@ ALTER FUNCTION f /*a*/ (int) /*b*/ RESTRICT;
 --               ^^^^^ comment.block.sql
 --                           ^^^^^ comment.block.sql
 
+-- ALTER FUNCTION <member name> <alter routine characteristics> (a comment behind the name)
+ALTER FUNCTION f -- c
+-- <- meta.statement.alter.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--             ^ meta.statement.alter.sql meta.function.identifier.sql
+--              ^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+    SQL SECURITY INVOKER;
+-- <- meta.statement.alter.sql meta.function.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--                      ^ - meta.statement - meta.function
+
 -- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
 -- ----------------------------------------------------------------------------
@@ -13297,7 +13309,7 @@ DROP FUNCTION f
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^ variable.name.procedure.sql
   ()
--- <- meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+-- <- meta.statement.drop.sql - meta.function - meta.group
 --^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --^ punctuation.section.group.begin.sql
 -- ^ punctuation.section.group.end.sql
@@ -13343,7 +13355,7 @@ DROP FUNCTION f /*a*/ (int) /*b*/ ;
 --^^^ meta.statement.drop.sql - meta.function
 --   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
 --            ^ meta.statement.drop.sql meta.function.identifier.sql
---             ^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--             ^^^^^^^ meta.statement.drop.sql - meta.group - meta.function
 --                    ^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --                         ^^^^^^^ meta.statement.drop.sql - meta.group - meta.function
 --                                ^ - meta.statement
@@ -13443,6 +13455,40 @@ DROP FUNCTION abs (int);
 --                     ^ - meta.statement - meta.group - meta.function.parameters
 --            ^^^ keyword.other.sql
 --                 ^^^ storage.type.sql
+
+-- DROP FUNCTION <member name> (a comment and a line break behind the name)
+DROP FUNCTION f -- c
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql
+--             ^^^^^ meta.statement.drop.sql - meta.function
+--              ^^^^ comment.line.double-dash.sql
+  ;
+-- <- meta.statement.drop.sql - meta.function
+--^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <member name> <drop behavior> (a comment right behind the name)
+DROP FUNCTION f/* c */ RESTRICT;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql
+--             ^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
+--                             ^ - meta.statement - meta.function
+--             ^^^^^^^ comment.block.sql
+--                     ^^^^^^^^ keyword.other.sql
+
+-- DROP FUNCTION <member name> (a line comment right behind the name)
+DROP FUNCTION g-- c
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql
+--             ^^^^ meta.statement.drop.sql - meta.function
+--             ^^^^ comment.line.double-dash.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- DROP METHOD statements
@@ -15204,6 +15250,16 @@ GRANT USAGE ON TRANSLATION c TO u;
 --             ^^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- GRANT <privileges> ON FUNCTION <member name> TO <grantee> (a comment behind the name)
+GRANT EXECUTE ON FUNCTION f /* c */ TO r;
+-- <- meta.statement.grant.sql - meta.function
+--^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--               ^^^^^^^^^ meta.statement.grant.sql meta.function.sql - meta.function.identifier
+--                        ^ meta.statement.grant.sql meta.function.identifier.sql
+--                         ^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--                                      ^ - meta.statement
+--                          ^^^^^^^ comment.block.sql
 
 -- ----------------------------------------------------------------------------
 -- HOLD statements

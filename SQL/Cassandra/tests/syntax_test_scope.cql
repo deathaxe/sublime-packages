@@ -2233,6 +2233,17 @@ CREATE AGGREGATE a (int) SFUNC;
 --                       ^^^^^ keyword.other.cql
 --                            ^ punctuation.terminator.statement.sql
 
+-- CREATE AGGREGATE <function name> ( <data type> ) SFUNC <function name> STYPE <data type> (a comment behind the name)
+CREATE AGGREGATE a /* c */ (int) SFUNC f STYPE int;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                         ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                              ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                                ^ - meta.statement - meta.function
+
 -- ----------------------------------------------------------------------------
 -- CREATE CAST statements
 -- ----------------------------------------------------------------------------
@@ -5405,7 +5416,7 @@ DROP FUNCTION f
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^ variable.name.procedure.sql
   (int);
--- <- meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+-- <- meta.statement.drop.sql - meta.function - meta.group
 --^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --     ^ - meta.statement - meta.function.parameters - meta.group
 --^ punctuation.section.group.begin.sql
