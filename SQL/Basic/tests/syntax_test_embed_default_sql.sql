@@ -1,4 +1,4 @@
--- SYNTAX TEST "Packages/SQL/tests/test_embed_default_sql.sublime-syntax"
+-- SYNTAX TEST "Packages/SQL/Basic/tests/test_embed_default_sql.sublime-syntax"
 
 -- an embedding host gets the dialect of the default syntax, too
 <sql>SELECT a</sql>
