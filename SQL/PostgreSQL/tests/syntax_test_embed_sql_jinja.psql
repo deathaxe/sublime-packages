@@ -1189,8 +1189,8 @@ CREATE AGGREGATE a (int) ({# c #} "sfunc" = f, STYPE = int);
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.function - meta.group
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                         ^ - meta.statement - meta.group
 --                        ^^^^^^^ comment.block.test
 --                                ^ variable.parameter.sql punctuation.definition.identifier.begin.sql
@@ -1595,8 +1595,8 @@ CREATE AGGREGATE a ({{ t }}, u{{ e }}/* c */) (sfunc = f);
 --                         ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
 --                            ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.interpolation.test
 --                                   ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
---                                           ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                                            ^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                                           ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                            ^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                       ^ - meta.statement - meta.group
 --                  ^^ support.type.sql
 --                           ^ support.type.sql

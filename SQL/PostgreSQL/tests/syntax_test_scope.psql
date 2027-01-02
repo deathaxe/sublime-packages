@@ -410,7 +410,7 @@ ALTER AGGREGATE myavg (integer) RENAME TO my_average;
 --              ^^^^^ meta.statement.alter.sql meta.function.identifier.sql
 --                   ^ meta.statement.alter.sql meta.function.sql - meta.function.parameters - meta.group
 --                    ^^^^^^^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function - meta.group
+--                             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group
 --                                                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^ keyword.other.noun.sql
@@ -431,7 +431,7 @@ ALTER AGGREGATE mypercentile (bigint ORDER BY integer) SET SCHEMA myschema;
 --              ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.identifier.sql
 --                          ^ meta.statement.alter.sql meta.function.sql - meta.function.parameters - meta.group
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function - meta.group
+--                                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group
 --                                                                        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^ keyword.other.noun.sql
@@ -455,7 +455,7 @@ ALTER AGGREGATE cnt (*) OWNER TO joe;
 --              ^^^ meta.statement.alter.sql meta.function.identifier.sql
 --                 ^ meta.statement.alter.sql meta.function.sql - meta.function.parameters - meta.group
 --                  ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                     ^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function - meta.group
+--                     ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group
 --                                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^ keyword.other.noun.sql
@@ -476,7 +476,7 @@ ALTER AGGREGATE n (*) OWNER TO CURRENT_ROLE;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
 --                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -489,7 +489,7 @@ ALTER AGGREGATE n (*) OWNER TO CURRENT_USER;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
 --                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -502,7 +502,7 @@ ALTER AGGREGATE n (*) OWNER TO SESSION_USER;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters - meta.function-call.identifier
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters - meta.function-call.identifier
 --                                         ^ - meta.statement - meta.function-call.identifier
 --                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -515,10 +515,21 @@ ALTER AGGREGATE n (*) OWNER TO;
 --              ^ meta.statement.alter.sql meta.function.identifier.sql
 --               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
---                   ^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters
+--                   ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters
 --                            ^ - meta.statement
 --                          ^^ keyword.other.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- ALTER AGGREGATE <name> ( <data type> ) RENAME TO <name> (a comment behind the name)
+ALTER AGGREGATE a /* c */ (int) RENAME TO b;
+-- <- meta.statement.alter.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                        ^^^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
+--                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters
+--                                         ^ - meta.statement - meta.function
 
 -- ----------------------------------------------------------------------------
 -- ALTER COLLATION statements
@@ -9949,12 +9960,12 @@ CREATE OR REPLACE AGGREGATE myavg (numeric) (SFUNC = numeric_accum, STYPE = nume
 --                          ^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.string - meta.brackets
 --                               ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.string - meta.brackets
 --                                ^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.string - meta.brackets
---                                         ^ meta.statement.create.sql - meta.function - meta.group - meta.string - meta.brackets
---                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function - meta.string - meta.brackets
---                                                                                 ^^ meta.statement.create.sql meta.group.sql meta.brackets.sql - meta.function - meta.string
---                                                                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function - meta.string - meta.brackets
---                                                                                                ^^^^^^^^^ meta.statement.create.sql meta.group.sql meta.string.sql - meta.function - meta.brackets
---                                                                                                         ^ meta.statement.create.sql meta.group.sql - meta.function - meta.string - meta.brackets
+--                                         ^ meta.statement.create.sql meta.function.sql - meta.group - meta.string - meta.brackets
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.string - meta.brackets
+--                                                                                 ^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.brackets.sql - meta.string
+--                                                                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.string - meta.brackets
+--                                                                                                ^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.string.sql - meta.brackets
+--                                                                                                         ^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.string - meta.brackets
 --                                                                                                          ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
@@ -9991,8 +10002,8 @@ CREATE AGGREGATE cnt (*) (SFUNC = int8inc, STYPE = bigint);
 --               ^^^ meta.statement.create.sql meta.function.identifier.sql
 --                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                   ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.function - meta.group
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                        ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
@@ -10020,8 +10031,8 @@ CREATE AGGREGATE a (int) (SFUNC = f, STYPE = int, SSPACE = 64);
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.function - meta.group
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                            ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
@@ -10052,8 +10063,8 @@ CREATE AGGREGATE a (int) ("sfunc" = f, STYPE = int);
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.function - meta.group
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                 ^ - meta.statement - meta.group
 --                        ^^^^^^^ variable.parameter.sql
 --                        ^ punctuation.definition.identifier.begin.sql
@@ -10067,11 +10078,11 @@ CREATE AGGREGATE a (BASETYPE = "any", SFUNC = f, STYPE = int[], INITCOND = '0');
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.brackets
 --               ^ meta.statement.create.sql meta.function.identifier.sql - meta.brackets
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.brackets
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function - meta.brackets
---                                                          ^^ meta.statement.create.sql meta.group.sql meta.brackets.sql - meta.function
---                                                            ^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.brackets - meta.string - meta.function
---                                                                         ^^^ meta.statement.create.sql meta.group.sql meta.string.sql - meta.function - meta.brackets
---                                                                            ^ meta.statement.create.sql meta.group.sql - meta.string - meta.function - meta.brackets
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.brackets
+--                                                          ^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.brackets.sql
+--                                                            ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.brackets - meta.string
+--                                                                         ^^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.string.sql - meta.brackets
+--                                                                            ^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.string - meta.brackets
 --                                                                             ^ - meta.statement - meta.group
 --               ^ entity.name.function.sql
 --                  ^^^^^^^^ variable.parameter.sql
@@ -10092,16 +10103,16 @@ CREATE AGGREGATE a (
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier
---                 ^ meta.statement.create.sql meta.group.sql - meta.function
+--                 ^ meta.statement.create.sql meta.function.sql meta.group.sql
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
   sfunc
--- <- meta.statement.create.sql meta.group.sql - meta.function
---^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+-- <- meta.statement.create.sql meta.function.sql meta.group.sql
+--^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --^^^^^ variable.parameter.sql
     = f, stype = internal);
--- <- meta.statement.create.sql meta.group.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+-- <- meta.statement.create.sql meta.function.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                        ^ - meta.statement - meta.group
 --  ^ keyword.operator.assignment.sql
 --    ^ variable.name.other.sql
@@ -10140,14 +10151,14 @@ CREATE AGGREGATE a(int4) (SFUNC = f(int8, int4), STYPE = int8, FINALFUNC = s.g(i
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
 --                ^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.group meta.group
---                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql meta.group.sql
---                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.group meta.group
---                                                                            ^^^^^^ meta.statement.create.sql meta.group.sql meta.group.sql
---                                                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.string - meta.group meta.group
---                                                                                               ^^^ meta.statement.create.sql meta.group.sql meta.string.sql
---                                                                                                  ^ meta.statement.create.sql meta.group.sql - meta.string
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.group meta.group
+--                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.group.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.group meta.group
+--                                                                            ^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.group.sql
+--                                                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.string - meta.group meta.group
+--                                                                                               ^^^ meta.statement.create.sql meta.function.sql meta.group.sql meta.string.sql
+--                                                                                                  ^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.string
 --                                                                                                   ^ - meta.statement - meta.group
 --                        ^^^^^ variable.parameter.sql
 --                                ^ variable.name.other.sql
@@ -10167,9 +10178,9 @@ CREATE AGGREGATE a(int4) (SFUNC = f(;
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
 --                ^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.group meta.group
---                                 ^ meta.statement.create.sql meta.group.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql - meta.group meta.group
+--                                 ^ meta.statement.create.sql meta.function.sql meta.group.sql meta.group.sql
 --                                  ^ - meta.statement - meta.group
 --                                ^ variable.name.other.sql
 
@@ -10184,8 +10195,8 @@ CREATE AGGREGATE n (int) (SFUNC = s, STYPE = int, FINALFUNC_EXTRA, FINALFUNC_MOD
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                 ^ - meta.statement - meta.group
 --                                                ^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                 ^^^^^^^^^^^^^^^^ variable.parameter.sql
@@ -10205,7 +10216,7 @@ CREATE AGGREGATE n (BASETYPE = int, SFUNC = s, STYPE = int, SSPACE = s, FINALFUN
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                    ^ - meta.statement - meta.group
 --                                                          ^^^^^^ variable.parameter.sql
 --                                                                      ^^^^^^^^^ variable.parameter.sql
@@ -10226,8 +10237,8 @@ CREATE AGGREGATE n (int) (SFUNC = s, STYPE = int, FINALFUNC_MODIFY = SHAREABLE, 
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                    ^ - meta.statement - meta.group
 --                                                                   ^^^^^^^^^ constant.language.psql
 --                                                                              ^^^^^^^^ variable.parameter.sql
@@ -10247,7 +10258,7 @@ CREATE AGGREGATE n (BASETYPE = int, SFUNC = s, STYPE = int, FINALFUNC_MODIFY = S
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                                     ^ - meta.statement - meta.group
 --                                                                             ^^^^^^^^^ constant.language.psql
 --                                                                                        ^^^^^^^^^^ variable.parameter.sql
@@ -10267,8 +10278,8 @@ CREATE AGGREGATE n (ORDER BY int) (SFUNC = s, STYPE = int, SSPACE = s, FINALFUNC
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                               ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                   ^ - meta.statement - meta.group
 --                  ^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
@@ -10289,8 +10300,8 @@ CREATE AGGREGATE n (int) (SFUNC = s, STYPE = int, FINALFUNC_MODIFY = READ_WRITE,
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                                  ^ - meta.statement - meta.group
 --                                                                   ^^^^^^^^^^ constant.language.psql
 --                                                                               ^^^^^^^^^^ variable.parameter.sql
@@ -10310,7 +10321,7 @@ CREATE AGGREGATE n (BASETYPE = int, SFUNC = s, STYPE = int, FINALFUNC_MODIFY = R
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                                                    ^ - meta.statement - meta.group
 --                                                                             ^^^^^^^^^^ constant.language.psql
 --                                                                                         ^^^^^^ variable.parameter.sql
@@ -10332,8 +10343,8 @@ CREATE AGGREGATE n (ORDER BY int) (SFUNC = s, STYPE = int, FINALFUNC_EXTRA, FINA
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                               ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                                       ^ - meta.statement - meta.group
 --                                                         ^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                          ^^^^^^^^^^^^^^^^ variable.parameter.sql
@@ -10354,8 +10365,8 @@ CREATE AGGREGATE n (int) (SFUNC = s, STYPE = int, MFINALFUNC_MODIFY = SHAREABLE,
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                               ^ - meta.statement - meta.group
 --                                                                    ^^^^^^^^^ constant.language.psql
 --                                                                               ^^^^^^ variable.parameter.sql
@@ -10373,7 +10384,7 @@ CREATE AGGREGATE n (BASETYPE = int, SFUNC = s, STYPE = int, MFINALFUNC_MODIFY = 
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                     ^ - meta.statement - meta.group
 --                                                                              ^^^^^^^^^ constant.language.psql
 --                                                                                         ^^^^^^^^^ variable.parameter.sql
@@ -10391,8 +10402,8 @@ CREATE AGGREGATE n (ORDER BY int) (SFUNC = s, STYPE = int, FINALFUNC_MODIFY = SH
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                               ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                           ^ - meta.statement - meta.group
 --                                                                            ^^^^^^^^^ constant.language.psql
 --                                                                                                  ^^^^^^^^^^ constant.language.psql
@@ -10408,8 +10419,8 @@ CREATE AGGREGATE n (int) (SFUNC = s, STYPE = int, MFINALFUNC_MODIFY = READ_WRITE
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                  ^ - meta.statement - meta.group
 --                                                                    ^^^^^^^^^^ constant.language.psql
 --                                                                                           ^^^^^^ constant.language.psql
@@ -10425,8 +10436,8 @@ CREATE AGGREGATE n (ORDER BY int) (SFUNC = s, STYPE = int, FINALFUNC_MODIFY = RE
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
 --                 ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                               ^ meta.statement.create.sql - meta.group - meta.function.parameters
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                          ^ - meta.statement - meta.group
 --                                                                            ^^^^^^^^^^ constant.language.psql
 --                                                                                                   ^^^^^^ constant.language.psql
@@ -10440,10 +10451,24 @@ CREATE AGGREGATE n (BASETYPE = int, SFUNC = s, STYPE = int, MFINALFUNC_MODIFY = 
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                         ^ - meta.statement - meta.group
 --                                                                              ^^^^^^^^^^ constant.language.psql
 --                                                                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE AGGREGATE <name> ( <data type> ) ( SFUNC = <function name> ) (a comment behind the name)
+CREATE AGGREGATE a -- c
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+  (int) (SFUNC = f);
+-- <- meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--     ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--      ^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
+--                 ^ - meta.statement - meta.function - meta.group
 
 -- ----------------------------------------------------------------------------
 -- CREATE ASSERTION statements
@@ -20796,8 +20821,8 @@ CREATE AGGREGATE a (int) (SFUNC = main, STYPE = int, PARALLEL = SAFE, FINALFUNC_
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.function - meta.group
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                                                                                 ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql

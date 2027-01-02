@@ -391,29 +391,27 @@ contexts:
     - match: \b(?i:aggregate)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-inside-create-definition-statement
         - function-meta
+        - pgsql-inside-create-definition-statement
         - pgsql-maybe-aggregate-signature
         - expect-function-creation-name
 
   pgsql-maybe-aggregate-signature:
     # <old aggregate definition> ::= ( BASETYPE = <data type> , SFUNC = <function name> , ... )
-    # (deprecated: the definition follows the name, outside of the function scope)
+    # (deprecated: the definition follows the name, without an aggregate signature)
     # https://www.postgresql.org/docs/current/sql-createaggregate.html
     - match: (?=\()
       branch_point: pgsql-aggregate-signature
       branch:
         - pgsql-aggregate-signature
         - immediately-pop
-      pop: 2
-    - include: maybe-function-signature
+      pop: 1
+    - include: else-pop
 
   pgsql-aggregate-signature:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set:
-        - function-meta
-        - pgsql-inside-aggregate-signature
+      set: pgsql-inside-aggregate-signature
     - match: (?=\S)
       fail: pgsql-aggregate-signature
 
@@ -2527,9 +2525,9 @@ contexts:
     - match: \b(?i:aggregate)\b
       scope: keyword.other.noun.sql
       set:
-        - inside-alter-other-statement
         - function-meta
-        - maybe-function-signature
+        - inside-alter-other-statement
+        - maybe-alter-function-signature
         - expect-function-signature-name
 
 ###[ DDL ALTER COLLATION STATEMENTS ]##########################################
