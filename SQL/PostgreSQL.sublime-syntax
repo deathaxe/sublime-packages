@@ -3160,7 +3160,7 @@ contexts:
     - meta_include_prototype: false
     - match: \b(?i:to)\b
       scope: keyword.other.sql
-      set: expect-table-creation-name
+      set: expect-table-name
     - include: maybe-alter-rename-target
 
   pgsql-inside-alter-table-replica-action:

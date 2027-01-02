@@ -420,7 +420,7 @@ ALTER AGGREGATE myavg (integer) RENAME TO my_average;
 --                            ^ punctuation.section.group.end.sql
 --                              ^^^^^^ keyword.other.verb.sql
 --                                     ^^ keyword.other.sql
---                                        ^^^^^^^^^^ entity.name.other.sql
+--                                        ^^^^^^^^^^ variable.name.other.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER AGGREGATE <name> ( <argument type> ORDER BY <argument type> ) SET SCHEMA <new schema>
@@ -550,7 +550,7 @@ ALTER COLLATION c RENAME TO d;
 --              ^ variable.name.other.sql
 --                ^^^^^^ keyword.other.verb.sql
 --                       ^^ keyword.other.sql
---                          ^ entity.name.other.sql
+--                          ^ variable.name.other.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ALTER COLLATION <name> REFRESH (incomplete)
@@ -618,7 +618,7 @@ ALTER CONVERSION c RENAME TO d;
 --               ^ variable.name.other.sql
 --                 ^^^^^^ keyword.other.verb.sql
 --                        ^^ keyword.other.sql
---                           ^ entity.name.other.sql
+--                           ^ variable.name.other.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- ALTER CONVERSION <name> OWNER TO CURRENT_ROLE
@@ -1602,7 +1602,7 @@ ALTER DOMAIN d RENAME TO e;
 --           ^ variable.name.other.sql
 --             ^^^^^^ keyword.other.verb.sql
 --                    ^^ keyword.other.sql
---                       ^ entity.name.other.sql
+--                       ^ variable.name.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <domain name> OWNER TO <role specification>
@@ -1863,7 +1863,7 @@ ALTER EVENT TRIGGER e RENAME TO f;
 --                  ^ variable.name.other.sql
 --                    ^^^^^^ keyword.other.verb.sql
 --                           ^^ keyword.other.sql
---                              ^ entity.name.other.sql
+--                              ^ variable.name.other.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- ALTER EVENT (incomplete)
@@ -2212,7 +2212,7 @@ ALTER FUNCTION f (integer, text) RENAME TO g;
 --                             ^ punctuation.section.group.end.sql
 --                               ^^^^^^ keyword.other.verb.sql
 --                                      ^^ keyword.other.sql
---                                         ^ entity.name.other.sql
+--                                         ^ variable.name.other.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ALTER FUNCTION <name> ( <argmode> <argname> <argtype> , <argmode> <argname> <argtype> )
@@ -2532,7 +2532,7 @@ ALTER INDEX IF EXISTS i RENAME TO j;
 --                    ^ variable.name.index.sql
 --                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
---                                ^ entity.name.other.sql
+--                                ^ variable.name.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER INDEX <index name> SET TABLESPACE <tablespace name>
@@ -3093,7 +3093,7 @@ ALTER OPERATOR CLASS c USING gist RENAME TO d;
 --                           ^^^^ variable.name.other.sql
 --                                ^^^^^^ keyword.other.verb.sql
 --                                       ^^ keyword.other.sql
---                                          ^ entity.name.other.sql
+--                                          ^ variable.name.other.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR FAMILY <name> USING <index method> ADD OPERATOR <strategy number>
@@ -3433,7 +3433,7 @@ ALTER POLICY p ON t RENAME TO q;
 --                ^ variable.name.table.sql
 --                  ^^^^^^ keyword.other.verb.sql
 --                         ^^ keyword.other.sql
---                            ^ entity.name.other.sql
+--                            ^ variable.name.other.sql
 --                             ^ punctuation.terminator.statement.sql
 
 -- ALTER POLICY <name> ON <table name> TO <role name> USING ( <using expression> )
@@ -3916,7 +3916,7 @@ ALTER USER u RENAME TO v;
 --         ^ variable.name.role.sql
 --           ^^^^^^ keyword.other.verb.sql
 --                  ^^ keyword.other.sql
---                     ^ entity.name.other.sql
+--                     ^ variable.name.other.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- ALTER GROUP <name> ADD (incomplete)
@@ -4165,7 +4165,7 @@ ALTER ROUTINE r (int) RENAME TO s;
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^^^^ keyword.other.verb.sql
 --                           ^^ keyword.other.sql
---                              ^ entity.name.other.sql
+--                              ^ variable.name.other.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- ALTER ROUTINE <name> OWNER TO CURRENT_ROLE
@@ -4271,7 +4271,7 @@ ALTER RULE r ON t RENAME TO s;
 --              ^ variable.name.table.sql
 --                ^^^^^^ keyword.other.verb.sql
 --                       ^^ keyword.other.sql
---                          ^ entity.name.other.sql
+--                          ^ variable.name.other.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ALTER RULE <name> ON <table name> RENAME TO
@@ -5279,7 +5279,7 @@ ALTER TABLE t RENAME COLUMN a TO b;
 --                   ^^^^^^ keyword.other.noun.sql
 --                          ^ variable.name.column.sql
 --                            ^^ keyword.other.sql
---                               ^ entity.name.column.sql
+--                               ^ variable.name.column.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> OWNER TO <new owner> , SET SCHEMA <new schema>
@@ -5481,7 +5481,7 @@ ALTER TABLE t RENAME TO u;
 --          ^ variable.name.table.sql
 --            ^^^^^^ keyword.other.verb.sql
 --                   ^^ keyword.other.sql
---                      ^ entity.name.table.sql
+--                      ^ variable.name.table.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> RENAME <column name> TO <new column name>
@@ -5496,7 +5496,7 @@ ALTER TABLE t RENAME a TO b;
 --            ^^^^^^ keyword.other.verb.sql
 --                   ^ variable.name.column.sql
 --                     ^^ keyword.other.sql
---                        ^ entity.name.column.sql
+--                        ^ variable.name.column.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> OWNER TO CURRENT_USER
@@ -7105,7 +7105,7 @@ ALTER TEXT SEARCH DICTIONARY d RENAME TO e;
 --                           ^ variable.name.other.sql
 --                             ^^^^^^ keyword.other.verb.sql
 --                                    ^^ keyword.other.sql
---                                       ^ entity.name.other.sql
+--                                       ^ variable.name.other.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER TEXT SEARCH CONFIGURATION <name> ADD (incomplete)
@@ -7359,7 +7359,7 @@ ALTER TRIGGER t ON tbl RENAME TO u;
 --                 ^^^ variable.name.table.sql
 --                     ^^^^^^ keyword.other.verb.sql
 --                            ^^ keyword.other.sql
---                               ^ entity.name.other.sql
+--                               ^ variable.name.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER TRIGGER <name> ON <table name> NO DEPENDS ON EXTENSION <extension name>
@@ -7409,7 +7409,7 @@ ALTER TRIGGER tr ON s.t RENAME TO tr2;
 --                    ^ variable.name.table.sql
 --                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
---                                ^^^ entity.name.other.sql
+--                                ^^^ variable.name.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER TRIGGER <name> ON <table name> DEPENDS ON EXTENSION <extension name>
@@ -7474,7 +7474,7 @@ ALTER TYPE t RENAME TO u;
 --         ^ variable.name.other.sql
 --           ^^^^^^ keyword.other.verb.sql
 --                  ^^ keyword.other.sql
---                     ^ entity.name.other.sql
+--                     ^ variable.name.other.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TYPE <type name> SET ( <property> = <value> , ... )
@@ -7625,7 +7625,7 @@ ALTER TYPE t RENAME ATTRIBUTE a TO b CASCADE;
 --                  ^^^^^^^^^ keyword.other.noun.sql
 --                            ^ variable.name.column.sql
 --                              ^^ keyword.other.sql
---                                 ^ entity.name.column.sql
+--                                 ^ variable.name.column.sql
 --                                   ^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -7838,7 +7838,7 @@ ALTER VIEW v RENAME TO w;
 --         ^ variable.name.other.sql
 --           ^^^^^^ keyword.other.verb.sql
 --                  ^^ keyword.other.sql
---                     ^ entity.name.other.sql
+--                     ^ variable.name.other.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- ALTER VIEW <view name> SET ( <view option> , <view option> = <view option value> )

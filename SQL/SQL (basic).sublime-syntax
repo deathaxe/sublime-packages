@@ -5021,7 +5021,7 @@ contexts:
     - include: comments
     - match: \b(?i:to)\b
       scope: keyword.other.sql
-      set: expect-other-creation-name
+      set: maybe-other-name
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       set:
@@ -5042,7 +5042,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-rename-column-separator
-        - expect-column-declaration-name
+        - expect-column-name
     - include: else-pop
 
   maybe-rename-column-separator:

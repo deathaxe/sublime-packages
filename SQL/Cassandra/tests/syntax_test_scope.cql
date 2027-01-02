@@ -795,11 +795,11 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 --            ^^^^^^ keyword.other.verb.sql
 --                   ^ variable.name.column.sql
 --                     ^^ keyword.other.sql
---                        ^ entity.name.column.sql
+--                        ^ variable.name.column.sql
 --                          ^^^ keyword.operator.logical.sql
 --                              ^ variable.name.column.sql
 --                                ^^ keyword.other.sql
---                                   ^ entity.name.column.sql
+--                                   ^ variable.name.column.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> RENAME (incomplete)
@@ -1267,11 +1267,11 @@ ALTER TYPE ty RENAME IF EXISTS a TO b AND c TO d;
 --                      ^^^^^^ support.function.sql
 --                             ^ variable.name.column.sql
 --                               ^^ keyword.other.sql
---                                  ^ entity.name.column.sql
+--                                  ^ variable.name.column.sql
 --                                    ^^^ keyword.operator.logical.sql
 --                                        ^ variable.name.column.sql
 --                                          ^^ keyword.other.sql
---                                             ^ entity.name.column.sql
+--                                             ^ variable.name.column.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER TYPE

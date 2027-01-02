@@ -568,7 +568,7 @@ ALTER TABLE t RENAME /* c */ COLUMN {{ a }} TO {{ b }};
 --                                                    ^ - meta.statement - meta.interpolation - meta.table
 --                                  ^^^^^^^ variable.name.column.sql
 --                                          ^^ keyword.other.sql
---                                             ^^^^^^^ entity.name.column.sql
+--                                             ^^^^^^^ variable.name.column.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- output as <user name>
@@ -1466,7 +1466,7 @@ ALTER TYPE t RENAME {{ a }} TO {{ b }};
 --           ^^^^^^ keyword.other.verb.sql
 --                  ^^^^^^^ variable.name.column.sql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^ entity.name.column.sql
+--                             ^^^^^^^ variable.name.column.sql
 ALTER TYPE t ALTER ATTRIBUTE {{ a }} TYPE {{ b }};
 -- <- meta.statement.alter.sql - meta.type
 --^^^^ meta.statement.alter.sql - meta.type

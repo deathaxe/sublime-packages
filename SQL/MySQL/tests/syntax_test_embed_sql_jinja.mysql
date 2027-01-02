@@ -530,7 +530,7 @@ ALTER TABLE t RENAME /* c */ COLUMN {{ a }} TO {{ b }};
 --                                                    ^ - meta.statement - meta.interpolation - meta.table
 --                                  ^^^^^^^ variable.name.column.sql
 --                                          ^^ keyword.other.sql
---                                             ^^^^^^^ entity.name.column.sql
+--                                             ^^^^^^^ variable.name.column.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE t TABLESPACE = <placeholder>; (comments before names)

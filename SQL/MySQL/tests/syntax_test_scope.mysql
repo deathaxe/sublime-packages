@@ -7729,7 +7729,7 @@ ALTER TABLE tbl_name
 --         ^^^^^^ keyword.other.noun.sql
 --                ^^^^ variable.name.column.sql
 --                     ^^ keyword.other.sql
---                        ^^^^^^^^ entity.name.column.sql
+--                        ^^^^^^^^ variable.name.column.sql
 
 -- <alter option> ::= RENAME INDEX <index name> TO <index name>
     RENAME INDEX name TO new_name
@@ -9318,7 +9318,7 @@ ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES p (id), DROP CONSTRAINT c, RENAME C
 --                                                                             ^^^^^^ keyword.other.noun.sql
 --                                                                                    ^ variable.name.column.sql
 --                                                                                      ^^ keyword.other.sql
---                                                                                         ^ entity.name.column.sql
+--                                                                                         ^ variable.name.column.sql
 --                                                                                          ^ punctuation.terminator.statement.sql
 
 -- ADD PARTITION ( PARTITION <partition name> ) (reserved words are no partition names)
