@@ -7096,7 +7096,7 @@ ALTER TABLE tbl_name
 --                                                                                   ^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^^^^ variable.name.constraint.sql
+--                 ^^^^^^ entity.name.constraint.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^ keyword.other.sql
 --                                    ^^^^^^^^^^ variable.name.index.sql
@@ -7171,7 +7171,7 @@ ALTER TABLE tbl_name
 --                                                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^^^^ variable.name.constraint.sql
+--                 ^^^^^^ entity.name.constraint.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^ keyword.other.sql
 --                                    ^ punctuation.section.group.begin.sql
@@ -7193,7 +7193,7 @@ ALTER TABLE tbl_name
 --                                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^^^^ variable.name.constraint.sql
+--                 ^^^^^^ entity.name.constraint.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^ keyword.other.sql
 --                                    ^^^^^ keyword.other.sql
@@ -7296,7 +7296,7 @@ ALTER TABLE tbl_name
 --                                                                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^^^^ variable.name.constraint.sql
+--                 ^^^^^^ entity.name.constraint.sql
 --                        ^^^^^^ keyword.other.sql
 --                               ^^^ keyword.other.noun.sql
 --                                   ^^^^^^^^^^ variable.name.index.sql
@@ -7928,7 +7928,7 @@ ALTER TABLE t ADD CONSTRAINT c1 CHECK (a > 0);
 --          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.noun.sql
---                           ^^ variable.name.constraint.sql
+--                           ^^ entity.name.constraint.sql
 --                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ variable.name.column.sql
@@ -8100,7 +8100,7 @@ ALTER TABLE t ADD c INT CONSTRAINT n CHECK (c > 1) INVISIBLE AFTER b, ADD d INT 
 --                ^ entity.name.column.sql
 --                  ^^^ storage.type.sql
 --                      ^^^^^^^^^^ keyword.other.sql
---                                 ^ variable.name.constraint.sql
+--                                 ^ entity.name.constraint.sql
 --                                   ^^^^^ keyword.other.verb.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^ variable.name.column.sql
@@ -8115,7 +8115,7 @@ ALTER TABLE t ADD c INT CONSTRAINT n CHECK (c > 1) INVISIBLE AFTER b, ADD d INT 
 --                                                                        ^ entity.name.column.sql
 --                                                                          ^^^ storage.type.sql
 --                                                                              ^^^^^^^^^^ keyword.other.sql
---                                                                                         ^ variable.name.constraint.sql
+--                                                                                         ^ entity.name.constraint.sql
 --                                                                                           ^^^^^^^ keyword.other.sql
 --                                                                                                   ^^^ keyword.other.sql - support.function
 --                                                                                                      ^ punctuation.terminator.statement.sql
@@ -9155,7 +9155,7 @@ ALTER TABLE t ADD CONSTRAINT c FOREIGN KEY (a) REFERENCES u (b) ON DELETE RESTRI
 --          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.noun.sql
---                           ^ variable.name.constraint.sql
+--                           ^ entity.name.constraint.sql
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.sql
@@ -12874,7 +12874,7 @@ WITH c AS (SELECT 1) SELECT * FROM c;
 --                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                  ^ - meta.statement
 -- ^ keyword.other.sql
---   ^ variable.name.cte-table.sql
+--   ^ entity.name.cte-table.sql
 
 -- <begin statement> : the statement begins at WORK, behind a comment, too
 BEGIN /* c */ WORK;
@@ -15832,7 +15832,7 @@ BEGIN
 --                       ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.declare.sql meta.statement.select.sql
 --                                      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
---          ^ variable.other.sql
+--          ^ entity.name.cursor.sql
 --            ^^^^^^ keyword.other.noun.sql
 --                   ^^^ keyword.other.sql
 --                       ^^^^^^ keyword.other.verb.sql
@@ -19075,7 +19075,7 @@ create table fancy_table (
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --  ^^^^^^^^^^ keyword.other.sql
---             ^^^^^^^^^^^^^^^^^^ variable.name.constraint.sql
+--             ^^^^^^^^^^^^^^^^^^ entity.name.constraint.sql
 --                                ^^^^^ keyword.other
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^^ variable.name.column
@@ -20317,7 +20317,7 @@ CREATE TABLE t (WITH c AS (SELECT 1) SELECT * FROM c);
 --                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select
 --                                                   ^ - meta.statement - meta.table - meta.group
 --              ^^^^ keyword.other.sql
---                   ^ variable.name.cte-table.sql
+--                   ^ entity.name.cte-table.sql
 --                                   ^^^^^^ keyword.other.verb.sql
 
 -- CREATE TABLE <table name> IGNORE ( TABLE <table name> ) <table option> ...
@@ -20661,7 +20661,7 @@ CREATE TABLE t (a int, UNIQUE INDEX u (a), UNIQUE v (a), CONSTRAINT c UNIQUE KEY
 --                                                ^ variable.name.index.sql
 --                                                   ^ variable.name.column.sql - variable.other
 --                                                       ^^^^^^^^^^ keyword.other.sql
---                                                                  ^ variable.name.constraint.sql
+--                                                                  ^ entity.name.constraint.sql
 --                                                                    ^^^^^^ keyword.other.sql
 --                                                                           ^^^ keyword.other.noun.sql
 --                                                                               ^ variable.name.index.sql
@@ -24521,7 +24521,7 @@ DECLARE c CURSOR (IN a INT, b CHAR(3)) FOR SELECT a;
 --                                    ^^^^^ meta.statement.declare.sql - meta.group - meta.statement.select
 --                                         ^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                 ^ - meta.statement
---      ^ variable.other.sql
+--      ^ entity.name.cursor.sql
 --        ^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^^ storage.modifier.sql
@@ -26450,7 +26450,7 @@ EXPLAIN WITH c AS (SELECT 1) SELECT * FROM c;
 --                                          ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^ keyword.other.sql
---           ^ variable.name.cte-table.sql
+--           ^ entity.name.cte-table.sql
 --             ^^ keyword.operator.assignment.as.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^^^^^^ keyword.other.verb.sql
@@ -31774,7 +31774,7 @@ SAVEPOINT sp1;
 -- ^^^^^^^^^^ meta.statement.savepoint.sql
 --           ^ - meta.statement
 -- ^^^^^^ keyword.other.verb.sql
---        ^^^ variable.name.savepoint.sql
+--        ^^^ entity.name.savepoint.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -32079,7 +32079,7 @@ SELECT  *,
 --       ^ punctuation.accessor.dot.sql
 --        ^^ variable.name.column.sql
 --           ^^ keyword.operator.assignment.as.sql
---              ^^^^^^^^^^^ variable.name.column
+--              ^^^^^^^^^^^ variable.name.column.sql
 FROM    foo
 -- <- meta.statement.select.sql keyword.other.sql
 -- ^^^^^^^^ meta.statement.select.sql
@@ -33728,7 +33728,7 @@ SELECT
 --                            ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                               ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^ keyword.other.sql
 --                            ^^^^^^ keyword.other.verb.sql
@@ -34383,7 +34383,7 @@ SELECT * FROM (WITH q AS (SELECT 1) SELECT * FROM q) x;
 --       ^^^^ keyword.other.sql
 --            ^ punctuation.section.group.begin.sql
 --             ^^^^ keyword.other.sql
---                  ^ variable.name.cte-table.sql
+--                  ^ entity.name.cte-table.sql
 --                    ^^ keyword.operator.assignment.as.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^^^^^ keyword.other.verb.sql
@@ -35449,7 +35449,7 @@ WITH cte AS (SELECT 1) SELECT * FROM cte;
 --                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                      ^ - meta.statement
 -- ^ keyword.other.sql
---   ^^^ variable.name.cte-table.sql
+--   ^^^ entity.name.cte-table.sql
 --       ^^ keyword.operator.assignment.as.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^ keyword.other.verb.sql
@@ -35475,7 +35475,7 @@ WITH RECURSIVE cte (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM cte WHERE n < 5)
 --                                                                                                ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^^^^^^^^^ storage.modifier.sql
---             ^^^ variable.name.cte-table.sql
+--             ^^^ entity.name.cte-table.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ variable.name.column.sql
 --                   ^ punctuation.section.group.end.sql
@@ -42835,7 +42835,7 @@ WITH RECURSIVE r AS (SELECT 1) CYCLE a, b RESTRICT, q AS (SELECT 2) SELECT * FRO
 --                                                                                 ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^^^^^^^^^ storage.modifier.sql
---             ^ variable.name.cte-table.sql
+--             ^ entity.name.cte-table.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^^^^^^ keyword.other.verb.sql
@@ -42847,7 +42847,7 @@ WITH RECURSIVE r AS (SELECT 1) CYCLE a, b RESTRICT, q AS (SELECT 2) SELECT * FRO
 --                                      ^ variable.name.column.sql
 --                                        ^^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.separator.sequence.cte.sql
---                                                  ^ variable.name.cte-table.sql
+--                                                  ^ entity.name.cte-table.sql
 --                                                    ^^ keyword.operator.assignment.as.sql
 --                                                       ^ punctuation.section.group.begin.sql
 --                                                        ^^^^^^ keyword.other.verb.sql

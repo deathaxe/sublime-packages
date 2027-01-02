@@ -163,7 +163,7 @@ WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
 --                                            ^ meta.statement.with.sql - meta.group
 --                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                            ^ - meta.statement
---   ^^^^^^^ variable.name.cte-table.sql
+--   ^^^^^^^ entity.name.cte-table.sql
 --           ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^^^^^^^^ variable.name.table.sql
 --                                           ^ punctuation.section.group.end.sql
@@ -676,7 +676,7 @@ DECLARE {{ c }} CURSOR FOR SELECT a FROM t;
 --             ^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select - meta.interpolation
 --                         ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                        ^ - meta.statement
---      ^^^^^^^ variable.name.cursor.sql
+--      ^^^^^^^ entity.name.cursor.sql
 --              ^^^^^^ keyword.other.noun.sql
 
 -- output as <transaction name>

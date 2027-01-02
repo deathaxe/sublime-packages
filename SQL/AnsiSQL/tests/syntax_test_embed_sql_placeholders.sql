@@ -722,5 +722,5 @@ FOR r AS {c} CURSOR FOR SELECT a FROM t DO END FOR;
 --                      ^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql meta.statement.select.sql
 --                                      ^^ meta.statement.loop.for.sql - meta.statement.select
 --                                        ^^^^^^^^^ - meta.statement
---       ^^^ variable.name.cursor.sql
+--       ^^^ entity.name.cursor.sql
 --           ^^^^^^ keyword.other.noun.sql

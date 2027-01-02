@@ -4,3 +4,46 @@
 CREATE EVENT nightly ON SCHEDULE AT now DO DELETE FROM `old users`;
 --           @@@@@@@ definition
 --                                                      @@@@@@@@@ reference
+
+-- ALTER TABLE <table name> RENAME TO <table name> , RENAME INDEX <index name> TO <index name>
+ALTER TABLE users RENAME TO people, RENAME INDEX by_id TO by_key;
+--          @@@@@ reference
+--                          @@@@@@ reference
+--                                               @@@@@ reference
+--                                                        @@@@@@ reference
+
+-- RENAME TABLE <table name> TO <table name> , <table name> TO <table name>
+RENAME TABLE one TO two, three TO four;
+--           @@@ reference
+--                  @@@ reference
+--                       @@@@@ reference
+--                                @@@@ reference
+
+-- RENAME USER <role name> TO <role name> , <role name> TO <role name>
+RENAME USER joe TO jim, ann TO amy;
+--          @@@ reference
+--                 @@@ reference
+--                      @@@ reference
+--                             @@@ reference
+
+-- ALTER EVENT <event name> RENAME TO <event name>
+ALTER EVENT nightly RENAME TO weekly;
+--          @@@@@@@ reference
+--                            @@@@@@ reference
+
+-- ALTER TABLESPACE <tablespace name> RENAME TO <tablespace name>
+ALTER TABLESPACE space1 RENAME TO space2;
+--               @@@@@@ reference
+--                                @@@@@@ reference
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CHECK ( <condition> )
+ALTER TABLE users ADD CONSTRAINT positive CHECK (id > 0);
+--          @@@@@ reference
+--                               @@@@@@@@ definition
+--                                               @@ reference
+
+-- SELECT <column name> <string> FROM <table name>
+SELECT id 'key' FROM users;
+--     @@ reference
+--         @@@ reference
+--                   @@@@@ reference

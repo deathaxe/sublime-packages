@@ -58,3 +58,49 @@ SELECT id FROM shop.public.users;
 --             @@@@ reference
 --                  @@@@@@ reference
 --                         @@@@@ reference
+
+-- CREATE TABLE <table name> ( <column name> <type> CONSTRAINT <constraint name> NOT NULL )
+CREATE TABLE items (pk int CONSTRAINT nn NOT NULL, CONSTRAINT uq UNIQUE (pk));
+--           @@@@@ definition
+--                  @@ definition
+--                                    @@ definition
+--                                                            @@ definition
+--                                                                       @@ reference
+
+-- ALTER TABLE <table name> DROP CONSTRAINT <constraint name>
+ALTER TABLE items DROP CONSTRAINT uq;
+--          @@@@@ reference
+--                                @@ reference
+
+-- ALTER TABLE <table name> RENAME CONSTRAINT <constraint name> TO <constraint name>
+ALTER TABLE items RENAME CONSTRAINT nn TO no_nulls;
+--          @@@@@ reference
+--                                  @@ reference
+--                                        @@@@@@@@ reference
+
+-- WITH <query name> AS ( SELECT <value> AS <column alias> ) SELECT <column name> FROM <query name>
+WITH recent AS (SELECT 1 AS total) SELECT total FROM recent;
+--   @@@@@@ definition
+--                          @@@@@ reference
+--                                        @@@@@ reference
+--                                                   @@@@@@ reference
+
+-- DECLARE <cursor name> NO SCROLL CURSOR FOR <query>
+DECLARE curs NO SCROLL CURSOR FOR SELECT 1;
+--      @@@@ definition
+
+-- FETCH FROM <cursor name>
+FETCH FROM curs;
+--         @@@@ reference
+
+-- SAVEPOINT <savepoint name>
+SAVEPOINT loaded;
+--        @@@@@@ definition
+
+-- ROLLBACK TO SAVEPOINT <savepoint name>
+ROLLBACK TO SAVEPOINT loaded;
+--                    @@@@@@ reference
+
+-- RELEASE <savepoint name>
+RELEASE loaded;
+--      @@@@@@ reference

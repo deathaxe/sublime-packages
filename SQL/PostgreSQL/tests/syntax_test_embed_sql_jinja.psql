@@ -163,7 +163,7 @@ WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
 --                                            ^ meta.statement.with.sql - meta.group
 --                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                            ^ - meta.statement
---   ^^^^^^^ variable.name.cte-table.sql
+--   ^^^^^^^ entity.name.cte-table.sql
 --           ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^^^^^^^^ variable.name.table.sql
 --                                           ^ punctuation.section.group.end.sql
@@ -1520,7 +1520,7 @@ ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX /* c */ u{{ e }}/* c */, ADD CON
 --                                                      ^ variable.name.index.sql
 --                                                       ^^^^^^^ variable.name.index.sql
 --                                                              ^^^^^^^ comment.block.sql - variable.name.index
---                                                                                      ^^^^^^^ variable.name.constraint.sql
+--                                                                                      ^^^^^^^ entity.name.constraint.sql
 --                                                                                                       ^^^^^^^ variable.name.column.sql
 ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX {{ i }};
 -- <- meta.statement.alter.sql - meta.table
@@ -1909,7 +1909,7 @@ DO $$ DECLARE {{ c }} CURSOR ({{ k }} integer, {{ v }} {{ t }}) FOR SELECT 1; BE
 --                                                                            ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
 --                                                                                           ^^^ meta.statement.do.sql meta.block.psql
 --                                                                                              ^ - meta.statement - meta.block
---            ^^ variable.other.sql
+--            ^^ entity.name.cursor.sql
 --                            ^^ variable.parameter.sql
 --                                             ^^ variable.parameter.sql
 --                                                     ^^ support.type.sql

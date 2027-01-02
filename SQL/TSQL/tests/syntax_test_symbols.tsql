@@ -49,3 +49,27 @@ CREATE TABLE srv.dbo.new_table (a int);
 --               @@@ reference
 --                   @@@@@@@@@ definition
 --                              @ definition
+
+-- SAVE TRANSACTION <savepoint name>
+SAVE TRANSACTION loaded;
+--               @@@@@@ definition
+
+-- DECLARE <cursor name> CURSOR FOR <query>
+DECLARE curs CURSOR FOR SELECT 1;
+--      @@@@ definition
+
+-- OPEN <cursor name>
+OPEN curs;
+--   @@@@ reference
+
+-- RENAME OBJECT <table name> TO <table name>
+RENAME OBJECT dbo.t TO t2;
+--            @@@ reference
+--                @ reference
+--                     @@ reference
+
+-- SELECT <value> AS <string> FROM <table name>
+SELECT 1 AS 'one', 2 AS [two] FROM t3;
+--           @@@ reference
+--                       @@@ reference
+--                                 @@ reference

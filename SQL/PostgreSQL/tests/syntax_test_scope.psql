@@ -1533,7 +1533,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0) NOT VALID;
 --           ^ variable.name.other.sql
 --             ^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^ keyword.other.noun.sql
---                            ^ variable.name.constraint.sql
+--                            ^ entity.name.constraint.sql
 --                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^ variable.language.sql - variable.name.column
@@ -1690,7 +1690,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (length(VALUE) > 0) NOT VALID;
 --                                                  ^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                       ^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.group
 --                                                                 ^ - meta.statement - meta.domain
---                            ^ variable.name.constraint.sql
+--                            ^ entity.name.constraint.sql
 --                                            ^^^^^ variable.language.sql - variable.name.column
 
 -- ALTER DOMAIN <name> OWNER TO CURRENT_ROLE
@@ -5049,7 +5049,7 @@ ALTER TABLE mytable ADD CONSTRAINT verify_code CHECK (code IN ('A', 'AG', 'AL', 
 --          ^^^^^^^ variable.name.table
 --                  ^^^ keyword.other.verb.sql
 --                      ^^^^^^^^^^ keyword.other.noun.sql
---                                 ^^^^^^^^^^^ variable.name.constraint
+--                                 ^^^^^^^^^^^ entity.name.constraint.sql
 --                                             ^^^^^ keyword.other
 --                                                   ^ punctuation.section.group.begin
 --                                                    ^^^^ variable.name.column
@@ -5100,7 +5100,7 @@ ALTER TABLE t ADD CONSTRAINT c CHECK (a > 0) NOT VALID;
 --                                                    ^ - meta.statement - meta.table
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.noun.sql
---                           ^ variable.name.constraint.sql
+--                           ^ entity.name.constraint.sql
 --                                           ^^^ keyword.operator.logical.sql
 --                                               ^^^^^ storage.modifier.psql
 --                                                    ^ punctuation.terminator.statement.sql
@@ -5168,7 +5168,7 @@ ALTER TABLE t ADD CONSTRAINT c UNIQUE (a) INCLUDE (b) WITH (fillfactor = 70) USI
 --          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.noun.sql
---                           ^ variable.name.constraint.sql
+--                           ^ entity.name.constraint.sql
 --                             ^^^^^^ keyword.other.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ variable.name.column.sql
@@ -5379,7 +5379,7 @@ ALTER TABLE t ADD COLUMN c int COLLATE x CONSTRAINT n GENERATED ALWAYS AS (1) ST
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^ constant.other.sql
 --                                       ^^^^^^^^^^ keyword.other.sql
---                                                  ^ variable.name.constraint.sql
+--                                                  ^ entity.name.constraint.sql
 --                                                    ^^^^^^^^^ storage.modifier.sql
 --                                                              ^^^^^^ storage.modifier.sql
 --                                                                     ^^ keyword.operator.assignment.as.sql
@@ -5388,7 +5388,7 @@ ALTER TABLE t ADD COLUMN c int COLLATE x CONSTRAINT n GENERATED ALWAYS AS (1) ST
 --                                                                          ^ punctuation.section.group.end.sql
 --                                                                            ^^^^^^ storage.modifier.sql
 --                                                                                   ^^^^^^^^^^ keyword.other.sql
---                                                                                              ^ variable.name.constraint.sql
+--                                                                                              ^ entity.name.constraint.sql
 --                                                                                                ^^^^^^ keyword.other.sql
 --                                                                                                       ^^^^^ storage.modifier.sql
 --                                                                                                             ^^^ keyword.operator.logical.sql
@@ -5409,7 +5409,7 @@ ALTER TABLE t ADD COLUMN c int CONSTRAINT n NOT NULL NO INHERIT DEFERRABLE INITI
 --                       ^ entity.name.column.sql
 --                         ^^^ storage.type.sql
 --                             ^^^^^^^^^^ keyword.other.sql
---                                        ^ variable.name.constraint.sql
+--                                        ^ entity.name.constraint.sql
 --                                          ^^^ keyword.operator.logical.sql
 --                                              ^^^^ constant.language.null.sql
 --                                                   ^^ storage.modifier.sql
@@ -6374,7 +6374,7 @@ ALTER TABLE t ADD NOT NULL c, ADD CONSTRAINT x NOT NULL d NO INHERIT,
 --                    ^^^^ constant.language.null.sql
 --                         ^ variable.name.column.sql - variable.other
 --                                ^^^^^^^^^^ keyword.other.noun.sql
---                                           ^ variable.name.constraint.sql
+--                                           ^ entity.name.constraint.sql
 --                                             ^^^ keyword.operator.logical.sql
 --                                                 ^^^^ constant.language.null.sql
 --                                                      ^ variable.name.column.sql - variable.other
@@ -6400,7 +6400,7 @@ ALTER TABLE t ADD NOT NULL c, ADD CONSTRAINT x NOT NULL d NO INHERIT,
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                ^ - meta.statement - meta.table
---               ^ variable.name.constraint.sql
+--               ^ entity.name.constraint.sql
 --                 ^^^^^^ keyword.other.sql
 --                        ^^^^^ keyword.other.sql
 --                              ^^^^^ keyword.other.noun.sql
@@ -10999,7 +10999,7 @@ CREATE DOMAIN d AS s.t COLLATE c DEFAULT f(1) CONSTRAINT n NOT NULL CHECK (VALUE
 --                               ^^^^^^^ keyword.other.sql
 --                                       ^ variable.function.sql
 --                                            ^^^^^^^^^^ keyword.other.sql
---                                                       ^ variable.name.constraint.sql
+--                                                       ^ entity.name.constraint.sql
 --                                                         ^^^ keyword.operator.logical.sql
 --                                                             ^^^^ constant.language.null.sql
 --                                                                  ^^^^^ keyword.other.verb.sql
@@ -12404,7 +12404,7 @@ $BODY$;
 --                            ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                               ^ meta.statement.declare.sql - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^ keyword.other.sql
 --                            ^^^^^^ keyword.other.verb.sql
@@ -12420,7 +12420,7 @@ $BODY$;
 --                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                    ^ meta.statement.declare.sql - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^^ storage.modifier.sql
 --                             ^^^ keyword.other.sql
@@ -12437,7 +12437,7 @@ $BODY$;
 --                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                         ^ meta.statement.declare.sql - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^^ keyword.other.sql
 --                             ^^^^ storage.modifier.sql
@@ -12455,7 +12455,7 @@ $BODY$;
 --                                         ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                            ^ meta.statement.declare.sql - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^^ storage.modifier.sql
@@ -12471,7 +12471,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
 --                            ^^^^^^ keyword.other.noun.sql
 --                                  ^ punctuation.terminator.statement.sql
@@ -12481,7 +12481,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
 --                            ^^^^^^ storage.modifier.sql
 --                                   ^^^^^^ keyword.other.noun.sql
@@ -12492,7 +12492,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
 --                            ^^ storage.modifier.sql
 --                               ^^^^^^ storage.modifier.sql
@@ -12504,7 +12504,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^^^^^^ storage.modifier.sql
 --                             ^^^^^^ keyword.other.noun.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -12514,7 +12514,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^^^^^^ storage.modifier.sql
 --                             ^^^^^^ storage.modifier.sql
 --                                    ^^^^^^ keyword.other.noun.sql
@@ -12525,7 +12525,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^^^^^^ storage.modifier.sql
 --                             ^^ storage.modifier.sql
 --                                ^^^^^^ storage.modifier.sql
@@ -12537,7 +12537,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^ keyword.other.noun.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -12547,7 +12547,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^ storage.modifier.sql
 --                               ^^^^^^ keyword.other.noun.sql
@@ -12558,7 +12558,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^ storage.modifier.sql
 --                           ^^^^^^ storage.modifier.sql
@@ -12570,7 +12570,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^^^^^^ keyword.other.noun.sql
@@ -12581,7 +12581,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^^^^^^ storage.modifier.sql
@@ -12593,7 +12593,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^^ storage.modifier.sql
@@ -12606,7 +12606,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^^ storage.modifier.sql
 --                                    ^^^^^^ keyword.other.noun.sql
@@ -12617,7 +12617,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^^ storage.modifier.sql
 --                                    ^^^^^^ storage.modifier.sql
@@ -12629,7 +12629,7 @@ $BODY$;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^ variable.other.sql
+--          ^^^^^^ entity.name.cursor.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^^ storage.modifier.sql
 --                                    ^^ storage.modifier.sql
@@ -17565,7 +17565,7 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --  ^^^^^^^^^^ keyword.other.sql
---             ^^^^^^^^^^^ variable.name.constraint
+--             ^^^^^^^^^^^ entity.name.constraint.sql
 --                         ^^^^^^ keyword.other.sql
 --                                ^ punctuation.section.group.begin
 --                                 ^^ variable.name.column - entity.name.column
@@ -17853,7 +17853,7 @@ CREATE TABLE example_table (
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --       ^^^^^^^^^^ keyword.other.sql
---                  ^^^^^^^^^^^^^^^^ variable.name.constraint
+--                  ^^^^^^^^^^^^^^^^ entity.name.constraint.sql
          ( first_name ~* '^[a-z]+$')
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.string
 --^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.string
@@ -18752,7 +18752,7 @@ CREATE TABLE t (NOT NULL a NO INHERIT, CONSTRAINT n NOT NULL b,
 --                         ^^ storage.modifier.sql
 --                            ^^^^^^^ storage.modifier.psql
 --                                     ^^^^^^^^^^ keyword.other.sql
---                                                ^ variable.name.constraint.sql
+--                                                ^ entity.name.constraint.sql
 --                                                  ^^^ keyword.operator.logical.sql
 --                                                      ^^^^ constant.language.null.sql
 --                                                           ^ variable.name.column.sql - variable.other
@@ -18765,7 +18765,7 @@ CREATE TABLE t (NOT NULL a NO INHERIT, CONSTRAINT n NOT NULL b,
 --                                                                ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                                                       ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
---           ^ variable.name.constraint.sql
+--           ^ entity.name.constraint.sql
 --             ^^^^^^^ keyword.other.psql
 --                     ^^^^^ keyword.other.sql
 --                           ^^^^ constant.language.sql
@@ -22589,7 +22589,7 @@ DO $$ DECLARE c NO SCROLL CURSOR (k integer, v varchar(9) ARRAY) FOR SELECT 1; r
 --                                                                                          ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
 --                                                                                                         ^^^ meta.statement.do.sql meta.block.psql
 --                                                                                                            ^ - meta.statement - meta.block
---            ^ variable.other.sql
+--            ^ entity.name.cursor.sql
 --                        ^^^^^^ keyword.other.noun.sql
 --                               ^ punctuation.section.group.begin.sql
 --                                ^ variable.parameter.sql
@@ -26311,7 +26311,7 @@ EXPLAIN WITH c AS (SELECT 1) SELECT * FROM c;
 --                                          ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
 --      ^^^^ keyword.other.sql
---           ^ variable.name.cte-table.sql
+--           ^ entity.name.cte-table.sql
 --             ^^ keyword.operator.assignment.as.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^^^^^^ keyword.other.verb.sql
@@ -26542,7 +26542,7 @@ EXPLAIN (WITH c AS (SELECT 1) SELECT * FROM c);
 --                                            ^ - meta.statement - meta.group
 --      ^ punctuation.section.group.begin.sql
 --       ^^^^ keyword.other.sql
---            ^ variable.name.cte-table.sql
+--            ^ entity.name.cte-table.sql
 --                            ^^^^^^ keyword.other.verb.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -36433,7 +36433,7 @@ WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FRO
 --        ^^^^^^^^^^^^ storage.modifier.psql
 --                      ^^^^^^ keyword.other.verb.sql
 --                               ^ punctuation.separator.sequence.cte.sql
---                                 ^ variable.name.cte-table.sql
+--                                 ^ entity.name.cte-table.sql
 --                                   ^^ keyword.operator.assignment.as.sql
 --                                      ^^^ keyword.operator.logical.sql
 --                                          ^^^^^^^^^^^^ storage.modifier.psql
@@ -36907,7 +36907,7 @@ WITH RECURSIVE r (a) AS (SELECT 1) SEARCH BREADTH FIRST BY a, b SET o CYCLE c, d
 --                                                                                                                               ^ - meta.statement
 --^^ keyword.other.sql
 --   ^^^^^^^^^ storage.modifier.sql
---             ^ variable.name.cte-table.sql
+--             ^ entity.name.cte-table.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ variable.name.column.sql
 --                 ^ punctuation.section.group.end.sql
@@ -36961,7 +36961,7 @@ WITH RECURSIVE r (n) AS (SELECT 1) CYCLE n SET is_cycle USING path SELECT * FROM
 --                                                                                ^ - meta.statement
 --^^ keyword.other.sql
 --   ^^^^^^^^^ storage.modifier.sql
---             ^ variable.name.cte-table.sql
+--             ^ entity.name.cte-table.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ variable.name.column.sql
 --                 ^ punctuation.section.group.end.sql
@@ -42055,7 +42055,7 @@ WITH m AS (MERGE INTO t USING s ON a = b WHEN MATCHED THEN DELETE), n AS (SELECT
 --                                                         ^^^^^^ keyword.other.verb.sql
 --                                                               ^ punctuation.section.group.end.sql
 --                                                                ^ punctuation.separator.sequence.cte.sql
---                                                                  ^ variable.name.cte-table.sql
+--                                                                  ^ entity.name.cte-table.sql
 --                                                                                  ^^^^^^ keyword.other.verb.sql
 
 -- WITH <query name> [ ( <column name list> ) ] AS ( <query expression> ) (named like WITH DATA)
@@ -42070,7 +42070,7 @@ WITH data (a) AS (SELECT 1) SELECT 2;
 --                         ^ meta.statement.with.sql - meta.group
 --                          ^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                  ^ - meta.statement
---   ^^^^ variable.name.cte-table.sql
+--   ^^^^ entity.name.cte-table.sql
 --         ^ variable.name.column.sql
 --            ^^ keyword.operator.assignment.as.sql
 
@@ -42084,7 +42084,7 @@ WITH data AS (SELECT 1) SELECT 2;
 --                     ^ meta.statement.with.sql - meta.group
 --                      ^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                              ^ - meta.statement
---   ^^^^ variable.name.cte-table.sql
+--   ^^^^ entity.name.cte-table.sql
 --        ^^ keyword.operator.assignment.as.sql
 
 -- WITH <query name> AS ( <query expression> ) (named like WITH ORDINALITY)
@@ -42097,6 +42097,6 @@ WITH ordinality AS (SELECT 1) SELECT 2;
 --                           ^ meta.statement.with.sql - meta.group
 --                            ^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                    ^ - meta.statement
---   ^^^^^^^^^^ variable.name.cte-table.sql
+--   ^^^^^^^^^^ entity.name.cte-table.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^^ keyword.other.verb.sql

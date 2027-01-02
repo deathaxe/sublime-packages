@@ -10,7 +10,7 @@
 		<key>showInIndexedReferenceList</key>
 		<string>1</string>
 		<key>symbolIndexTransformation</key>
-		<string>s/["`\[\]]//g;</string>
+		<string>s/["'`\[\]]//g;</string>
 	</dict>
 </dict>
 </plist>

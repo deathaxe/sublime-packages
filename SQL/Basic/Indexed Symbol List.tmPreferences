@@ -4,12 +4,16 @@
 	<key>scope</key>
 	<string>
 		source.sql entity.name.column,
+		source.sql entity.name.constraint,
+		source.sql entity.name.cte-table,
+		source.sql entity.name.cursor,
 		source.sql entity.name.database,
 		source.sql entity.name.event,
 		source.sql entity.name.index,
 		source.sql entity.name.other,
 		source.sql entity.name.partition,
 		source.sql entity.name.role,
+		source.sql entity.name.savepoint,
 		source.sql entity.name.table
 	</string>
 	<key>settings</key>
@@ -17,7 +21,7 @@
 		<key>showInIndexedSymbolList</key>
 		<string>1</string>
 		<key>symbolIndexTransformation</key>
-		<string>s/["`\[\]]//g;</string>
+		<string>s/["'`\[\]]//g;</string>
 	</dict>
 </dict>
 </plist>

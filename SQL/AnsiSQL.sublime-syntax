@@ -801,7 +801,7 @@ contexts:
     - match: (?=\S)
       set:
         - variable-declaration-type
-        - expect-cursor-name
+        - expect-cursor-declaration-name
 
   maybe-for-loop-variable-name:
     # <for loop variable name> ::= <identifier>

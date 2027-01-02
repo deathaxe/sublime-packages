@@ -7565,7 +7565,7 @@ contexts:
     - match: (?=\w|\[|{{interpolation_start}})
       set:
         - variable-declaration-type
-        - cursor-name-meta
+        - cursor-declaration-name-meta
         - single-identifier
 
   tsql-maybe-declaration-sequence:
@@ -8184,7 +8184,7 @@ contexts:
       set:
         - tsql-save-meta
         - pop-before-next-token
-        - expect-savepoint-name
+        - expect-savepoint-declaration-name
         - tsql-maybe-transaction-keyword
 
   maybe-transaction-characteristics:

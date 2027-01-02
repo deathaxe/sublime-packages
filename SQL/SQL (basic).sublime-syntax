@@ -1889,7 +1889,7 @@ contexts:
     # <alter domain add action> ::= <add domain constraint definition>
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
-      push: expect-constraint-name
+      push: expect-constraint-declaration-name
     - include: domain-check-constraints
     - include: maybe-column-modifier
 
@@ -2298,7 +2298,7 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - maybe-constraint-definition
-        - expect-constraint-name
+        - expect-constraint-declaration-name
 
   maybe-constraint-definition:
     # hook for the NOT NULL constraints of PostgreSQL
@@ -3754,6 +3754,14 @@ contexts:
         - condition-value
         - maybe-handler-for-keyword
     - include: pop-before-reserved-word
+    # a cursor, told from variables by what follows its name
+    - match: |-
+        (?x: (?= {{identifier_part_for_lookahead}}
+          (?i: \s+ (?: asensitive | binary | insensitive | no | scroll | sensitive ) )*
+          \s+ (?i:cursor) \b ) )
+      push:
+        - variable-declaration-type
+        - expect-cursor-declaration-name
     - include: variable-declarations
 
   maybe-condition-value-sequence:
@@ -4406,7 +4414,7 @@ contexts:
       set:
         - savepoint-meta
         - pop-before-next-token
-        - expect-savepoint-name
+        - expect-savepoint-declaration-name
     - match: \b(?i:release)\b
       scope: keyword.other.verb.sql
       set:
@@ -4419,6 +4427,20 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.block.sql meta.statement.commit.sql
     - include: immediately-pop
+
+  expect-savepoint-declaration-name:
+    # see <savepoint name>
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-qualified-name
+    - match: (?=\S)
+      set: [savepoint-declaration-name-meta, single-identifier]
+
+  savepoint-declaration-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: entity.name.savepoint.sql
+    - include: maybe-further-identifier
 
   maybe-start-transaction-keyword:
     - meta_content_scope: meta.block.sql
@@ -4829,7 +4851,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-definition
     - match: \b(?i:constraint)\b
       scope: keyword.other.sql
-      push: expect-constraint-name
+      push: expect-constraint-declaration-name
 
   inside-foreign-key-clause:
     - match: \b(?i:key)\b
@@ -10600,11 +10622,25 @@ contexts:
     - meta_content_scope: entity.name.column.sql
     - include: maybe-further-identifier
 
+  expect-constraint-declaration-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    # (CONSTRAINT without a name)
+    - match: (?=(?i:check|foreign|index|key|primary|unique|using|with)\b)
+      pop: 1
+    - include: comments
+    - include: never-qualified-name
+    - match: (?=\S)
+      set: [constraint-declaration-name-meta, schema-qualified-identifier]
+
+  constraint-declaration-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: entity.name.constraint.sql
+    - include: maybe-further-identifier
+
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
-    - match: (?=(?i:check|foreign|index|key|primary|unique|using|with)\b)
-      pop: 1
     - include: comments
     - include: never-qualified-name
     - match: (?=\S)
@@ -10613,6 +10649,20 @@ contexts:
   constraint-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: variable.name.constraint.sql
+    - include: maybe-further-identifier
+
+  expect-cursor-declaration-name:
+    # see <cursor name>
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-qualified-name
+    - match: (?=\S)
+      set: [cursor-declaration-name-meta, namespace-qualified-identifier]
+
+  cursor-declaration-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: entity.name.cursor.sql
     - include: maybe-further-identifier
 
   expect-cursor-name:
@@ -10796,7 +10846,7 @@ contexts:
 
   query-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: variable.name.cte-table.sql
+    - meta_content_scope: entity.name.cte-table.sql
     - include: maybe-further-identifier
 
   expect-role-name-declaration:
