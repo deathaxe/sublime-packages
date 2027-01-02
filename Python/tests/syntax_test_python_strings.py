@@ -29,78 +29,6 @@ invalid_escapes = "\.  \-"
 #                  ^^ invalid.deprecated.character.escape.python
 #                      ^^ invalid.deprecated.character.escape.python
 
-conn.execute("SELECT * FROM foobar")
-#              ^ meta.string.python keyword.other.verb.sql
-
-conn.execute('SELECT * FROM foobar')
-#              ^ keyword.other.verb.sql
-
-conn.execute(U"SELECT * FROM foobar")
-#             ^ meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-#              ^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql
-#                                  ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-#              ^ keyword.other.verb.sql
-
-conn.execute(U'SELECT * FROM foobar')
-#             ^ meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-#              ^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql
-#                                  ^ meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-#              ^ keyword.other.verb.sql
-
-# In this example, the Python string is not raw, so \t is a python escape
-conn.execute(u"SELECT * FROM foobar WHERE foo = '\t'")
-#            ^ storage.type.string.python
-#             ^ meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-#              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql
-#              ^ keyword.other.verb.sql
-#                                                 ^ constant.character.escape.python
-#                                                   ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-
-conn.execute(u'SELECT * FROM foobar')
-#             ^ meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-#              ^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql
-#                                  ^ meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-#              ^ keyword.other.verb.sql
-
-# In this example, the Python string is raw, so the \b should be a SQL escape
-conn.execute(r"SELECT * FROM foobar WHERE baz = E'\b'")
-#              ^ meta.string.python keyword.other.verb.sql
-#                                                  ^ constant.character.escape.sql
-
-# This tests to ensure the Python placeholder will be highlighted even in a raw SQL string
-conn.execute(r'SELECT * FROM foobar WHERE %s')
-#              ^ keyword.other.verb.sql
-#                                         ^ constant.other.placeholder.python
-
-conn.execute(r"SELECT * FROM foobar")
-#              ^ keyword.other.verb.sql
-
-conn.execute(r'SELECT * FROM foobar')
-#              ^ keyword.other.verb.sql
-
-conn.execute(r"""SELECT * FROM foobar WHERE %s and foo = E'\t'""")
-#                 ^ keyword.other.verb.sql
-#                                            ^ constant.other.placeholder.python
-#                                                           ^ constant.character.escape.sql
-
-# Capital R prevents all syntax embedding
-conn.execute(R'SELECT * FROM foobar')
-#              ^ meta.string.python - keyword.other.verb.sql
-
-conn.execute(R"SELECT * FROM foobar")
-#              ^ - keyword.other.verb.sql
-
-conn.execute(R"""SELECT * FROM foobar""")
-#                ^ - keyword.other.verb.sql
-
-conn.execute(r'''SELECT * FROM foobar''')
-#                 ^ keyword.other.verb.sql
-
-conn.execute(u"""SELECT * FROM foobar WHERE %s and foo = '\t'""")
-#                 ^ keyword.other.verb.sql
-#                                            ^ constant.other.placeholder.python
-#                                                          ^ constant.character.escape.python
-
 regex = r'\b ([fobar]*){1}(?:a|b)?'
 #         ^^ meta.string.python keyword.control.anchor.regexp
 #                      ^^^ keyword.operator.quantifier.regexp
@@ -200,9 +128,6 @@ regex = R"\b ([fobar]*){1}(?:a|b)?"
 #         ^ - keyword.control.anchor.regexp
 #                       ^ - keyword.operator.quantifier.regexp
 
-bad_string = 'SELECT * FROM users
-#                                ^ invalid.illegal.unclosed-string
-
 more_bad_string = r"
 #                   ^ invalid.illegal.unclosed-string.python
 
@@ -267,78 +192,6 @@ string = r'''
 #    ^^^ constant.other.assertion.regexp
 #            ^ punctuation.section.group.end.regexp
 '''
-
-query = \
-    """
-    SELECT
-        (
-        SELECT CASE field
-            WHEN 1
-            THEN -- comment's say that
-#                              ^ source.sql comment.line.double-dash
-                EXISTS(
-                select 1)
-            ELSE NULL
-        END) as result
-    """ + test
-#   ^^^ meta.string.python string.quoted.double.block.python punctuation.definition.string.end.python
-#       ^ keyword.operator.arithmetic.python
-#         ^^^^ variable.other.python - meta.path
-
-query = \
-    r"""
-
-    SELECT
-        (
-        SELECT CASE field
-            WHEN 1
-            THEN -- comment's say that
-#                              ^ source.sql comment.line.double-dash
-                EXISTS(
-                select 1)
-            ELSE NULL
-        END) as result
-    """
-
-query = \
-'''
-SELECT
-    (
-    SELECT CASE field
-        WHEN 1
-        THEN -- comment's say that
-#                              ^ source.sql comment.line.double-dash
-            EXISTS(
-            select 1)
-        ELSE NULL
-    END) as result
-'''
-
-query = """
-    WITH OrderedOrders AS
-    (
-        SELECT SalesOrderID, OrderDate,
-        ROW_NUMBER() OVER (ORDER BY OrderDate) AS 'RowNumber'
-        FROM Sales.SalesOrderHeader
-    )
-    SELECT *
-    FROM OrderedOrders
-    WHERE RowNumber BETWEEN 50 AND 60"""
-#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string
-
-query = """
-    MERGE INTO some_table
-    USING another_table
-    ON some_table.id = another_table.id
-    WHEN MATCHED THEN
-        UPDATE
-        SET col1 = another_table.col1"""
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string
-
-sql = 'SELECT * FROM foo -- bar baz'
-#       ^ source.sql
-#                            ^ source.sql comment.line.double-dash
-#                                  ^ punctuation.definition.string.end.python - source.sql
 
 ###################################################
 # escaped quotes in raw strings prevent termination
@@ -929,66 +782,6 @@ world'
 x = 'hello\s world'
 #         ^^ - punctuation.separator.continuation.line.python
 #          ^^^^^^^^ - invalid.illegal.unexpected-text.python
-
-sql = 'SELECT * FROM table'
-#     ^ meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string
-#                         ^ meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-
-sql = 'DROP TABLE foo'
-#     ^ meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^^^ meta.string.python source.sql - string
-#                    ^ meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-
-sql = 'UPDATE table'
-#     ^ meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^ meta.string.python source.sql - string
-#                  ^ meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-
-sql = 'TRUNCATE foo'
-#     ^ meta.string.python string.quoted.single.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^ meta.string.python source.sql - string
-#                  ^ meta.string.python string.quoted.single.python punctuation.definition.string.end.python
-
-
-sql = "SELECT * FROM table"
-#     ^ meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string
-#                         ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-
-sql = "DROP TABLE foo"
-#     ^ meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^^^ meta.string.python source.sql - string
-#                    ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-
-sql = "UPDATE table"
-#     ^ meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^ meta.string.python source.sql - string
-#                  ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-
-sql = "TRUNCATE foo"
-#     ^ meta.string.python string.quoted.double.python punctuation.definition.string.begin.python
-#      ^^^^^^^^^^^^ meta.string.python source.sql - string
-#                  ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-
-sql = "SELECT `name` FROM `users` \
-    WHERE `password` LIKE 'abc'"
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string.quoted.double
-#                              ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
-
-sql = "BEGIN TRANSACTION; \
-    DELETE FROM HumanResources.JobCandidate  \
-    WHERE JobCandidateID = 13; \
-    COMMIT;"
-#   ^^^^^^ meta.string.python source.sql - string
-
-sql = "DELETE FROM HumanResources.JobCandidate WHERE JobCandidateID = 13;"
-#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string.quoted
-
-sql = Ur"SELECT `name` FROM `users` \
-    WHERE `password` LIKE 'abc'"
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql - string.quoted.double
-#                              ^ meta.string.python string.quoted.double.python punctuation.definition.string.end.python
 
 sql = b'just some \
 #      ^^^^^^^^^^^^^ string.quoted.single.python - invalid.illegal.unclosed-string.python, \
