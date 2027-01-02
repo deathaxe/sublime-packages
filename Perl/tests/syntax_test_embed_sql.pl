@@ -29,7 +29,7 @@ SQL
 # interpolated variables as names
 $q = <<SQL;
   UPDATE $t SET @c = $v WHERE a_${s} = $r->{id}
-#        ^^ meta.table-name.sql meta.interpolation.perl
+#        ^^ variable.name.table.sql meta.interpolation.perl
 #           ^^^ keyword.other
 #               ^^ meta.interpolation.perl
 #                    ^^ meta.interpolation.perl
@@ -43,7 +43,7 @@ $q = <<"SQL";
   SELECT a @{b} FROM t ORDER BY a $dir
 #          ^^^^ meta.interpolation.perl
 #               ^^^^ keyword.other.sql
-#                                 ^^^^ meta.interpolation.perl - meta.column-name
+#                                 ^^^^ meta.interpolation.perl - variable.name.column
 SQL
 
 # escapes of the heredoc
@@ -120,7 +120,7 @@ SQL
 # a placeholder as a name, an interpolated variable in a quoted name
 $q = <<SQL;
   SELECT a FROM %s WHERE b = 1
-#               ^^ meta.table-name.sql constant.other.placeholder.perl
+#               ^^ variable.name.table.sql constant.other.placeholder.perl
 SQL
 #^^ meta.tag.heredoc.perl entity.name.tag.heredoc.sql.perl
 

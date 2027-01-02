@@ -2017,7 +2017,7 @@ contexts:
     #   | '|' | ` | ?
     # https://www.postgresql.org/docs/current/sql-createoperator.html
     - match: (?:({{simple_identifier}})(\.))?({{operator_chars}})
-      scope: meta.other-name.sql
+      scope: variable.name.other.sql
       captures:
         2: punctuation.accessor.dot.sql
         3: keyword.operator.sql
@@ -6493,7 +6493,7 @@ contexts:
 
   pgsql-extension-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.extension-name.psql
+    - meta_content_scope: variable.name.extension.psql
     - include: maybe-further-identifier
 
 ###[ IDENTIFIERS ]#############################################################

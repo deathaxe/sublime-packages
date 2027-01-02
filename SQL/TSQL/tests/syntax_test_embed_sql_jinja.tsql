@@ -6,7 +6,7 @@ SELECT a FROM {{ t }};
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.braces - meta.interpolation
 --            ^^^^^^^ meta.statement.select.sql meta.interpolation.test - meta.braces
 --                   ^ - meta.statement
---            ^^^^^^^ meta.table-name.sql
+--            ^^^^^^^ variable.name.table.sql
 
 -- outputs in a qualified name
 SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
@@ -17,9 +17,9 @@ SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
 --                    ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                           ^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                      ^ - meta.statement
---            ^^^^^^^ meta.database-name.sql
---                    ^^^^^^^ meta.table-name.sql
---                           ^^^ meta.table-name.sql
+--            ^^^^^^^ variable.name.database.sql
+--                    ^^^^^^^ variable.name.table.sql
+--                           ^^^ variable.name.table.sql
 --                               ^^^^^ keyword.other.sql
 
 -- tags around a table name
@@ -30,9 +30,9 @@ SELECT a FROM {% if x %} t {% endif %};
 --                      ^^^ meta.statement.select.sql - meta.tag
 --                         ^^^^^^^^^^^ meta.statement.select.sql meta.tag.test
 --                                    ^ - meta.statement - meta.tag
---            ^^^^^^^^^^ - meta.table-name
---                       ^ meta.table-name.sql
---                         ^^^^^^^^^^^ - meta.table-name
+--            ^^^^^^^^^^ - variable.name.table
+--                       ^ variable.name.table.sql
+--                         ^^^^^^^^^^^ - variable.name.table
 
 -- template comment before a table name
 DELETE FROM {# c #} {{ t }};
@@ -40,8 +40,8 @@ DELETE FROM {# c #} {{ t }};
 --^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.interpolation
 --                  ^^^^^^^ meta.statement.delete.sql meta.interpolation.test
 --                         ^ - meta.statement
---          ^^^^^^^ comment.block.test - meta.table-name
---                  ^^^^^^^ meta.table-name.sql
+--          ^^^^^^^ comment.block.test - variable.name.table
+--                  ^^^^^^^ variable.name.table.sql
 
 -- tag before the target of UPDATE
 UPDATE {% if x %} {{ t }} SET a = 1;
@@ -52,7 +52,7 @@ UPDATE {% if x %} {{ t }} SET a = 1;
 --                ^^^^^^^ meta.statement.update.sql meta.interpolation.test - meta.tag
 --                       ^^^^^^^^^^ meta.statement.update.sql - meta.tag - meta.interpolation
 --                                 ^ - meta.statement
---                ^^^^^^^ meta.table-name.sql
+--                ^^^^^^^ variable.name.table.sql
 --                        ^^^ keyword.other.verb.sql
 
 -- output as creation name
@@ -64,7 +64,7 @@ CREATE TABLE {{ t }} (a int);
 --                  ^ meta.statement.create.sql meta.table.sql - meta.group - meta.interpolation
 --                   ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
 --                          ^ - meta.statement - meta.table - meta.group
---           ^^^^^^^ entity.name.struct.table.sql
+--           ^^^^^^^ entity.name.table.sql
 
 -- output as value
 SELECT {{ c }} FROM t;
@@ -73,7 +73,7 @@ SELECT {{ c }} FROM t;
 --     ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --            ^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                   ^ - meta.statement
---     ^^^^^^^ - meta.column-name
+--     ^^^^^^^ - variable.name.column
 --             ^^^^ keyword.other.sql
 
 -- tags between statements and clauses
@@ -106,13 +106,13 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                                                             ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                                                    ^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                                                           ^ - meta.statement
---          ^^^^^^^ meta.column-name.sql
+--          ^^^^^^^ variable.name.column.sql
 --                 ^ punctuation.separator.sequence.sql
---                     ^^^^^^^ meta.column-name.sql
+--                     ^^^^^^^ variable.name.column.sql
 --                            ^ punctuation.separator.sequence.sql
 --                                     ^ punctuation.accessor.dot.sql
 --                                                      ^ punctuation.section.arguments.end.sql
---                                                             ^^^^^^^ meta.column-name.sql
+--                                                             ^^^^^^^ variable.name.column.sql
 --                                                                     ^^^^ keyword.other.sql
 
 -- outputs as joined tables and values of a <search condition>
@@ -137,13 +137,13 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 --                                                                                                   ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
 --                                                                                                          ^ meta.statement.select.sql meta.string.sql - meta.interpolation
 --                                                                                                           ^ - meta.statement - meta.string
---            ^^^^^^^ meta.database-name.sql
+--            ^^^^^^^ variable.name.database.sql
 --                   ^ punctuation.accessor.dot.sql
---                    ^^^^^^^ meta.table-name.sql
+--                    ^^^^^^^ variable.name.table.sql
 --                            ^^ keyword.operator.assignment.as.sql
---                               ^^^^^^^ meta.table-name.sql
+--                               ^^^^^^^ variable.name.table.sql
 --                                       ^^^^ keyword.other.sql
---                                            ^^^^^^^ meta.table-name.sql
+--                                            ^^^^^^^ variable.name.table.sql
 --                                                    ^^ keyword.control.conditional.sql
 --                                                                   ^^^^^ keyword.other.sql
 --                                                                                        ^ punctuation.section.group.end.sql
@@ -163,9 +163,9 @@ WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
 --                                            ^ meta.statement.with.sql - meta.group
 --                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                            ^ - meta.statement
---   ^^^^^^^ meta.cte-table-name.sql
+--   ^^^^^^^ variable.name.cte-table.sql
 --           ^^ keyword.operator.assignment.as.sql
---                             ^^^^^^^^^^^^^^ meta.table-name.sql
+--                             ^^^^^^^^^^^^^^ variable.name.table.sql
 --                                           ^ punctuation.section.group.end.sql
 
 -- a <select list> built by a loop
@@ -205,15 +205,15 @@ CREATE TABLE {{ t }} ({{ a }} INT DEFAULT 1, {{ b }} CHAR(1) NOT NULL, c VARCHAR
 --                                                                                                   ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test - meta.parens
 --                                                                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
 --                                                                                                                       ^ - meta.statement - meta.group - meta.table
---           ^^^^^^^ entity.name.struct.table.sql
+--           ^^^^^^^ entity.name.table.sql
 --                   ^ punctuation.section.group.begin.sql
---                    ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                    ^^^^^^^ entity.name.column.sql
 --                            ^^^ storage.type.sql
---                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                           ^^^^^^^ entity.name.column.sql
 --                                                   ^^^^ storage.type.sql
 --                                                                               ^^^^^^^ storage.type.sql
 --                                                                                      ^ storage.type.sql punctuation.definition.parens.end.sql
---                                                                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                           ^^^^^^^ entity.name.column.sql
 --                                                                                                   ^^^^^^^^^^ support.type.sql
 --                                                                                                              ^^^ keyword.operator.logical.sql
 
@@ -235,7 +235,7 @@ INSERT INTO {{ t }} ({{ a }}, b) VALUES ({{ x }}, '{{ y }}');
 --                                                        ^ meta.statement.insert.sql meta.group.sql meta.string.sql - meta.interpolation
 --                                                         ^ meta.statement.insert.sql meta.group.sql - meta.string
 --                                                          ^ - meta.statement - meta.group
---          ^^^^^^^ meta.table-name.sql
+--          ^^^^^^^ variable.name.table.sql
 --                  ^ punctuation.section.group.begin.sql
 --                          ^ punctuation.separator.sequence.sql
 --                                              ^ punctuation.separator.sequence.sql
@@ -254,9 +254,9 @@ UPDATE {{ t }} SET b_{{ i }} = {{ x }} WHERE a = {{ y }};
 --                                    ^^^^^^^^^^^ meta.statement.update.sql - meta.interpolation
 --                                               ^^^^^^^ meta.statement.update.sql meta.interpolation.test
 --                                                      ^ - meta.statement - meta.interpolation
---     ^^^^^^^ meta.table-name.sql
+--     ^^^^^^^ variable.name.table.sql
 --             ^^^ keyword.other.verb.sql
---                   ^^^^^^^ meta.column-name.sql
+--                   ^^^^^^^ variable.name.column.sql
 --                           ^ keyword.operator.assignment.sql
 --                                     ^^^^^ keyword.other.sql
 --                                                      ^ punctuation.terminator.statement.sql
@@ -311,10 +311,10 @@ SELECT a FROM [{{ s }}].[t_{{ u }}];
 --                         ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                ^ meta.statement.select.sql - meta.interpolation
 --                                 ^ - meta.statement
---             ^^^^^^^ meta.database-name.sql
---                    ^ meta.database-name.sql punctuation.definition.identifier.end.sql
---                         ^^^^^^^ meta.table-name.sql
---                                ^ meta.table-name.sql punctuation.definition.identifier.end.sql
+--             ^^^^^^^ variable.name.database.sql
+--                    ^ variable.name.database.sql punctuation.definition.identifier.end.sql
+--                         ^^^^^^^ variable.name.table.sql
+--                                ^ variable.name.table.sql punctuation.definition.identifier.end.sql
 
 -- whitespace control, quotes in tags and outputs
 SELECT a {%- if x == "it's" -%} , {{- y['c'] -}} {%- endif -%} FROM t;
@@ -372,7 +372,7 @@ SELECT a FROM t WHERE {{ x }} AND b {{ y }} ORDER BY a;
 SELECT a FROM {{ ref(
   't'
 ) }} WHERE b;
--- <- meta.statement.select.sql meta.table-name.sql meta.interpolation.test
+-- <- meta.statement.select.sql variable.name.table.sql meta.interpolation.test
 --^^ meta.statement.select.sql meta.interpolation.test
 --  ^^^^^^^^ meta.statement.select.sql - meta.interpolation
 --          ^ - meta.statement
@@ -403,9 +403,9 @@ ALTER TABLE {{ t }} ADD {{ a }} INTEGER;
 --                      ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
 --                             ^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
 --                                     ^ - meta.statement - meta.table
---          ^^^^^^^ meta.table-name.sql
+--          ^^^^^^^ variable.name.table.sql
 --                  ^^^ keyword.other.verb.sql
---                      ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                      ^^^^^^^ entity.name.column.sql
 --                              ^^^^^^^ storage.type.sql
 
 -- ALTER TABLE t DROP COLUMN <placeholder>;
@@ -415,7 +415,7 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
 --                        ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
 --                               ^ - meta.statement - meta.interpolation - meta.table
---                        ^^^^^^^ meta.column-name.sql
+--                        ^^^^^^^ variable.name.column.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- <alter column clause> ::= ALTER COLUMN <column name> <data type>
@@ -430,12 +430,12 @@ ALTER TABLE t ALTER COLUMN {{ a }} /* c */ {{ type }} NULL;
 --                                                        ^ - meta.statement - meta.table
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
---          ^ meta.table-name.sql
+--          ^ variable.name.table.sql
 --            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.noun.sql
---                         ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
---                            ^ meta.column-name.sql
---                              ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                         ^^ variable.name.column.sql punctuation.section.interpolation.begin.test
+--                            ^ variable.name.column.sql
+--                              ^^ variable.name.column.sql punctuation.section.interpolation.end.test
 --                                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                    ^ comment.block.sql
 --                                      ^^ comment.block.sql punctuation.definition.comment.end.sql
@@ -461,9 +461,9 @@ DECLARE @x xml (/* c */ {{ c }});
 --              ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                 ^ comment.block.sql
 --                   ^^ comment.block.sql punctuation.definition.comment.end.sql
---                      ^^ meta.other-name.sql punctuation.section.interpolation.begin.test
---                         ^ meta.other-name.sql
---                           ^^ meta.other-name.sql punctuation.section.interpolation.end.test
+--                      ^^ variable.name.other.sql punctuation.section.interpolation.begin.test
+--                         ^ variable.name.other.sql
+--                           ^^ variable.name.other.sql punctuation.section.interpolation.end.test
 --                             ^ punctuation.definition.parens.end.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -476,7 +476,7 @@ ALTER TABLE t ADD DEFAULT 0 FOR /* c */ {{ a }};
 --                                             ^ - meta.statement - meta.interpolation - meta.table
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
---          ^ meta.table-name.sql
+--          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -484,9 +484,9 @@ ALTER TABLE t ADD DEFAULT 0 FOR /* c */ {{ a }};
 --                              ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                 ^ comment.block.sql
 --                                   ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                      ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
---                                         ^ meta.column-name.sql
---                                           ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                      ^^ variable.name.column.sql punctuation.section.interpolation.begin.test
+--                                         ^ variable.name.column.sql
+--                                           ^^ variable.name.column.sql punctuation.section.interpolation.end.test
 --                                             ^ punctuation.terminator.statement.sql
 
 -- <check action> ::= { CHECK | NOCHECK } CONSTRAINT { ALL | <constraint name> [ , ... ] }
@@ -500,22 +500,22 @@ ALTER TABLE t NOCHECK CONSTRAINT /* c */ {{ a }}, /* c */ {{ b }};
 --                                                               ^ - meta.statement - meta.interpolation - meta.table
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
---          ^ meta.table-name.sql
+--          ^ variable.name.table.sql
 --            ^^^^^^^ keyword.other.verb.sql
 --                    ^^^^^^^^^^ keyword.other.noun.sql
 --                               ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                  ^ comment.block.sql
 --                                    ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                       ^^ meta.constraint-name.sql punctuation.section.interpolation.begin.test
---                                          ^ meta.constraint-name.sql
---                                            ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
+--                                       ^^ variable.name.constraint.sql punctuation.section.interpolation.begin.test
+--                                          ^ variable.name.constraint.sql
+--                                            ^^ variable.name.constraint.sql punctuation.section.interpolation.end.test
 --                                              ^ punctuation.separator.sequence.sql
 --                                                ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                                   ^ comment.block.sql
 --                                                     ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                                        ^^ meta.constraint-name.sql punctuation.section.interpolation.begin.test
---                                                           ^ meta.constraint-name.sql
---                                                             ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
+--                                                        ^^ variable.name.constraint.sql punctuation.section.interpolation.begin.test
+--                                                           ^ variable.name.constraint.sql
+--                                                             ^^ variable.name.constraint.sql punctuation.section.interpolation.end.test
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- <alter index clause> ::= ALTER INDEX <index name> REBUILD, <table index> ::= INDEX <index name> ...
@@ -528,15 +528,15 @@ ALTER TABLE t ALTER INDEX /* c */ {{ i }} REBUILD;
 --                                               ^ - meta.statement - meta.table
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
---          ^ meta.table-name.sql
+--          ^ variable.name.table.sql
 --            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^ keyword.other.noun.sql
 --                        ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                           ^ comment.block.sql
 --                             ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
---                                   ^ meta.index-name.sql
---                                     ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                ^^ variable.name.index.sql punctuation.section.interpolation.begin.test
+--                                   ^ variable.name.index.sql
+--                                     ^^ variable.name.index.sql punctuation.section.interpolation.end.test
 --                                        ^^^^^^^ keyword.other.verb.sql
 --                                               ^ punctuation.terminator.statement.sql
 ALTER TABLE t ADD INDEX /* c */ {{ i }} (/* c */ {{ a }});
@@ -551,15 +551,15 @@ ALTER TABLE t ADD INDEX /* c */ {{ i }} (/* c */ {{ a }});
 --                                                       ^ - meta.statement - meta.group - meta.table
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
---          ^ meta.table-name.sql
+--          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^ keyword.other.noun.sql
 --                      ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                         ^ comment.block.sql
 --                           ^^ comment.block.sql punctuation.definition.comment.end.sql
---                              ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
---                                 ^ meta.index-name.sql
---                                   ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                              ^^ variable.name.index.sql punctuation.section.interpolation.begin.test
+--                                 ^ variable.name.index.sql
+--                                   ^^ variable.name.index.sql punctuation.section.interpolation.end.test
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                          ^ comment.block.sql
@@ -588,45 +588,45 @@ ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ 
 --                                                                                                                  ^ - meta.statement - meta.interpolation - meta.table
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
---          ^ meta.table-name.sql
+--          ^ variable.name.table.sql
 --            ^^^^ keyword.other.verb.sql
 --                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                    ^ comment.block.sql
 --                      ^^ comment.block.sql punctuation.definition.comment.end.sql
---                         ^^ meta.constraint-name.sql punctuation.section.interpolation.begin.test
---                            ^ meta.constraint-name.sql
---                              ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
+--                         ^^ variable.name.constraint.sql punctuation.section.interpolation.begin.test
+--                            ^ variable.name.constraint.sql
+--                              ^^ variable.name.constraint.sql punctuation.section.interpolation.end.test
 --                                ^ punctuation.separator.sequence.sql
 --                                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                     ^ comment.block.sql
 --                                       ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                          ^^ meta.constraint-name.sql punctuation.section.interpolation.begin.test
---                                             ^ meta.constraint-name.sql
---                                               ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
+--                                          ^^ variable.name.constraint.sql punctuation.section.interpolation.begin.test
+--                                             ^ variable.name.constraint.sql
+--                                               ^^ variable.name.constraint.sql punctuation.section.interpolation.end.test
 --                                                 ^ punctuation.separator.sequence.sql
 --                                                   ^^^^^^ keyword.other.noun.sql
---                                                          ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
---                                                             ^ meta.column-name.sql
---                                                               ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                                          ^^ variable.name.column.sql punctuation.section.interpolation.begin.test
+--                                                             ^ variable.name.column.sql
+--                                                               ^^ variable.name.column.sql punctuation.section.interpolation.end.test
 --                                                                 ^ punctuation.separator.sequence.sql
 --                                                                   ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                                                      ^ comment.block.sql
 --                                                                        ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                                                           ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
---                                                                              ^ meta.column-name.sql
---                                                                                ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                                                           ^^ variable.name.column.sql punctuation.section.interpolation.begin.test
+--                                                                              ^ variable.name.column.sql
+--                                                                                ^^ variable.name.column.sql punctuation.section.interpolation.end.test
 --                                                                                  ^ punctuation.separator.sequence.sql
 --                                                                                    ^^^^^ keyword.other.noun.sql
---                                                                                          ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
---                                                                                             ^ meta.index-name.sql
---                                                                                               ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                                                                          ^^ variable.name.index.sql punctuation.section.interpolation.begin.test
+--                                                                                             ^ variable.name.index.sql
+--                                                                                               ^^ variable.name.index.sql punctuation.section.interpolation.end.test
 --                                                                                                 ^ punctuation.separator.sequence.sql
 --                                                                                                   ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                                                                                      ^ comment.block.sql
 --                                                                                                        ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                                                                                           ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
---                                                                                                              ^ meta.index-name.sql
---                                                                                                                ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                                                                                           ^^ variable.name.index.sql punctuation.section.interpolation.begin.test
+--                                                                                                              ^ variable.name.index.sql
+--                                                                                                                ^^ variable.name.index.sql punctuation.section.interpolation.end.test
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- outputs as <local variable>s, <data type> and value
@@ -676,7 +676,7 @@ DECLARE {{ c }} CURSOR FOR SELECT a FROM t;
 --             ^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select - meta.interpolation
 --                         ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                        ^ - meta.statement
---      ^^^^^^^ meta.cursor-name.sql
+--      ^^^^^^^ variable.name.cursor.sql
 --              ^^^^^^ keyword.other.noun.sql
 
 -- output as <transaction name>
@@ -688,7 +688,7 @@ BEGIN TRANSACTION {{ t }} WITH MARK 'a';
 --                       ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.string
 --                                  ^^^ meta.block.sql meta.statement.transaction.sql meta.string.sql
 --                                     ^ - meta.statement - meta.block - meta.string
---                ^^^^^^^ meta.transaction-name.tsql
+--                ^^^^^^^ variable.name.transaction.tsql
 --                        ^^^^ keyword.other.sql
 
 -- output as <module name>
@@ -699,7 +699,7 @@ EXEC /* c */ @a = {{ p }} @b = {{ x }};
 --                       ^^^^^^ meta.statement.execute.sql - meta.interpolation
 --                             ^^^^^^^ meta.statement.execute.sql meta.interpolation.test
 --                                    ^ - meta.statement - meta.interpolation
---                ^^^^^^^ meta.procedure-name.sql
+--                ^^^^^^^ variable.name.procedure.sql
 --                        ^ variable.other.sql punctuation.definition.variable.sql
 --                                    ^ punctuation.terminator.statement.sql
 
@@ -713,7 +713,7 @@ SELECT a FROM t WITH (INDEX = /* c */ ({{ i }}));
 --                                            ^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                             ^ meta.statement.select.sql meta.group.sql
 --                                              ^ - meta.statement - meta.group
---                                     ^^^^^^^ meta.index-name.sql
+--                                     ^^^^^^^ variable.name.index.sql
 --                                            ^ punctuation.section.group.end.sql
 
 -- output as <event action name>
@@ -739,9 +739,9 @@ CREATE SERVER AUDIT SPECIFICATION /* c */ {{ s }} FOR SERVER AUDIT /* c */ {{ a 
 --                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.interpolation
 --                                                                         ^^^^^^^ meta.statement.create.sql meta.audit.sql meta.interpolation.test
 --                                                                                ^ - meta.statement - meta.audit - meta.interpolation
---                                        ^^^^^^^ entity.name.struct.other.sql
+--                                        ^^^^^^^ entity.name.other.sql
 --                                                ^^^ keyword.other.sql
---                                                                         ^^^^^^^ meta.other-name.sql
+--                                                                         ^^^^^^^ variable.name.other.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
 -- DROP VIEW <placeholder>;
@@ -751,7 +751,7 @@ DROP VIEW {{ t }};
 --   ^^^^^ meta.statement.drop.sql meta.view.sql - meta.interpolation
 --        ^^^^^^^ meta.statement.drop.sql meta.view.sql meta.interpolation.test
 --               ^ - meta.statement - meta.view
---        ^^^^^^^ meta.other-name.sql
+--        ^^^^^^^ variable.name.other.sql
 
 -- DROP VIEW <placeholder>; (comment before the name)
 DROP VIEW /* c */ {{ t }};
@@ -761,7 +761,7 @@ DROP VIEW /* c */ {{ t }};
 --                ^^^^^^^ meta.statement.drop.sql meta.view.sql meta.interpolation.test
 --                       ^ - meta.statement - meta.view
 --        ^^^^^^^ comment.block.sql
---                ^^^^^^^ meta.other-name.sql
+--                ^^^^^^^ variable.name.other.sql
 
 -- DROP TRIGGER <placeholder>;
 DROP TRIGGER {{ t }};
@@ -770,7 +770,7 @@ DROP TRIGGER {{ t }};
 --   ^^^^^^^^ meta.statement.drop.sql meta.trigger.sql - meta.interpolation
 --           ^^^^^^^ meta.statement.drop.sql meta.trigger.sql meta.interpolation.test
 --                  ^ - meta.statement - meta.trigger
---           ^^^^^^^ meta.other-name.sql
+--           ^^^^^^^ variable.name.other.sql
 
 -- DROP TRIGGER <placeholder>; (comment before the name)
 DROP TRIGGER /* c */ {{ t }};
@@ -780,7 +780,7 @@ DROP TRIGGER /* c */ {{ t }};
 --                   ^^^^^^^ meta.statement.drop.sql meta.trigger.sql meta.interpolation.test
 --                          ^ - meta.statement - meta.trigger
 --           ^^^^^^^ comment.block.sql
---                   ^^^^^^^ meta.other-name.sql
+--                   ^^^^^^^ variable.name.other.sql
 
 -- DROP TYPE <placeholder>;
 DROP TYPE {{ t }};
@@ -789,7 +789,7 @@ DROP TYPE {{ t }};
 --   ^^^^^ meta.statement.drop.sql meta.type.sql - meta.interpolation
 --        ^^^^^^^ meta.statement.drop.sql meta.type.sql meta.interpolation.test
 --               ^ - meta.statement - meta.type
---        ^^^^^^^ meta.other-name.sql
+--        ^^^^^^^ variable.name.other.sql
 
 -- DROP TYPE <placeholder>; (comment before the name)
 DROP TYPE /* c */ {{ t }};
@@ -799,7 +799,7 @@ DROP TYPE /* c */ {{ t }};
 --                ^^^^^^^ meta.statement.drop.sql meta.type.sql meta.interpolation.test
 --                       ^ - meta.statement - meta.type
 --        ^^^^^^^ comment.block.sql
---                ^^^^^^^ meta.other-name.sql
+--                ^^^^^^^ variable.name.other.sql
 
 -- DROP SEQUENCE <placeholder>;
 DROP SEQUENCE {{ t }};
@@ -808,7 +808,7 @@ DROP SEQUENCE {{ t }};
 --   ^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql - meta.interpolation
 --            ^^^^^^^ meta.statement.drop.sql meta.sequence.sql meta.interpolation.test
 --                   ^ - meta.statement - meta.sequence
---            ^^^^^^^ meta.other-name.sql
+--            ^^^^^^^ variable.name.other.sql
 
 -- DROP SEQUENCE <placeholder>; (comment before the name)
 DROP SEQUENCE /* c */ {{ t }};
@@ -818,7 +818,7 @@ DROP SEQUENCE /* c */ {{ t }};
 --                    ^^^^^^^ meta.statement.drop.sql meta.sequence.sql meta.interpolation.test
 --                           ^ - meta.statement - meta.sequence
 --            ^^^^^^^ comment.block.sql
---                    ^^^^^^^ meta.other-name.sql
+--                    ^^^^^^^ variable.name.other.sql
 
 -- ALTER VIEW <placeholder> AS SELECT 1;
 ALTER VIEW {{ t }} AS SELECT 1;
@@ -829,7 +829,7 @@ ALTER VIEW {{ t }} AS SELECT 1;
 --                ^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select - meta.interpolation
 --                    ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.interpolation
 --                            ^ - meta.statement - meta.view
---         ^^^^^^^ meta.other-name.sql
+--         ^^^^^^^ variable.name.other.sql
 
 -- ALTER VIEW <placeholder> AS SELECT 1; (comment before the name)
 ALTER VIEW /* c */ {{ t }} AS SELECT 1;
@@ -841,7 +841,7 @@ ALTER VIEW /* c */ {{ t }} AS SELECT 1;
 --                            ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.interpolation
 --                                    ^ - meta.statement - meta.view
 --         ^^^^^^^ comment.block.sql
---                 ^^^^^^^ meta.other-name.sql
+--                 ^^^^^^^ variable.name.other.sql
 
 -- CREATE SCHEMA <placeholder>;
 CREATE SCHEMA {{ t }};
@@ -850,7 +850,7 @@ CREATE SCHEMA {{ t }};
 --     ^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.interpolation
 --            ^^^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
 --                   ^ - meta.statement - meta.schema
---            ^^^^^^^ entity.name.struct.database.sql
+--            ^^^^^^^ entity.name.database.sql
 
 -- CREATE SCHEMA <placeholder>; (comment before the name)
 CREATE SCHEMA /* c */ {{ t }};
@@ -860,7 +860,7 @@ CREATE SCHEMA /* c */ {{ t }};
 --                    ^^^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
 --                           ^ - meta.statement - meta.schema
 --            ^^^^^^^ comment.block.sql
---                    ^^^^^^^ entity.name.struct.database.sql
+--                    ^^^^^^^ entity.name.database.sql
 
 -- CREATE DATABASE <placeholder>;
 CREATE DATABASE {{ t }};
@@ -869,7 +869,7 @@ CREATE DATABASE {{ t }};
 --     ^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.interpolation
 --              ^^^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
 --                     ^ - meta.statement - meta.schema
---              ^^^^^^^ entity.name.struct.database.sql
+--              ^^^^^^^ entity.name.database.sql
 
 -- CREATE DATABASE <placeholder>; (comment before the name)
 CREATE DATABASE /* c */ {{ t }};
@@ -879,7 +879,7 @@ CREATE DATABASE /* c */ {{ t }};
 --                      ^^^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
 --                             ^ - meta.statement - meta.schema
 --              ^^^^^^^ comment.block.sql
---                      ^^^^^^^ entity.name.struct.database.sql
+--                      ^^^^^^^ entity.name.database.sql
 
 -- ALTER DATABASE <placeholder> SET x = 1;
 ALTER DATABASE {{ t }} SET x = 1;
@@ -889,7 +889,7 @@ ALTER DATABASE {{ t }} SET x = 1;
 --             ^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.interpolation.test
 --                    ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.interpolation
 --                              ^ - meta.statement - meta.schema
---             ^^^^^^^ meta.database-name.sql
+--             ^^^^^^^ variable.name.database.sql
 
 -- ALTER DATABASE <placeholder> SET x = 1; (comment before the name)
 ALTER DATABASE /* c */ {{ t }} SET x = 1;
@@ -900,7 +900,7 @@ ALTER DATABASE /* c */ {{ t }} SET x = 1;
 --                            ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.interpolation
 --                                      ^ - meta.statement - meta.schema
 --             ^^^^^^^ comment.block.sql
---                     ^^^^^^^ meta.database-name.sql
+--                     ^^^^^^^ variable.name.database.sql
 
 -- USE <placeholder>;
 USE {{ t }};
@@ -908,7 +908,7 @@ USE {{ t }};
 --^^ meta.statement.use.sql - meta.interpolation
 --  ^^^^^^^ meta.statement.use.sql meta.interpolation.test
 --         ^ - meta.statement
---  ^^^^^^^ meta.database-name.sql
+--  ^^^^^^^ variable.name.database.sql
 
 -- USE <placeholder>; (comment before the name)
 USE /* c */ {{ t }};
@@ -917,7 +917,7 @@ USE /* c */ {{ t }};
 --          ^^^^^^^ meta.statement.use.sql meta.interpolation.test
 --                 ^ - meta.statement
 --  ^^^^^^^ comment.block.sql
---          ^^^^^^^ meta.database-name.sql
+--          ^^^^^^^ variable.name.database.sql
 
 -- CREATE INDEX <placeholder> ON t (a);
 CREATE INDEX {{ t }} ON t (a);
@@ -928,7 +928,7 @@ CREATE INDEX {{ t }} ON t (a);
 --                  ^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.interpolation
 --                        ^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
 --                           ^ - meta.statement - meta.index - meta.group
---           ^^^^^^^ entity.name.struct.index.sql
+--           ^^^^^^^ entity.name.index.sql
 
 -- CREATE INDEX <placeholder> ON t (a); (comment before the name)
 CREATE INDEX /* c */ {{ t }} ON t (a);
@@ -940,7 +940,7 @@ CREATE INDEX /* c */ {{ t }} ON t (a);
 --                                ^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
 --                                   ^ - meta.statement - meta.index - meta.group
 --           ^^^^^^^ comment.block.sql
---                   ^^^^^^^ entity.name.struct.index.sql
+--                   ^^^^^^^ entity.name.index.sql
 
 -- DROP INDEX <placeholder>;
 DROP INDEX {{ t }};
@@ -949,7 +949,7 @@ DROP INDEX {{ t }};
 --   ^^^^^^ meta.statement.drop.sql meta.index.sql - meta.interpolation
 --         ^^^^^^^ meta.statement.drop.sql meta.index.sql meta.interpolation.test
 --                ^ - meta.statement - meta.index
---         ^^^^^^^ meta.index-name.sql
+--         ^^^^^^^ variable.name.index.sql
 
 -- DROP INDEX <placeholder>; (comment before the name)
 DROP INDEX /* c */ {{ t }};
@@ -959,7 +959,7 @@ DROP INDEX /* c */ {{ t }};
 --                 ^^^^^^^ meta.statement.drop.sql meta.index.sql meta.interpolation.test
 --                        ^ - meta.statement - meta.index
 --         ^^^^^^^ comment.block.sql
---                 ^^^^^^^ meta.index-name.sql
+--                 ^^^^^^^ variable.name.index.sql
 
 -- GRANT SELECT ON <placeholder> TO u;
 GRANT SELECT ON {{ t }} TO u;
@@ -968,7 +968,7 @@ GRANT SELECT ON {{ t }} TO u;
 --              ^^^^^^^ meta.statement.grant.sql meta.interpolation.test
 --                     ^^^^^ meta.statement.grant.sql - meta.interpolation
 --                          ^ - meta.statement
---              ^^^^^^^ meta.table-name.sql
+--              ^^^^^^^ variable.name.table.sql
 
 -- GRANT SELECT ON <placeholder> TO u; (comment before the name)
 GRANT SELECT ON /* c */ {{ t }} TO u;
@@ -978,7 +978,7 @@ GRANT SELECT ON /* c */ {{ t }} TO u;
 --                             ^^^^^ meta.statement.grant.sql - meta.interpolation
 --                                  ^ - meta.statement
 --              ^^^^^^^ comment.block.sql
---                      ^^^^^^^ meta.table-name.sql
+--                      ^^^^^^^ variable.name.table.sql
 
 -- GRANT SELECT ON t TO <placeholder>;
 GRANT SELECT ON t TO {{ t }};
@@ -986,7 +986,7 @@ GRANT SELECT ON t TO {{ t }};
 --^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.interpolation
 --                   ^^^^^^^ meta.statement.grant.sql meta.interpolation.test
 --                          ^ - meta.statement
---                   ^^^^^^^ meta.role-name.sql
+--                   ^^^^^^^ variable.name.role.sql
 
 -- GRANT SELECT ON t TO <placeholder>; (comment before the name)
 GRANT SELECT ON t TO /* c */ {{ t }};
@@ -995,7 +995,7 @@ GRANT SELECT ON t TO /* c */ {{ t }};
 --                           ^^^^^^^ meta.statement.grant.sql meta.interpolation.test
 --                                  ^ - meta.statement
 --                   ^^^^^^^ comment.block.sql
---                           ^^^^^^^ meta.role-name.sql
+--                           ^^^^^^^ variable.name.role.sql
 
 -- ALTER ROLE <placeholder> RENAME TO y;
 ALTER ROLE {{ t }} RENAME TO y;
@@ -1005,7 +1005,7 @@ ALTER ROLE {{ t }} RENAME TO y;
 --         ^^^^^^^ meta.statement.alter.sql meta.role.sql meta.interpolation.test
 --                ^ meta.statement.alter.sql meta.role.sql - meta.interpolation
 --                 ^^^^^^^^^^^^ - meta.statement - meta.role
---         ^^^^^^^ meta.role-name.sql
+--         ^^^^^^^ variable.name.role.sql
 
 -- ALTER ROLE <placeholder> RENAME TO y; (comment before the name)
 ALTER ROLE /* c */ {{ t }} RENAME TO y;
@@ -1016,7 +1016,7 @@ ALTER ROLE /* c */ {{ t }} RENAME TO y;
 --                        ^ meta.statement.alter.sql meta.role.sql - meta.interpolation
 --                         ^^^^^^^^^^^^ - meta.statement - meta.role
 --         ^^^^^^^ comment.block.sql
---                 ^^^^^^^ meta.role-name.sql
+--                 ^^^^^^^ variable.name.role.sql
 
 -- ALTER SERVER AUDIT SPECIFICATION <placeholder> WITH ( STATE = OFF); (comments before names)
 ALTER /* c */ SERVER /* c */ AUDIT /* c */ SPECIFICATION /* c */ {{ s }} WITH ( STATE = OFF );
@@ -1026,7 +1026,7 @@ ALTER /* c */ SERVER /* c */ AUDIT /* c */ SPECIFICATION /* c */ {{ s }} WITH ( 
 --                                                               ^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.interpolation.test
 --                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.interpolation
 --                                                                                           ^ - meta.statement - meta.audit
---                                                               ^^^^^^^ meta.other-name.sql
+--                                                               ^^^^^^^ variable.name.other.sql
 --                                                                       ^^^^ keyword.other.sql
 
 -- ALTER PARTITION SCHEME ps NEXT USED <placeholder>; (comments before names)
@@ -1036,7 +1036,7 @@ ALTER PARTITION SCHEME ps NEXT USED /* c */ {{ fg3 }};
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.partition-scheme.sql - meta.interpolation
 --                                          ^^^^^^^^^ meta.statement.alter.sql meta.partition-scheme.sql meta.interpolation.test
 --                                                   ^ - meta.statement - meta.partition-scheme - meta.interpolation
---                                          ^^^^^^^^^ meta.filegroup-name.tsql
+--                                          ^^^^^^^^^ variable.name.filegroup.tsql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = <placeholder>.rg_classifier); (comments before names)
@@ -1048,7 +1048,7 @@ ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = /* c */ {{ dbo }}.rg_classif
 --                                                          ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.group.sql meta.interpolation.test
 --                                                                   ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.group.sql - meta.interpolation
 --                                                                                  ^ - meta.statement - meta.resource-governor - meta.group
---                                                          ^^^^^^^^^ meta.database-name.sql
+--                                                          ^^^^^^^^^ variable.name.database.sql
 --                                                                   ^ punctuation.accessor.dot.sql
 
 -- ALTER SERVER AUDIT <placeholder> TO SECURITY_LOG; (comments before names)
@@ -1059,7 +1059,7 @@ ALTER SERVER AUDIT /* c */ {{ HIPAA_Audit }} TO SECURITY_LOG;
 --                         ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.interpolation.test
 --                                          ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.interpolation
 --                                                          ^ - meta.statement - meta.audit
---                         ^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                         ^^^^^^^^^^^^^^^^^ variable.name.other.sql
 --                                           ^^ keyword.other.sql
 
 -- ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP = (<placeholder>, [db2]), MODE = COPY_ONLY); (comments before names)
@@ -1073,7 +1073,7 @@ ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP = (/* c *
 --                                                                                         ^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                                                                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql - meta.group meta.group
 --                                                                                                                    ^ - meta.statement - meta.configuration - meta.group
---                                                                                ^^^^^^^^^ meta.database-name.sql
+--                                                                                ^^^^^^^^^ variable.name.database.sql
 --                                                                                         ^ punctuation.separator.sequence.sql
 
 -- ALTER TABLE e ADD CONNECTION (<placeholder> TO order); (comments before names)
@@ -1085,7 +1085,7 @@ ALTER TABLE e ADD CONNECTION (/* c */ {{ a }} TO order);
 --                                    ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.interpolation.test
 --                                           ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.interpolation
 --                                                     ^ - meta.statement - meta.group - meta.table
---                                    ^^^^^^^ meta.table-name.sql
+--                                    ^^^^^^^ variable.name.table.sql
 --                                            ^^ keyword.other.sql
 
 -- ALTER TABLE t DISABLE TRIGGER a, <placeholder>; (comments before names)
@@ -1095,7 +1095,7 @@ ALTER TABLE t DISABLE TRIGGER a, /* c */ {{ b }};
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
 --                                       ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
 --                                              ^ - meta.statement - meta.interpolation - meta.table
---                                       ^^^^^^^ meta.other-name.sql
+--                                       ^^^^^^^ variable.name.other.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE t SWITCH TO <placeholder>.u; (comments before names)
@@ -1106,7 +1106,7 @@ ALTER TABLE t SWITCH TO /* c */ {{ dbo }}.u;
 --                              ^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
 --                                       ^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
 --                                         ^ - meta.statement - meta.table
---                              ^^^^^^^^^ meta.database-name.sql
+--                              ^^^^^^^^^ variable.name.database.sql
 --                                       ^ punctuation.accessor.dot.sql
 
 -- BEGIN DIALOG @h FROM SERVICE <placeholder> TO SERVICE 't'; (comments before names)
@@ -1118,7 +1118,7 @@ BEGIN DIALOG @h FROM SERVICE /* c */ {{ s }} TO SERVICE 't';
 --                                          ^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.interpolation - meta.string
 --                                                      ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
 --                                                         ^ - meta.statement - meta.block - meta.string
---                                   ^^^^^^^ meta.other-name.sql
+--                                   ^^^^^^^ variable.name.other.sql
 --                                           ^^ keyword.other.sql
 
 -- BEGIN TRANSACTION <placeholder> WITH MARK 'd'; (comments before names)
@@ -1130,7 +1130,7 @@ BEGIN TRANSACTION /* c */ {{ t }} WITH MARK 'd';
 --                               ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.string
 --                                          ^^^ meta.block.sql meta.statement.transaction.sql meta.string.sql
 --                                             ^ - meta.statement - meta.block - meta.string
---                        ^^^^^^^ meta.transaction-name.tsql
+--                        ^^^^^^^ variable.name.transaction.tsql
 --                                ^^^^ keyword.other.sql
 
 -- CREATE FULLTEXT INDEX ON <placeholder> (<placeholder>) KEY INDEX <placeholder> ON (<placeholder>, JOIN); (comments before names)
@@ -1150,13 +1150,13 @@ CREATE /* c */ FULLTEXT /* c */ INDEX /* c */ ON /* c */ {{ t }} ({{ c }}) /* c 
 --                                                                                                                               ^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.interpolation.test
 --                                                                                                                                        ^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
 --                                                                                                                                               ^ - meta.statement - meta.index - meta.group
---                                                       ^^^^^^^ meta.table-name.sql
+--                                                       ^^^^^^^ variable.name.table.sql
 --                                                               ^ punctuation.section.group.begin.sql
---                                                                ^^^^^^^ meta.column-name.sql
+--                                                                ^^^^^^^ variable.name.column.sql
 --                                                                       ^ punctuation.section.group.end.sql
---                                                                                                           ^^^^^^^ meta.index-name.sql
+--                                                                                                           ^^^^^^^ variable.name.index.sql
 --                                                                                                                   ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                                                                                                               ^^^^^^^^^ meta.other-name.sql
+--                                                                                                                               ^^^^^^^^^ variable.name.other.sql
 --                                                                                                                                        ^ punctuation.separator.sequence.sql
 
 -- CREATE SERVICE <placeholder> ON QUEUE <placeholder> (<placeholder>, JOIN); (comments before names)
@@ -1172,11 +1172,11 @@ CREATE /* c */ SERVICE /* c */ {{ s }} /* c */ ON /* c */ QUEUE /* c */ {{ q }} 
 --                                                                               ^^^^^^^ meta.statement.create.sql meta.service.sql meta.group.sql meta.interpolation.test
 --                                                                                      ^^^^^^^ meta.statement.create.sql meta.service.sql meta.group.sql - meta.interpolation
 --                                                                                             ^ - meta.statement - meta.service - meta.group
---                             ^^^^^^^ entity.name.struct.other.sql
+--                             ^^^^^^^ entity.name.other.sql
 --                                     ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                                                      ^^^^^^^ meta.other-name.sql
+--                                                                      ^^^^^^^ variable.name.other.sql
 --                                                                              ^ punctuation.section.group.begin.sql
---                                                                               ^^^^^^^ meta.other-name.sql
+--                                                                               ^^^^^^^ variable.name.other.sql
 --                                                                                      ^ punctuation.separator.sequence.sql
 
 -- CREATE WORKLOAD GROUP <placeholder> USING EXTERNAL <placeholder>; (comments before names)
@@ -1188,9 +1188,9 @@ CREATE /* c */ WORKLOAD /* c */ GROUP /* c */ {{ g }} /* c */ USING /* c */ EXTE
 --                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.interpolation
 --                                                                                           ^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.interpolation.test
 --                                                                                                   ^ - meta.statement - meta.workload-group - meta.interpolation
---                                            ^^^^^^^ entity.name.struct.other.sql
+--                                            ^^^^^^^ entity.name.other.sql
 --                                                    ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                                                                           ^^^^^^^^ meta.other-name.sql
+--                                                                                           ^^^^^^^^ variable.name.other.sql
 --                                                                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE CONTRACT c (<placeholder> SENT BY INITIATOR); (comments before names)
@@ -1202,7 +1202,7 @@ CREATE CONTRACT c (/* c */ {{ m }} SENT BY INITIATOR);
 --                         ^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql meta.interpolation.test
 --                                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql - meta.interpolation
 --                                                   ^ - meta.statement - meta.contract - meta.group
---                         ^^^^^^^ meta.other-name.sql
+--                         ^^^^^^^ variable.name.other.sql
 --                                 ^^^^ keyword.other.sql
 
 -- CREATE FULLTEXT INDEX ON t (a) KEY INDEX pk ON <placeholder> WITH CHANGE_TRACKING AUTO; (comments before names)
@@ -1215,7 +1215,7 @@ CREATE FULLTEXT INDEX ON t (a) KEY INDEX pk ON /* c */ {{ cat }} WITH CHANGE_TRA
 --                                                     ^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.interpolation.test
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.interpolation
 --                                                                                        ^ - meta.statement - meta.index
---                                                     ^^^^^^^^^ meta.other-name.sql
+--                                                     ^^^^^^^^^ variable.name.other.sql
 --                                                               ^^^^ keyword.other.sql
 
 -- CREATE FULLTEXT STOPLIST sl FROM <placeholder>.src AUTHORIZATION dbo; (comments before names)
@@ -1226,7 +1226,7 @@ CREATE FULLTEXT STOPLIST sl FROM /* c */ {{ db }}.src AUTHORIZATION dbo;
 --                                       ^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql meta.interpolation.test
 --                                               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql - meta.interpolation
 --                                                                     ^ - meta.statement - meta.fulltext-stoplist
---                                       ^^^^^^^^ meta.database-name.sql
+--                                       ^^^^^^^^ variable.name.database.sql
 --                                               ^ punctuation.accessor.dot.sql
 
 -- CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], <placeholder>); (comments before names)
@@ -1238,7 +1238,7 @@ CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], /* c */ {{ fg2 }});
 --                                                                ^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql meta.group.sql meta.interpolation.test
 --                                                                         ^ meta.statement.create.sql meta.partition-scheme.sql meta.group.sql - meta.interpolation
 --                                                                          ^ - meta.statement - meta.partition-scheme - meta.group
---                                                                ^^^^^^^^^ meta.filegroup-name.tsql
+--                                                                ^^^^^^^^^ variable.name.filegroup.tsql
 --                                                                         ^ punctuation.section.group.end.sql
 
 -- CREATE SERVER AUDIT <placeholder> TO EXTERNAL_MONITOR; (comments before names)
@@ -1249,7 +1249,7 @@ CREATE SERVER AUDIT /* c */ {{ a5 }} TO EXTERNAL_MONITOR;
 --                          ^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.interpolation.test
 --                                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.interpolation
 --                                                      ^ - meta.statement - meta.audit
---                          ^^^^^^^^ entity.name.struct.other.sql
+--                          ^^^^^^^^ entity.name.other.sql
 --                                   ^^ keyword.other.sql
 
 -- CREATE TABLE t (a INT PRIMARY KEY ON <placeholder>, CONSTRAINT c UNIQUE (a) ON ps(a), INDEX i (a) FILESTREAM_ON fs, b INT); (comments before names)
@@ -1267,7 +1267,7 @@ CREATE TABLE t (a INT PRIMARY KEY ON /* c */ {{ fg }}, CONSTRAINT c UNIQUE (a) O
 --                                                                                               ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                                                                                                                           ^ - meta.statement - meta.group - meta.table
---                                           ^^^^^^^^ meta.filegroup-name.tsql
+--                                           ^^^^^^^^ variable.name.filegroup.tsql
 --                                                   ^ punctuation.separator.sequence.sql
 
 -- CREATE WORKLOAD GROUP <placeholder> ENABLE TRIGGER <placeholder> ON <placeholder>; (comments before names)
@@ -1282,11 +1282,11 @@ CREATE WORKLOAD GROUP /* c */ {{ c }} ENABLE TRIGGER /* c */ {{ x }} ON /* c */ 
 --                                                                  ^^^^^^^^^^^^ meta.statement.enable.sql - meta.interpolation
 --                                                                              ^^^^^^^ meta.statement.enable.sql meta.interpolation.test
 --                                                                                     ^ - meta.statement - meta.interpolation
---                            ^^^^^^^ entity.name.struct.other.sql
+--                            ^^^^^^^ entity.name.other.sql
 --                                    ^^^^^^ keyword.other.verb.sql
---                                                           ^^^^^^^ meta.other-name.sql
+--                                                           ^^^^^^^ variable.name.other.sql
 --                                                                   ^^ keyword.other.sql
---                                                                              ^^^^^^^ meta.table-name.sql
+--                                                                              ^^^^^^^ variable.name.table.sql
 --                                                                                     ^ punctuation.terminator.statement.sql
 
 -- CREATE WORKLOAD GROUP g USING <placeholder>, EXTERNAL ep; (comments before names)
@@ -1297,7 +1297,7 @@ CREATE WORKLOAD GROUP g USING /* c */ {{ p }}, EXTERNAL ep;
 --                                    ^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.interpolation.test
 --                                           ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.interpolation
 --                                                        ^ - meta.statement - meta.workload-group
---                                    ^^^^^^^ meta.other-name.sql
+--                                    ^^^^^^^ variable.name.other.sql
 --                                           ^ punctuation.separator.sequence.sql
 
 -- DECLARE @<placeholder> AS INT;
@@ -1317,7 +1317,7 @@ DROP /* c */ SERVER /* c */ AUDIT /* c */ SPECIFICATION /* c */ {{ HIPAA_Audit_S
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit.sql - meta.interpolation
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit.sql meta.interpolation.test
 --                                                                                             ^ - meta.statement - meta.audit - meta.interpolation
---                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.name.other.sql
 --                                                                                             ^ punctuation.terminator.statement.sql
 
 -- DROP PROCEDURE p1, <placeholder>.p2; (comments before names)
@@ -1330,7 +1330,7 @@ DROP PROCEDURE p1, /* c */ {{ s }}.p2;
 --                         ^^^^^^^ meta.statement.drop.sql meta.function.identifier.sql meta.interpolation.test
 --                                ^^^ meta.statement.drop.sql meta.function.identifier.sql - meta.interpolation
 --                                   ^ - meta.statement - meta.function.identifier
---                         ^^^^^^^ meta.database-name.sql
+--                         ^^^^^^^ variable.name.database.sql
 --                                ^ punctuation.accessor.dot.sql
 
 -- DROP SERVER AUDIT <placeholder>; (comments before names)
@@ -1340,7 +1340,7 @@ DROP SERVER AUDIT /* c */ {{ HIPAA_Audit }};
 --   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit.sql - meta.interpolation
 --                        ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit.sql meta.interpolation.test
 --                                         ^ - meta.statement - meta.audit - meta.interpolation
---                        ^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                        ^^^^^^^^^^^^^^^^^ variable.name.other.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- FETCH <placeholder> INTO @@ROWCOUNT x; (comments before names)
@@ -1350,7 +1350,7 @@ FETCH /* c */ {{ c }} INTO @@ROWCOUNT x;
 --            ^^^^^^^ meta.statement.cursor.sql meta.interpolation.test
 --                   ^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.interpolation
 --                                    ^^ - meta.statement
---            ^^^^^^^ meta.cursor-name.sql
+--            ^^^^^^^ variable.name.cursor.sql
 --                    ^^^^ keyword.other.sql
 
 -- MERGE <placeholder> USING u ON t.a = u.a WHEN MATCHED THEN DELETE; (comments before names)
@@ -1360,7 +1360,7 @@ MERGE /* c */ {{ t }} USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
 --            ^^^^^^^ meta.statement.merge.sql meta.interpolation.test
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.interpolation
 --                                                                 ^ - meta.statement
---            ^^^^^^^ meta.table-name.sql
+--            ^^^^^^^ variable.name.table.sql
 --                    ^^^^^ keyword.other.sql
 
 -- SELECT * FROM <placeholder> WHERE MATCH(SHORTEST_PATH((<placeholder><-(<placeholder>)-)+<placeholder>)); (comments before names)
@@ -1384,7 +1384,7 @@ SELECT * FROM /* c */ {{ p }} WHERE MATCH(SHORTEST_PATH((/* c */ {{ p2 }}<-(/* c
 --                                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                ^ - meta.statement - meta.function-call - meta.group
---                    ^^^^^^^ meta.table-name.sql
+--                    ^^^^^^^ variable.name.table.sql
 --                            ^^^^^ keyword.other.sql
 --                                                               ^^^^^^^^ variable.other.graph.sql
 --                                                                       ^^ keyword.operator.edge.sql
@@ -1410,16 +1410,16 @@ SELECT * FROM (/* c */ {{ t }} JOIN /* c */ {{ u }} ON 1 = 1);
 --             ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                ^ comment.block.sql
 --                  ^^ comment.block.sql punctuation.definition.comment.end.sql
---                     ^^ meta.table-name.sql punctuation.section.interpolation.begin.test
---                        ^ meta.table-name.sql
---                          ^^ meta.table-name.sql punctuation.section.interpolation.end.test
+--                     ^^ variable.name.table.sql punctuation.section.interpolation.begin.test
+--                        ^ variable.name.table.sql
+--                          ^^ variable.name.table.sql punctuation.section.interpolation.end.test
 --                             ^^^^ keyword.other.sql
 --                                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                     ^ comment.block.sql
 --                                       ^^ comment.block.sql punctuation.definition.comment.end.sql
---                                          ^^ meta.table-name.sql punctuation.section.interpolation.begin.test
---                                             ^ meta.table-name.sql
---                                               ^^ meta.table-name.sql punctuation.section.interpolation.end.test
+--                                          ^^ variable.name.table.sql punctuation.section.interpolation.begin.test
+--                                             ^ variable.name.table.sql
+--                                               ^^ variable.name.table.sql punctuation.section.interpolation.end.test
 --                                                  ^^ keyword.control.conditional.sql
 --                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                       ^ keyword.operator.comparison.sql
@@ -1437,7 +1437,7 @@ SELECT a FROM t WITH (NOLOCK, INDEX = (/* c */ {{ i }}));
 --                                                    ^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                                     ^ meta.statement.select.sql meta.group.sql
 --                                                      ^ - meta.statement - meta.group
---                                             ^^^^^^^ meta.index-name.sql
+--                                             ^^^^^^^ variable.name.index.sql
 --                                                    ^ punctuation.section.group.end.sql
 
 -- UPDATE STATISTICS dbo.t <placeholder> WITH FULLSCAN, NORECOMPUTE; (comments before names)
@@ -1447,7 +1447,7 @@ UPDATE STATISTICS dbo.t /* c */ {{ ix }} WITH FULLSCAN, NORECOMPUTE;
 --                              ^^^^^^^^ meta.statement.update.sql meta.interpolation.test
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.interpolation
 --                                                                 ^ - meta.statement
---                              ^^^^^^^^ meta.index-name.sql
+--                              ^^^^^^^^ variable.name.index.sql
 --                                       ^^^^ keyword.other.sql
 
 -- ALTER PARTITION FUNCTION f () SPLIT RANGE (500); (template comment)
@@ -1472,7 +1472,7 @@ ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP = ({# c #
 --                                                                                     ^ meta.statement.alter.sql meta.configuration.sql meta.group.sql - meta.group meta.group
 --                                                                                      ^ - meta.statement - meta.configuration - meta.group
 --                                                                        ^^^^^^^ comment.block.test
---                                                                                ^ meta.database-name.sql
+--                                                                                ^ variable.name.database.sql
 
 -- ALTER TABLE t ADD CONNECTION (a TO b); (template comment)
 ALTER TABLE t ADD CONNECTION ({# c #} a TO b);
@@ -1482,7 +1482,7 @@ ALTER TABLE t ADD CONNECTION ({# c #} a TO b);
 --                           ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                           ^ - meta.statement - meta.group - meta.table
 --                            ^^^^^^^ comment.block.test
---                                    ^ meta.table-name.sql
+--                                    ^ variable.name.table.sql
 
 -- ALTER TABLE t ENABLE TRIGGER ALL; (template comment)
 ALTER TABLE t ENABLE TRIGGER {# c #} ALL;
@@ -1501,7 +1501,7 @@ CREATE CONTRACT c ({# c #} m SENT BY ANY);
 --                ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql
 --                                       ^ - meta.statement - meta.contract - meta.group
 --                 ^^^^^^^ comment.block.test
---                         ^ meta.other-name.sql
+--                         ^ variable.name.other.sql
 
 -- CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION (c.d)); (template comment)
 CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION ({# c #} c.d));
@@ -1525,7 +1525,7 @@ CREATE FULLTEXT INDEX ON t (a) KEY INDEX i ON ({# c #} c, FILEGROUP g);
 --                                            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                                                    ^ - meta.statement - meta.index - meta.group
 --                                             ^^^^^^^ comment.block.test
---                                                     ^ meta.other-name.sql
+--                                                     ^ variable.name.other.sql
 
 -- CREATE SERVICE s ON QUEUE q (c, d); (template comment)
 CREATE SERVICE s ON QUEUE q ({# c #} c, d);
@@ -1535,7 +1535,7 @@ CREATE SERVICE s ON QUEUE q ({# c #} c, d);
 --                          ^^^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql meta.group.sql
 --                                        ^ - meta.statement - meta.service - meta.group
 --                           ^^^^^^^ comment.block.test
---                                   ^ meta.other-name.sql
+--                                   ^ variable.name.other.sql
 
 -- DECLARE @a AS INT; (template comment)
 DECLARE @a {# c #} AS INT;
@@ -1552,7 +1552,7 @@ ENABLE TRIGGER {# c #} a, b ON t;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql
 --                              ^ - meta.statement
 --             ^^^^^^^ comment.block.test
---                     ^ meta.other-name.sql
+--                     ^ variable.name.other.sql
 
 -- SELECT a FROM t WITH (INDEX = <placeholder>);
 SELECT a FROM t WITH (INDEX = {{ i }});
@@ -1562,7 +1562,7 @@ SELECT a FROM t WITH (INDEX = {{ i }});
 --                            ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
 --                                   ^ meta.statement.select.sql meta.group.sql - meta.interpolation
 --                                    ^ - meta.statement - meta.group
---                            ^^^^^^^ meta.index-name.sql
+--                            ^^^^^^^ variable.name.index.sql
 --                                   ^ punctuation.section.group.end.sql
 
 -- SELECT a FROM t WITH (INDEX = (i)); (template comment)
@@ -1574,7 +1574,7 @@ SELECT a FROM t WITH (INDEX = ({# c #} i));
 --                                       ^ meta.statement.select.sql meta.group.sql
 --                                        ^ - meta.statement - meta.group
 --                             ^^^^^^^ comment.block.test
---                                     ^ meta.index-name.sql
+--                                     ^ variable.name.index.sql
 
 -- SELECT * FROM t WHERE MATCH(a-(b)->c); (template comment)
 SELECT * FROM t WHERE MATCH(a-({# c #} b)->c);
@@ -1611,7 +1611,7 @@ UPDATE t SET {# c #} @a = 1, b = 2;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                                ^ - meta.statement
 --           ^^^^^^^ comment.block.test
---                   ^^ variable.other.sql - meta.column-name
+--                   ^^ variable.other.sql - variable.name.column
 --                   ^ variable.other.sql punctuation.definition.variable.sql
 
 -- DROP VIEW <placeholder>; (words on several lines)
@@ -1622,7 +1622,7 @@ VIEW
 --^^^^^ meta.statement.drop.sql meta.view.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.drop.sql meta.view.sql meta.other-name.sql meta.interpolation.test
+-- <- meta.statement.drop.sql meta.view.sql variable.name.other.sql meta.interpolation.test
 --^^^^^ meta.statement.drop.sql meta.view.sql meta.interpolation.test
 --     ^ - meta.statement - meta.view - meta.interpolation
 
@@ -1634,7 +1634,7 @@ TRIGGER
 --^^^^^ meta.statement.drop.sql meta.trigger.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.drop.sql meta.trigger.sql meta.other-name.sql meta.interpolation.test
+-- <- meta.statement.drop.sql meta.trigger.sql variable.name.other.sql meta.interpolation.test
 --^^^^^ meta.statement.drop.sql meta.trigger.sql meta.interpolation.test
 --     ^ - meta.statement - meta.trigger - meta.interpolation
 
@@ -1646,7 +1646,7 @@ TYPE
 --^^^^^ meta.statement.drop.sql meta.type.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.drop.sql meta.type.sql meta.other-name.sql meta.interpolation.test
+-- <- meta.statement.drop.sql meta.type.sql variable.name.other.sql meta.interpolation.test
 --^^^^^ meta.statement.drop.sql meta.type.sql meta.interpolation.test
 --     ^ - meta.statement - meta.type - meta.interpolation
 
@@ -1658,7 +1658,7 @@ SEQUENCE
 --^^^^^ meta.statement.drop.sql meta.sequence.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.drop.sql meta.sequence.sql meta.other-name.sql meta.interpolation.test
+-- <- meta.statement.drop.sql meta.sequence.sql variable.name.other.sql meta.interpolation.test
 --^^^^^ meta.statement.drop.sql meta.sequence.sql meta.interpolation.test
 --     ^ - meta.statement - meta.sequence - meta.interpolation
 
@@ -1670,7 +1670,7 @@ VIEW
 --^^^^^ meta.statement.alter.sql meta.view.sql
 -- ^^^^ comment.block.sql
 {{ t }} AS SELECT 1;
--- <- meta.statement.alter.sql meta.view.sql meta.other-name.sql meta.interpolation.test - meta.statement.select
+-- <- meta.statement.alter.sql meta.view.sql variable.name.other.sql meta.interpolation.test - meta.statement.select
 --^^^^^ meta.statement.alter.sql meta.view.sql meta.interpolation.test - meta.statement.select
 --     ^^^^ meta.statement.alter.sql meta.view.sql - meta.interpolation - meta.statement.select
 --         ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
@@ -1684,7 +1684,7 @@ SCHEMA
 --^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql meta.interpolation.test
+-- <- meta.statement.create.sql meta.schema.sql entity.name.database.sql meta.interpolation.test
 --^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
 --     ^ - meta.statement - meta.schema - meta.interpolation
 
@@ -1696,7 +1696,7 @@ DATABASE
 --^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql meta.interpolation.test
+-- <- meta.statement.create.sql meta.schema.sql entity.name.database.sql meta.interpolation.test
 --^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
 --     ^ - meta.statement - meta.schema - meta.interpolation
 
@@ -1708,7 +1708,7 @@ DATABASE
 --^^^^^ meta.statement.alter.sql meta.schema.sql
 -- ^^^^ comment.block.sql
 {{ t }} SET x = 1;
--- <- meta.statement.alter.sql meta.schema.sql meta.database-name.sql meta.interpolation.test
+-- <- meta.statement.alter.sql meta.schema.sql variable.name.database.sql meta.interpolation.test
 --^^^^^ meta.statement.alter.sql meta.schema.sql meta.interpolation.test
 --     ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.interpolation
 --               ^ - meta.statement - meta.schema
@@ -1720,7 +1720,7 @@ USE
 --^^^^^ meta.statement.use.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.use.sql meta.database-name.sql meta.interpolation.test
+-- <- meta.statement.use.sql variable.name.database.sql meta.interpolation.test
 --^^^^^ meta.statement.use.sql meta.interpolation.test
 --     ^ - meta.statement - meta.interpolation
 
@@ -1732,7 +1732,7 @@ INDEX
 --^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^^ comment.block.sql
 {{ t }} ON t (a);
--- <- meta.statement.create.sql meta.index.sql entity.name.struct.index.sql meta.interpolation.test - meta.group
+-- <- meta.statement.create.sql meta.index.sql entity.name.index.sql meta.interpolation.test - meta.group
 --^^^^^ meta.statement.create.sql meta.index.sql meta.interpolation.test - meta.group
 --     ^^^^^^ meta.statement.create.sql meta.index.sql - meta.interpolation - meta.group
 --           ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
@@ -1746,7 +1746,7 @@ INDEX
 --^^^^^ meta.statement.drop.sql meta.index.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.drop.sql meta.index.sql meta.index-name.sql meta.interpolation.test
+-- <- meta.statement.drop.sql meta.index.sql variable.name.index.sql meta.interpolation.test
 --^^^^^ meta.statement.drop.sql meta.index.sql meta.interpolation.test
 --     ^ - meta.statement - meta.index - meta.interpolation
 
@@ -1759,7 +1759,7 @@ ON
 --^^^^^ meta.statement.grant.sql
 -- ^^^^ comment.block.sql
 {{ t }} TO u;
--- <- meta.statement.grant.sql meta.table-name.sql meta.interpolation.test
+-- <- meta.statement.grant.sql variable.name.table.sql meta.interpolation.test
 --^^^^^ meta.statement.grant.sql meta.interpolation.test
 --     ^^^^^ meta.statement.grant.sql - meta.interpolation
 --          ^ - meta.statement
@@ -1775,7 +1775,7 @@ TO
 --^^^^^ meta.statement.grant.sql
 -- ^^^^ comment.block.sql
 {{ t }};
--- <- meta.statement.grant.sql meta.role-name.sql meta.interpolation.test
+-- <- meta.statement.grant.sql variable.name.role.sql meta.interpolation.test
 --^^^^^ meta.statement.grant.sql meta.interpolation.test
 --     ^ - meta.statement - meta.interpolation
 
@@ -1787,7 +1787,7 @@ ROLE
 --^^^^^ meta.statement.alter.sql meta.role.sql
 -- ^^^^ comment.block.sql
 {{ t }} RENAME TO y;
--- <- meta.statement.alter.sql meta.role.sql meta.role-name.sql meta.interpolation.test
+-- <- meta.statement.alter.sql meta.role.sql variable.name.role.sql meta.interpolation.test
 --^^^^^ meta.statement.alter.sql meta.role.sql meta.interpolation.test
 --     ^ meta.statement.alter.sql meta.role.sql - meta.interpolation
 --      ^^^^^^^^^^^^ - meta.statement - meta.role
@@ -1821,8 +1821,8 @@ CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (WHERE sql{{ i }}.x = 1 AND y_{{ 
 --                                                                                  ^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.interpolation
 --                                                                                       ^ - meta.statement - meta.event-session - meta.group
 --                                                    ^^^^^^^^^^ variable.namespace.sql
---                                                               ^ meta.other-name.sql - meta.column-name
---                                                                         ^^^^^^^^^ meta.column-name.sql - meta.other-name
+--                                                               ^ variable.name.other.sql - variable.name.column
+--                                                                         ^^^^^^^^^ variable.name.column.sql - variable.name.other
 --                                                                                       ^ punctuation.terminator.statement.sql
 
 -- outputs as <partition column name>s
@@ -1836,7 +1836,7 @@ ALTER TABLE t DROP CONSTRAINT c WITH (MOVE TO ps (/* c */ {{col}}));
 --                                                               ^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                                                ^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                                                 ^ - meta.statement - meta.table - meta.group
---                                                        ^^^^^^^ meta.column-name.sql
+--                                                        ^^^^^^^ variable.name.column.sql
 
 -- outputs as XML namespace prefixes
 WITH XMLNAMESPACES ('u' AS /* c */ {{n}}) SELECT 1;
@@ -1875,7 +1875,7 @@ ALTER TABLE t DROP CONSTRAINT c WITH (MOVE TO ps (a, /* c */ {{b}}));
 --                                                                 ^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                                                  ^ - meta.statement - meta.table - meta.group
 --                                                   ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                                           ^^^^^ meta.column-name.sql
+--                                                           ^^^^^ variable.name.column.sql
 
 -- outputs as names in <broker priority> criteria
 CREATE BROKER PRIORITY p FOR CONVERSATION SET (CONTRACT_NAME = {{c}});
@@ -1886,4 +1886,4 @@ CREATE BROKER PRIORITY p FOR CONVERSATION SET (CONTRACT_NAME = {{c}});
 --                                                             ^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql meta.interpolation.test
 --                                                                  ^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql - meta.interpolation
 --                                                                   ^ - meta.statement - meta.broker-priority - meta.group
---                                                             ^^^^^ meta.other-name.sql
+--                                                             ^^^^^ variable.name.other.sql

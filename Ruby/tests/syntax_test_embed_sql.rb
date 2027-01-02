@@ -37,7 +37,7 @@ _query = <<-SQL
 #^^^^^^^^^^^^^^^^^^ meta.string.heredoc.ruby source.sql.embedded.ruby
 # ^^^^^^ keyword.other.verb.sql
 #        ^^^^ keyword.other.sql
-#             ^^^^^ meta.table-name.sql
+#             ^^^^^ variable.name.table.sql
   VALUES (1, 2, 3)
 SQL
 
@@ -51,9 +51,9 @@ SQL
 # interpolated variables and expressions as names
 q = <<~SQL
   UPDATE #@t SET #{c} = #$v
-#        ^^^ meta.table-name.sql meta.interpolation.ruby
+#        ^^^ variable.name.table.sql meta.interpolation.ruby
 #            ^^^ keyword.other
-#                ^^^^ meta.column-name.sql meta.interpolation.ruby
+#                ^^^^ variable.name.column.sql meta.interpolation.ruby
 #                       ^^^ meta.interpolation.ruby
 SQL
 
@@ -64,7 +64,7 @@ q = format(<<~SQL, a, b)
 #            ^^^^ constant.other.placeholder.ruby
 #                  ^^^^^^^^^ constant.other.placeholder.ruby
 #                            ^^^^ keyword.other.sql
-#                                 ^^ meta.table-name.sql constant.other.placeholder.ruby
+#                                 ^^ variable.name.table.sql constant.other.placeholder.ruby
 #                                               ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.ruby
 SQL
 
@@ -110,7 +110,7 @@ SQL
 # escapes and interpolations between the keywords and operands of a statement
 q = <<~SQL
   CREATE #{t} TABLE x (a int DEFAULT 1\t)
-#        ^^^^ meta.interpolation.ruby - meta.column-name
+#        ^^^^ meta.interpolation.ruby - variable.name.column
 #             ^^^^^ meta.table.sql keyword.other
 #                                     ^^ constant.character.escape.ruby
 SQL
@@ -123,7 +123,7 @@ q = <<~SQL
 #                  ^^^^^ meta.string.sql
 #                       ^^^^^^^^^^ - meta.string.sql
 #           ^^^ constant.character.escape.sql
-#                         ^ meta.column-name.sql
+#                         ^ variable.name.column.sql
 #                           ^^^^ keyword.other.sql
 SQL
 
@@ -156,7 +156,7 @@ SQL
 # escaped double quotes and control characters
 q = <<~SQL
   SELECT \"a\", '\C-\M-x' FROM t
-#        ^^^^^ meta.column-name.sql
+#        ^^^^^ variable.name.column.sql
 #        ^^ punctuation.definition.identifier.begin.sql
 #           ^^ punctuation.definition.identifier.end.sql
 #                ^^^^^^^ constant.character.escape.ruby

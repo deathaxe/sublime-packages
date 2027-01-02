@@ -60,9 +60,9 @@ $sql = "
 // <- meta.string.php string.quoted.double.php punctuation.definition.string.end.php - meta.interpolation - string string
 
 $sql = "SELECT t.$col FROM 'my$table--name'";
-//             ^ meta.table-name.sql
+//             ^ variable.name.table.sql
 //              ^ punctuation.accessor.dot.sql
-//               ^^^^ meta.column-name.sql
+//               ^^^^ variable.name.column.sql
 //               ^^^^ meta.interpolation.php variable.other.php
 //                    ^^^^ keyword.other.sql
 //                         ^^^ meta.string.sql string.quoted.single.sql
@@ -103,10 +103,10 @@ $sql = "SELECT " . $col . "FROM $table WHERE ( first_name =" . $name . ")" ; . "
 //              ^^^^^^^^^^ - meta.string
 //                        ^ meta.string.php - meta.interpolation
 //                         ^^^^^ meta.string.php source.sql.embedded.php - meta.interpolation
-//                              ^^^^^^ meta.string.php source.sql.embedded.php meta.table-name.sql meta.interpolation.php
+//                              ^^^^^^ meta.string.php source.sql.embedded.php variable.name.table.sql meta.interpolation.php
 //                                    ^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - meta.interpolation
 //                                           ^ punctuation.section.group.begin.sql
-//                                             ^^^^^^^^^^ meta.column-name.sql - variable
+//                                             ^^^^^^^^^^ variable.name.column.sql - variable.other
 //                                                        ^ keyword.operator.comparison.sql
 //                                                         ^ string.quoted.double.php punctuation.definition.string.end.php
 //                                                           ^ keyword.operator.concatenation.php
@@ -126,9 +126,9 @@ $sql = "SELECT a WHERE id = $id -- id: $id";
 //     ^ string.quoted.double.php punctuation.definition.string.begin.php
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.sql.embedded.php
 //      ^^^^^^ keyword.other.verb.sql
-//             ^ meta.column-name.sql
+//             ^ variable.name.column.sql
 //               ^^^^^ keyword.other.sql
-//                     ^^ meta.column-name.sql
+//                     ^^ variable.name.column.sql
 //                        ^ keyword.operator.comparison.sql
 //                          ^^^ meta.interpolation.php variable.other.php
 //                          ^ punctuation.definition.variable.php
@@ -312,7 +312,7 @@ SQL;
 $sql = "SELECT %s, %d FROM %1\$s WHERE a = '%s' AND b = %02d";
 //             ^^ constant.other.placeholder.php
 //                 ^^ constant.other.placeholder.php
-//                         ^^^^^ meta.table-name.sql constant.other.placeholder.php
+//                         ^^^^^ variable.name.table.sql constant.other.placeholder.php
 //                                          ^^ constant.other.placeholder.php
 //                                              ^^^ keyword.operator.logical.sql
 //                                                      ^^^^ constant.other.placeholder.php
@@ -325,21 +325,21 @@ $sql = "SELECT * FROM t WHERE a LIKE '%abc%' AND b = c % d";
 
 // placeholders of a single quoted format string
 $sql = 'INSERT INTO %s (a) VALUES (%d, \'%s\')';
-//                  ^^ meta.table-name.sql constant.other.placeholder.php
+//                  ^^ variable.name.table.sql constant.other.placeholder.php
 //                                 ^^ constant.other.placeholder.php
 //                                       ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.php
 
 // interpolated expressions as names
 $sql = "CREATE TABLE {$t} ({$col} int, d $type)";
 //                   ^ meta.interpolation.php punctuation.section.interpolation.begin.php - meta.braces
-//                         ^^^^^^ meta.column-name.sql meta.interpolation.php
+//                         ^^^^^^ entity.name.column.sql meta.interpolation.php
 //                                ^^^ storage.type.sql
 //                                       ^^^^^ meta.interpolation.php
 
 // an interpolated expression is no ODBC escape
 $sql = "SELECT a_{$s} FROM {$table} WHERE b = '{$v}'";
 //                    ^^^^ keyword.other.sql
-//                         ^^^^^^^^ meta.table-name.sql meta.interpolation.php - meta.braces
+//                         ^^^^^^^^ variable.name.table.sql meta.interpolation.php - meta.braces
 //                                             ^^^^ meta.string.sql meta.interpolation.php
 
 // escapes and placeholders within comments

@@ -3034,7 +3034,7 @@ contexts:
 
   database-qualifier-meta:
     # (not schema-qualifier, which clears the scope of a name)
-    - meta_content_scope: meta.database-name.sql
+    - meta_content_scope: variable.name.database.sql
     - include: qualifier-end
 
 ###[ CONNECTION STATEMENTS ]###################################################
@@ -3386,7 +3386,7 @@ contexts:
 
   label-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.label-name.sql
+    - meta_content_scope: variable.name.label.sql
     - include: maybe-further-identifier
 
   until-statement-meta:
@@ -4486,7 +4486,7 @@ contexts:
 
   savepoint-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.savepoint-name.sql
+    - meta_content_scope: variable.name.savepoint.sql
     - include: maybe-further-identifier
 
   maybe-savepoint-keyword:
@@ -10587,7 +10587,7 @@ contexts:
 
   column-declaration-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.column-name.sql variable.other.member.declaration.sql
+    - meta_content_scope: entity.name.column.sql
     - include: maybe-further-identifier
 
   expect-constraint-name:
@@ -10602,7 +10602,7 @@ contexts:
 
   constraint-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.constraint-name.sql
+    - meta_content_scope: variable.name.constraint.sql
     - include: maybe-further-identifier
 
   expect-cursor-name:
@@ -10618,7 +10618,7 @@ contexts:
 
   cursor-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.cursor-name.sql
+    - meta_content_scope: variable.name.cursor.sql
     - include: maybe-further-identifier
 
   expect-database-creation-name:
@@ -10631,7 +10631,7 @@ contexts:
 
   database-creation-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: entity.name.struct.database.sql
+    - meta_content_scope: entity.name.database.sql
     - include: maybe-further-identifier
 
   expect-event-creation-name:
@@ -10660,7 +10660,7 @@ contexts:
 
   event-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.event-name.sql
+    - meta_content_scope: variable.name.event.sql
     - include: maybe-further-identifier
 
   expect-function-creation-name:
@@ -10691,7 +10691,7 @@ contexts:
 
   function-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.procedure-name.sql
+    - meta_content_scope: variable.name.procedure.sql
     - include: maybe-further-identifier
 
   expect-function-signature-name:
@@ -10708,7 +10708,7 @@ contexts:
     - clear_scopes: 1
     - meta_include_prototype: false
     - meta_scope: meta.function.identifier.sql
-    - meta_content_scope: meta.procedure-name.sql
+    - meta_content_scope: variable.name.procedure.sql
     - include: maybe-further-identifier
 
   expect-group-name:
@@ -10722,7 +10722,7 @@ contexts:
 
   group-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.group-name.sql
+    - meta_content_scope: variable.name.group.sql
     - include: maybe-further-identifier
 
   expect-index-creation-name:
@@ -10735,7 +10735,7 @@ contexts:
 
   index-creation-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: entity.name.struct.index.sql
+    - meta_content_scope: entity.name.index.sql
     - include: maybe-further-identifier
 
   expect-other-creation-name:
@@ -10748,7 +10748,7 @@ contexts:
 
   other-creation-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: entity.name.struct.other.sql
+    - meta_content_scope: entity.name.other.sql
     - include: maybe-further-identifier
 
   expect-partition-creation-name:
@@ -10762,7 +10762,7 @@ contexts:
 
   partition-creation-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: entity.name.struct.partition.sql
+    - meta_content_scope: entity.name.partition.sql
     - include: maybe-further-identifier
 
   expect-partition-name:
@@ -10786,7 +10786,7 @@ contexts:
 
   query-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.cte-table-name.sql
+    - meta_content_scope: variable.name.cte-table.sql
     - include: maybe-further-identifier
 
   expect-role-name-declaration:
@@ -10841,7 +10841,7 @@ contexts:
 
   table-creation-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: entity.name.struct.table.sql
+    - meta_content_scope: entity.name.table.sql
     - include: maybe-further-identifier
 
   expect-type-creation-name:
@@ -10878,7 +10878,7 @@ contexts:
 
   window-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.window-name.sql
+    - meta_content_scope: variable.name.window.sql
     - include: maybe-further-identifier
 
   index-name-sequence:
@@ -10904,7 +10904,7 @@ contexts:
 
   index-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.index-name.sql
+    - meta_content_scope: variable.name.index.sql
     - include: maybe-further-identifier
 
   maybe-column-name-sequence:
@@ -10923,7 +10923,7 @@ contexts:
 
   column-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.column-name.sql
+    - meta_content_scope: variable.name.column.sql
     - include: maybe-further-identifier
 
   maybe-database-name-sequence:
@@ -10944,7 +10944,7 @@ contexts:
 
   database-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.database-name.sql
+    - meta_content_scope: variable.name.database.sql
     - include: maybe-further-identifier
 
   maybe-other-name-sequence:
@@ -11019,7 +11019,7 @@ contexts:
 
   other-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.other-name.sql
+    - meta_content_scope: variable.name.other.sql
     - include: maybe-further-identifier
 
   partition-names:
@@ -11031,7 +11031,7 @@ contexts:
 
   partition-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.partition-name.sql
+    - meta_content_scope: variable.name.partition.sql
     - include: maybe-further-identifier
 
   role-names:
@@ -11048,7 +11048,7 @@ contexts:
 
   role-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.role-name.sql
+    - meta_content_scope: variable.name.role.sql
     - include: maybe-further-identifier
 
   user-identifier:
@@ -11072,7 +11072,7 @@ contexts:
 
   table-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.table-name.sql
+    - meta_content_scope: variable.name.table.sql
     - include: maybe-further-identifier
 
   variable-names:
@@ -11344,14 +11344,14 @@ contexts:
     # schemas, databases, catalogs and servers
     - clear_scopes: 1
     - meta_include_prototype: false
-    - meta_content_scope: meta.database-name.sql
+    - meta_content_scope: variable.name.database.sql
     - include: qualifier-end
 
   table-qualifier:
     # tables and their aliases
     - clear_scopes: 1
     - meta_include_prototype: false
-    - meta_content_scope: meta.table-name.sql
+    - meta_content_scope: variable.name.table.sql
     - include: qualifier-end
 
   qualifier-end:

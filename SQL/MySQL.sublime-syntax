@@ -6058,7 +6058,7 @@ contexts:
 
   mysql-column-name-meta:
     - meta_include_prototype: false
-    - meta_scope: meta.column-name.sql
+    - meta_scope: variable.name.column.sql
     - include: immediately-pop
 
 ###[ REGEXP PREDICATES ]#######################################################
@@ -6273,7 +6273,7 @@ contexts:
   mysql-last-table-name-meta:
     # (unlike table-name-meta it takes no further parts)
     - meta_include_prototype: false
-    - meta_content_scope: meta.table-name.sql
+    - meta_content_scope: variable.name.table.sql
     - include: immediately-pop
 
   mysql-maybe-table-wildcard:

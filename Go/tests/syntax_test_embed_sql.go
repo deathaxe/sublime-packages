@@ -12,8 +12,8 @@ q = `SELECT %s, '%s' FROM %s.%[1]s WHERE c = %d -- %v`
 //          ^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql constant.other.placeholder.go
 //              ^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql string.quoted.single.sql
 //               ^^ meta.string.sql string.quoted.single.sql constant.other.placeholder.go
-//                        ^^ meta.table-name.sql constant.other.placeholder.go
-//                           ^^^^^ meta.table-name.sql constant.other.placeholder.go
+//                        ^^ variable.name.table.sql constant.other.placeholder.go
+//                           ^^^^^ variable.name.table.sql constant.other.placeholder.go
 //                                           ^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql constant.other.placeholder.go
 //                                              ^^^^^ comment.line.double-dash.sql
 //                                                 ^^ comment.line.double-dash.sql constant.other.placeholder.go
@@ -21,10 +21,10 @@ q = `SELECT %s, '%s' FROM %s.%[1]s WHERE c = %d -- %v`
 // verbs as parts of names and within block comments
 //language=sql
 q = `SELECT a_%d FROM t_%s /* %v */`
-//          ^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.column-name.sql
-//            ^^ meta.column-name.sql constant.other.placeholder.go
-//                    ^^^^ meta.table-name.sql
-//                      ^^ meta.table-name.sql constant.other.placeholder.go
+//          ^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql variable.name.column.sql
+//            ^^ variable.name.column.sql constant.other.placeholder.go
+//                    ^^^^ variable.name.table.sql
+//                      ^^ variable.name.table.sql constant.other.placeholder.go
 //                         ^^^^^^^^ comment.block.sql
 //                            ^^ comment.block.sql constant.other.placeholder.go
 
@@ -49,9 +49,9 @@ q := `SELECT a FROM t WHERE b = 'it''s'`
 //                                     ^ meta.string.go - meta.embedded
 //   ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.begin.go
 //    ^^^^^^ keyword.other.verb.sql
-//           ^ meta.column-name.sql
+//           ^ variable.name.column.sql
 //             ^^^^ keyword.other.sql
-//                  ^ meta.table-name.sql
+//                  ^ variable.name.table.sql
 //                                 ^^ constant.character.escape.sql
 //                                     ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
 
@@ -73,7 +73,7 @@ some_func_call(
     args_on_next_line, `SELECT min(a) FROM b`, "some value")
 //                      ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql keyword.other.verb.sql
 //                             ^^^ support.function
-//                                         ^ meta.table-name.sql
+//                                         ^ variable.name.table.sql
 //                                             ^^^^^^^^^^^^ meta.string.go - meta.embedded
 //                                                         ^ punctuation.section.parens.end.go - invalid
 
@@ -99,7 +99,7 @@ q = `SELECT a
 //^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql
 //        ^ meta.string.go - meta.embedded
 //  ^^^^ keyword.other.sql
-//       ^ meta.table-name.sql
+//       ^ variable.name.table.sql
 //        ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
 
 // ----------------------------------------------------------------------------
@@ -132,9 +132,9 @@ q = `SELECT '%s', '{{.a}}' FROM [%s] /* {{.b}} */`
 //language=t-sql
 q = `CREATE TABLE {{.t}} (%s int, {{.c}} int)`
 //                ^^^^^^ meta.interpolation.go
-//                        ^^ meta.column-name.sql constant.other.placeholder.go
+//                        ^^ entity.name.column.sql constant.other.placeholder.go
 //                           ^^^ storage.type.sql
-//                                ^^^^^^ meta.column-name.sql meta.interpolation.go
+//                                ^^^^^^ entity.name.column.sql meta.interpolation.go
 
 // ----------------------------------------------------------------------------
 // Templates
@@ -150,11 +150,11 @@ q = `SELECT {{.a}}, '{{.b}}' FROM x_{{.c}} /* {{.d}} */ -- {{.e}}`
 //                   ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql meta.interpolation.go
 //                         ^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.string.sql - meta.interpolation
 //                           ^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.interpolation
-//                                  ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.table-name.sql meta.interpolation.go
-//                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - meta.table-name
+//                                  ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql variable.name.table.sql meta.interpolation.go
+//                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql - variable.name.table
 //            ^ punctuation.accessor.dot.go
 //             ^ variable.other.member.go
-//                                ^^ meta.table-name.sql
+//                                ^^ variable.name.table.sql
 //                                         ^^^^^^^^^^^^ comment.block.sql
 //                                               ^ comment.block.sql meta.interpolation.go
 //                                                            ^ comment.line.double-dash.sql meta.interpolation.go
@@ -163,16 +163,16 @@ q = `SELECT {{.a}}, '{{.b}}' FROM x_{{.c}} /* {{.d}} */ -- {{.e}}`
 //language=sql
 q = `SELECT count(*) FROM schema.{{.site.table}} ORDER BY {{.order}}`
 //          ^^^^^ support.function
-//                        ^^^^^^ meta.database-name.sql
-//                               ^^^^^^^^^^^^^^^ meta.table-name.sql meta.interpolation.go
+//                        ^^^^^^ variable.name.database.sql
+//                               ^^^^^^^^^^^^^^^ variable.name.table.sql meta.interpolation.go
 //                                                        ^^^^^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.select.sql meta.interpolation.go
 
 // actions and verbs of an <insert statement>
 //language=sql
 q = `INSERT INTO {{.t}} (a, %s) VALUES ({{.v}}, 'x')`
 //   ^^^^^^ meta.string.go meta.embedded.go source.sql.embedded.go meta.statement.insert.sql keyword.other.verb.sql
-//               ^^^^^^ meta.table-name.sql meta.interpolation.go
-//                       ^ meta.column-name.sql
+//               ^^^^^^ variable.name.table.sql meta.interpolation.go
+//                       ^ variable.name.column.sql
 //                          ^^ constant.other.placeholder.go
 //                                      ^^^^^^ meta.interpolation.go
 //                                              ^^^ meta.string.sql string.quoted.single.sql
@@ -180,7 +180,7 @@ q = `INSERT INTO {{.t}} (a, %s) VALUES ({{.v}}, 'x')`
 // the parentheses of Go calls close behind the string
 //language=sql
 require.Equal(t, 1, db.QueryInt(env, `SELECT count(*) FROM s.{{.table}} ORDER BY {{.order}}`))
-//                                                           ^^^^^^^^^^ meta.table-name.sql meta.interpolation.go
+//                                                           ^^^^^^^^^^ variable.name.table.sql meta.interpolation.go
 //                                                                                         ^ meta.string.go string.quoted.backtick.go punctuation.definition.string.end.go
 //                                                                                          ^ punctuation.section.parens.end.go - invalid
 //                                                                                           ^ punctuation.section.parens.end.go - invalid
@@ -188,15 +188,15 @@ require.Equal(t, 1, db.QueryInt(env, `SELECT count(*) FROM s.{{.table}} ORDER BY
 // an action starting a table name
 //language=sql
 q = `SELECT count(*) FROM {{.t}} WHERE a = 1`
-//                        ^^^^^^ meta.table-name.sql meta.interpolation.go
+//                        ^^^^^^ variable.name.table.sql meta.interpolation.go
 //language=sql
 q = `DROP TABLE IF EXISTS {{.t}}`
-//                        ^^^^^^ meta.table-name.sql meta.interpolation.go
+//                        ^^^^^^ variable.name.table.sql meta.interpolation.go
 
 // verbs and actions as names of column definitions
 //language=sql
 q = `CREATE TABLE {{.t}} (%s int, {{.c}} int)`
-//                        ^^ meta.column-name.sql constant.other.placeholder.go
+//                        ^^ entity.name.column.sql constant.other.placeholder.go
 //                           ^^^ storage.type.sql
-//                                ^^^^^^ meta.column-name.sql meta.interpolation.go
+//                                ^^^^^^ entity.name.column.sql meta.interpolation.go
 //                                       ^^^ storage.type.sql

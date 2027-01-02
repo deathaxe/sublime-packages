@@ -8230,7 +8230,7 @@ contexts:
   tsql-transaction-name-meta:
     # <transaction name> ::= <identifier>
     - meta_include_prototype: false
-    - meta_content_scope: meta.transaction-name.tsql
+    - meta_content_scope: variable.name.transaction.tsql
     - include: maybe-further-identifier
 
   tsql-maybe-transaction-with-clause:
@@ -10244,7 +10244,7 @@ contexts:
 
   tsql-inside-temporary-table-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.struct.table.sql
+    - meta_scope: entity.name.table.sql
     - include: inside-unquoted-identifier-part
 
   expect-variable-name:
@@ -10278,7 +10278,7 @@ contexts:
 
   tsql-inside-temporary-table-name:
     - meta_include_prototype: false
-    - meta_scope: meta.table-name.sql
+    - meta_scope: variable.name.table.sql
     - include: inside-unquoted-identifier-part
 
   tsql-expect-filegroup-name:
@@ -10308,7 +10308,7 @@ contexts:
 
   tsql-filegroup-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.filegroup-name.tsql
+    - meta_content_scope: variable.name.filegroup.tsql
     - include: maybe-further-identifier
 
   tsql-maybe-namespace-qualified-name:

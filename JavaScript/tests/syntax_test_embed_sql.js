@@ -49,7 +49,7 @@ var sql = sql`SELECT \"a\" FROM t WHERE b = '\\\\' AND c = 1`
 /* escapes ahead of names and backticks within comments */
 var sql = sql`SELECT a FROM \n t /* \` */ WHERE b = 1`
 /*                          ^^ constant.character.escape.js */
-/*                             ^ meta.table-name.sql */
+/*                             ^ variable.name.table.sql */
 /*                                  ^^ comment.block.sql constant.character.escape.js */
 /*                                        ^^^^^ keyword.other.sql */
 /*                                                   ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
@@ -79,7 +79,7 @@ var sql = sql`SELECT E'b\\'c', 'd\\', x FROM t`
 /*                             ^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.string.sql */
 /*                                  ^^^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.string.sql */
 /*                      ^^^ constant.character.escape.sql */
-/*                                    ^ meta.column-name.sql */
+/*                                    ^ variable.name.column.sql */
 /*                                      ^^^^ keyword.other.sql */
 /*                                            ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
 
@@ -106,7 +106,7 @@ var sql = sql`SELECT ${a} FROM ${users};`
 /*            ^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.interpolation */
 /*                   ^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.interpolation.js */
 /*                        ^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql - meta.interpolation */
-/*                             ^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql meta.table-name.sql meta.interpolation.js */
+/*                             ^^^^^^^^ meta.string.template.js source.sql.embedded.js meta.statement.select.sql variable.name.table.sql meta.interpolation.js */
 /*                                     ^ meta.string.template.js source.sql.embedded.js - meta.interpolation */
 /*                    ^ punctuation.section.interpolation.begin.js */
 /*                     ^ variable.other.readwrite.js */
@@ -118,11 +118,11 @@ var sql = sql`SELECT ${a} FROM ${users};`
 var sql = sql`SELECT '${v}' FROM ${t}_log WHERE ${t}.c = ${d}`
 /*                   ^^^^^^ meta.string.sql */
 /*                    ^^^^ meta.interpolation.js */
-/*                               ^^^^ meta.table-name.sql meta.interpolation.js */
-/*                                   ^^^^ meta.table-name.sql */
+/*                               ^^^^ variable.name.table.sql meta.interpolation.js */
+/*                                   ^^^^ variable.name.table.sql */
 /*                                              ^^^^ meta.interpolation.js */
 /*                                                  ^ punctuation.accessor.dot.sql */
-/*                                                   ^ meta.column-name.sql */
+/*                                                   ^ variable.name.column.sql */
 /*                                                       ^^^^ meta.interpolation.js */
 
 /* within a quoted name or string in double quotes */
@@ -144,7 +144,7 @@ FROM t /* ${x} */`
 /* an expression as a name of a column definition */
 var sql = sql`CREATE TABLE ${t} (${c} int, d ${ty})`
 /*                         ^^^^ meta.table.sql meta.interpolation.js */
-/*                               ^^^^ meta.column-name.sql meta.interpolation.js */
+/*                               ^^^^ entity.name.column.sql meta.interpolation.js */
 /*                                    ^^^ storage.type.sql */
 /*                                           ^^^^^ meta.interpolation.js */
 
@@ -158,7 +158,7 @@ var sql = /* sql */ `SELECT * FROM foo;`
 /*                   ^^^^^^^^^^^^^^^^^^ source.sql.embedded.js */
 /*                  ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.begin.js - source.sql.embedded */
 /*                   ^^^^^^ keyword.other.verb.sql */
-/*                                 ^^^ meta.table-name.sql */
+/*                                 ^^^ variable.name.table.sql */
 /*                                     ^ meta.string.template.js string.quoted.other.js punctuation.definition.string.end.js - source.sql.embedded */
 
 /* or behind a tag named sql */

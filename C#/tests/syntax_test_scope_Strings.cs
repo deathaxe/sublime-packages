@@ -473,7 +473,7 @@ var query = @"SELECT * """"";
 ///         ^^^^^^^^^^^^^^^^ meta.string.cs
 ///         ^^ string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
 ///           ^^^^^^^^^^^^^ source.sql.embedded.cs
-///                    ^^^^ meta.column-name.sql
+///                    ^^^^ variable.name.column.sql
 ///                    ^^ punctuation.definition.identifier.begin.sql
 ///                      ^^ punctuation.definition.identifier.end.sql
 ///                        ^ string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
@@ -486,7 +486,7 @@ var query = @"
 ///^^^^^^^^^^^^^^^^^^^ meta.string.cs source.sql.embedded.cs - meta.string.interpolated - string.quoted.double.verbatim
 ///                   ^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
 /// ^^^^^ keyword.other.sql
-///         ^^^^ meta.column-name.sql
+///         ^^^^ variable.name.column.sql
 ///             ^ keyword.operator.comparison.sql
 ///              ^^^^^ meta.string.sql string.quoted.single.sql
 ///              ^ punctuation.definition.string.begin.sql
@@ -507,19 +507,19 @@ var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE 
 ///           ^^^^^^ keyword.other.verb.sql
 ///                  ^ constant.other.wildcard.asterisk.sql
 ///                    ^^^^ keyword.other.sql
-///                         ^^^^^^^^^^^ meta.table-name.sql
+///                         ^^^^^^^^^^^ variable.name.table.sql
 ///                         ^^ punctuation.definition.identifier.begin.sql
 ///                                  ^^ punctuation.definition.identifier.end.sql
 ///                                     ^^^^^ keyword.other.sql
-///                                           ^^^ meta.column-name.sql
+///                                           ^^^ variable.name.column.sql
 ///                                               ^^^^ keyword.operator.comparison.sql
-///                                                    ^^^^^^^^^^^ meta.column-name.sql
+///                                                    ^^^^^^^^^^^ variable.name.column.sql
 ///                                                    ^^ punctuation.definition.identifier.begin.sql
 ///                                                             ^^ punctuation.definition.identifier.end.sql
 ///                                                                ^^^ keyword.operator.logical.sql
-///                                                                    ^^^ meta.column-name.sql
+///                                                                    ^^^ variable.name.column.sql
 ///                                                                        ^^^^ keyword.operator.comparison.sql
-///                                                                             ^^^^^^^^^^^ meta.column-name.sql
+///                                                                             ^^^^^^^^^^^ variable.name.column.sql
 ///                                                                             ^^ punctuation.definition.identifier.begin.sql
 ///                                                                                      ^^ punctuation.definition.identifier.end.sql
 ///                                                                                         ^^^^^ keyword.other.sql
@@ -538,7 +538,7 @@ var query = @$"SELECT * """;
 ///         ^^^^^^^^^^^^^^^ meta.string.interpolated.cs
 ///         ^^^ string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
 ///            ^^^^^^^^^^^ source.sql.embedded.cs
-///                     ^^ source.sql.embedded.cs meta.column-name.sql
+///                     ^^ source.sql.embedded.cs variable.name.column.sql
 ///                       ^ string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
 ///                        ^ punctuation.terminator.statement.cs
 
@@ -546,7 +546,7 @@ var query = @$"SELECT * """"";
 ///         ^^^^^^^^^^^^^^^^^ meta.string.interpolated.cs
 ///         ^^^ string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
 ///            ^^^^^^^^^^^^^ source.sql.embedded.cs
-///                     ^^^^ meta.column-name.sql
+///                     ^^^^ variable.name.column.sql
 ///                     ^^ punctuation.definition.identifier.begin.sql
 ///                       ^^ punctuation.definition.identifier.end.sql
 ///                         ^ string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
@@ -559,7 +559,7 @@ var query = $@"
 ///^^^^^^^^^^^^^^^^^^^^^ meta.string.interpolated.cs source.sql.embedded.cs - meta.string.cs - string-quoted.double.verbatim
 ///                     ^ meta.string.interpolated.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
 /// ^^^^^ keyword.other.sql
-///         ^^^^ meta.column-name.sql
+///         ^^^^ variable.name.column.sql
 ///             ^ keyword.operator.comparison.sql
 ///              ^^^^^^^ meta.string.sql
 ///              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -585,17 +585,17 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///                            ^^^^^ source.cs variable.other.cs
 ///                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 ///                                    ^^^^^ keyword.other.sql
-///                                          ^^^ meta.column-name.sql
+///                                          ^^^ variable.name.column.sql
 ///                                              ^^^^ keyword.operator.comparison.sql
-///                                                   ^^^^^^^^^^^ meta.column-name.sql
+///                                                   ^^^^^^^^^^^ variable.name.column.sql
 ///                                                   ^^ punctuation.definition.identifier.begin.sql
 ///                                                     ^^^^^^^ meta.interpolation.cs
 ///                                                      ^^^^^ source.cs variable.language.cs
 ///                                                            ^^ punctuation.definition.identifier.end.sql
 ///                                                               ^^^ keyword.operator.logical.sql
-///                                                                   ^^^ meta.column-name.sql
+///                                                                   ^^^ variable.name.column.sql
 ///                                                                       ^^^^ keyword.operator.comparison.sql
-///                                                                            ^^^^^^^^^^^ meta.column-name.sql
+///                                                                            ^^^^^^^^^^^ variable.name.column.sql
 ///                                                                            ^^ punctuation.definition.identifier.begin.sql
 ///                                                                              ^^^^^^^ meta.interpolation.cs
 ///                                                                               ^^^^^ source.cs variable.language.cs

@@ -20,7 +20,7 @@ SELECT a FROM {t};
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^ meta.statement.select.sql
 --               ^ - meta.statement
---            ^^^ meta.table-name.sql constant.other.placeholder.test
+--            ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- an unclosed expression ends before the doubled closing brace
 SELECT a FROM {{ OJ b JOIN c ON x IN (1) AND }} WHERE 1;
@@ -42,30 +42,30 @@ SELECT a FROM {t};
 -- <- meta.statement.select.sql - meta.braces
 -- ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.braces
 --               ^ - meta.statement
---            ^^^ meta.table-name.sql constant.other.placeholder.test
+--            ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- FROM <placeholder>.<placeholder> JOIN <placeholder>
 SELECT a FROM {db}.{t} JOIN {u} ON 1;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                  ^ - meta.statement
---            ^^^^ meta.table-name.sql constant.other.placeholder.test
---                 ^^^ meta.table-name.sql constant.other.placeholder.test
---                          ^^^ meta.table-name.sql constant.other.placeholder.test
+--            ^^^^ variable.name.table.sql constant.other.placeholder.test
+--                 ^^^ variable.name.table.sql constant.other.placeholder.test
+--                          ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- UPDATE <placeholder>
 UPDATE {t} SET a = 1;
 -- <- meta.statement.update.sql
 -- ^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                  ^ - meta.statement
---     ^^^ meta.table-name.sql constant.other.placeholder.test
+--     ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- DELETE FROM <placeholder>
 DELETE FROM {t};
 -- <- meta.statement.delete.sql
 -- ^^^^^^^^^^^^ meta.statement.delete.sql
 --             ^ - meta.statement
---          ^^^ meta.table-name.sql constant.other.placeholder.test
+--          ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- INSERT INTO <placeholder>
 INSERT INTO {t} VALUES (1);
@@ -73,7 +73,7 @@ INSERT INTO {t} VALUES (1);
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
 --                     ^^^ meta.statement.insert.sql meta.group.sql
 --                        ^ - meta.statement - meta.group
---          ^^^ meta.table-name.sql constant.other.placeholder.test
+--          ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- DROP TABLE <placeholder>
 DROP TABLE {t};
@@ -81,7 +81,7 @@ DROP TABLE {t};
 -- ^^ meta.statement.drop.sql - meta.table
 --   ^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 --            ^ - meta.statement - meta.table
---         ^^^ meta.table-name.sql constant.other.placeholder.test
+--         ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- DROP TABLE IF EXISTS <placeholder>
 DROP TABLE IF EXISTS {t};
@@ -89,7 +89,7 @@ DROP TABLE IF EXISTS {t};
 -- ^^ meta.statement.drop.sql - meta.table
 --   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 --                      ^ - meta.statement - meta.table
---                   ^^^ meta.table-name.sql constant.other.placeholder.test
+--                   ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- CREATE TABLE <placeholder>
 CREATE TABLE {t} (a int);
@@ -98,7 +98,7 @@ CREATE TABLE {t} (a int);
 --     ^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                      ^ - meta.statement - meta.table - meta.group
---           ^^^ entity.name.struct.table.sql constant.other.placeholder.test
+--           ^^^ entity.name.table.sql constant.other.placeholder.test
 
 -- CREATE TABLE IF NOT EXISTS <placeholder>_suffix
 CREATE TABLE IF NOT EXISTS {p}_items (a int);
@@ -107,17 +107,17 @@ CREATE TABLE IF NOT EXISTS {p}_items (a int);
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                   ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                                          ^ - meta.statement - meta.table - meta.group
---                         ^^^ entity.name.struct.table.sql constant.other.placeholder.test
---                            ^^^^^^ entity.name.struct.table.sql
+--                         ^^^ entity.name.table.sql constant.other.placeholder.test
+--                            ^^^^^^ entity.name.table.sql
 
 -- placeholders inside names
 SELECT x.{b}, col_{n} FROM db_{env}.t;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                   ^ - meta.statement
---       ^^^ meta.column-name.sql constant.other.placeholder.test
---                ^^^ meta.column-name.sql constant.other.placeholder.test
---                            ^^^^^ meta.table-name.sql constant.other.placeholder.test
+--       ^^^ variable.name.column.sql constant.other.placeholder.test
+--                ^^^ variable.name.column.sql constant.other.placeholder.test
+--                            ^^^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- placeholders as qualifiers of columns (their end is unknown to the lookahead for dots)
 UPDATE t SET {t}.a = 1, x_{t}.b = 2;
@@ -125,12 +125,12 @@ UPDATE t SET {t}.a = 1, x_{t}.b = 2;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                                 ^ - meta.statement
 --           ^^^ constant.other.placeholder.test
---              ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
---               ^ meta.column-name.sql - meta.table-name - meta.database-name
+--              ^ punctuation.accessor.dot.sql - variable.name.column - variable.name.table - variable.name.database
+--               ^ variable.name.column.sql - variable.name.table - variable.name.database
 --                 ^ keyword.operator.assignment.sql
 --                        ^^^ constant.other.placeholder.test
---                           ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
---                            ^ meta.column-name.sql - meta.table-name - meta.database-name
+--                           ^ punctuation.accessor.dot.sql - variable.name.column - variable.name.table - variable.name.database
+--                            ^ variable.name.column.sql - variable.name.table - variable.name.database
 --                              ^ keyword.operator.assignment.sql
 
 -- placeholders as qualifiers of objects (their end is unknown to the lookahead for dots)
@@ -140,7 +140,7 @@ SELECT a FROM x_{s}.t;
 --                   ^ - meta.statement
 --              ^^^ constant.other.placeholder.test
 --                 ^ punctuation.accessor.dot.sql
---                  ^ meta.table-name.sql - meta.database-name
+--                  ^ variable.name.table.sql - variable.name.database
 DROP EVENT {s}.e;
 -- <- meta.statement.drop.sql - meta.event
 -- ^^ meta.statement.drop.sql - meta.event
@@ -148,7 +148,7 @@ DROP EVENT {s}.e;
 --              ^ - meta.statement - meta.event
 --         ^^^ constant.other.placeholder.test
 --            ^ punctuation.accessor.dot.sql
---             ^ meta.event-name.sql - meta.database-name
+--             ^ variable.name.event.sql - variable.name.database
 CREATE EVENT {s}.e ON SCHEDULE AT now() DO DELETE FROM t;
 -- <- meta.statement.create.sql - meta.event
 -- ^^^^ meta.statement.create.sql - meta.event
@@ -160,7 +160,7 @@ CREATE EVENT {s}.e ON SCHEDULE AT now() DO DELETE FROM t;
 --                                                      ^ - meta.statement - meta.event
 --           ^^^ constant.other.placeholder.test
 --              ^ punctuation.accessor.dot.sql
---               ^ entity.name.event.sql - meta.database-name
+--               ^ entity.name.event.sql - variable.name.database
 
 -- suffix of a placeholder ending in a word character
 SELECT %s_total FROM t;
@@ -168,14 +168,14 @@ SELECT %s_total FROM t;
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                    ^ - meta.statement
 --     ^^ constant.other.placeholder.test
---       ^^^^^^ meta.column-name.sql
+--       ^^^^^^ variable.name.column.sql
 
 -- a placeholder as value stays no name
 SELECT a FROM t WHERE b = {v};
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                           ^ - meta.statement
---                        ^^^ constant.other.placeholder.test - meta.column-name - meta.table-name
+--                        ^^^ constant.other.placeholder.test - variable.name.column - variable.name.table
 
 -- <like predicate> with placeholders in a double quoted <pattern>
 SELECT a FROM t WHERE b LIKE "%s{v}%";
@@ -194,7 +194,7 @@ DELETE {t};
 -- <- meta.statement.delete.sql
 -- ^^^^^^^ meta.statement.delete.sql
 --        ^ - meta.statement
---     ^^^ meta.table-name.sql constant.other.placeholder.test
+--     ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- comments before FROM and the target of DELETE
 DELETE /* c */ FROM /* d */ {t};
@@ -204,7 +204,7 @@ DELETE /* c */ FROM /* d */ {t};
 --     ^^^^^^^ comment.block.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^ comment.block.sql
---                          ^^^ meta.table-name.sql constant.other.placeholder.test
+--                          ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- comment before the target of DELETE (without FROM)
 DELETE /* c */ {t};
@@ -212,7 +212,7 @@ DELETE /* c */ {t};
 -- ^^^^^^^^^^^^^^^ meta.statement.delete.sql
 --                ^ - meta.statement
 --     ^^^^^^^ comment.block.sql
---             ^^^ meta.table-name.sql constant.other.placeholder.test
+--             ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- comments on their own lines of DELETE
 DELETE
@@ -228,7 +228,7 @@ FROM
 -- ^^^^ meta.statement.delete.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.delete.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.delete.sql variable.name.table.sql constant.other.placeholder.test
 -- ^ - meta.statement
 
 -- comments on their own lines of UPDATE
@@ -238,7 +238,7 @@ UPDATE
 -- ^^^^ meta.statement.update.sql
 -- ^^^^ comment.block.sql
 {t} SET a = 1;
--- <- meta.statement.update.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.update.sql variable.name.table.sql constant.other.placeholder.test
 -- ^^^^^^^^^^ meta.statement.update.sql
 --           ^ - meta.statement
 
@@ -256,7 +256,7 @@ IF EXISTS
 -- ^^^^ meta.statement.drop.sql meta.table.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.drop.sql meta.table.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.drop.sql meta.table.sql variable.name.table.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.table
 
 -- comment before the modifiers of DELETE
@@ -266,7 +266,7 @@ DELETE /* c */ QUICK FROM {t};
 --                           ^ - meta.statement
 --     ^^^^^^^ comment.block.sql
 --             ^^^^^ storage.modifier.mysql
---                        ^^^ meta.table-name.sql constant.other.placeholder.test
+--                        ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- comment before the modifiers of UPDATE
 UPDATE /* c */ IGNORE {t} SET a = 1;
@@ -275,7 +275,7 @@ UPDATE /* c */ IGNORE {t} SET a = 1;
 --                                 ^ - meta.statement
 --     ^^^^^^^ comment.block.sql
 --             ^^^^^^ storage.modifier.mysql
---                    ^^^ meta.table-name.sql constant.other.placeholder.test
+--                    ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- ALTER TABLE <placeholder>
 ALTER TABLE {t} ADD c int;
@@ -283,7 +283,7 @@ ALTER TABLE {t} ADD c int;
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                       ^ - meta.statement - meta.table
---          ^^^ meta.table-name.sql constant.other.placeholder.test
+--          ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- INSERT <placeholder> (without INTO)
 INSERT {t} VALUES (1);
@@ -291,7 +291,7 @@ INSERT {t} VALUES (1);
 -- ^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
 --                ^^^ meta.statement.insert.sql meta.group.sql
 --                   ^ - meta.statement - meta.group
---     ^^^ meta.table-name.sql constant.other.placeholder.test
+--     ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- comment before the modifiers of INSERT
 INSERT /* c */ IGNORE {t} VALUES (1);
@@ -301,7 +301,7 @@ INSERT /* c */ IGNORE {t} VALUES (1);
 --                                  ^ - meta.statement - meta.group
 --     ^^^^^^^ comment.block.sql
 --             ^^^^^^ storage.modifier.mysql
---                    ^^^ meta.table-name.sql constant.other.placeholder.test
+--                    ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- DROP VIEW <placeholder>;
 DROP VIEW {t};
@@ -309,7 +309,7 @@ DROP VIEW {t};
 -- ^^ meta.statement.drop.sql - meta.view
 --   ^^^^^^^^ meta.statement.drop.sql meta.view.sql
 --           ^ - meta.statement - meta.view
---        ^^^ meta.other-name.sql constant.other.placeholder.test
+--        ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- DROP VIEW <placeholder>; (comment before the name)
 DROP VIEW /* c */ {t};
@@ -318,7 +318,7 @@ DROP VIEW /* c */ {t};
 --   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
 --                   ^ - meta.statement - meta.view
 --        ^^^^^^^ comment.block.sql
---                ^^^ meta.other-name.sql constant.other.placeholder.test
+--                ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- DROP TRIGGER <placeholder>;
 DROP TRIGGER {t};
@@ -326,7 +326,7 @@ DROP TRIGGER {t};
 -- ^^ meta.statement.drop.sql - meta.trigger
 --   ^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --              ^ - meta.statement - meta.trigger
---           ^^^ meta.other-name.sql constant.other.placeholder.test
+--           ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- DROP TRIGGER <placeholder>; (comment before the name)
 DROP TRIGGER /* c */ {t};
@@ -335,7 +335,7 @@ DROP TRIGGER /* c */ {t};
 --   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --                      ^ - meta.statement - meta.trigger
 --           ^^^^^^^ comment.block.sql
---                   ^^^ meta.other-name.sql constant.other.placeholder.test
+--                   ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- DROP SEQUENCE <placeholder>;
 DROP SEQUENCE {t};
@@ -343,7 +343,7 @@ DROP SEQUENCE {t};
 -- ^^ meta.statement.drop.sql - meta.sequence
 --   ^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
 --               ^ - meta.statement - meta.sequence
---            ^^^ meta.other-name.sql constant.other.placeholder.test
+--            ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- DROP SEQUENCE <placeholder>; (comment before the name)
 DROP SEQUENCE /* c */ {t};
@@ -352,7 +352,7 @@ DROP SEQUENCE /* c */ {t};
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
 --                       ^ - meta.statement - meta.sequence
 --            ^^^^^^^ comment.block.sql
---                    ^^^ meta.other-name.sql constant.other.placeholder.test
+--                    ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- ALTER VIEW <placeholder> AS SELECT 1;
 ALTER VIEW {t} AS SELECT 1;
@@ -361,7 +361,7 @@ ALTER VIEW {t} AS SELECT 1;
 --    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --                ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                        ^ - meta.statement - meta.view
---         ^^^ meta.other-name.sql constant.other.placeholder.test
+--         ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- ALTER VIEW <placeholder> AS SELECT 1; (comment before the name)
 ALTER VIEW /* c */ {t} AS SELECT 1;
@@ -371,7 +371,7 @@ ALTER VIEW /* c */ {t} AS SELECT 1;
 --                        ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                ^ - meta.statement - meta.view
 --         ^^^^^^^ comment.block.sql
---                 ^^^ meta.other-name.sql constant.other.placeholder.test
+--                 ^^^ variable.name.other.sql constant.other.placeholder.test
 
 -- CREATE SCHEMA <placeholder>;
 CREATE SCHEMA {t};
@@ -379,7 +379,7 @@ CREATE SCHEMA {t};
 -- ^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --               ^ - meta.statement - meta.schema
---            ^^^ entity.name.struct.database.sql constant.other.placeholder.test
+--            ^^^ entity.name.database.sql constant.other.placeholder.test
 
 -- CREATE SCHEMA <placeholder>; (comment before the name)
 CREATE SCHEMA /* c */ {t};
@@ -388,7 +388,7 @@ CREATE SCHEMA /* c */ {t};
 --     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                       ^ - meta.statement - meta.schema
 --            ^^^^^^^ comment.block.sql
---                    ^^^ entity.name.struct.database.sql constant.other.placeholder.test
+--                    ^^^ entity.name.database.sql constant.other.placeholder.test
 
 -- CREATE DATABASE <placeholder>;
 CREATE DATABASE {t};
@@ -396,7 +396,7 @@ CREATE DATABASE {t};
 -- ^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                 ^ - meta.statement - meta.schema
---              ^^^ entity.name.struct.database.sql constant.other.placeholder.test
+--              ^^^ entity.name.database.sql constant.other.placeholder.test
 
 -- CREATE DATABASE <placeholder>; (comment before the name)
 CREATE DATABASE /* c */ {t};
@@ -405,7 +405,7 @@ CREATE DATABASE /* c */ {t};
 --     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                         ^ - meta.statement - meta.schema
 --              ^^^^^^^ comment.block.sql
---                      ^^^ entity.name.struct.database.sql constant.other.placeholder.test
+--                      ^^^ entity.name.database.sql constant.other.placeholder.test
 
 -- ALTER DATABASE <placeholder> SET x = 1;
 ALTER DATABASE {t} SET x = 1;
@@ -413,7 +413,7 @@ ALTER DATABASE {t} SET x = 1;
 -- ^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                          ^ - meta.statement - meta.schema
---             ^^^ meta.database-name.sql constant.other.placeholder.test
+--             ^^^ variable.name.database.sql constant.other.placeholder.test
 
 -- ALTER DATABASE <placeholder> SET x = 1; (comment before the name)
 ALTER DATABASE /* c */ {t} SET x = 1;
@@ -422,14 +422,14 @@ ALTER DATABASE /* c */ {t} SET x = 1;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                  ^ - meta.statement - meta.schema
 --             ^^^^^^^ comment.block.sql
---                     ^^^ meta.database-name.sql constant.other.placeholder.test
+--                     ^^^ variable.name.database.sql constant.other.placeholder.test
 
 -- USE <placeholder>;
 USE {t};
 -- <- meta.statement.use.sql
 -- ^^^^ meta.statement.use.sql
 --     ^ - meta.statement
---  ^^^ meta.database-name.sql constant.other.placeholder.test
+--  ^^^ variable.name.database.sql constant.other.placeholder.test
 
 -- USE <placeholder>; (comment before the name)
 USE /* c */ {t};
@@ -437,7 +437,7 @@ USE /* c */ {t};
 -- ^^^^^^^^^^^^ meta.statement.use.sql
 --             ^ - meta.statement
 --  ^^^^^^^ comment.block.sql
---          ^^^ meta.database-name.sql constant.other.placeholder.test
+--          ^^^ variable.name.database.sql constant.other.placeholder.test
 
 -- CREATE INDEX <placeholder> ON t (a);
 CREATE INDEX {t} ON t (a);
@@ -446,7 +446,7 @@ CREATE INDEX {t} ON t (a);
 --     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                    ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                       ^ - meta.statement - meta.index - meta.group
---           ^^^ entity.name.struct.index.sql constant.other.placeholder.test
+--           ^^^ entity.name.index.sql constant.other.placeholder.test
 
 -- CREATE INDEX <placeholder> ON t (a); (comment before the name)
 CREATE INDEX /* c */ {t} ON t (a);
@@ -456,7 +456,7 @@ CREATE INDEX /* c */ {t} ON t (a);
 --                            ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                               ^ - meta.statement - meta.index - meta.group
 --           ^^^^^^^ comment.block.sql
---                   ^^^ entity.name.struct.index.sql constant.other.placeholder.test
+--                   ^^^ entity.name.index.sql constant.other.placeholder.test
 
 -- DROP INDEX <placeholder>;
 DROP INDEX {t};
@@ -464,7 +464,7 @@ DROP INDEX {t};
 -- ^^ meta.statement.drop.sql - meta.index
 --   ^^^^^^^^^ meta.statement.drop.sql meta.index.sql
 --            ^ - meta.statement - meta.index
---         ^^^ meta.index-name.sql constant.other.placeholder.test
+--         ^^^ variable.name.index.sql constant.other.placeholder.test
 
 -- DROP INDEX <placeholder>; (comment before the name)
 DROP INDEX /* c */ {t};
@@ -473,14 +473,14 @@ DROP INDEX /* c */ {t};
 --   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
 --                    ^ - meta.statement - meta.index
 --         ^^^^^^^ comment.block.sql
---                 ^^^ meta.index-name.sql constant.other.placeholder.test
+--                 ^^^ variable.name.index.sql constant.other.placeholder.test
 
 -- GRANT SELECT ON <placeholder> TO u;
 GRANT SELECT ON {t} TO u;
 -- <- meta.statement.grant.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                      ^ - meta.statement
---              ^^^ meta.table-name.sql constant.other.placeholder.test
+--              ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- GRANT SELECT ON <placeholder> TO u; (comment before the name)
 GRANT SELECT ON /* c */ {t} TO u;
@@ -488,14 +488,14 @@ GRANT SELECT ON /* c */ {t} TO u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                              ^ - meta.statement
 --              ^^^^^^^ comment.block.sql
---                      ^^^ meta.table-name.sql constant.other.placeholder.test
+--                      ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- GRANT SELECT ON t TO <placeholder>;
 GRANT SELECT ON t TO {t};
 -- <- meta.statement.grant.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                      ^ - meta.statement
---                   ^^^ meta.role-name.sql constant.other.placeholder.test
+--                   ^^^ variable.name.role.sql constant.other.placeholder.test
 
 -- GRANT SELECT ON t TO <placeholder>; (comment before the name)
 GRANT SELECT ON t TO /* c */ {t};
@@ -503,7 +503,7 @@ GRANT SELECT ON t TO /* c */ {t};
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                              ^ - meta.statement
 --                   ^^^^^^^ comment.block.sql
---                           ^^^ meta.role-name.sql constant.other.placeholder.test
+--                           ^^^ variable.name.role.sql constant.other.placeholder.test
 
 -- ALTER USER <placeholder> IDENTIFIED BY 'x';
 ALTER USER {t} IDENTIFIED BY 'x';
@@ -512,7 +512,7 @@ ALTER USER {t} IDENTIFIED BY 'x';
 --    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string
 --                           ^^^ meta.statement.alter.sql meta.role.sql meta.string.sql
 --                              ^ - meta.statement - meta.role - meta.string
---         ^^^ meta.role-name.sql constant.other.placeholder.test
+--         ^^^ variable.name.role.sql constant.other.placeholder.test
 --             ^^^^^^^^^^ keyword.other.sql
 
 -- SET ROLE <placeholder>;
@@ -520,7 +520,7 @@ SET ROLE {t};
 -- <- meta.statement.set.sql
 -- ^^^^^^^^^ meta.statement.set.sql
 --          ^ - meta.statement
---       ^^^ meta.role-name.sql constant.other.placeholder.test
+--       ^^^ variable.name.role.sql constant.other.placeholder.test
 
 -- SET ROLE <placeholder>; (comment before the name)
 SET ROLE /* c */ {t};
@@ -528,14 +528,14 @@ SET ROLE /* c */ {t};
 -- ^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                  ^ - meta.statement
 --       ^^^^^^^ comment.block.sql
---               ^^^ meta.role-name.sql constant.other.placeholder.test
+--               ^^^ variable.name.role.sql constant.other.placeholder.test
 
 -- DESCRIBE <placeholder>;
 DESCRIBE {t};
 -- <- meta.statement.explain.sql
 -- ^^^^^^^^^ meta.statement.explain.sql
 --          ^ - meta.statement
---       ^^^ meta.table-name.sql constant.other.placeholder.test
+--       ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- DESCRIBE <placeholder>; (comment before the name)
 DESCRIBE /* c */ {t};
@@ -543,14 +543,14 @@ DESCRIBE /* c */ {t};
 -- ^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
 --                  ^ - meta.statement
 --       ^^^^^^^ comment.block.sql
---               ^^^ meta.table-name.sql constant.other.placeholder.test
+--               ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- LOCK TABLE <placeholder>;
 LOCK TABLE {t};
 -- <- meta.statement.lock.sql
 -- ^^^^^^^^^^^ meta.statement.lock.sql
 --            ^ - meta.statement
---         ^^^ meta.table-name.sql constant.other.placeholder.test
+--         ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- LOCK TABLE <placeholder>; (comment before the name)
 LOCK TABLE /* c */ {t};
@@ -558,7 +558,7 @@ LOCK TABLE /* c */ {t};
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                    ^ - meta.statement
 --         ^^^^^^^ comment.block.sql
---                 ^^^ meta.table-name.sql constant.other.placeholder.test
+--                 ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- CALL <placeholder>(1);
 CALL {t}(1);
@@ -587,7 +587,7 @@ VIEW
 -- ^^^^ meta.statement.drop.sql meta.view.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.drop.sql meta.view.sql meta.other-name.sql constant.other.placeholder.test
+-- <- meta.statement.drop.sql meta.view.sql variable.name.other.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.view
 
 -- DROP TRIGGER <placeholder>; (words on several lines)
@@ -598,7 +598,7 @@ TRIGGER
 -- ^^^^ meta.statement.drop.sql meta.trigger.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.drop.sql meta.trigger.sql meta.other-name.sql constant.other.placeholder.test
+-- <- meta.statement.drop.sql meta.trigger.sql variable.name.other.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.trigger
 
 -- DROP SEQUENCE <placeholder>; (words on several lines)
@@ -609,7 +609,7 @@ SEQUENCE
 -- ^^^^ meta.statement.drop.sql meta.sequence.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.drop.sql meta.sequence.sql meta.other-name.sql constant.other.placeholder.test
+-- <- meta.statement.drop.sql meta.sequence.sql variable.name.other.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.sequence
 
 -- ALTER VIEW <placeholder> AS SELECT 1; (words on several lines)
@@ -620,7 +620,7 @@ VIEW
 -- ^^^^ meta.statement.alter.sql meta.view.sql
 -- ^^^^ comment.block.sql
 {t} AS SELECT 1;
--- <- meta.statement.alter.sql meta.view.sql meta.other-name.sql constant.other.placeholder.test - meta.statement.select
+-- <- meta.statement.alter.sql meta.view.sql variable.name.other.sql constant.other.placeholder.test - meta.statement.select
 -- ^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --     ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --             ^ - meta.statement - meta.view
@@ -633,7 +633,7 @@ SCHEMA
 -- ^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql constant.other.placeholder.test
+-- <- meta.statement.create.sql meta.schema.sql entity.name.database.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.schema
 
 -- CREATE DATABASE <placeholder>; (words on several lines)
@@ -644,7 +644,7 @@ DATABASE
 -- ^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql constant.other.placeholder.test
+-- <- meta.statement.create.sql meta.schema.sql entity.name.database.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.schema
 
 -- ALTER DATABASE <placeholder> SET x = 1; (words on several lines)
@@ -655,7 +655,7 @@ DATABASE
 -- ^^^^ meta.statement.alter.sql meta.schema.sql
 -- ^^^^ comment.block.sql
 {t} SET x = 1;
--- <- meta.statement.alter.sql meta.schema.sql meta.database-name.sql constant.other.placeholder.test
+-- <- meta.statement.alter.sql meta.schema.sql variable.name.database.sql constant.other.placeholder.test
 -- ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --           ^ - meta.statement - meta.schema
 
@@ -666,7 +666,7 @@ USE
 -- ^^^^ meta.statement.use.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.use.sql meta.database-name.sql constant.other.placeholder.test
+-- <- meta.statement.use.sql variable.name.database.sql constant.other.placeholder.test
 -- ^ - meta.statement
 
 -- CREATE INDEX <placeholder> ON t (a); (words on several lines)
@@ -677,7 +677,7 @@ INDEX
 -- ^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^^ comment.block.sql
 {t} ON t (a);
--- <- meta.statement.create.sql meta.index.sql entity.name.struct.index.sql constant.other.placeholder.test - meta.group
+-- <- meta.statement.create.sql meta.index.sql entity.name.index.sql constant.other.placeholder.test - meta.group
 -- ^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --       ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --          ^ - meta.statement - meta.index - meta.group
@@ -690,7 +690,7 @@ INDEX
 -- ^^^^ meta.statement.drop.sql meta.index.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.drop.sql meta.index.sql meta.index-name.sql constant.other.placeholder.test
+-- <- meta.statement.drop.sql meta.index.sql variable.name.index.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.index
 
 -- GRANT SELECT ON <placeholder> TO u; (words on several lines)
@@ -702,7 +702,7 @@ ON
 -- ^^^^ meta.statement.grant.sql
 -- ^^^^ comment.block.sql
 {t} TO u;
--- <- meta.statement.grant.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.grant.sql variable.name.table.sql constant.other.placeholder.test
 -- ^^^^^ meta.statement.grant.sql
 --      ^ - meta.statement
 
@@ -717,7 +717,7 @@ TO
 -- ^^^^ meta.statement.grant.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.grant.sql meta.role-name.sql constant.other.placeholder.test
+-- <- meta.statement.grant.sql variable.name.role.sql constant.other.placeholder.test
 -- ^ - meta.statement
 
 -- SET ROLE <placeholder>; (words on several lines)
@@ -728,7 +728,7 @@ ROLE
 -- ^^^^ meta.statement.set.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.set.sql meta.role-name.sql constant.other.placeholder.test
+-- <- meta.statement.set.sql variable.name.role.sql constant.other.placeholder.test
 -- ^ - meta.statement
 
 -- DESCRIBE <placeholder>; (words on several lines)
@@ -738,7 +738,7 @@ DESCRIBE
 -- ^^^^ meta.statement.explain.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.explain.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.explain.sql variable.name.table.sql constant.other.placeholder.test
 -- ^ - meta.statement
 
 -- LOCK TABLE <placeholder>; (words on several lines)
@@ -749,7 +749,7 @@ TABLE
 -- ^^^^ meta.statement.lock.sql
 -- ^^^^ comment.block.sql
 {t};
--- <- meta.statement.lock.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.lock.sql variable.name.table.sql constant.other.placeholder.test
 -- ^ - meta.statement
 
 -- CALL <placeholder>(1); (words on several lines)
@@ -769,7 +769,7 @@ LOCK /* c */ TABLES {t} READ;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                          ^ - meta.statement
 --           ^^^^^^ keyword.other.noun.sql
---                  ^^^ meta.table-name.sql constant.other.placeholder.test
+--                  ^^^ variable.name.table.sql constant.other.placeholder.test
 
 -- LOCK TABLES <placeholder> (words on several lines)
 LOCK
@@ -778,7 +778,7 @@ TABLES
 -- <- meta.statement.lock.sql keyword.other.noun.sql
 -- ^^^ meta.statement.lock.sql
 {t} READ;
--- <- meta.statement.lock.sql meta.table-name.sql constant.other.placeholder.test
+-- <- meta.statement.lock.sql variable.name.table.sql constant.other.placeholder.test
 -- ^^^^^ meta.statement.lock.sql
 --      ^ - meta.statement
 
@@ -930,7 +930,7 @@ ALTER PROCEDURE p USING (lib1 AS {a});
 --               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
 --                      ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql
 --                                   ^ - meta.statement - meta.function - meta.group
---                               ^^^ meta.other-name.sql
+--                               ^^^ variable.name.other.sql
 
 -- outputs as library aliases without AS
 ALTER PROCEDURE p USING (lib1 {a});
@@ -941,7 +941,7 @@ ALTER PROCEDURE p USING (lib1 {a});
 --               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
 --                      ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql
 --                                ^ - meta.statement - meta.function - meta.group
---                            ^^^ meta.other-name.sql
+--                            ^^^ variable.name.other.sql
 
 -- comments and placeholders behind a name in << <label name> >>
 CREATE PROCEDURE p() BEGIN << a {x} /* c */ >> BEGIN END; <<`b {y}`>> BEGIN END; END;
@@ -967,7 +967,7 @@ CREATE PROCEDURE p() BEGIN << a {x} /* c */ >> BEGIN END; <<`b {y}`>> BEGIN END;
 SELECT a FROM #{t} WHERE 1 # comment
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---            ^^^^ meta.table-name.sql constant.other.placeholder.test - comment
+--            ^^^^ variable.name.table.sql constant.other.placeholder.test - comment
 --                 ^^^^^ keyword.other.sql
 --                         ^ comment.line.number-sign.sql punctuation.definition.comment.sql
 --                           ^^^^^^^ comment.line.number-sign.sql

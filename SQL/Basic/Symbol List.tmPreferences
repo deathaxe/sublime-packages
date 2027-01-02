@@ -2,7 +2,13 @@
 <plist version="1.0">
 <dict>
 	<key>scope</key>
-	<string>source.sql entity.name.struct</string>
+	<string>
+		source.sql entity.name.database,
+		source.sql entity.name.index,
+		source.sql entity.name.other,
+		source.sql entity.name.partition,
+		source.sql entity.name.table
+	</string>
 	<key>settings</key>
 	<dict>
 		<key>showInSymbolList</key>

@@ -132,5 +132,5 @@ CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (WHERE \"p\".\"s\" = 1);
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
 --                                                                    ^ - meta.statement - meta.event-session - meta.group
 --                                                    ^^^^^ variable.namespace.sql
---                                                          ^^^^^ meta.other-name.sql - meta.column-name
+--                                                          ^^^^^ variable.name.other.sql - variable.name.column
 --                                                                    ^ punctuation.terminator.statement.sql

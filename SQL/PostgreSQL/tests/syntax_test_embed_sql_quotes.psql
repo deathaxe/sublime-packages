@@ -211,8 +211,8 @@ UPDATE t SET \"c\".\"f\" = 1;
 -- <- meta.statement.update.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                          ^ - meta.statement
---           ^^^^^ meta.column-name.sql - meta.table-name
---                 ^^^^^ meta.column-name.sql
+--           ^^^^^ variable.name.column.sql - variable.name.table
+--                 ^^^^^ variable.name.column.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- <operator> may contain a backtick, which the host escapes here

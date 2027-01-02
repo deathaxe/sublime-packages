@@ -4,7 +4,7 @@
 SELECT "a"::text, $1 FROM t WHERE b = $$c$$;
 -- <- source.sql source.sql.psql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---     ^^^ meta.column-name.sql
+--     ^^^ variable.name.column.sql
 --        ^^ keyword.operator
 --          ^^^^ storage.type.sql
 --                ^^ variable.parameter
