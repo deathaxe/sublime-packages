@@ -1,0 +1,6 @@
+-- SYNTAX TEST "Packages/SQL/MySQL.sublime-syntax"
+
+-- CREATE EVENT <event name> ON SCHEDULE AT <timestamp> DO <statement>
+CREATE EVENT nightly ON SCHEDULE AT now DO DELETE FROM `old users`;
+--           @@@@@@@ definition
+--                                                      @@@@@@@@@ reference

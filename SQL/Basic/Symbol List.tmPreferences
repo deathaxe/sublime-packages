@@ -3,16 +3,21 @@
 <dict>
 	<key>scope</key>
 	<string>
+		source.sql entity.name.column,
 		source.sql entity.name.database,
+		source.sql entity.name.event,
 		source.sql entity.name.index,
 		source.sql entity.name.other,
 		source.sql entity.name.partition,
+		source.sql entity.name.role,
 		source.sql entity.name.table
 	</string>
 	<key>settings</key>
 	<dict>
 		<key>showInSymbolList</key>
 		<string>1</string>
+		<key>symbolTransformation</key>
+		<string>s/["`\[\]]//g;</string>
 	</dict>
 </dict>
 </plist>
