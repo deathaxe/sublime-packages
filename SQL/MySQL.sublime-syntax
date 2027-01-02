@@ -76,6 +76,9 @@ contexts:
     - include: mysql-create-tablespace
     - include: mysql-create-user
     - include: mysql-create-view-option
+    - include: create-function
+    - include: create-role
+    - include: create-schema
     - include: create-sequence
 
   mysql-create-view-option:
@@ -829,6 +832,9 @@ contexts:
     - include: mysql-drop-masking-policy
     - include: mysql-drop-package
     - include: mysql-drop-resource-group
+    - include: drop-function
+    - include: drop-role
+    - include: drop-schema
     - include: drop-sequence
     - include: drop-server
 
@@ -982,6 +988,7 @@ contexts:
     - include: mysql-alter-server
     - include: mysql-alter-user
     - include: alter-function
+    - include: alter-schema
     - include: alter-sequence
     - include: alter-view
 

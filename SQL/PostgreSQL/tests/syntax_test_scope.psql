@@ -28477,7 +28477,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b RETURN
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -28520,12 +28520,12 @@ INSERT INTO t VALUES (1) ON CONFLICT ON CONSTRAINT pk DO NOTHING;
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.section.group.end.sql
 --                       ^^ keyword.other.sql
---                          ^^^^^^^^ keyword.other.psql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^^ keyword.other.sql
 --                                      ^^^^^^^^^^ keyword.other.noun.sql
 --                                                 ^^ variable.name.constraint.sql
 --                                                    ^^ keyword.other.sql
---                                                       ^^^^^^^ keyword.other.psql
+--                                                       ^^^^^^^ keyword.other.sql
 --                                                              ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> ( <column name> ) VALUES ( <expression> )
@@ -28551,7 +28551,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO SELECT FOR UPDATE WHERE t.b > 0 
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -28589,9 +28589,9 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT DO NOTHING;
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^^ keyword.other.sql
---                                          ^^^^^^^ keyword.other.psql
+--                                          ^^^^^^^ keyword.other.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> ( <column name> ) VALUES ( <expression> )
@@ -28618,7 +28618,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) WHERE a > 0 DO UPDATE SET b = 1 WHE
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -28663,7 +28663,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO SELECT;
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -28694,7 +28694,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO SELECT FOR KEY SHARE;
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -28728,7 +28728,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) WHERE a > 0 DO NOTHING;
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.other.sql
---                              ^^^^^^^^ keyword.other.psql
+--                              ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -28737,7 +28737,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) WHERE a > 0 DO NOTHING;
 --                                                   ^ keyword.operator.comparison.sql
 --                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                       ^^ keyword.other.sql
---                                                          ^^^^^^^ keyword.other.psql
+--                                                          ^^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> VALUES ( <expression> )
@@ -28758,7 +28758,7 @@ INSERT INTO t VALUES (1) ON
     CONFLICT ON
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^ meta.statement.insert.sql
---  ^^^^^^^^ keyword.other.psql
+--  ^^^^^^^^ keyword.other.sql
 --           ^^ keyword.other.sql
     CONSTRAINT pk DO
 -- <- meta.statement.insert.sql
@@ -28802,9 +28802,9 @@ INSERT INTO t SELECT * FROM u JOIN v ON u.id = v.id ON CONFLICT DO NOTHING;
 --                                              ^ punctuation.accessor.dot.sql
 --                                               ^^ variable.name.column.sql
 --                                                  ^^ keyword.other.sql
---                                                     ^^^^^^^^ keyword.other.psql
+--                                                     ^^^^^^^^ keyword.other.sql
 --                                                              ^^ keyword.other.sql
---                                                                 ^^^^^^^ keyword.other.psql
+--                                                                 ^^^^^^^ keyword.other.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> TABLE <table name> ON CONFLICT DO NOTHING RETURNING <column name>
@@ -28815,9 +28815,9 @@ INSERT INTO t TABLE u ON CONFLICT DO NOTHING RETURNING a;
 --            ^^^^^ keyword.other.noun.sql
 --                  ^ variable.name.table.sql
 --                    ^^ keyword.other.sql
---                       ^^^^^^^^ keyword.other.psql
+--                       ^^^^^^^^ keyword.other.sql
 --                                ^^ keyword.other.sql
---                                   ^^^^^^^ keyword.other.psql
+--                                   ^^^^^^^ keyword.other.sql
 --                                           ^^^^^^^^^ keyword.other.sql
 --                                                     ^ variable.name.column.sql
 
@@ -29101,6 +29101,19 @@ INSERT INTO t SELECT 1 ON CONFLICT DO SELECT FOR SHARE;
 --                                                    ^ - meta.statement
 --                                               ^^^^^ keyword.other.sql
 --                                                    ^ punctuation.terminator.statement.sql
+
+-- ON CONFLICT (incomplete)
+INSERT INTO t VALUES (1) ON;
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^ meta.statement.insert.sql meta.group.sql
+--                      ^^^ meta.statement.insert.sql - meta.group
+--                         ^ - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.insert
+--^^^^^^ meta.statement.select.sql - meta.statement.insert
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
@@ -29567,10 +29580,10 @@ MERGE INTO ONLY t AS x USING u ON a = b WHEN MATCHED THEN DO NOTHING WHEN NOT MA
 --                   ^ variable.name.table.sql
 --                                                   ^^^^ keyword.control.conditional.sql
 --                                                        ^^ keyword.other.sql
---                                                           ^^^^^^^ keyword.other.psql
+--                                                           ^^^^^^^ keyword.other.sql
 --                                                                   ^^^^ keyword.control.conditional.sql
 --                                                                                         ^^ keyword.other.sql
---                                                                                            ^^^^^^^ keyword.other.psql
+--                                                                                            ^^^^^^^ keyword.other.sql
 --                                                                                                   ^ punctuation.terminator.statement.sql
 
 -- ... WHEN MATCHED THEN DO (incomplete)
@@ -29697,7 +29710,7 @@ MERGE INTO t USING t ON a > 1 WHEN NOT MATCHED BY SOURCE THEN DO NOTHING;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                                      ^ - meta.statement
 --                                                            ^^ keyword.other.sql
---                                                               ^^^^^^^ keyword.other.psql
+--                                                               ^^^^^^^ keyword.other.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- MERGE INTO <target table name> USING <source table name> ON <join
@@ -32424,7 +32437,7 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                     ^ punctuation.separator.sequence.sql
 --                                                                       ^ variable.name.column.sql
---                                                                         ^^^^^^ keyword.operator.comparison.psql
+--                                                                         ^^^^^^ keyword.operator.comparison.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
 -- SELECT <dollar-quoted string constant>
@@ -33110,7 +33123,7 @@ SELECT a NOTNULL, b::int[] FROM t;
 --                               ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ variable.name.column.sql
---       ^^^^^^^ keyword.operator.comparison.psql
+--       ^^^^^^^ keyword.operator.comparison.sql
 --              ^ punctuation.separator.sequence.sql
 --                ^ variable.name.column.sql
 --                 ^^ keyword.operator.cast.psql
@@ -36467,13 +36480,13 @@ WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FRO
 --                                                                  ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                                                    ^ - meta.statement
 --     ^^ keyword.operator.assignment.as.sql
---        ^^^^^^^^^^^^ storage.modifier.psql
+--        ^^^^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^^ keyword.other.verb.sql
 --                               ^ punctuation.separator.sequence.cte.sql
 --                                 ^ entity.name.cte-table.sql
 --                                   ^^ keyword.operator.assignment.as.sql
 --                                      ^^^ keyword.operator.logical.sql
---                                          ^^^^^^^^^^^^ storage.modifier.psql
+--                                          ^^^^^^^^^^^^ storage.modifier.sql
 --                                                        ^^^^^^ keyword.other.verb.sql
 --                                                                  ^^^^^^ keyword.other.verb.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
@@ -36906,7 +36919,7 @@ WITH q AS NOT MATERIALIZED (SELECT 1) (SELECT 2);
 --                                             ^ meta.group.sql - meta.statement
 --                                              ^ - meta.statement - meta.group
 --        ^^^ keyword.operator.logical.sql
---            ^^^^^^^^^^^^ storage.modifier.psql
+--            ^^^^^^^^^^^^ storage.modifier.sql
 WITH q AS MATERIALIZED (INSERT INTO t VALUES (1) RETURNING *)
 -- <- meta.statement.with.sql keyword.other.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql - meta.group
@@ -36915,7 +36928,7 @@ WITH q AS MATERIALIZED (INSERT INTO t VALUES (1) RETURNING *)
 --                                           ^^^ meta.statement.with.sql meta.group.sql meta.statement.insert.sql meta.group.sql
 --                                              ^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.insert.sql - meta.group meta.group
 --                                                          ^ meta.statement.with.sql meta.group.sql
---        ^^^^^^^^^^^^ storage.modifier.psql
+--        ^^^^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^^ keyword.other.verb.sql
     (SELECT * FROM q);
 -- <- meta.statement.with.sql - meta.group

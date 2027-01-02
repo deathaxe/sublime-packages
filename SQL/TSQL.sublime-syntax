@@ -85,7 +85,10 @@ contexts:
     - include: tsql-create-workload
     - include: tsql-create-xml
     - include: tsql-master-key
+    - include: create-function
     - include: create-materialized-view
+    - include: create-role
+    - include: create-schema
     - include: create-sequence
     - include: create-type
 
@@ -3465,6 +3468,9 @@ contexts:
     - include: tsql-master-key
     - include: tsql-partition-object
     - include: tsql-signatures
+    - include: drop-function
+    - include: drop-role
+    - include: drop-schema
     - include: drop-sequence
     - include: drop-type
 
@@ -4565,6 +4571,7 @@ contexts:
     - include: alter-index
     - include: alter-materialized-view
     - include: alter-role
+    - include: alter-schema
     - include: alter-sequence
     - include: alter-view
 
@@ -10338,25 +10345,12 @@ contexts:
     - match: \b(?i:deleted|inserted)\b(?=\s*\.)
       scope: constant.language.tsql
       pop: 1
-    - include: tsql-square-bracketed-identifier-part
+    - include: bracket-quoted-identifier-part
 
-  tsql-square-bracketed-identifier-part:
-    # <delimited identifier> ::= '[' <identifier> ']'
-    #   | " <identifier> "
-    # https://learn.microsoft.com/en-us/sql/relational-databases/databases/database-identifiers
-    - match: \[
-      scope: punctuation.definition.identifier.begin.sql
-      set: tsql-inside-square-bracketed-identifier-part
-
-  tsql-inside-square-bracketed-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
+  inside-bracket-quoted-identifier-part:
+    - meta_prepend: true
     - match: \]\]
       scope: constant.character.escape.tsql
-    - match: \]
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
 
   inside-unquoted-identifier-part:
     - meta_prepend: true

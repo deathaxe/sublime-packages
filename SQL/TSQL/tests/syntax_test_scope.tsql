@@ -731,6 +731,14 @@ SELECT * FROM openrowset (BULK 'f.txt', SINGLE_CLOB) AS r;
 --                       ^ punctuation.section.arguments.begin.sql
 --                                                 ^ punctuation.section.arguments.end.sql
 
+-- <delimited identifier> (comment characters within brackets)
+SELECT [a--b], [c/*d] FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ - meta.statement
+--      ^^^^ variable.name.column.sql
+--                    ^^^^ keyword.other.sql
+
 SELECT [Col[]]umn], "Col""umn"
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -25094,6 +25102,19 @@ DROP RULE IF EXISTS r;
 --           ^^^^^^ support.function.sql
 --                  ^ variable.name.other.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SCHEMA statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SCHEMA [ IF EXISTS ] <schema name>
+DROP SCHEMA IF EXISTS s;
+-- <- meta.statement.drop.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--                     ^ - meta.statement - meta.schema
+--   ^^^^^^ keyword.other.noun.sql
+--                    ^ variable.name
 
 -- ----------------------------------------------------------------------------
 -- DROP SEARCH PROPERTY LIST statements

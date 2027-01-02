@@ -50,8 +50,11 @@ contexts:
     - include: create-character-set
     - include: create-collation
     - include: create-domain
+    - include: create-function
     - include: create-ordering
     - include: create-property-graph
+    - include: create-role
+    - include: create-schema
     - include: create-sequence
     - include: create-transform
     - include: create-translation
@@ -428,8 +431,11 @@ contexts:
     - include: drop-character-set
     - include: drop-collation
     - include: drop-domain
+    - include: drop-function
     - include: drop-ordering
     - include: drop-property-graph
+    - include: drop-role
+    - include: drop-schema
     - include: drop-sequence
     - include: drop-transform
     - include: drop-translation
@@ -520,6 +526,7 @@ contexts:
     - include: alter-domain
     - include: alter-function
     - include: alter-property-graph
+    - include: alter-schema
     - include: alter-sequence
     - include: alter-transform
     - include: alter-type

@@ -54,7 +54,10 @@ contexts:
       set: maybe-create-index
     - include: cql-create-aggregate
     - include: cql-create-user
+    - include: create-function
     - include: create-materialized-view
+    - include: create-role
+    - include: create-schema
     - include: create-type
 
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
@@ -242,7 +245,10 @@ contexts:
   maybe-drop-target:
     - meta_prepend: true
     - include: cql-drop-identity
+    - include: drop-function
     - include: drop-materialized-view
+    - include: drop-role
+    - include: drop-schema
     - include: drop-type
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
@@ -286,6 +292,7 @@ contexts:
     - include: cql-alter-user
     - include: alter-materialized-view
     - include: alter-role
+    - include: alter-schema
     - include: alter-type
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################

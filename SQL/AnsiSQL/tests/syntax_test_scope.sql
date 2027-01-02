@@ -2231,6 +2231,19 @@ ALTER ROLE r WITH LOGIN;
 --         ^ - entity.name - variable.name.other
 
 -- ----------------------------------------------------------------------------
+-- ALTER SCHEMA statements
+-- ----------------------------------------------------------------------------
+
+-- <alter schema statement> ::= ALTER SCHEMA <schema name> ... (no ISO statement)
+ALTER SCHEMA s RENAME TO t;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--             ^^^^^^^^^^^^ - meta.statement - meta.schema
+--    ^^^^^^ keyword.other.noun.sql
+--           ^ variable.name.database.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER SEQUENCE statements
 -- ----------------------------------------------------------------------------
 

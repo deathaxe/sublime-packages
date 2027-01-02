@@ -69,7 +69,10 @@ contexts:
     - include: create-cast
     - include: create-collation
     - include: create-domain
+    - include: create-function
     - include: create-language
+    - include: create-role
+    - include: create-schema
     - include: create-sequence
     - include: create-transform
     - include: create-type
@@ -1739,6 +1742,9 @@ contexts:
     - include: drop-cast
     - include: drop-collation
     - include: drop-domain
+    - include: drop-function
+    - include: drop-role
+    - include: drop-schema
     - include: drop-sequence
     - include: drop-server
     - include: drop-transform
@@ -2249,6 +2255,7 @@ contexts:
     - include: alter-function
     - include: alter-index
     - include: alter-role
+    - include: alter-schema
     - include: alter-sequence
     - include: alter-type
     - include: alter-view
@@ -3532,56 +3539,15 @@ contexts:
 ###[ DML INSERT STATEMENTS ]###################################################
 
   insert-statement-end:
-    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    # see <on conflict clause>
     - meta_prepend: true
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: pgsql-inside-on-conflict-clause
-
-  pgsql-inside-on-conflict-clause:
-    - match: \b(?i:conflict)\b
-      scope: keyword.other.psql
-      set: pgsql-conflict-target
-    - include: else-pop
-
-  pgsql-conflict-target:
-    # <conflict target> ::= ( { <column name> | ( <expression> ) }
-    #   [ COLLATE <collation name> ] [ <operator class name> ] [ , ... ] )
-    #   [ <where search condition clause> ]
-    #   | ON CONSTRAINT <constraint name>
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - match: \b(?i:do)\b
-      scope: keyword.other.sql
-      set: pgsql-maybe-conflict-action
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: pgsql-maybe-constraint-clause
-    - match: \b(?i:where)\b
-      scope: keyword.other.sql
-    - include: pop-before-reserved-word-except-call
-    - include: expressions
-
-  pgsql-maybe-conflict-action:
-    # <conflict action> ::= DO NOTHING
-    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <expression> ]
-    #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.sql
-      pop: 1
-    - match: \b(?i:update)\b
-      scope: keyword.other.verb.sql
-      set: maybe-set-clause-list
-    - include: pgsql-maybe-nothing-keyword
+    - include: on-conflict-clauses
 
   maybe-insert-column-group:
     # INSERT INTO <table name> [ AS <table alias> ]
     # https://www.postgresql.org/docs/current/sql-insert.html
     - meta_prepend: true
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-correlation-name
+    - include: insert-alias-clauses
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
@@ -3598,13 +3564,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:do)\b
       scope: keyword.other.sql
-      push: pgsql-maybe-nothing-keyword
-
-  pgsql-maybe-nothing-keyword:
-    - match: \b(?i:nothing)\b
-      scope: keyword.other.psql
-      pop: 1
-    - include: else-pop
+      push: maybe-nothing-keyword
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
@@ -5140,6 +5100,29 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-on-keyword
 
+###[ DML ON CONFLICT CLAUSES ]#################################################
+
+  conflict-target:
+    # <conflict target> ::= ( { <column name> | ( <expression> ) }
+    #   [ COLLATE <collation name> ] [ <operator class name> ] [ , ... ] )
+    #   [ <where search condition clause> ]
+    #   | ON CONSTRAINT <constraint name>
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - meta_prepend: true
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-constraint-clause
+
+  maybe-conflict-action:
+    # <conflict action> ::= DO NOTHING
+    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <expression> ]
+    #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - meta_prepend: true
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+
 ###[ DML RETURNING CLAUSES ]###################################################
 
   pgsql-maybe-returning-with-clause:
@@ -5307,9 +5290,7 @@ contexts:
     #   [ <search clause> ] [ <cycle clause> ]
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-WITH
     - meta_prepend: true
-    - include: not-operators
-    - match: \b(?i:materialized)\b
-      scope: storage.modifier.psql
+    - include: cte-materialization-modifiers
 
 ###[ ACCESS CONTROL CLAUSES ]##################################################
 
@@ -5490,7 +5471,7 @@ contexts:
     - include: pgsql-like-operator-predicates
     # (behind LIKE operators, whose prefix they share)
     - include: pgsql-regexp-operator-predicates
-    - include: pgsql-null-predicates
+    - include: null-predicates
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
@@ -6043,14 +6024,6 @@ contexts:
     - match: '!?~~\*?'
       scope: keyword.operator.comparison.sql
       push: maybe-like-string
-
-###[ NULL PREDICATES ]#########################################################
-
-  pgsql-null-predicates:
-    # <null test> ::= <expression> ISNULL | <expression> NOTNULL
-    # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
-    - match: \b(?i:isnull|notnull)\b
-      scope: keyword.operator.comparison.psql
 
 ###[ REGEXP PREDICATES ]#######################################################
 

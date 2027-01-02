@@ -199,10 +199,7 @@ contexts:
 
   maybe-create-target:
     - include: ddl-target-modifiers
-    - include: create-function
     - include: create-index
-    - include: create-role
-    - include: create-schema
     - include: create-table
     - include: create-trigger
     - include: create-view
@@ -475,6 +472,7 @@ contexts:
     - include: else-pop
 
   create-function:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <schema routine> ::= <schema procedure> | <schema function>
     # <schema procedure> ::= CREATE <SQL-invoked procedure>
     # <schema function> ::= CREATE <SQL-invoked function>
@@ -612,6 +610,7 @@ contexts:
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   create-role:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     # (CREATE ROLE <role name> [ , ... ] is MySQL; users are roles: see role_object_types)
@@ -661,6 +660,7 @@ contexts:
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   create-schema:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <schema definition> ::= CREATE SCHEMA <schema name clause> [ <schema element> ... ]
     # <schema name clause> ::= <schema name> | AUTHORIZATION <role name>
     #   | <schema name> AUTHORIZATION <role name>
@@ -1499,10 +1499,7 @@ contexts:
 
   maybe-drop-target:
     - include: ddl-target-modifiers
-    - include: drop-function
     - include: drop-index
-    - include: drop-role
-    - include: drop-schema
     - include: drop-table
     - include: drop-trigger
     - include: drop-view
@@ -1561,6 +1558,7 @@ contexts:
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
   drop-function:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <drop routine statement> ::= DROP <specific routine designator> <drop behavior>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <user-defined type name> ]
@@ -1670,6 +1668,7 @@ contexts:
 ###[ DDL DROP ROLE STATEMENTS ]################################################
 
   drop-role:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <drop role statement> ::= DROP ROLE <role name>
     # <drop user statement> ::= DROP USER [ IF EXISTS ] <user name> [ , ... ]
     # (DROP USER, IF EXISTS and lists are MySQL, PostgreSQL, T-SQL, CQL; see role_object_types)
@@ -1686,6 +1685,7 @@ contexts:
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
 
   drop-schema:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <drop schema statement> ::= DROP SCHEMA <schema name> [ , ... ] <drop behavior>
     # (lists are extensions of PostgreSQL and T-SQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
@@ -1854,7 +1854,6 @@ contexts:
 
   maybe-alter-target:
     - include: ddl-target-modifiers
-    - include: alter-schema
     - include: alter-table
     - include: else-pop
 
@@ -2001,6 +2000,7 @@ contexts:
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
   alter-schema:
+    # used by ANSI SQL, MySQL, PostgreSQL, T-SQL and Cassandra
     # <alter schema statement> ::= ALTER { SCHEMA | DATABASE | KEYSPACE } [ IF EXISTS ]
     #   <schema name> ...
     # (not ISO: MySQL, PostgreSQL, T-SQL, CQL; see create-schema)
@@ -5683,6 +5683,54 @@ contexts:
     - match: \b(?i:all)\b(?!\s*\()
       scope: keyword.other.sql
 
+###[ DML ON CONFLICT CLAUSES ]#################################################
+
+  on-conflict-clauses:
+    # used by PostgreSQL and SQLite
+    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    # https://www.sqlite.org/lang_upsert.html
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: inside-on-conflict-clause
+
+  inside-on-conflict-clause:
+    # used by PostgreSQL and SQLite
+    - match: \b(?i:conflict)\b
+      scope: keyword.other.sql
+      set: conflict-target
+    - include: else-pop
+
+  conflict-target:
+    # used by PostgreSQL and SQLite
+    # <conflict target> ::= ( <index element> [ , ... ] ) [ WHERE <expression> ]
+    # https://www.sqlite.org/lang_upsert.html
+    - match: \b(?i:do)\b
+      scope: keyword.other.sql
+      set: maybe-conflict-action
+    - match: \b(?i:where)\b
+      scope: keyword.other.sql
+    - include: pop-before-reserved-word-except-call
+    - include: expressions
+
+  maybe-conflict-action:
+    # used by PostgreSQL and SQLite
+    # <conflict action> ::= DO NOTHING
+    #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
+    # https://www.sqlite.org/lang_upsert.html
+    - match: \b(?i:update)\b
+      scope: keyword.other.verb.sql
+      set: maybe-set-clause-list
+    - include: maybe-nothing-keyword
+
+  maybe-nothing-keyword:
+    # used by PostgreSQL and SQLite
+    # DO NOTHING
+    - match: \b(?i:nothing)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
 ###[ DML SET CLAUSES ]#########################################################
 
   maybe-set-clause-list:
@@ -5823,6 +5871,15 @@ contexts:
   maybe-target-sequence:
     # hook for statements with multiple tables (MySQL)
     - include: else-pop
+
+  insert-alias-clauses:
+    # used by PostgreSQL and SQLite
+    # INSERT INTO <table name> [ AS <table alias> ]
+    # https://www.postgresql.org/docs/current/sql-insert.html
+    # https://www.sqlite.org/lang_insert.html
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-correlation-name
 
 ###[ QUERY AGGREGATE CLAUSES ]#################################################
 
@@ -6905,6 +6962,15 @@ contexts:
     # AS <query expression group> (see <with list element>)
     - include: group
     - include: else-pop
+
+  cte-materialization-modifiers:
+    # used by PostgreSQL and SQLite
+    # AS [ [ NOT ] MATERIALIZED ] <query expression group> (see <with list element>)
+    # https://www.postgresql.org/docs/current/queries-with.html
+    # https://www.sqlite.org/lang_with.html
+    - include: not-operators
+    - match: \b(?i:materialized)\b
+      scope: storage.modifier.sql
 
   with-statement-meta:
     # a statement-level <with clause>, up to the statement behind it
@@ -9690,6 +9756,16 @@ contexts:
       scope: keyword.operator.comparison.sql
     - include: else-pop
 
+###[ NULL PREDICATES ]#########################################################
+
+  null-predicates:
+    # used by PostgreSQL and SQLite
+    # <null test> ::= <expression> ISNULL | <expression> NOTNULL
+    # https://www.postgresql.org/docs/current/functions-comparison.html
+    # https://www.sqlite.org/lang_expr.html
+    - match: \b(?i:isnull|notnull)\b
+      scope: keyword.operator.comparison.sql
+
 ###[ OVERLAPS PREDICATES ]#####################################################
 
   overlaps-predicates:
@@ -11333,6 +11409,24 @@ contexts:
       pop: 1
     - include: identifier-prototype
 
+  bracket-quoted-identifier-part:
+    # used by T-SQL and SQLite
+    # [ <identifier> ]
+    # https://learn.microsoft.com/sql/relational-databases/databases/database-identifiers
+    # https://www.sqlite.org/lang_keywords.html
+    - match: \[
+      scope: punctuation.definition.identifier.begin.sql
+      set: inside-bracket-quoted-identifier-part
+
+  inside-bracket-quoted-identifier-part:
+    # used by T-SQL and SQLite
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \]
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
+
   double-quoted-identifier-part:
     - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.begin.sql
@@ -12466,19 +12560,17 @@ contexts:
   maybe-sign:
     # <sign> ::= + | -
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
+    - include: sign-operators
     - include: else-pop
-
-  not-operators:
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
 
   sign-operators:
     # see <sign>
     - match: '[-+]'
       scope: keyword.operator.arithmetic.sql
+
+  not-operators:
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
 
   statement-terminators:
     - match: ';'
@@ -12727,7 +12819,7 @@ contexts:
       pop: 1
 
   pop-before-statement-line:
-    - match: ^(?=\s*(?i:alter|commit|create|drop|grant|revoke|rollback|truncate)\b)
+    - match: ^(?=\s*\b{{statement_line_keywords}}\b)
       pop: 1
 
   pop-before-statement-list-end:
@@ -13332,6 +13424,10 @@ variables:
     | hold | if | insert | iterate | leave | loop | merge | open | prepare
     | release | repeat | resignal | return | savepoint | select | set | signal
     | start(?!\s+with) | update | while )
+  # statements which end an unclosed group, if they begin a line
+  statement_line_keywords: |-
+    (?xi: alter | commit | create | drop | grant | revoke | rollback
+    | truncate )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: |-
     (?xi: {{statement_terminator}}
