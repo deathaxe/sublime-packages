@@ -14315,6 +14315,63 @@ CREATE PROCEDURE p() RETURN;
 --                         ^ - meta.statement - meta.function.body
 --                   ^^^^^^ keyword.control.flow.return.sql
 
+-- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURNS TYPE OF <table name> . <column name> (MariaDB)
+CREATE FUNCTION f(a INT) RETURNS TYPE OF t.c DETERMINISTIC RETURN a;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                           ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value - meta.function.body
+--                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                                 ^ - meta.statement - meta.function.body
+--                               ^^^^ keyword.other.sql
+--                                    ^^ keyword.other.sql
+--                                       ^ variable.name.table.sql
+--                                        ^ punctuation.accessor.dot.sql
+--                                         ^ variable.name.column.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS TYPE OF <db name> . <table name> . <column name> (MariaDB)
+CREATE FUNCTION f() RETURNS TYPE OF db.t.c DETERMINISTIC RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value - meta.function.body
+--                                                       ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                               ^ - meta.statement - meta.function.body
+--                          ^^^^ keyword.other.sql
+--                               ^^ keyword.other.sql
+--                                  ^^ variable.name.database.sql
+--                                    ^ punctuation.accessor.dot.sql
+--                                     ^ variable.name.table.sql
+--                                      ^ punctuation.accessor.dot.sql
+--                                       ^ variable.name.column.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS ROW TYPE OF <db name> . <table name> (MariaDB)
+CREATE FUNCTION f() RETURNS ROW TYPE OF db.t DETERMINISTIC RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                           ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value - meta.function.body
+--                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                                 ^ - meta.statement - meta.function.body
+--                          ^^^ keyword.other.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^^ keyword.other.sql
+--                                      ^^ variable.name.database.sql
+--                                        ^ punctuation.accessor.dot.sql
+--                                         ^ variable.name.table.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------
@@ -17831,6 +17888,31 @@ CREATE DEFINER = CURRENT_ROLE PROCEDURE s (p int DEFAULT a) SELECT 1;
 --               ^^^^^^^^^^^^ variable.language.sql
 --                                               ^^^^^^^ keyword.other.sql
 --                                                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <procedure name> ( <parameter name> TYPE OF <table name> . <column name> ,
+--   <parameter name> ROW TYPE OF <db name> . <table name> ) (MariaDB)
+CREATE PROCEDURE p(a TYPE OF t.c, IN b ROW TYPE OF db.t) BEGIN END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                                                       ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                                ^ - meta.statement - meta.block - meta.function.body
+--                 ^ variable.parameter.sql
+--                   ^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
+--                           ^ variable.name.table.sql
+--                            ^ punctuation.accessor.dot.sql
+--                             ^ variable.name.column.sql
+--                                   ^ variable.parameter.sql
+--                                     ^^^ keyword.other.sql
+--                                         ^^^^ keyword.other.sql
+--                                              ^^ keyword.other.sql
+--                                                 ^^ variable.name.database.sql
+--                                                   ^ punctuation.accessor.dot.sql
+--                                                    ^ variable.name.table.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements

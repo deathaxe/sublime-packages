@@ -2738,12 +2738,6 @@ CREATE EVENT e ON SCHEDULE EVERY 1 HOUR DO DELETE FROM t;
     END WHILE;
 
 -- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURNS <data type>
---   DETERMINISTIC RETURN <expression>
-CREATE FUNCTION f (x INT) RETURNS INT DETERMINISTIC RETURN x + 1;
---              @ definition
---                                                         @ reference
-
--- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURNS <data type>
 --   NO SQL LANGUAGE JAVASCRIPT USING ( <library reference> , ... ) AS <javascript routine body>
 CREATE FUNCTION foo(n INTEGER) RETURNS INTEGER NO SQL LANGUAGE JAVASCRIPT
 --              @@@ definition
@@ -2772,6 +2766,17 @@ CREATE FUNCTION f() RETURNS INT RETURN (SELECT a FROM t);
     FUNCTION
     x;
 --  @ definition
+
+-- CREATE PROCEDURE <function name> ( ) RETURN (MariaDB, sql_mode=ORACLE: the statement)
+CREATE PROCEDURE p() RETURN;
+--               @ definition
+
+-- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURNS TYPE OF <table name> . <column name> (MariaDB)
+CREATE FUNCTION f(a INT) RETURNS TYPE OF t.c DETERMINISTIC RETURN a;
+--              @ definition
+--                                       @ reference
+--                                         @ reference
+--                                                                @ reference
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -3131,6 +3136,15 @@ CREATE PROCEDURE IF NOT EXISTS s (p LONGBLOB, p MULTILINESTRING) USING l SELECT 
 CASE v WHEN v THEN SELECT 1 END CASE;
 --   @ reference
 --          @ reference
+
+-- CREATE PROCEDURE <procedure name> ( <parameter name> TYPE OF <table name> . <column name> ,
+--   <parameter name> ROW TYPE OF <db name> . <table name> ) (MariaDB)
+CREATE PROCEDURE p(a TYPE OF t.c, IN b ROW TYPE OF db.t) BEGIN END;
+--               @ definition
+--                           @ reference
+--                             @ reference
+--                                                 @@ reference
+--                                                    @ reference
 
 -- ----------------------------------------------------------------------------
 -- CREATE RESOURCE GROUP statements

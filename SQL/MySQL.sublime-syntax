@@ -2856,23 +2856,6 @@ contexts:
     - match: (?i:handler)\b
       scope: storage.type.handler.sql
       set: mysql-maybe-handler-declaration-value
-    # <anchored data type> ::= TYPE OF <column name> | ROW TYPE OF { <table name> | <cursor name> }
-    # (ROW is a data type otherwise)
-    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable#type-of-row-type-of
-    - match: (?i:(row)\s+(type))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-      set:
-        - maybe-default-value
-        - expect-table-name
-        - mysql-maybe-type-of-keyword
-    - match: (?i:type)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-default-value
-        - expect-column-name
-        - mysql-maybe-type-of-keyword
 
   mysql-maybe-condition-declaration-value:
     # <condition declaration> ::= DECLARE <condition name> CONDITION
@@ -6192,6 +6175,24 @@ contexts:
     - match: \b(?i:set)\b
       scope: storage.type.sql
       set: [maybe-after-type, maybe-group]
+
+  expect-type:
+    - meta_prepend: true
+    # <anchored data type> ::= TYPE OF <column name> | ROW TYPE OF { <table name> | <cursor name> }
+    # (ROW is a data type otherwise)
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable#type-of-row-type-of
+    - match: \b(?i:(row)\s+(type))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      set:
+        - expect-table-name
+        - mysql-maybe-type-of-keyword
+    - match: \b(?i:type)\b
+      scope: keyword.other.sql
+      set:
+        - expect-column-name
+        - mysql-maybe-type-of-keyword
 
   maybe-after-type:
     - meta_prepend: true
