@@ -7377,7 +7377,7 @@ ALTER TABLE tbl_name
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^ storage.modifier.sql
 --             ^^^ storage.modifier.sql
---                 ^^^^^^^^^^^ entity.name.period.sql
+--                 ^^^^^^^^^^^ keyword.other.sql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^^^^^^^^^^^^^^^^^ meta.column-name.sql
 --                                               ^ punctuation.separator.sequence.sql
@@ -9278,7 +9278,7 @@ ALTER TABLE t ADD PERIOD FOR p (s, e), ADD PERIOD IF NOT EXISTS FOR q (s, e), DR
 --                                                                                                         ^^^^ keyword.other.verb.sql
 --                                                                                                              ^^^^^^ storage.modifier.sql
 --                                                                                                                     ^^^ storage.modifier.sql
---                                                                                                                         ^^^^^^^^^^^ meta.other-name.sql
+--                                                                                                                         ^^^^^^^^^^^ keyword.other.sql
 --                                                                                                                                    ^ punctuation.separator.sequence.sql
 --                                                                                                                                      ^^^ keyword.other.verb.sql
 --                                                                                                                                          ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
@@ -21865,7 +21865,7 @@ CREATE TABLE t (
 --                         ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --  ^^^^^^ storage.modifier.sql
 --         ^^^ storage.modifier.sql
---             ^^^^^^^^^^^ entity.name.period.sql
+--             ^^^^^^^^^^^ keyword.other.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^ meta.column-name.sql
 --                           ^ punctuation.separator.sequence.sql

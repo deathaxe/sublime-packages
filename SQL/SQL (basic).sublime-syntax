@@ -2235,7 +2235,7 @@ contexts:
     - match: (?=\b{{table_period_begin}}\b)
       set:
         - maybe-drop-behavior
-        - maybe-other-name
+        - maybe-period-name
         - maybe-table-period-keyword
 
   maybe-add-action-sequence:
@@ -5517,6 +5517,12 @@ contexts:
     # hook for options following a column declaration list
     - include: else-pop
 
+  maybe-period-name:
+    # see <system or application time period specification>
+    - meta_include_prototype: false
+    - include: system-time-period-name
+    - include: maybe-other-name
+
   maybe-table-element:
     # used by MySQL
     # see <table element>: elements starting with a keyword (MySQL index definitions), else a
@@ -5538,6 +5544,7 @@ contexts:
   maybe-period-name-declaration:
     - meta_include_prototype: false
     - include: comments
+    - include: system-time-period-name
     - match: '{{identifier_begin}}'
       set: [period-definition-name-meta, single-identifier]
     - include: else-pop
@@ -5546,6 +5553,12 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.period.sql
     - include: maybe-further-identifier
+
+  system-time-period-name:
+    # see <system time period specification> (no name: a keyword)
+    - match: \b(?i:system_time)\b
+      scope: keyword.other.sql
+      pop: 1
 
   maybe-table-period-keyword:
     # PERIOD [ IF [ NOT ] EXISTS ] FOR

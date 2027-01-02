@@ -2753,7 +2753,7 @@ ALTER TABLE t ADD PERIOD FOR SYSTEM_TIME (s, e);
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^ storage.modifier.sql
 --                       ^^^ storage.modifier.sql
---                           ^^^^^^^^^^^ entity.name.period.sql
+--                           ^^^^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ meta.column-name.sql
 --                                         ^ punctuation.separator.sequence.sql
@@ -2935,6 +2935,16 @@ ALTER TABLE t DROP COLUMN between;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                               ^ - meta.statement - meta.table
 --                        ^^^^^^^ keyword.other.sql
+
+-- ALTER TABLE <table name> DROP PERIOD FOR SYSTEM_TIME CASCADE
+ALTER TABLE t DROP PERIOD FOR SYSTEM_TIME CASCADE;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                               ^ - meta.statement - meta.table
+--                            ^^^^^^^^^^^ keyword.other.sql
+--                                        ^^^^^^^ keyword.other.sql
+--                                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -9800,7 +9810,7 @@ CREATE TABLE h (a int, s TIMESTAMP GENERATED ALWAYS AS ROW START, e TIMESTAMP GE
 --                                                                                                       ^ punctuation.separator.sequence.sql
 --                                                                                                         ^^^^^^ storage.modifier.sql
 --                                                                                                                ^^^ storage.modifier.sql
---                                                                                                                    ^^^^^^^^^^^ entity.name.period.sql
+--                                                                                                                    ^^^^^^^^^^^ keyword.other.sql
 --                                                                                                                                ^ punctuation.section.group.begin.sql
 --                                                                                                                                 ^ meta.column-name.sql
 --                                                                                                                                  ^ punctuation.separator.sequence.sql

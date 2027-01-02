@@ -1867,3 +1867,12 @@ FOR r AS /* c */ SELECT a FROM t DO END FOR;
 --                                 ^^^^^^^^^ - meta.statement
 --       ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --               ^^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE t DROP PERIOD FOR <placeholder>; (comments before names)
+ALTER TABLE t DROP PERIOD FOR /* c */ {{ p }};
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                    ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                           ^ - meta.statement - meta.table - meta.interpolation
+--                                    ^^^^^^^ meta.other-name.sql

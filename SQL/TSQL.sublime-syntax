@@ -6313,7 +6313,7 @@ contexts:
     - match: (?=\b{{table_period_begin}}\b)
       set:
         - tsql-maybe-drop-constraint-sequence
-        - maybe-other-name
+        - maybe-period-name
         - maybe-table-period-keyword
 
   tsql-maybe-drop-column-sequence:
