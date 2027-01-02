@@ -7844,15 +7844,14 @@ contexts:
     # (one context for value, boolean and row value expressions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predicate
-    # (the last include of a context: reserved words, which no rule of it took and which don't
-    # end it, stay keywords)
+    # (the last include of a context: it takes reserved words, too, so those which no rule of
+    # it took and which don't end it stay keywords)
     # (an asterisk is a wildcard only at the beginning of a list or its items)
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: maybe-wildcard-identifier
     - include: expressions-except-names
     - include: column-names-or-function-calls
-    - include: reserved-words
 
   collection-constructors:
     - match: \b(?i:array|multiset)\b
@@ -10660,8 +10659,8 @@ contexts:
 
   column-names-or-function-calls:
     # (names are told apart behind the gate, as each lookahead in an expression is tried
-    # at all of its tokens)
-    # (a reserved word is no name, but may be the one of a function)
+    # at all of its tokens: its list of reserved words, too, is compiled for each of the
+    # many contexts including expressions)
     - match: '{{name_or_call_begin}}'
       push: [maybe-operator, column-name-or-function-call]
     - include: field-references
@@ -10670,6 +10669,10 @@ contexts:
     - meta_include_prototype: false
     - match: (?={{simple_identifier}}\s*\()
       set: expect-unqualified-function-call
+    # (a reserved word is no name, but may be the one of a function: no operator follows it)
+    - match: \b{{reserved}}\b
+      scope: keyword.other.sql
+      pop: 2
     # (a word which is no name, though it starts no statement or clause: behind the calls,
     # as a function may have such a name)
     - include: never-name
@@ -13124,7 +13127,7 @@ variables:
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a name or of a function call, which may have a reserved word as name
-  name_or_call_begin: '{{token_begin}}(?!{{reserved}}\b(?!\s*\()){{identifier_begin}}'
+  name_or_call_begin: '{{token_begin}}{{identifier_begin}}'
   # the begin of a token which is no reserved word
   non_reserved_begin: '{{token_begin}}(?!{{reserved}}\b)'
 
