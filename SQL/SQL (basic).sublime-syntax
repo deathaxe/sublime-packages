@@ -12239,7 +12239,8 @@ contexts:
     - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - include: string-prototype
-    - match: '[^\h\s'']+'
+    # (no class, which takes the backslash of a host's escaped quote)
+    - match: (?:(?!{{single_quote}})[^\h\s])+
       scope: invalid.illegal.not-a-hex-digit.sql
     - include: literal-backslashes
 

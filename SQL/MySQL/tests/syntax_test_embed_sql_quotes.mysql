@@ -12,6 +12,28 @@ SELECT \'x y\' FROM t;
 --             ^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
+-- <bit string literal> and <hex string literal> with escaped quotes and an invalid digit
+SELECT B\'102\', x FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^ meta.statement.select.sql meta.string.sql
+--             ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                       ^ - meta.statement
+--     ^ storage.type.string.sql
+--          ^ invalid.illegal.not-a-bit.sql
+--           ^^ punctuation.definition.string.end.sql
+--                 ^^^^ keyword.other.sql
+SELECT X\'1g\', x FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^ meta.statement.select.sql meta.string.sql
+--            ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                      ^ - meta.statement
+--     ^ storage.type.string.sql
+--         ^ invalid.illegal.not-a-hex-digit.sql
+--          ^^ punctuation.definition.string.end.sql
+--                ^^^^ keyword.other.sql
+
 -- <quote symbol> with escaped quotes
 SELECT \'it\'\'s\' FROM t;
 -- <- meta.statement.select.sql - meta.string

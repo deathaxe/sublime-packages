@@ -6827,7 +6827,8 @@ contexts:
     - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - include: string-prototype
-    - match: '[^01\s'']+'
+    # (no class, which takes the backslash of a host's escaped quote)
+    - match: (?:(?!{{single_quote}})[^01\s])+
       scope: invalid.illegal.not-a-bit.psql
     - include: literal-backslashes
 
