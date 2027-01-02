@@ -1876,3 +1876,12 @@ ALTER TABLE t DROP PERIOD FOR /* c */ {{ p }};
 --                                    ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
 --                                           ^ - meta.statement - meta.table - meta.interpolation
 --                                    ^^^^^^^ meta.other-name.sql
+
+-- ALTER PROPERTY GRAPH g ALTER VERTEX TABLE v DROP LABEL <placeholder>; (comment before the name)
+ALTER PROPERTY GRAPH g ALTER VERTEX TABLE v DROP LABEL /* c */ {{ l }};
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql - meta.interpolation
+--                                                             ^^^^^^^ meta.statement.alter.sql meta.graph.sql meta.interpolation.test
+--                                                                    ^ - meta.statement - meta.graph - meta.interpolation
+--                                                             ^^^^^^^ meta.label-name.sql

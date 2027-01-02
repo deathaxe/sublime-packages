@@ -338,6 +338,15 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-graph-label-name:
+    # <label name> ::= <identifier> (of an existing label)
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-qualified-name
+    - match: '{{identifier_begin}}'
+      set: [label-name-meta, single-identifier]
+    - include: else-pop
+
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   inside-create-schema-statement:
@@ -537,11 +546,24 @@ contexts:
 
   inside-alter-property-graph-statement:
     - include: graph-element-labels-and-properties
+    # (ADD LABEL declares its name, ALTER | DROP LABEL refer to one)
+    - match: \b(?i:add)\b
+      scope: keyword.other.verb.sql
+      push: inside-alter-property-graph-add-action
     # (ALTER | DROP <object type> start a new statement)
-    - match: \b(?i:add|alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
+    - match: \b(?i:alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.verb.sql
       push: inside-alter-property-graph-action
     - include: inside-alter-common-statement
+
+  inside-alter-property-graph-add-action:
+    # <alter property graph add action> ::= LABEL <label name> [ <element table properties> ]
+    #   | <alter property graph action>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
+    - match: \b(?i:label)\b
+      scope: keyword.other.noun.sql
+      set: maybe-label-definition-name
+    - include: inside-alter-property-graph-action
 
   inside-alter-property-graph-action:
     # <alter property graph action> ::= ADD { <vertex tables clause> | <edge tables clause> }
@@ -567,7 +589,7 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
-        - maybe-label-definition-name
+        - maybe-graph-label-name
     - match: \b(?i:properties)\b
       scope: keyword.other.noun.sql
       set:

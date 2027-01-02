@@ -1994,7 +1994,7 @@ ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (e
 --                                        ^^^^^^ meta.table-name.sql
 --                                               ^^^^^ keyword.other.verb.sql
 --                                                     ^^^^^ keyword.other.noun.sql
---                                                           ^ entity.name.label.sql
+--                                                           ^ meta.label-name.sql
 --                                                             ^^^ keyword.other.verb.sql
 --                                                                 ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                            ^ punctuation.section.group.begin.sql
@@ -2113,7 +2113,7 @@ ALTER PROPERTY GRAPH g ALTER NODE TABLE person DROP LABEL p CASCADE;
 --                                      ^^^^^^ meta.table-name.sql
 --                                             ^^^^ keyword.other.verb.sql
 --                                                  ^^^^^ keyword.other.noun.sql
---                                                        ^ entity.name.label.sql
+--                                                        ^ meta.label-name.sql
 --                                                          ^^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
@@ -2136,7 +2136,7 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --                                              ^^^^^ meta.table-name.sql
 --                                                    ^^^^^ keyword.other.verb.sql
 --                                                          ^^^^^ keyword.other.noun.sql
---                                                                ^ entity.name.label.sql
+--                                                                ^ meta.label-name.sql
 --                                                                  ^^^^ keyword.other.verb.sql
 --                                                                       ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                                  ^ punctuation.section.group.begin.sql
@@ -2144,6 +2144,65 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --                                                                                        ^ punctuation.section.group.end.sql
 --                                                                                          ^^^^^^^^ keyword.other.sql
 --                                                                                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER PROPERTY GRAPH <property graph name> ALTER VERTEX TABLE <element table alias> DROP LABEL (incomplete)
+ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person DROP LABEL;
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--                                                         ^ - meta.statement - meta.graph
+--                                                    ^^^^^ keyword.other.noun.sql
+--                                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER PROPERTY GRAPH <property graph name> ALTER EDGE TABLE <element table alias> ADD LABEL (incomplete)
+ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows ADD LABEL;
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--                                                     ^ - meta.statement - meta.graph
+--                                            ^^^ keyword.other.verb.sql
+--                                                ^^^^^ keyword.other.noun.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER PROPERTY GRAPH <property graph name> ALTER EDGE TABLE <element table alias> DROP LABEL <quoted label name> CASCADE
+ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows DROP LABEL "k" CASCADE;
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--                                                                  ^ - meta.statement - meta.graph
+--                                                 ^^^^^ keyword.other.noun.sql
+--                                                        ^ meta.label-name.sql
+--                                                           ^^^^^^^ keyword.other.sql
+
+-- ALTER PROPERTY GRAPH <property graph name> ALTER VERTEX TABLE <element table alias> DROP LABEL <comment> <label name>
+ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person DROP LABEL /* c */ l RESTRICT;
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--                                                                            ^ - meta.statement - meta.graph
+--                                                    ^^^^^ keyword.other.noun.sql
+--                                                                  ^ meta.label-name.sql
+--                                                                    ^^^^^^^^ keyword.other.sql
+
+-- ALTER PROPERTY GRAPH <property graph name> ALTER VERTEX TABLE <element table alias> DROP LABEL <reserved word>
+ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person DROP LABEL primary;
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--                                                                 ^ - meta.statement - meta.graph
+--                                                    ^^^^^ keyword.other.noun.sql
+--                                                          ^^^^^^^ keyword.other.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER PROPERTY GRAPH <property graph name> ALTER VERTEX TABLE <element table alias> DROP LABEL (label name in brackets, invalid)
+ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person DROP LABEL (p);
+-- <- meta.statement.alter.sql - meta.graph
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql - meta.group
+--                                                          ^^^ meta.group.sql - meta.statement - meta.graph
+--                                                             ^ - meta.statement - meta.group
+--                                                    ^^^^^ keyword.other.noun.sql
+--                                                           ^ - meta.label-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER ROLE statements
