@@ -1,0 +1,197 @@
+-- SYNTAX TEST "Packages/SQL/MySQL/tests/test_embed_sql_escapes.sublime-syntax"
+
+-- The host writes an SQL backslash as two characters, none of which a rule may
+-- take alone: the host syntax flags that as invalid.
+
+-- # comment
+SELECT 1; # a \\ b
+-- <- meta.statement.select.sql - invalid
+--^^^^^^ meta.statement.select.sql
+--      ^^^^^^^^^^ - meta.statement
+--            ^^ comment.line.number-sign
+--^^^^^^^^^^^^^^^^ - invalid
+
+-- <delimited identifier> in backticks
+SELECT `a\\ b`;
+-- <- meta.statement.select.sql - invalid
+--^^^^^^^^^^^^ meta.statement.select.sql
+--            ^ - meta.statement
+--       ^^ variable.name.column
+--^^^^^^^^^^^^^ - invalid
+
+-- <string literal> as <column name>
+SELECT a AS \'b\\
+-- <- meta.statement.select.sql - invalid
+--^^^^^^^^^^^^^^^ meta.statement.select.sql
+--             ^^ variable.name.column
+--^^^^^^^^^^^^^^^ - invalid
+c\';
+-- <- meta.statement.select.sql
+--^ meta.statement.select.sql
+-- ^ - meta.statement
+
+-- <statement label> in backticks
+CREATE PROCEDURE p() BEGIN <<`a\\ b`>> LOOP END LOOP; END;
+-- <- meta.statement.create.sql - meta.function - invalid
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--                                     ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
+--                                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--                                                       ^ - meta.statement - meta.block - meta.function.body
+--                             ^^ entity.name.label
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <double quoted string>
+SELECT \"x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^ meta.statement.select.sql meta.string.sql
+--^^^^^^^^^^ - invalid
+y\";
+-- <- meta.statement.select.sql meta.string.sql
+--^ meta.statement.select.sql meta.string.sql
+-- ^ - meta.statement - meta.string
+
+-- <JSON path>
+SELECT a->\'$.x\\ \';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^ meta.statement.select.sql - meta.string
+--        ^^^^^^^^^^ meta.statement.select.sql meta.string.mysql
+--                  ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- quoted literal within a double escaped regular expression
+SELECT a REGEXP \'\\\\Qx\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--                     ^^^ meta.statement.select.sql meta.string.regexp.sql meta.literal.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y\\\\E\';
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.literal.regexp.sql
+--^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--      ^ - meta.statement - meta.string
+
+-- double quoted regular expression
+SELECT a REGEXP \"x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--^^^^^^^^^^^^^^^^^^^ - invalid
+y\";
+-- <- meta.statement.select.sql meta.string.regexp.sql
+--^ meta.statement.select.sql meta.string.regexp.sql
+-- ^ - meta.statement - meta.string
+
+-- double quoted group
+SELECT a REGEXP \"(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^ - invalid
+y)\";
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- double quoted set
+SELECT a REGEXP \"[x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^ - invalid
+y]\";
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--  ^ - meta.statement - meta.string
+
+-- double quoted quoted literal
+SELECT a REGEXP \"\\\\Qx\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--                     ^^^ meta.statement.select.sql meta.string.regexp.sql meta.literal.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y\\\\E\";
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.literal.regexp.sql
+--^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.literal.regexp
+--      ^ - meta.statement - meta.string
+
+-- double quoted expanded regular expression
+SELECT a REGEXP \"(?x)x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                    ^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y\";
+-- <- meta.statement.select.sql meta.string.regexp.sql
+--^ meta.statement.select.sql meta.string.regexp.sql
+-- ^ - meta.statement - meta.string
+
+-- double quoted expanded group
+SELECT a REGEXP \"(?x)(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y)\";
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- double quoted match type
+SELECT REGEXP_LIKE(a, \'x\', \"i\\ \");
+-- <- meta.statement.select.sql - meta.function-call.identifier - invalid
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                           ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^ - meta.statement - meta.group - meta.function-call.arguments
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- expanded regular expression
+SELECT a REGEXP \'(?x)x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                    ^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y\';
+-- <- meta.statement.select.sql meta.string.regexp.sql
+--^ meta.statement.select.sql meta.string.regexp.sql
+-- ^ - meta.statement - meta.string
+
+-- expanded regular expression group
+SELECT a REGEXP \'(?x)(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y)\';
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- escaped characters within regular expressions
+
+-- <escaped character>
+SELECT a REGEXP \'\\\\c\\y\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                          ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid

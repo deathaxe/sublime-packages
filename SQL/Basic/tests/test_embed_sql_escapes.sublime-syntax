@@ -9,6 +9,27 @@ hidden: true
 
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
+# the host reads escapes within SQL names, literals and comments, too
+contexts:
+
+  comment-prototype:
+    - meta_prepend: true
+    - include: split-backslashes
+
+  identifier-prototype:
+    - meta_prepend: true
+    - include: split-backslashes
+
+  string-prototype:
+    - meta_prepend: true
+    - include: split-backslashes
+
+  split-backslashes:
+    # it writes an SQL backslash as two characters: a single one met here means
+    # that a rule has consumed the other half only
+    - match: \\(?![\\"'`])
+      scope: invalid.illegal.split-backslash.sql
+
 variables:
   double_quote: \\"
   single_quote: \\'

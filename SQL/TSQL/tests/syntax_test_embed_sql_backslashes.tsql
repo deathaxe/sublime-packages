@@ -1,0 +1,87 @@
+-- SYNTAX TEST "Packages/SQL/TSQL/tests/test_embed_sql_escapes.sublime-syntax"
+
+-- The host writes an SQL backslash as two characters, none of which a rule may
+-- take alone: the host syntax flags that as invalid.
+
+-- <delimited identifier> in brackets
+SELECT [a\\ b];
+-- <- meta.statement.select.sql - invalid
+--^^^^^^^^^^^^ meta.statement.select.sql
+--            ^ - meta.statement
+--       ^^ variable.name.column
+--^^^^^^^^^^^^^ - invalid
+
+-- <event session option value>
+ALTER DATABASE d SET a = [x\\ y];
+-- <- meta.statement.alter.sql - meta.schema - invalid
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                              ^ - meta.statement - meta.schema
+--                         ^^ constant.other
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <event session option value> in quotes
+ALTER DATABASE d SET a = \"x\\ y\";
+-- <- meta.statement.alter.sql - meta.schema - invalid
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                ^ - meta.statement - meta.schema
+--                          ^^ constant.other
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <like predicate>
+SELECT a WHERE b LIKE \'x\\ y\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                    ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                             ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <like predicate> set
+SELECT a WHERE b LIKE \'[x\\ y]\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                    ^^ meta.statement.select.sql meta.string.like.sql - meta.set.like
+--                      ^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.set.like.sql
+--                             ^^ meta.statement.select.sql meta.string.like.sql - meta.set.like
+--                               ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- quoted literal within a regular expression
+SELECT REGEXP_LIKE(a, \'\\Qx\\ y\\E\');
+-- <- meta.statement.select.sql - meta.function-call.identifier - invalid
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.literal.regexp.sql
+--                              ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.literal.regexp
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^ - meta.statement - meta.group - meta.function-call.arguments
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- escaped characters within regular expressions
+
+-- <escaped character>
+SELECT REGEXP_LIKE(a, \'x\\\\y\');
+-- <- meta.statement.select.sql - meta.function-call.identifier - invalid
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                               ^ - meta.statement - meta.group - meta.function-call.arguments
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <escaped character>
+SELECT REGEXP_LIKE(a, \'[x\\\\y]\');
+-- <- meta.statement.select.sql - meta.function-call.identifier - invalid
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.set.regexp
+--                      ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.set.regexp.sql
+--                              ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.set.regexp
+--                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                 ^ - meta.statement - meta.group - meta.function-call.arguments
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid

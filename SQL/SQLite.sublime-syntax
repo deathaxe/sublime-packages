@@ -708,6 +708,7 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: sqlite-glob-wildcards
+    - include: literal-backslashes
 
   sqlite-glob-wildcards:
     # * ? [...] [^...]

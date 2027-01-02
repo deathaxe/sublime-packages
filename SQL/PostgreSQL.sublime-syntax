@@ -5759,6 +5759,7 @@ contexts:
     - match: '{{pgsql_like_dollar_string_custom_escape_character}}.'
       scope: constant.character.escape.sql
     - include: like-wildcards
+    - include: literal-backslashes
 
   pgsql-like-custom-escape-escape-strings:
     # see like-custom-escape-strings
@@ -5869,6 +5870,7 @@ contexts:
       pop: 1
     - include: string-prototype
     - include: like-wildcards
+    - include: literal-backslashes
 
   pgsql-like-escape-strings:
     # <like predicate> with an <escape string constant> as <pattern>
@@ -5896,6 +5898,7 @@ contexts:
     - include: string-prototype
     - include: pgsql-escape-sequences
     - include: like-wildcards
+    - include: literal-backslashes
 
   pgsql-like-quantifiers:
     # <array comparison> ::= <expression> <operator> { ANY | SOME | ALL } ( <expression> )
@@ -5943,6 +5946,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       push: pgsql-inside-like-array-quoted-element
     - include: like-wildcards
+    - include: literal-backslashes
 
   pgsql-inside-like-array-quoted-element:
     - meta_include_prototype: false
@@ -5953,6 +5957,7 @@ contexts:
     - include: string-prototype
     - include: pgsql-like-array-string-escapes
     - include: like-wildcards
+    - include: literal-backslashes
 
   pgsql-like-array-string-escapes:
     # the array literal reads \\ as the backslash of the <pattern>, and \% as the wildcard
@@ -6084,6 +6089,7 @@ contexts:
         2: keyword.operator.logical.regexp.sql
       push: pgsql-inside-similar-dollar-string-set-custom-escape
     - include: similar-regexp-content
+    - include: literal-backslashes
 
   pgsql-inside-similar-dollar-string-group-custom-escape:
     - meta_include_prototype: false
@@ -6211,6 +6217,7 @@ contexts:
         2: keyword.operator.logical.regexp.sql
       push: pgsql-inside-similar-dollar-string-set
     - include: similar-regexp-content
+    - include: literal-backslashes
 
   pgsql-inside-similar-dollar-string-group:
     - meta_include_prototype: false
@@ -6226,6 +6233,7 @@ contexts:
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
     - include: regexp-set-content
+    - include: literal-backslashes
 
   pgsql-inside-similar-escape-string:
     # (escapes of the string literal only)
@@ -6289,6 +6297,7 @@ contexts:
       pop: 1
     - include: string-prototype
     - include: pgsql-similar-dollar-string-backslash-escape-content
+    - include: literal-backslashes
 
   pgsql-similar-dollar-string-backslash-escape-content:
     - match: '{{backslash}}{{double_quote}}'
@@ -6308,6 +6317,7 @@ contexts:
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
     - include: pgsql-similar-dollar-string-backslash-escape-content
+    - include: literal-backslashes
 
   pgsql-similar-escape-strings:
     # <similar predicate> with an <escape string constant> as <pattern>
@@ -6576,6 +6586,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: pgsql-expanded-regexp-content
+    - include: literal-backslashes
 
   pgsql-expanded-regexp-content:
     - include: regexp-comments
@@ -6593,6 +6604,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: pgsql-expanded-regexp-content
+    - include: literal-backslashes
 
   pgsql-regexp-literal:
     # ***= or option q: no character is special
@@ -6602,6 +6614,7 @@ contexts:
     - meta_include_prototype: false
     - include: pop-before-pattern-end
     - include: string-prototype
+    - include: literal-backslashes
 
   pgsql-regexp-dollar-string:
     # <regular expression> given as <dollar-quoted string constant>
@@ -6618,6 +6631,7 @@ contexts:
       pop: 1
     - include: string-prototype
     - include: pgsql-regexp-dollar-string-content
+    - include: literal-backslashes
 
   pgsql-maybe-dollar-string-regexp-prefix:
     # see <regular expression>
@@ -6634,6 +6648,7 @@ contexts:
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
     - include: pgsql-dollar-string-expanded-regexp-content
+    - include: literal-backslashes
 
   pgsql-dollar-string-expanded-regexp-content:
     - match: \#
@@ -6653,6 +6668,7 @@ contexts:
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
     - include: pgsql-dollar-string-expanded-regexp-content
+    - include: literal-backslashes
 
   pgsql-inside-dollar-string-regexp-comment:
     - meta_include_prototype: false
@@ -6661,6 +6677,7 @@ contexts:
       pop: 1
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
+    - include: literal-backslashes
 
   pgsql-regexp-dollar-string-content:
     - include: pgsql-dollar-string-pattern-escapes
@@ -6679,6 +6696,7 @@ contexts:
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
     - include: pgsql-regexp-dollar-string-content
+    - include: literal-backslashes
 
   pgsql-regexp-dollar-string-sets:
     - match: (\[)(\^)?\]?
@@ -6696,6 +6714,7 @@ contexts:
     - include: pgsql-dollar-string-pattern-escapes
     - include: regexp-set-escapes
     - include: regexp-set-content
+    - include: literal-backslashes
 
   pgsql-dollar-string-pattern-escapes:
     # (the backslash never escapes the quote which ends the string; ' is no quote)
@@ -6706,6 +6725,7 @@ contexts:
     - meta_include_prototype: false
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
+    - include: literal-backslashes
 
   pgsql-pop-before-dollar-quote:
     # groups and sets of a pattern end with the string constant, at the latest
@@ -6733,6 +6753,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: pgsql-escape-sequences
+    - include: literal-backslashes
 
   pgsql-regexp-directors:
     # (before options)
@@ -6808,6 +6829,7 @@ contexts:
     - include: string-prototype
     - match: '[^01\s'']+'
       scope: invalid.illegal.not-a-bit.psql
+    - include: literal-backslashes
 
   pgsql-single-quoted-bytea-strings:
     # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
@@ -6832,6 +6854,7 @@ contexts:
     - include: pgsql-octal-escapes
     - match: '{{backslash}}x\h{8}'
       scope: constant.character.escape.sql
+    - include: literal-backslashes
 
   pgsql-single-quoted-escape-strings:
     # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
@@ -6863,6 +6886,7 @@ contexts:
     - include: single-quoted-string-end
     - include: string-prototype
     - include: pgsql-escape-sequences
+    - include: literal-backslashes
 
   pgsql-escape-sequences:
     # see <backslash escape sequence>
@@ -6956,7 +6980,8 @@ variables:
   # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-ESCAPE-SEQUENCES
   regexp_anchor_escapes: '[AmMyYZ]'
   regexp_character_escapes: |-
-    (?x: [0-7]{1,3} | c[^'\n] | u\h{4} | U\h{8} | x\h+ | [^'\n] )
+    (?x: [0-7]{1,3} | c (?: {{backslash}} | [^\\'\n] ) | u\h{4} | U\h{8} | x\h+
+    | {{backslash}} | [^\\'\n] )
   regexp_class_escapes: '[dswDSW]'
   # see pgsql-maybe-regexp-prefix
   regexp_flags: '[bcegimnpqstwx]'

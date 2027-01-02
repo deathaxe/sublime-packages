@@ -9709,6 +9709,7 @@ contexts:
       scope: punctuation.definition.constant.end.sql
       pop: 1
     - include: identifier-prototype
+    - include: literal-backslashes
 
   tsql-inside-double-quoted-option-value:
     - meta_include_prototype: false
@@ -9719,6 +9720,7 @@ contexts:
       scope: punctuation.definition.constant.end.sql
       pop: 1
     - include: identifier-prototype
+    - include: literal-backslashes
 
   tsql-maybe-option-value-accessor:
     - match: \.
@@ -10082,6 +10084,7 @@ contexts:
     # (the string ends the set if a placeholder holds the only ']')
     - include: pop-before-pattern-end
     - include: string-prototype
+    - include: literal-backslashes
 
   maybe-pattern-concatenation:
     # see <concatenation>; + concatenates strings, too
@@ -10564,7 +10567,7 @@ variables:
   regexp_anchor_escapes: '[AzbB]'
   regexp_backref_escapes: (?!x)x
   regexp_character_escapes: |-
-    (?x: 0[0-7]* | x\h{2} | x\{\h+\} | [^'\n] )
+    (?x: 0[0-7]* | x\h{2} | x\{\h+\} | {{backslash}} | [^\\'\n] )
   regexp_class_escapes: |-
     (?x: [dswDSW] | [pP] (?: \{\^?\w+\} | [A-Z] ) )
   regexp_flags: '[cims]'

@@ -1,0 +1,270 @@
+-- SYNTAX TEST "Packages/SQL/PostgreSQL/tests/test_embed_sql_escapes.sublime-syntax"
+
+-- The host writes an SQL backslash as two characters, none of which a rule may
+-- take alone: the host syntax flags that as invalid.
+
+-- <statement label>
+DO $$ BEGIN <<\"a\\ b\">> NULL; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                                 ^^^ meta.statement.do.sql meta.block.psql
+--                                    ^ - meta.statement - meta.block
+--               ^^ entity.name.label
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <dollar-quoted string constant>
+SELECT $$a \\ b$$;
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--               ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^ - invalid
+
+-- <bytea hex constant>
+SELECT \'\\\\x0A\\ \'::bytea;
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                   ^^^^^^^ meta.statement.select.sql - meta.string
+--                          ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <like predicate> dollar-quoted
+SELECT a LIKE $$x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^ meta.statement.select.sql meta.string.like.sql
+--^^^^^^^^^^^^^^^^^ - invalid
+y$$;
+-- <- meta.statement.select.sql meta.string.like.sql
+--^ meta.statement.select.sql meta.string.like.sql
+-- ^ - meta.statement - meta.string
+
+-- <like predicate> dollar-quoted with a guessed ESCAPE
+SELECT a LIKE $$x!_\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--^^^^^^^^^^^^^^^^^^^ - invalid
+y$$ ESCAPE \'!\';
+-- <- meta.statement.select.sql meta.string.like.sql
+--^ meta.statement.select.sql meta.string.like.sql
+-- ^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^ meta.statement.select.sql meta.string.escape.sql
+--              ^ - meta.statement - meta.string
+
+-- <like predicate> ANY array
+SELECT a LIKE ANY (\'{x\\
+-- <- meta.statement.select.sql - meta.group - invalid
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                 ^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y}\');
+-- <- meta.statement.select.sql meta.group.sql meta.string.like.sql
+--^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--  ^ meta.statement.select.sql meta.group.sql - meta.string
+--   ^ - meta.statement - meta.group
+
+-- <like predicate> ANY array quoted element
+SELECT a LIKE ANY (\'{\"x\\
+-- <- meta.statement.select.sql - meta.group - invalid
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                 ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y\"}\');
+-- <- meta.statement.select.sql meta.group.sql meta.string.like.sql
+--^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--    ^ meta.statement.select.sql meta.group.sql - meta.string
+--     ^ - meta.statement - meta.group
+
+-- <similar predicate> dollar-quoted with a guessed ESCAPE
+SELECT a SIMILAR TO $$x!_\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                  ^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y$$ ESCAPE \'!\';
+-- <- meta.statement.select.sql meta.string.like.sql
+--^ meta.statement.select.sql meta.string.like.sql
+-- ^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^ meta.statement.select.sql meta.string.escape.sql
+--              ^ - meta.statement - meta.string
+
+-- <similar predicate> dollar-quoted escape
+SELECT a SIMILAR TO $$x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                  ^^^^^ meta.statement.select.sql meta.string.like.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y$$;
+-- <- meta.statement.select.sql meta.string.like.sql
+--^ meta.statement.select.sql meta.string.like.sql
+-- ^ - meta.statement - meta.string
+
+-- <similar predicate> dollar-quoted group escape
+SELECT a SIMILAR TO $$(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                  ^^ meta.statement.select.sql meta.string.like.sql - meta.group.regexp
+--                    ^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+y)$$;
+-- <- meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.like.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- <regex like predicate> flags
+SELECT REGEXP_LIKE(a, \'x\', \'i\\ \');
+-- <- meta.statement.select.sql - meta.function-call.identifier - invalid
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                           ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^ - meta.statement - meta.group - meta.function-call.arguments
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- ***= literal
+SELECT a ~ \'***=x\\ y\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                      ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- expanded regular expression
+SELECT a ~ \'(?x)x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--               ^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^ - invalid
+y\';
+-- <- meta.statement.select.sql meta.string.regexp.sql
+--^ meta.statement.select.sql meta.string.regexp.sql
+-- ^ - meta.statement - meta.string
+
+-- expanded regular expression group
+SELECT a ~ \'(?x)(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^^^^^ - invalid
+y)\';
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- dollar-quoted regular expression
+SELECT a ~ $$x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--^^^^^^^^^^^^^^ - invalid
+y$$;
+-- <- meta.statement.select.sql meta.string.regexp.sql
+--^ meta.statement.select.sql meta.string.regexp.sql
+-- ^ - meta.statement - meta.string
+
+-- dollar-quoted group
+SELECT a ~ $$(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^ - invalid
+y)$$;
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- dollar-quoted set
+SELECT a ~ $$[x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--           ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--^^^^^^^^^^^^^^^ - invalid
+y]$$;
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--  ^ - meta.statement - meta.string
+
+-- dollar-quoted ***= literal
+SELECT a ~ $$***=x\\ y$$;
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                      ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- dollar-quoted expanded regular expression
+SELECT a ~ $$(?x)x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--               ^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^ - invalid
+y$$;
+-- <- meta.statement.select.sql meta.string.regexp.sql
+--^ meta.statement.select.sql meta.string.regexp.sql
+-- ^ - meta.statement - meta.string
+
+-- dollar-quoted expanded group
+SELECT a ~ $$(?x)(x\\
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^^^^^^^^^^^^^^^^^^ - invalid
+y)$$;
+-- <- meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--  ^ - meta.statement - meta.string
+
+-- dollar-quoted expanded comment
+SELECT a ~ $$(?x)x #y\\ z$$;
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--               ^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                         ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- escaped characters within regular expressions
+
+-- <escaped character>
+SELECT a ~ \'x\\\\y\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                   ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <escaped character>
+SELECT a ~ \'[x\\\\y]\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--           ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--                   ^^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                     ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^ - invalid
+
+-- <escaped character>
+SELECT a ~ \'\\c\\y\';
+-- <- meta.statement.select.sql - meta.string - invalid
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                   ^ - meta.statement - meta.string
+--^^^^^^^^^^^^^^^^^^^^ - invalid

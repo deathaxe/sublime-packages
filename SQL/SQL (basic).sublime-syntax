@@ -115,6 +115,7 @@ contexts:
     - include: block-comment-end
     - include: comment-prototype
     - include: merge-conflict-markers
+    - include: literal-backslashes
 
   inside-comment-docblock:
     - meta_scope: comment.block.documentation.sql
@@ -124,6 +125,7 @@ contexts:
         1: punctuation.definition.comment.sql
     - include: comment-prototype
     - include: merge-conflict-markers
+    - include: literal-backslashes
 
   block-comment-end:
     - match: \*+/
@@ -139,6 +141,7 @@ contexts:
     - meta_scope: comment.line.double-dash.sql
     - include: pop-at-end-of-line
     - include: comment-prototype
+    - include: literal-backslashes
 
   comment-prototype: []
 
@@ -3237,6 +3240,7 @@ contexts:
     - match: (?:{{double_quote}}){2}
     - match: '{{double_quote}}'
       pop: 1
+    - include: literal-backslashes
 
   statement-label-name-meta:
     - meta_include_prototype: false
@@ -9419,9 +9423,9 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: like-backslash-escapes
-    - include: inside-like-single-quoted-string
-    # (after the include, so that the string escape \' of dialects wins)
+    # before the string content, whose literal-backslashes would take it
     - include: like-backslash-escape-before-quote-symbol
+    - include: inside-like-single-quoted-string
 
   like-backslash-escape-before-quote-symbol:
     # before ' ' only the escape character: the quote symbol follows
@@ -9626,6 +9630,7 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: like-wildcards
+    - include: literal-backslashes
 
   like-pattern-prefixes:
     # LIKE N'a%' (see <national character string literal>)
@@ -9659,6 +9664,7 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: like-wildcards
+    - include: literal-backslashes
 
   like-wildcards:
     # <like predicate> wildcards
@@ -10168,6 +10174,7 @@ contexts:
     - include: string-prototype
     - include: string-escapes
     - include: similar-regexp-content
+    - include: literal-backslashes
 
   similar-regexp-content:
     # <regular expression> ::= <regular term>
@@ -10199,6 +10206,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: similar-regexp-content
+    - include: literal-backslashes
 
   regexp-group-end:
     - match: \)
@@ -10222,6 +10230,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: regexp-set-content
+    - include: literal-backslashes
 
   similar-backslash-escapes:
     - include: like-backslash-escapes
@@ -11313,6 +11322,7 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+    - include: literal-backslashes
 
   namespace-qualified-identifier:
     # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
@@ -11408,6 +11418,7 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+    - include: literal-backslashes
 
   bracket-quoted-identifier-part:
     # used by T-SQL and SQLite
@@ -11426,6 +11437,7 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+    - include: literal-backslashes
 
   double-quoted-identifier-part:
     - match: '{{double_quote}}'
@@ -11539,6 +11551,7 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+    - include: literal-backslashes
 
   unquoted-identifier-part:
     - match: (?=\S)
@@ -11803,6 +11816,7 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: regexp-escape-string-content
+    - include: literal-backslashes
 
   regexp-escape-string-content:
     # used by MySQL and PostgreSQL
@@ -11824,6 +11838,7 @@ contexts:
     # (before the end of the pattern, which reads \\ as a string escape)
     - include: regexp-escape-string-content
     - include: pop-before-pattern-end
+    - include: literal-backslashes
 
   regexp-double-backslash-escapes:
     # used by MySQL and PostgreSQL
@@ -11846,6 +11861,7 @@ contexts:
       pop: 1
     - include: string-prototype
     - include: pop-before-pattern-end
+    - include: literal-backslashes
 
   regexp-escape-string-sets:
     - match: (\[)(\^)?\]?
@@ -11881,6 +11897,7 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: regexp-flags
+    - include: literal-backslashes
 
   regexp-flags:
     - match: '{{regexp_flags}}'
@@ -11950,6 +11967,7 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: regexp-content
+    - include: literal-backslashes
 
   maybe-adjacent-regexp-string:
     # 'x+' 'y+' (see maybe-adjacent-pattern-string)
@@ -11970,6 +11988,7 @@ contexts:
       pop: 1
     - include: pop-before-pattern-end
     - include: string-prototype
+    - include: literal-backslashes
 
   regexp-prefix:
     # the leading options of a regular expression, e.g. (?x) (chosen by a lookahead)
@@ -11986,6 +12005,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: regexp-content
+    - include: literal-backslashes
 
   regexp-content:
     # what the regular expressions of dialects and functions have in common
@@ -12025,6 +12045,7 @@ contexts:
       pop: 1
     - include: string-prototype
     - include: pop-before-pattern-end
+    - include: literal-backslashes
 
   regexp-groups:
     - match: \(
@@ -12065,6 +12086,7 @@ contexts:
     - include: regexp-set-subtractions
     - include: regexp-set-content
     - include: regexp-set-escapes
+    - include: literal-backslashes
 
   regexp-set-content:
     # see <character enumeration>
@@ -12172,6 +12194,7 @@ contexts:
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
+    - include: literal-backslashes
 
   single-quoted-charset-strings:
     # <character string literal> ::= [ <introducer> <character set name> ]
@@ -12218,6 +12241,7 @@ contexts:
     - include: string-prototype
     - match: '[^\h\s'']+'
       scope: invalid.illegal.not-a-hex-digit.sql
+    - include: literal-backslashes
 
   single-quoted-national-strings:
     # <national character string literal> ::=
@@ -12420,6 +12444,7 @@ contexts:
     - include: single-quoted-string-end
     - include: string-prototype
     - include: string-escapes
+    - include: literal-backslashes
 
   single-quoted-string-end:
     - match: '{{single_quote}}'
@@ -12439,6 +12464,13 @@ contexts:
   string-prototype:
     # literals span lines, so a conflict may be inside of one
     - include: merge-conflict-markers
+
+  literal-backslashes:
+    # a backslash no rule before has consumed. A host escaping backslashes writes
+    # one as two characters, which must not be split: it reads the second one as
+    # the begin of its own escape sequence.
+    # Last in every context with quoted or commented content and a host hook.
+    - match: '{{backslash}}'
 
   maybe-unicode-escape-specifier:
     # <Unicode escape specifier> ::= [ UESCAPE ' <Unicode escape character> ' ]
@@ -13035,7 +13067,7 @@ variables:
   # https://www.w3.org/TR/xpath-functions-31/#regex-syntax
   regexp_anchor_escapes: (?!x)x
   regexp_backref_escapes: '[1-9]\d*'
-  regexp_character_escapes: '[^''\n]'
+  regexp_character_escapes: '(?:{{backslash}}|[^\\''\n])'
   regexp_class_escapes: |-
     (?x: [pP]\{[\w-]+\} | [sSiIcCdDwW] )
   regexp_flags: '[imqsx]'
