@@ -3197,7 +3197,6 @@ contexts:
 
   maybe-statement-label-end:
     - meta_include_prototype: false
-    - meta_scope: entity.name.label.sql
     - include: comments
     - include: identifier-prototype
     - match: '>>'
@@ -3211,9 +3210,9 @@ contexts:
     - include: comments
     - include: never-variable-name
     - match: '{{double_quote}}'
-      set: inside-double-quoted-label-name
+      set: [statement-label-name-meta, inside-double-quoted-label-name]
     - match: '{{identifier_begin}}'
-      set: inside-unquoted-identifier-part
+      set: [statement-label-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
 
   inside-double-quoted-label-name:
@@ -3222,6 +3221,11 @@ contexts:
     - match: (?:{{double_quote}}){2}
     - match: '{{double_quote}}'
       pop: 1
+
+  statement-label-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.label.sql
+    - include: immediately-pop
 
   maybe-after-atomic-keyword:
     # hook for the options of dialect atomic blocks

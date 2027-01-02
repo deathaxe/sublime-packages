@@ -27453,9 +27453,9 @@ BEGIN NOT ATOMIC
   <<lbl>>
 -- <- meta.block.sql - meta.statement
 -- ^^^^^^ meta.block.sql - meta.statement
--- ^ entity.name.label.sql punctuation.definition.label.begin.sql
+-- ^ punctuation.definition.label.begin.sql - entity.name
 --  ^^^ entity.name.label.sql
---     ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--     ^^ punctuation.definition.label.end.sql - entity.name
   LOOP
 -- <- meta.block.sql - meta.statement
 -- ^^^ meta.block.sql meta.statement.loop.sql
@@ -27479,13 +27479,13 @@ BEGIN NOT ATOMIC
   <<"a""b">> NULL;
 -- <- meta.block.sql - meta.statement
 -- ^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
--- ^ entity.name.label.sql punctuation.definition.label.begin.sql
---        ^^ entity.name.label.sql punctuation.definition.label.end.sql
+-- ^ punctuation.definition.label.begin.sql - entity.name
+--        ^^ punctuation.definition.label.end.sql - entity.name
   <<`a``b`>> NULL;
 -- <- meta.block.sql - meta.statement
 -- ^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
--- ^ entity.name.label.sql punctuation.definition.label.begin.sql
---        ^^ entity.name.label.sql punctuation.definition.label.end.sql
+-- ^ punctuation.definition.label.begin.sql - entity.name
+--        ^^ punctuation.definition.label.end.sql - entity.name
 END;
 -- <- meta.block.sql - meta.statement
 -- ^ - meta.statement - meta.block

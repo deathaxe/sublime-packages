@@ -911,10 +911,10 @@ DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END 
 --                                                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
 --                                                                             ^^^ meta.statement.do.sql meta.block.psql
 --                                                                                ^ - meta.statement - meta.block
---          ^^^^^^^^^ entity.name.label.sql
+--            ^^^^^ entity.name.label.sql
 --              ^^^ constant.other.placeholder.test
 --                    ^^^^ keyword.control.loop.begin.sql - entity
---                                         ^^^^^^^^^^^ entity.name.label.sql
+--                                           ^^^^^^^ entity.name.label.sql
 --                                              ^^^ constant.other.placeholder.test
 --                                                     ^^^^ keyword.control.loop.begin.sql - entity
 
@@ -950,8 +950,8 @@ DO $$ << a {x} /* c */ >> BEGIN END; $$;
 --                        ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
 --                                 ^^^^ meta.statement.do.sql meta.block.psql
 --                                     ^ - meta.statement - meta.block
---         ^^^ entity.name.label.sql
---                     ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--         ^^^ - entity.name
+--                     ^^ punctuation.definition.label.end.sql - entity.name
 
 -- an output beginning a <label name>
 DO $$ <<{a}_b>> BEGIN END; $$;
@@ -963,4 +963,4 @@ DO $$ <<{a}_b>> BEGIN END; $$;
 --                           ^ - meta.statement - meta.block
 --      ^^^ entity.name.label.sql
 --         ^^ entity.name.label.sql
---           ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--           ^^ punctuation.definition.label.end.sql - entity.name

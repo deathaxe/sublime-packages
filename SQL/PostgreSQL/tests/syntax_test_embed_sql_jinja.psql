@@ -593,7 +593,7 @@ DO $$ << /* c */ {{ a }} >> BEGIN EXIT /* c */ {{ a }} WHEN b; END $$;
 --                                                                ^^^ meta.statement.do.sql meta.block.psql
 --                                                                   ^ - meta.statement - meta.block
 --               ^^^^^^^ entity.name.label.sql
---                       ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--                       ^^ punctuation.definition.label.end.sql - entity.name
 --                                             ^^^^^^^ variable.name.label.sql
 --                                                     ^^^^ keyword.control.conditional.when.sql
 
@@ -1952,8 +1952,8 @@ DO $$ << a {{x}} /* c */ >> BEGIN END; $$;
 --                          ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
 --                                   ^^^^ meta.statement.do.sql meta.block.psql
 --                                       ^ - meta.statement - meta.block
---         ^^^^^ entity.name.label.sql
---                       ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--         ^^^^^ - entity.name
+--                       ^^ punctuation.definition.label.end.sql - entity.name
 
 -- an output beginning a <label name>
 DO $$ <<{{a}}_b>> BEGIN END; $$;
@@ -1967,7 +1967,7 @@ DO $$ <<{{a}}_b>> BEGIN END; $$;
 --                             ^ - meta.statement - meta.block
 --      ^^^^^ entity.name.label.sql
 --           ^^ entity.name.label.sql
---             ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--             ^^ punctuation.definition.label.end.sql - entity.name
 
 -- END <output> : outputs as <ending label>s
 DO $$ BEGIN NULL; END {{l}}; $$;

@@ -4112,21 +4112,27 @@ GET CONVERSATION GROUP @g FROM db.dbo.q;
     GOTO lbl;
 --       @@@ reference
     lbl:
+--  @@@ definition
 
 -- <statement> <label definition> <statement> (statements without terminators end before labels)
     SELECT a FROM t
 --         @ reference
 --                @ reference
     lbl:
+--  @@@ definition
     UPDATE t SET a = 1
 --         @ reference
 --               @ reference
       lbl2:
+--    @@@@ definition
     SET @a = b lbl3: SELECT a lbl4: DELETE t
 --           @ reference
+--             @@@@ definition
 --                          @ reference
+--                            @@@@ definition
 --                                         @ reference
     lbl5:
+--  @@@@ definition
 
 -- ----------------------------------------------------------------------------
 -- GRANT statements

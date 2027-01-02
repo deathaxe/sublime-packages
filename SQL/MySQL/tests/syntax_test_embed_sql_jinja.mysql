@@ -1831,5 +1831,5 @@ CREATE PROCEDURE p() BEGIN << a {{x}} /* c */ >> BEGIN END; <<`b_{{y}}`>> BEGIN 
 --                                                                                 ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.block meta.block
 --                                                                                      ^ - meta.statement - meta.block - meta.function.body
 --                                    ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                            ^^ entity.name.label.sql punctuation.definition.label.end.sql
---                                                                     ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--                                            ^^ punctuation.definition.label.end.sql - entity.name
+--                                                                     ^^ punctuation.definition.label.end.sql - entity.name

@@ -2718,7 +2718,7 @@ contexts:
   maybe-statement-label-name:
     - meta_prepend: true
     - match: '`'
-      set: mysql-inside-backtick-label-name
+      set: [statement-label-name-meta, mysql-inside-backtick-label-name]
 
   mysql-inside-backtick-label-name:
     - meta_include_prototype: false

@@ -14235,7 +14235,7 @@ CREATE FUNCTION f() RETURNS void AS $$
 --                               ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                                  ^^ meta.statement.create.sql meta.function.body.sql meta.block.psql
 <<blk>>
--- <- meta.statement.create.sql meta.function.body.sql meta.block.psql entity.name.label.sql punctuation.definition.label.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql punctuation.definition.label.begin.sql - entity.name
 --^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql
 --^^^ entity.name.label.sql
 --   ^^ punctuation.definition.label.end.sql
@@ -14300,6 +14300,18 @@ $$ LANGUAGE plpgsql;
 -- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                 ^ - meta.statement - meta.function
 -- ^^^^^^^^ keyword.other.sql
+
+-- << <label name> >> with a comment behind the name
+DO $$ <<l1/* c */>> BEGIN END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--                  ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                           ^^^^ meta.statement.do.sql meta.block.psql
+--                               ^ - meta.statement - meta.block
+--      ^^ entity.name.label.sql
+--        ^^^^^^^ comment.block.sql - entity.name
+--               ^^ punctuation.definition.label.end.sql - entity.name
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP EXIT WHEN <expression> END LOOP ; END ; $$ LANGUAGE plpgsql (missing terminator)
 CREATE FUNCTION f() RETURNS void AS $$
@@ -22364,7 +22376,7 @@ DO $$ BEGIN <<"my lbl">> LOOP EXIT; END LOOP; END $$;
 --                           ^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
 --                                               ^^^ meta.statement.do.sql meta.block.psql
 --                                                  ^ - meta.statement - meta.block
---          ^^^^^^^^^^^^ entity.name.label.sql
+--            ^^^^^^^^ entity.name.label.sql
 --          ^^ punctuation.definition.label.begin.sql
 --            ^^^^^^^^ - punctuation.definition.identifier
 --                    ^^ punctuation.definition.label.end.sql
@@ -22380,7 +22392,7 @@ DO $$ BEGIN <<"a "">>"" -- b">> LOOP EXIT; END LOOP; END $$;
 --                                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
 --                                                      ^^^ meta.statement.do.sql meta.block.psql
 --                                                         ^ - meta.statement - meta.block
---          ^^^^^^^^^^^^^^^^^^^ entity.name.label.sql - comment
+--            ^^^^^^^^^^^^^^^ entity.name.label.sql - comment
 --          ^^ punctuation.definition.label.begin.sql
 --                 ^^ - punctuation
 --                           ^^ punctuation.definition.label.end.sql
@@ -22395,7 +22407,7 @@ DO $$ <<U&"a">> BEGIN END $$;
 --                       ^^^ meta.statement.do.sql meta.block.psql
 --                          ^ - meta.statement - meta.block
 --      ^ entity.name.label.sql
---           ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--           ^^ punctuation.definition.label.end.sql - entity.name
 
 -- DO $$ BEGIN << <label name> >> LOOP ... (split over lines)
 DO $$ BEGIN <<
@@ -22403,7 +22415,7 @@ DO $$ BEGIN <<
 --^ meta.statement.do.sql - meta.block
 -- ^^^ meta.statement.do.sql meta.block.psql
 --    ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
---          ^^ entity.name.label.sql punctuation.definition.label.begin.sql
+--          ^^ punctuation.definition.label.begin.sql - entity.name
   l1
 -- <- meta.statement.do.sql meta.block.psql meta.block.sql
 --^^ meta.statement.do.sql meta.block.psql meta.block.sql
@@ -22415,7 +22427,7 @@ DO $$ BEGIN <<
 --       ^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
 --                           ^^^ meta.statement.do.sql meta.block.psql
 --                              ^ - meta.statement - meta.block
---^^ entity.name.label.sql punctuation.definition.label.end.sql
+--^^ punctuation.definition.label.end.sql - entity.name
 --   ^^^^ keyword.control.loop.begin.sql - entity
 
 -- DO $$ BEGIN << <label name> (incomplete) LOOP EXIT ; END LOOP ; END $$
@@ -22428,7 +22440,7 @@ DO $$ BEGIN << lbl LOOP EXIT; END LOOP; END $$;
 --                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
 --                                         ^^^ meta.statement.do.sql meta.block.psql - meta.block.sql
 --                                            ^ - meta.statement - meta.block
---          ^^^^^^ entity.name.label.sql
+--             ^^^ entity.name.label.sql
 --          ^^ punctuation.definition.label.begin.sql
 --                 ^^^^ keyword.control.loop.begin.sql - entity
 --                          ^ punctuation.terminator.statement.sql - entity
@@ -22442,9 +22454,9 @@ DO $$ BEGIN << ; << lbl; END $$;
 --    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
 --                          ^^^ meta.statement.do.sql meta.block.psql
 --                             ^ - meta.statement - meta.block
---          ^^ entity.name.label.sql punctuation.definition.label.begin.sql
+--          ^^ punctuation.definition.label.begin.sql - entity.name
 --             ^ punctuation.terminator.statement.sql - entity
---               ^^^^^^ entity.name.label.sql
+--                  ^^^ entity.name.label.sql
 --                     ^ punctuation.terminator.statement.sql - entity
 --                       ^^^ keyword.other.verb.end.sql - entity
 

@@ -486,6 +486,7 @@ ALTER PROPERTY GRAPH g ADD EDGE TABLES (knows SOURCE person DESTINATION person);
 ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows ADD LABEL k PROPERTIES (since);
 --                   @ reference
 --                                      @@@@@ reference
+--                                                      @ definition
 --                                                                    @@@@@ reference
 
 -- ALTER PROPERTY GRAPH <property graph name> ALTER VERTEX TABLE <element table alias> DROP LABEL (label name in brackets, invalid)
@@ -615,6 +616,7 @@ ALTER TYPE t ADD ATTRIBUTE a addr DEFAULT 1;
 -- <compound statement> beginning with a loop labelled work (no transaction)
     BEGIN
     work: LOOP
+--  @@@@ definition
     LEAVE work;
 --        @@@@ reference
     END LOOP work;
@@ -623,6 +625,7 @@ ALTER TYPE t ADD ATTRIBUTE a addr DEFAULT 1;
 
 -- <compound statement> with a loop labelled <label name> spelled like WORK
 BEGIN work: LOOP LEAVE work; END LOOP work; END;
+--    @@@@ definition
 --                     @@@@ reference
 --                                    @@@@ reference
 
@@ -993,12 +996,14 @@ CREATE PROCEDURE p (IN a INTEGER) BEGIN ATOMIC DELETE FROM t WHERE c = a; END;
 
 -- <beginning label> : LOOP <SQL statement list> END LOOP <ending label>
     l1: LOOP LEAVE l1; END LOOP l1;
+--  @@ definition
 --                 @@ reference
 --                              @@ reference
 
 -- <beginning label> : REPEAT <SQL statement list> UNTIL <search condition>
 --   END REPEAT <ending label>
     l2: REPEAT SET x = x + 1; UNTIL x > 9 END REPEAT l2;
+--  @@ definition
 --                     @ reference
 --                                  @ reference
 --                                                   @@ reference
@@ -1011,6 +1016,7 @@ CREATE PROCEDURE p () CALL q();
 -- CREATE PROCEDURE <schema qualified routine name> ( ) <beginning label> : BEGIN <SQL statement list> END <ending label>
 CREATE PROCEDURE p () lbl: BEGIN DELETE FROM t; END lbl;
 --               @ definition
+--                    @@@ definition
 --                                           @ reference
 --                                                  @@@ reference
 
@@ -1057,6 +1063,7 @@ SELECT 2;
     CREATE PROCEDURE p() BEGIN
 --                   @ definition
       f1: FOR r AS c CURSOR FOR SELECT a FROM t DO
+--    @@ definition
 --                 @ definition
 --                                     @ reference
 --                                            @ reference
@@ -1098,6 +1105,7 @@ CREATE PROPERTY GRAPH g
   VERTEX TABLES (person KEY (id) LABEL "P" PROPERTIES (name, age * 2 AS a2),
 --               @@@@@@ reference
 --                           @@ reference
+--                                      @ definition
 --                                                     @@@@ reference
 --                                                           @@@ reference
 --                                                                      @@ reference
@@ -1114,6 +1122,7 @@ CREATE PROPERTY GRAPH g
 
     DESTINATION acct LABEL owns PROPERTIES ARE ALL COLUMNS EXCEPT (x));
 --              @@@@ reference
+--                         @@@@ definition
 --                                                                 @ reference
 
 -- ----------------------------------------------------------------------------

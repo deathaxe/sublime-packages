@@ -959,9 +959,9 @@ CREATE PROCEDURE p() BEGIN << a {x} /* c */ >> BEGIN END; <<`b {y}`>> BEGIN END;
 --                                                                                  ^ - meta.statement - meta.block - meta.function.body
 --                              ^^^ constant.other.placeholder.test
 --                                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                          ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--                                          ^^ punctuation.definition.label.end.sql - entity.name
 --                                                             ^^^ constant.other.placeholder.test
---                                                                 ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--                                                                 ^^ punctuation.definition.label.end.sql - entity.name
 
 -- FROM <placeholder> behind a number sign, which starts no comment then
 SELECT a FROM #{t} WHERE 1 # comment

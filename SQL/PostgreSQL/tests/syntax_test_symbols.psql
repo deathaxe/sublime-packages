@@ -950,6 +950,7 @@ ASSERT a > 1, 'x' || b;
 
 -- << <label> >> ... EXIT <label> ; END <label> (PL/pgSQL has reserved words of its own)
 DO $$ <<outer>> BEGIN EXIT outer; END outer $$;
+--      @@@@@ definition
 --                         @@@@@ reference
 --                                    @@@@@ reference
 
@@ -1754,9 +1755,11 @@ $$ LANGUAGE plpgsql;
     CREATE FUNCTION f() RETURNS void AS $$
 --                  @ definition
     <<blk>>
+--    @@@ definition
     DECLARE x int;
     BEGIN
       << l1 >> LOOP
+--       @@ definition
         x := x << 1;
 --           @ reference
         EXIT l1;
@@ -1764,10 +1767,12 @@ $$ LANGUAGE plpgsql;
       END LOOP l1;
 --             @@ reference
       <<l2>>
+--      @@ definition
       WHILE x > 0 LOOP x := x - 1; END LOOP;
 --          @ reference
 --                          @ reference
       <<inner_blk>> BEGIN NULL; END;
+--      @@@@@@@@@ definition
     END;
     $$ LANGUAGE plpgsql;
 
@@ -2649,6 +2654,7 @@ DO $$ BEGIN FOREACH x IN ARRAY a SELECT 1; END LOOP; END $$;
 
 -- << <label name> >> BEGIN <statement list> END <label name> (no semicolon after the last END of a block)
 DO $$ <<l1>> BEGIN NULL; END l1 $$;
+--      @@ definition
 --                           @@ reference
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $fn$ <block> $fn$
@@ -2686,10 +2692,12 @@ END $do$;
 
 -- DO $$ BEGIN << <label name> >> LOOP ... END LOOP ; END $$
 DO $$ BEGIN <<"my lbl">> LOOP EXIT; END LOOP; END $$;
+--             @@@@@@ definition
 
 -- DO $$ BEGIN << <label name> >> LOOP ... (split over lines)
     DO $$ BEGIN <<
       l1
+--    @@ definition
       >> LOOP EXIT; END LOOP; END $$;
 
 -- <insert statement> RETURNING <expression> INTO <variable name> (PL/pgSQL)

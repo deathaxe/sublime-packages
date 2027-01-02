@@ -2524,6 +2524,7 @@ BACKUP LOCK d.t;
 
 -- <label> : BEGIN NOT ATOMIC <statement list> END <label> (MariaDB)
     lbl: BEGIN NOT ATOMIC SELECT 1; END lbl;
+--  @@@ definition
 --                                      @@@ reference
 
 -- ----------------------------------------------------------------------------
@@ -3025,6 +3026,7 @@ BEGIN
     OPEN c;
 --       @ reference
     read_loop: LOOP
+--  @@@@@@@@@ definition
         FETCH c INTO y;
 --            @ reference
         IF done THEN
@@ -3045,12 +3047,14 @@ CREATE PROCEDURE p ()
 --               @ definition
 BEGIN
     w: WHILE x > 0 DO
+--  @ definition
 --           @ reference
         SET x = x - 1;
 --              @ reference
     END WHILE w;
 --            @ reference
     r: REPEAT
+--  @ definition
         SET x = x + 1;
 --              @ reference
     UNTIL x > 10 END REPEAT r;
@@ -3104,6 +3108,7 @@ SELECT 2;
     CREATE PROCEDURE p() BEGIN
 --                   @ definition
       l1: LOOP
+--    @@ definition
         IF a THEN LEAVE
 --         @ reference
           l1; END IF;
@@ -3974,6 +3979,7 @@ DELETE t FROM t FOR SYSTEM_TIME BETWEEN a AND a IGNORE INDEX FOR GROUP BY (i), I
     CREATE PROCEDURE p()
 --                   @ definition
     lbl: BEGIN
+--  @@@ definition
       SELECT 4 / 2;
     END lbl//
 --      @@@ reference
@@ -3984,6 +3990,7 @@ DELETE t FROM t FOR SYSTEM_TIME BETWEEN a AND a IGNORE INDEX FOR GROUP BY (i), I
 --                        @ reference
     CREATE PROCEDURE q() lbl2: BEGIN END lbl2$$
 --                   @ definition
+--                       @@@@ definition
 --                                       @@@@ reference
     -- <create procedure statement> ; SELECT (single statement bodies end at custom delimiters)
     CREATE PROCEDURE r() SELECT 1//
@@ -4454,6 +4461,7 @@ FLUSH TABLE t1 FOR EXPORT;
 
 -- FOR <variable name> IN REVERSE <expression> .. <expression> LOOP <statement list> END LOOP <label name> (MariaDB)
     lbl: FOR i IN REVERSE 10..1 LOOP SET x = i; END LOOP lbl;
+--  @@@ definition
 --                                           @ reference
 --                                                       @@@ reference
 
@@ -4497,6 +4505,7 @@ CREATE PROCEDURE p() BEGIN IF 1 THEN GOTO lbl; END IF; END;
 -- << <label name> >> LOOP <statement list> END LOOP <label name> (MariaDB, sql_mode=ORACLE)
 BEGIN NOT ATOMIC
   <<lbl>>
+--  @@@ definition
   LOOP
     GOTO lbl;
 --       @@@ reference

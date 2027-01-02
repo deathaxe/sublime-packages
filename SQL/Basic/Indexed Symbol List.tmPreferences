@@ -10,6 +10,7 @@
 		source.sql entity.name.database,
 		source.sql entity.name.event,
 		source.sql entity.name.index,
+		source.sql entity.name.label,
 		source.sql entity.name.other,
 		source.sql entity.name.partition,
 		source.sql entity.name.role,
