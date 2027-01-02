@@ -222,6 +222,25 @@ contexts:
     - include: mysql-event-option-list
     - include: pop-before-reserved-word
 
+###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
+
+  create-function:
+    # <create function statement> ::= CREATE [ OR REPLACE ] [ <definer clause> ] [ AGGREGATE ]
+    #   FUNCTION [ IF NOT EXISTS ] <function name> [ <SQL parameter declaration list> ]
+    #   RETURN <data type> [ <characteristic> ... ] [ { AS | IS } ] <routine body>
+    #   (MariaDB, sql_mode=ORACLE; also the <package element> of packages)
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function
+    - meta_prepend: true
+    - match: \b(?i:function)\b
+      scope: keyword.other.noun.sql
+      set:
+        - function-meta
+        - expect-function-characteristic-list
+        - mysql-maybe-return-type-clause
+        - maybe-function-parameter-list
+        - expect-function-creation-name
+        - maybe-if-exists-clause
+
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
   inside-create-index-statement:
@@ -4702,6 +4721,28 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+###[ DDL ROUTINE RETURN CLAUSES ]##############################################
+
+  mysql-maybe-return-type-clause:
+    # RETURN <data type> (MariaDB, sql_mode=ORACLE, else RETURNS <data type>): only here, as
+    # RETURN anywhere else is the <return statement>
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function
+    # (lookahead: the scope clearing of the meta does not apply to `RETURN`)
+    - match: (?=\b(?i:return)\b)
+      set:
+        - function-return-value-meta
+        - maybe-type-modifier
+        - expect-type
+        - expect-return-keyword
+    - include: else-pop
+
+  expect-return-keyword:
+    # see mysql-maybe-return-type-clause
+    - match: \b(?i:return)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: immediately-pop
 
 ###[ DDL TABLE ELEMENT CLAUSES ]###############################################
 

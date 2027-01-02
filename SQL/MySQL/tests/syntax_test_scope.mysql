@@ -13438,7 +13438,7 @@ CREATE FUNCTION func_name(IN param_name number, IN OUT res varchar) RETURN
 --              ^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --                                                                 ^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.parameters - meta.group
---                                                                  ^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                                  ^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ entity.name.function.sql
@@ -13452,7 +13452,7 @@ CREATE FUNCTION func_name(IN param_name number, IN OUT res varchar) RETURN
 --                                                     ^^^ variable.parameter.sql
 --                                                         ^^^^^^^ storage.type.sql
 --                                                                ^ punctuation.section.group.end.sql
---                                                                  ^^^^^^ keyword.control.flow.return.sql
+--                                                                  ^^^^^^ keyword.other.sql
 
 -- CREATE AGGREGATE FUNCTION
 CREATE AGGREGATE FUNCTION
@@ -14248,6 +14248,72 @@ CREATE FUNCTION f (p int DEFAULT a) RETURNS int SELECT 1;
 --                                                      ^ - meta.statement - meta.function.body
 --                       ^^^^^^^ keyword.other.sql
 --                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURN <data type> AS <statement> (MariaDB, sql_mode=ORACLE)
+CREATE FUNCTION f(a INT) RETURN INT AS BEGIN RETURN a; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                       ^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                  ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.return-value - meta.function.body
+--                                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                        ^ - meta.statement - meta.block - meta.function.body
+--                       ^^^^^^ keyword.other.sql
+--                              ^^^ storage.type.sql
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^^^^ keyword.other.verb.begin.sql
+--                                           ^^^^^^ keyword.control.flow.return.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE FUNCTION <function name> RETURN <data type> <statement> (split over lines)
+CREATE FUNCTION f /* c */ RETURN /* c */
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.return-value
+--                        ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                        ^^^^^^ keyword.other.sql
+--                               ^^^^^^^ comment.block.sql
+  VARCHAR(10)
+-- <- meta.statement.create.sql meta.function.return-value.sql - meta.parens - meta.function.body
+-- ^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.parens - meta.function.body
+--       ^^^^ meta.statement.create.sql meta.function.return-value.sql meta.parens.sql - meta.function.body
+-- ^^^^^^ storage.type.sql
+  RETURN 'a';
+-- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+-- ^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.string - meta.function.return-value
+--       ^^^ meta.statement.create.sql meta.function.body.sql meta.string.sql - meta.function.return-value
+--          ^ - meta.statement - meta.string - meta.function
+-- ^^^^^ keyword.control.flow.return.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURN (incomplete: ends at the terminator)
+CREATE FUNCTION f() RETURN;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                        ^ - meta.statement - meta.function
+--                  ^^^^^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <function name> ( ) RETURN (MariaDB, sql_mode=ORACLE: the statement)
+CREATE PROCEDURE p() RETURN;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.body
+--                   ^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                         ^ - meta.statement - meta.function.body
+--                   ^^^^^^ keyword.control.flow.return.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
@@ -15416,6 +15482,35 @@ SELECT 1;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
+
+-- CREATE PACKAGE <package name> AS FUNCTION <function name> ( ... ) RETURN <data type> ; ... END (MariaDB, sql_mode=ORACLE)
+CREATE PACKAGE p AS
+-- <- meta.statement.create.sql - meta.package
+-- ^^^^ meta.statement.create.sql - meta.package
+--     ^^^^^^^^^^ meta.statement.create.sql meta.package.sql - meta.block
+--               ^^ meta.statement.create.sql meta.package.sql meta.block.sql
+  FUNCTION f(a INT) RETURN DECIMAL(10,2);
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--         ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--          ^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.return-value.sql - meta.parens
+--                                ^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.return-value.sql meta.parens.sql
+--                                      ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.parens - meta.function
+--                  ^^^^^^ keyword.other.sql
+--                         ^^^^^^^ storage.type.sql
+  FUNCTION g RETURN INT UNSIGNED;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+-- ^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier
+--         ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.identifier.sql
+--          ^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.sql - meta.function.identifier - meta.function.return-value
+--           ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.package.sql meta.block.sql meta.function.return-value.sql - meta.function.body
+--                              ^ meta.statement.create.sql meta.package.sql meta.block.sql - meta.function
+--           ^^^^^^ keyword.other.sql
+--                      ^^^^^^^^ storage.modifier.sql
+END;
+-- <- meta.statement.create.sql meta.package.sql meta.block.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
