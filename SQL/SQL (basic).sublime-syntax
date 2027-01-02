@@ -3737,7 +3737,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#handler-type
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#handler-action
     - match: \b{{handler_types}}\b
-      scope: entity.name.handler.sql
+      scope: storage.modifier.sql
       set:
         - routine-body
         - maybe-condition-value-sequence

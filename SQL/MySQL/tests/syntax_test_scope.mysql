@@ -15847,7 +15847,7 @@ BEGIN
 --                                         ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.declare.sql meta.statement.set.sql
 --                                                        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.statement.set
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^^^ entity.name.handler.sql
+--          ^^^^^^^^ storage.modifier.sql
 --                   ^^^^^^^ storage.type.handler.sql
 --                           ^^^ keyword.other.sql
 --                               ^^^ keyword.operator.logical.sql
@@ -24038,7 +24038,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                          ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^^^ entity.name.handler.sql
+--          ^^^^^^^^ storage.modifier.sql
 --                   ^^^^^^^ storage.type.handler.sql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -24047,7 +24047,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                      ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -24056,7 +24056,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                      ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -24075,7 +24075,7 @@ DEALLOCATE PREPARE stmt ;
 --                                    ^^^^^^ meta.statement.declare.sql meta.string.sql
 --                                          ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^ keyword.other.sql
@@ -24090,7 +24090,7 @@ DEALLOCATE PREPARE stmt ;
 --                                          ^^^^^^ meta.statement.declare.sql meta.string.sql
 --                                                ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^ keyword.other.sql
@@ -24105,7 +24105,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                                     ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^^ variable.other.sql
@@ -24118,7 +24118,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                    ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^ keyword.operator.logical.sql
@@ -24130,7 +24130,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                       ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ entity.name.handler.sql
+--          ^^^^ storage.modifier.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^^^^^ constant.language.condition.sql
@@ -24142,7 +24142,7 @@ DEALLOCATE PREPARE stmt ;
 --                                          ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.set.sql
 --                                                         ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^^^ entity.name.handler.sql
+--          ^^^^^^^^ storage.modifier.sql
 --                   ^^^^^^^ storage.type.handler.sql
 --                           ^^^ keyword.other.sql
 --                               ^^^^^^^^^^ constant.language.condition.sql

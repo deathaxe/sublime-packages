@@ -2793,7 +2793,7 @@ contexts:
         - mysql-maybe-type-declaration-is
         - expect-type-creation-name
     - match: '{{handler_types}}\b'
-      scope: entity.name.handler.sql
+      scope: storage.modifier.sql
       push: variable-declaration-type
 
   mysql-maybe-type-declaration-is:
