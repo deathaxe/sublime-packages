@@ -1466,6 +1466,16 @@ contexts:
     #   | <drop table statement> | <drop view statement> | <alter function statement>
     #   | <drop routine statement> | ... | <drop sequence generator statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
+    # (a clause of ALTER TABLE without its statement still refers to a constraint)
+    - match: \b(?i:((drop)\s+)(constraint))\b
+      captures:
+        1: meta.statement.drop.sql
+        2: keyword.other.verb.sql
+        3: keyword.other.sql
+      push:
+        - maybe-drop-behavior
+        - expect-constraint-name
+        - maybe-if-exists-clause
     - match: \b(?i:drop)\b
       scope: keyword.other.verb.sql
       set:

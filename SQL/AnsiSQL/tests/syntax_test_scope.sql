@@ -13197,6 +13197,22 @@ DROP COLLATION c RESTRICT;
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CONSTRAINT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONSTRAINT IF EXISTS <constraint name> CASCADE (no statement: a clause of ALTER TABLE)
+DROP CONSTRAINT IF EXISTS x CASCADE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^ meta.statement.drop.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.sql
+--              ^^ keyword.control.conditional.if.sql
+--                 ^^^^^^ support.function.sql
+--                        ^ variable.name.constraint.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
 -- ----------------------------------------------------------------------------
 

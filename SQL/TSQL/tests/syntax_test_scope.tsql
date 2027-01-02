@@ -23690,7 +23690,7 @@ DROP CONSTRAINT x;
 --^^^ meta.statement.drop.sql
 --   ^^^^^^^^^^^^^ - meta.statement
 --   ^^^^^^^^^^ keyword.other.sql
---              ^ - variable.name.other - entity.name
+--              ^ variable.name.constraint.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP CONTRACT statements
