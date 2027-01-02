@@ -30,6 +30,9 @@ variables:
   # Braces: may be overidden for embedding in format strings
   brace_end: \}\}
   brace_start: \{\{
+  # SQL overrides
+
+  single_quote: \'(?!\'\')
 
   # a replacement field or a placeholder may stand for a name
   # (keeps dialects from reading them as operators, too)

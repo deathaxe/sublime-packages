@@ -31,6 +31,9 @@ variables:
   brace_end: \}\}
   brace_start: \{\{
 
+  # SQL overrides
+  double_quote: \"(?!\"\")
+
   # a replacement field or a placeholder may stand for a name
   # (keeps dialects from reading them as operators, too)
   interpolation_start: |-

@@ -15,27 +15,34 @@ contexts:
     - include: Packages/Python/Python.sublime-syntax#string-placeholders
     - include: Packages/Python/Python.sublime-syntax#double-quoted-u-string-replacements
     - include: Packages/Python/Python.sublime-syntax#escaped-unicode-chars
+    - include: Packages/Python/Python.sublime-syntax#sql-code-escapes
 
   comment-prototype:
     - meta_prepend: true
     - include: Packages/Python/Python.sublime-syntax#string-continuations
-    - include: Packages/Python/Python.sublime-syntax#double-quoted-u-string-content
+    - include: Packages/Python/Python.sublime-syntax#double-quoted-sql-u-string-content
 
   identifier-prototype:
     - meta_prepend: true
     - include: Packages/Python/Python.sublime-syntax#string-continuations
-    - include: Packages/Python/Python.sublime-syntax#double-quoted-u-string-content
+    - include: Packages/Python/Python.sublime-syntax#double-quoted-sql-u-string-content
 
   string-prototype:
     - meta_prepend: true
     - include: Packages/Python/Python.sublime-syntax#string-continuations
-    - include: Packages/Python/Python.sublime-syntax#double-quoted-u-string-content
+    - include: Packages/Python/Python.sublime-syntax#double-quoted-sql-u-string-content
 
 variables:
 
   # Braces: may be overidden for embedding in format strings
   brace_end: \}\}
   brace_start: \{\{
+
+  # an SQL backslash is escaped by the host, too
+  backslash: \\\\
+
+  double_quote: \\"
+  single_quote: \\?'
 
   # a replacement field or a placeholder may stand for a name
   # (keeps dialects from reading them as operators, too)

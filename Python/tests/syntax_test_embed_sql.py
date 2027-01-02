@@ -607,6 +607,19 @@ sql = "SELECT (a" + y
 #                 ^^^ - source.sql
 #                 ^ keyword.operator.arithmetic.python
 
+# the end of a single-quoted string ends an SQL literal
+sql = 'SELECT \'b' + y
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                ^ meta.string.python - meta.statement
+#                 ^^^^ - meta.statement - meta.string
+#                ^ string.quoted.single.python punctuation.definition.string.end.python
+#                  ^^^ - source.sql
+#                  ^ keyword.operator.arithmetic.python
+
 # the end of a single-quoted string ends an SQL quoted name
 sql = 'SELECT "b' + y
 # <- - meta.statement - meta.string
@@ -1099,6 +1112,16 @@ sql = 'SELECT * FROM foo -- bar baz'
 #                            ^ source.sql comment.line.double-dash
 #                                  ^ punctuation.definition.string.end.python - source.sql
 
+sql = 'SELECT \'colname\' FROM \"table\" '
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql.embedded.python meta.statement.select.sql
+#             ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+#                              ^^^^^^^^^ variable.name.table.sql
+
+sql = "SELECT \"colname\" FROM \"table\" "
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql.embedded.python meta.statement.select.sql
+#             ^^^^^^^^^^^ variable.name.column.sql
+#                              ^^^^^^^^^ variable.name.table.sql
+
 sql = "SELECT {col:r} FROM {table:s} "
 #      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python source.sql.embedded.python meta.statement.select.sql
 #             ^^^^^^^ constant.other.placeholder.python
@@ -1360,6 +1383,138 @@ sql = r'''SELECTED rows'''
 # Escapes #
 ###########
 
+# a backslash of the SQL in a double-quoted string escapes a quote
+sql = "SELECT E'b\\'c', 'd\\', x FROM t"
+#             ^^^^^^^^ meta.string.sql
+#                     ^^ - meta.string.sql
+#                       ^^^^^ meta.string.sql
+#                            ^^^^^^^^^^ - meta.string.sql
+#                ^^^ constant.character.escape.sql
+#                              ^ variable.name.column.sql
+#                                ^^^^ keyword.other.sql
+
+# escaped quotes in a double-quoted string are quotes of the SQL
+sql = "SELECT \'x\', \"a\" FROM t"
+#             ^^ punctuation.definition.string.begin.sql
+#                ^^ punctuation.definition.string.end.sql
+#                    ^^ punctuation.definition.identifier.begin.sql
+#                       ^^ punctuation.definition.identifier.end.sql
+#                          ^^^^ keyword.other.sql
+
+# escapes of Python between the words of a double-quoted string
+sql = "SELECT a \n\t FROM t /* b\t */"
+#               ^^ constant.character.escape.python
+#                 ^^ constant.character.escape.python
+#                    ^^^^ keyword.other.sql
+#                               ^^ comment.block.sql constant.character.escape.python
+
+# escapes of a regular expression and a field behind a backslash in a double-quoted string
+sql = "SELECT a FROM t WHERE a ~ '\\(\\d+' AND b = 'c\\{d}'"
+#                                 ^^^ constant.character.escape
+#                                    ^^^ keyword.control.character-class
+#                                          ^^^ keyword.operator.logical.sql
+#                                                    ^^ constant.character.escape.python
+#                                                      ^^^ constant.other.placeholder.python
+
+# a backslash of the SQL in a single-quoted string escapes a quote
+sql = 'SELECT E\'b\\\'c\', \'d\\\', x FROM t'
+#             ^^^^^^^^^^^ meta.string.sql
+#                        ^^ - meta.string.sql
+#                          ^^^^^^^ meta.string.sql
+#                                 ^^^^^^^^^^ - meta.string.sql
+#                 ^^^^ constant.character.escape.sql
+#                                   ^ variable.name.column.sql
+#                                     ^^^^ keyword.other.sql
+
+# escaped quotes in a single-quoted string are quotes of the SQL
+sql = 'SELECT \'x\', \"a\" FROM t'
+#             ^^ punctuation.definition.string.begin.sql
+#                ^^ punctuation.definition.string.end.sql
+#                    ^^ punctuation.definition.identifier.begin.sql
+#                       ^^ punctuation.definition.identifier.end.sql
+#                          ^^^^ keyword.other.sql
+
+# escapes of Python between the words of a single-quoted string
+sql = 'SELECT a \n\t FROM t /* b\t */'
+#               ^^ constant.character.escape.python
+#                 ^^ constant.character.escape.python
+#                    ^^^^ keyword.other.sql
+#                               ^^ comment.block.sql constant.character.escape.python
+
+# escapes of a regular expression and a field behind a backslash in a single-quoted string
+sql = 'SELECT a FROM t WHERE a ~ \'\\(\\d+\' AND b = \'c\\{d}\''
+#                                  ^^^ constant.character.escape
+#                                     ^^^ keyword.control.character-class
+#                                            ^^^ keyword.operator.logical.sql
+#                                                       ^^ constant.character.escape.python
+#                                                         ^^^ constant.other.placeholder.python
+
+# a backslash of the SQL in a triple-double-quoted string escapes a quote
+sql = """SELECT E'b\\'c', 'd\\', x FROM t"""
+#               ^^^^^^^^ meta.string.sql
+#                       ^^ - meta.string.sql
+#                         ^^^^^ meta.string.sql
+#                              ^^^^^^^^^^ - meta.string.sql
+#                  ^^^ constant.character.escape.sql
+#                                ^ variable.name.column.sql
+#                                  ^^^^ keyword.other.sql
+
+# escaped quotes in a triple-double-quoted string are quotes of the SQL
+sql = """SELECT \'x\', \"a\" FROM t"""
+#               ^^ punctuation.definition.string.begin.sql
+#                  ^^ punctuation.definition.string.end.sql
+#                      ^^ punctuation.definition.identifier.begin.sql
+#                         ^^ punctuation.definition.identifier.end.sql
+#                            ^^^^ keyword.other.sql
+
+# escapes of Python between the words of a triple-double-quoted string
+sql = """SELECT a \n\t FROM t /* b\t */"""
+#                 ^^ constant.character.escape.python
+#                   ^^ constant.character.escape.python
+#                      ^^^^ keyword.other.sql
+#                                 ^^ comment.block.sql constant.character.escape.python
+
+# escapes of a regular expression and a field behind a backslash in a triple-double-quoted string
+sql = """SELECT a FROM t WHERE a ~ '\\(\\d+' AND b = 'c\\{d}'"""
+#                                   ^^^ constant.character.escape
+#                                      ^^^ keyword.control.character-class
+#                                            ^^^ keyword.operator.logical.sql
+#                                                      ^^ constant.character.escape.python
+#                                                        ^^^ constant.other.placeholder.python
+
+# a backslash of the SQL in a triple-single-quoted string escapes a quote
+sql = '''SELECT E'b\\'c', 'd\\', x FROM t'''
+#               ^^^^^^^^ meta.string.sql
+#                       ^^ - meta.string.sql
+#                         ^^^^^ meta.string.sql
+#                              ^^^^^^^^^^ - meta.string.sql
+#                  ^^^ constant.character.escape.sql
+#                                ^ variable.name.column.sql
+#                                  ^^^^ keyword.other.sql
+
+# escaped quotes in a triple-single-quoted string are quotes of the SQL
+sql = '''SELECT \'x\', \"a\" FROM t'''
+#               ^^ punctuation.definition.string.begin.sql
+#                  ^^ punctuation.definition.string.end.sql
+#                      ^^ punctuation.definition.identifier.begin.sql
+#                         ^^ punctuation.definition.identifier.end.sql
+#                            ^^^^ keyword.other.sql
+
+# escapes of Python between the words of a triple-single-quoted string
+sql = '''SELECT a \n\t FROM t /* b\t */'''
+#                 ^^ constant.character.escape.python
+#                   ^^ constant.character.escape.python
+#                      ^^^^ keyword.other.sql
+#                                 ^^ comment.block.sql constant.character.escape.python
+
+# escapes of a regular expression and a field behind a backslash in a triple-single-quoted string
+sql = '''SELECT a FROM t WHERE a ~ '\\(\\d+' AND b = 'c\\{d}' '''
+#                                   ^^^ constant.character.escape
+#                                      ^^^ keyword.control.character-class
+#                                            ^^^ keyword.operator.logical.sql
+#                                                      ^^ constant.character.escape.python
+#                                                        ^^^ constant.other.placeholder.python
+
 # escapes of Python within an SQL literal and an SQL comment
 sql = "SELECT 'say \"x\" \x41 \101 \d' FROM t -- \" \x41"
 #                  ^^ constant.character.escape.python
@@ -1391,6 +1546,21 @@ sql = '''SELECT a AS "b\x41c" FROM t'''
 #                      ^^^^ constant.character.escape.hex.python
 #                             ^^^^ keyword.other.sql
 
+# escapes of Python within SQL code of a double-quoted string
+sql = "SELECT \x41 \101 \n \u0041 \U00000041 \N{BULLET} FROM t"
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                             ^ meta.string.python - meta.statement
+#             ^^^^ constant.character.escape.hex.python
+#                  ^^^^ constant.character.escape.octal.python
+#                       ^^ constant.character.escape.python
+#                          ^^^^^^ constant.character.escape.unicode.16bit.python
+#                                 ^^^^^^^^^^ constant.character.escape.unicode.32bit.python
+#                                            ^^^^^^^^^^ constant.character.escape.unicode.name.python
+#                                                       ^^^^ keyword.other
+
 # escapes of Python within an SQL literal of a double-quoted string
 sql = "SELECT '\x41 \101 \n \u0041 \U00000041 \N{BULLET}' FROM t"
 # <- - meta.statement - meta.string
@@ -1407,6 +1577,21 @@ sql = "SELECT '\x41 \101 \n \u0041 \U00000041 \N{BULLET}' FROM t"
 #                                  ^^^^^^^^^^ string.quoted.single.sql constant.character.escape.unicode.32bit.python
 #                                             ^^^^^^^^^^ string.quoted.single.sql constant.character.escape.unicode.name.python
 #                                                         ^^^^ keyword.other
+
+# escapes of Python within a quoted name of a double-quoted string
+sql = "SELECT \"\x41 \101 \n \u0041 \U00000041 \N{BULLET}\" FROM t"
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                                 ^ meta.string.python - meta.statement
+#               ^^^^ variable.name.column.sql constant.character.escape.hex.python
+#                    ^^^^ variable.name.column.sql constant.character.escape.octal.python
+#                         ^^ variable.name.column.sql constant.character.escape.python
+#                            ^^^^^^ variable.name.column.sql constant.character.escape.unicode.16bit.python
+#                                   ^^^^^^^^^^ variable.name.column.sql constant.character.escape.unicode.32bit.python
+#                                              ^^^^^^^^^^ variable.name.column.sql constant.character.escape.unicode.name.python
+#                                                           ^^^^ keyword.other
 
 # escapes of Python within a block comment of a double-quoted string
 sql = "SELECT /* \x41 \101 \n \u0041 \U00000041 \N{BULLET} */ 1 FROM t"
@@ -1451,6 +1636,38 @@ sql = "SELECT 'a\\\\b\qc' FROM t /* \\\\ */"
 #                         ^^^^ keyword.other
 #                                   ^^^^ comment.block.sql constant.character.escape.python
 
+# escapes of Python within SQL code of a single-quoted string
+sql = 'SELECT \x41 \101 \n \u0041 \U00000041 \N{BULLET} FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                             ^ meta.string.python - meta.statement
+#             ^^^^ constant.character.escape.hex.python
+#                  ^^^^ constant.character.escape.octal.python
+#                       ^^ constant.character.escape.python
+#                          ^^^^^^ constant.character.escape.unicode.16bit.python
+#                                 ^^^^^^^^^^ constant.character.escape.unicode.32bit.python
+#                                            ^^^^^^^^^^ constant.character.escape.unicode.name.python
+#                                                       ^^^^ keyword.other
+
+# escapes of Python within an SQL literal of a single-quoted string
+sql = 'SELECT \'\x41 \101 \n \u0041 \U00000041 \N{BULLET}\' FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                                                          ^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                                 ^ meta.string.python - meta.statement
+#               ^^^^ string.quoted.single.sql constant.character.escape.hex.python
+#                    ^^^^ string.quoted.single.sql constant.character.escape.octal.python
+#                         ^^ string.quoted.single.sql constant.character.escape.python
+#                            ^^^^^^ string.quoted.single.sql constant.character.escape.unicode.16bit.python
+#                                   ^^^^^^^^^^ string.quoted.single.sql constant.character.escape.unicode.32bit.python
+#                                              ^^^^^^^^^^ string.quoted.single.sql constant.character.escape.unicode.name.python
+#                                                           ^^^^ keyword.other
+
 # escapes of Python within a quoted name of a single-quoted string
 sql = 'SELECT "\x41 \101 \n \u0041 \U00000041 \N{BULLET}" FROM t'
 # <- - meta.statement - meta.string
@@ -1494,6 +1711,35 @@ sql = 'SELECT 1 FROM t -- \x41 \101 \n \u0041 \U00000041 \N{BULLET}'
 #                                      ^^^^^^ comment.line.double-dash.sql constant.character.escape.unicode.16bit.python
 #                                             ^^^^^^^^^^ comment.line.double-dash.sql constant.character.escape.unicode.32bit.python
 #                                                        ^^^^^^^^^^ comment.line.double-dash.sql constant.character.escape.unicode.name.python
+
+# an escaped backslash of SQL and an unknown escape of a single-quoted string
+sql = 'SELECT \'a\\\\b\qc\' FROM t /* \\\\ */'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                          ^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                            ^ meta.string.python - meta.statement
+#                ^^^^ string.quoted.single.sql constant.character.escape.python
+#                     ^^ string.quoted.single.sql invalid.deprecated.character.escape.python
+#                           ^^^^ keyword.other
+#                                     ^^^^ comment.block.sql constant.character.escape.python
+
+# escapes of Python within SQL code of a triple-double-quoted string
+sql = """SELECT \x41 \101 \n \u0041 \U00000041 \N{BULLET} FROM t"""
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                               ^^^ meta.string.python - meta.statement
+#               ^^^^ constant.character.escape.hex.python
+#                    ^^^^ constant.character.escape.octal.python
+#                         ^^ constant.character.escape.python
+#                            ^^^^^^ constant.character.escape.unicode.16bit.python
+#                                   ^^^^^^^^^^ constant.character.escape.unicode.32bit.python
+#                                              ^^^^^^^^^^ constant.character.escape.unicode.name.python
+#                                                         ^^^^ keyword.other
 
 # escapes of Python within an SQL literal of a triple-double-quoted string
 sql = """SELECT '\x41 \101 \n \u0041 \U00000041 \N{BULLET}' FROM t"""
@@ -1569,6 +1815,21 @@ sql = """SELECT 'a\\\\b\qc' FROM t /* \\\\ */"""
 #                      ^^ string.quoted.single.sql invalid.deprecated.character.escape.python
 #                           ^^^^ keyword.other
 #                                     ^^^^ comment.block.sql constant.character.escape.python
+
+# escapes of Python within SQL code of a triple-single-quoted string
+sql = '''SELECT \x41 \101 \n \u0041 \U00000041 \N{BULLET} FROM t'''
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                               ^^^ meta.string.python - meta.statement
+#               ^^^^ constant.character.escape.hex.python
+#                    ^^^^ constant.character.escape.octal.python
+#                         ^^ constant.character.escape.python
+#                            ^^^^^^ constant.character.escape.unicode.16bit.python
+#                                   ^^^^^^^^^^ constant.character.escape.unicode.32bit.python
+#                                              ^^^^^^^^^^ constant.character.escape.unicode.name.python
+#                                                         ^^^^ keyword.other
 
 # escapes of Python within an SQL literal of a triple-single-quoted string
 sql = '''SELECT '\x41 \101 \n \u0041 \U00000041 \N{BULLET}' FROM t'''
@@ -1763,6 +2024,38 @@ sql = r'''SELECT /* \x41 \101 \n \u0041 */ 1 FROM t'''
 #                   ^^^^^^^^^^^^^^^^^^^ comment.block.sql - constant.character.escape.python
 #                                            ^^^^ keyword.other
 
+# escaped backslashes are not split within an SQL literal of a double-quoted string
+sql = "SELECT '\\d \\n \\101 \\x41 \\u0041 \\q' FROM t"
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                                              ^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                     ^ meta.string.python - meta.statement
+#              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.sql - constant - invalid
+#                                               ^^^^ keyword.other
+
+# escaped backslashes are not split within a quoted name of a double-quoted string
+sql = "SELECT \"\\d \\n \\101 \\x41 \\u0041 \\q\" FROM t"
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                       ^ meta.string.python - meta.statement
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.name.column.sql - constant - invalid
+#                                                 ^^^^ keyword.other
+
+# escaped backslashes are not split within a block comment of a double-quoted string
+sql = "SELECT /* \\d \\n \\101 \\x41 \\u0041 \\q */ 1 FROM t"
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                           ^ meta.string.python - meta.statement
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.sql - constant - invalid
+#                                                     ^^^^ keyword.other
+
 # an escaped backslash ends an SQL literal of a double-quoted string
 sql = "SELECT 'C:\\' AS a FROM t"
 # <- - meta.statement - meta.string
@@ -1788,6 +2081,95 @@ sql = "SELECT 'a\\{{b' FROM t"
 #                 ^^ constant.character.escape.python - invalid
 #                      ^^^^ keyword.other
 
+# escaped backslashes are not split within an SQL literal of a single-quoted string
+sql = 'SELECT \'\\d \\n \\101 \\x41 \\u0041 \\q\' FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                                                ^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                       ^ meta.string.python - meta.statement
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.sql - constant - invalid
+#                                                 ^^^^ keyword.other
+
+# escaped backslashes are not split within a quoted name of a single-quoted string
+sql = 'SELECT "\\d \\n \\101 \\x41 \\u0041 \\q" FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                     ^ meta.string.python - meta.statement
+#              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.name.column.sql - constant - invalid
+#                                               ^^^^ keyword.other
+
+# escaped backslashes are not split within a block comment of a single-quoted string
+sql = 'SELECT /* \\d \\n \\101 \\x41 \\u0041 \\q */ 1 FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                           ^ meta.string.python - meta.statement
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.sql - constant - invalid
+#                                                     ^^^^ keyword.other
+
+# an escaped backslash ends an SQL literal of a single-quoted string
+sql = 'SELECT \'C:\\\' AS a FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                     ^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                 ^ meta.string.python - meta.statement
+#                      ^^ keyword.operator.assignment.as.sql
+#                           ^^^^ keyword.other
+
+# an escaped backslash before a doubled brace of a single-quoted string
+sql = 'SELECT \'a\\{{b\' FROM t'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                       ^^^^^^^ meta.string.python meta.statement.select.sql
+#                              ^ meta.string.python - meta.statement
+#                ^^ constant.character.escape.python - invalid
+#                  ^^ constant.character.escape.python - invalid
+#                        ^^^^ keyword.other
+
+# escaped backslashes are not split within an SQL literal of a triple-double-quoted string
+sql = """SELECT '\\d \\n \\101 \\x41 \\u0041 \\q' FROM t"""
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^ meta.string.python meta.statement.select.sql
+#               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                                                ^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                       ^^^ meta.string.python - meta.statement
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.sql - constant - invalid
+#                                                 ^^^^ keyword.other
+
+# escaped backslashes are not split within a quoted name of a triple-double-quoted string
+sql = """SELECT "\\d \\n \\101 \\x41 \\u0041 \\q" FROM t"""
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                       ^^^ meta.string.python - meta.statement
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.name.column.sql - constant - invalid
+#                                                 ^^^^ keyword.other
+
+# escaped backslashes are not split within a block comment of a triple-double-quoted string
+sql = """SELECT /* \\d \\n \\101 \\x41 \\u0041 \\q */ 1 FROM t"""
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                             ^^^ meta.string.python - meta.statement
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.sql - constant - invalid
+#                                                       ^^^^ keyword.other
+
 # an escaped backslash ends an SQL literal of a triple-double-quoted string
 sql = """SELECT 'C:\\' AS a FROM t"""
 # <- - meta.statement - meta.string
@@ -1812,6 +2194,38 @@ sql = """SELECT 'a\\{{b' FROM t"""
 #                 ^^ constant.character.escape.python - invalid
 #                   ^^ constant.character.escape.python - invalid
 #                        ^^^^ keyword.other
+
+# escaped backslashes are not split within an SQL literal of a triple-single-quoted string
+sql = '''SELECT '\\d \\n \\101 \\x41 \\u0041 \\q' FROM t'''
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^ meta.string.python meta.statement.select.sql
+#               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                                                ^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                       ^^^ meta.string.python - meta.statement
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.sql - constant - invalid
+#                                                 ^^^^ keyword.other
+
+# escaped backslashes are not split within a quoted name of a triple-single-quoted string
+sql = '''SELECT "\\d \\n \\101 \\x41 \\u0041 \\q" FROM t'''
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                       ^^^ meta.string.python - meta.statement
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.name.column.sql - constant - invalid
+#                                                 ^^^^ keyword.other
+
+# escaped backslashes are not split within a block comment of a triple-single-quoted string
+sql = '''SELECT /* \\d \\n \\101 \\x41 \\u0041 \\q */ 1 FROM t'''
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^^^ meta.string.python - meta.statement
+#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                             ^^^ meta.string.python - meta.statement
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.sql - constant - invalid
+#                                                       ^^^^ keyword.other
 
 # an escaped backslash ends an SQL literal of a triple-single-quoted string
 sql = '''SELECT 'C:\\' AS a FROM t'''
@@ -1941,6 +2355,44 @@ sql = r"CREATE TABLE {t} ({col} int)"
 #                    ^^^ meta.table.sql entity.name.table.sql
 #                         ^^^^^ entity.name.column.sql
 #                               ^^^ storage.type.sql
+
+# fields and placeholders within SQL literals, names and comments of a double-quoted string
+sql = "SELECT '{a} %s', \"{b} %(c)d\" /* {d} %s */ FROM t -- {e} %i"
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                                  ^ meta.string.python - meta.statement
+#              ^^^ constant.other.placeholder.python
+#                  ^^ constant.other.placeholder.python
+#                         ^^^ variable.name.column.sql constant.other.placeholder.python
+#                             ^^^^^ variable.name.column.sql constant.other.placeholder.python
+#                                        ^^^ comment.block.sql constant.other.placeholder.python
+#                                            ^^ comment.block.sql constant.other.placeholder.python
+#                                                  ^^^^ keyword.other
+#                                                            ^^^ comment.line.double-dash.sql constant.other.placeholder.python
+#                                                                ^^ comment.line.double-dash.sql constant.other.placeholder.python
+
+# fields and placeholders within SQL literals, names and comments of a single-quoted string
+sql = 'SELECT \'{a} %s\', "{b} %(c)d" /* {d} %s */ FROM t -- {e} %i'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                                                  ^ meta.string.python - meta.statement
+#               ^^^ constant.other.placeholder.python
+#                   ^^ constant.other.placeholder.python
+#                          ^^^ variable.name.column.sql constant.other.placeholder.python
+#                              ^^^^^ variable.name.column.sql constant.other.placeholder.python
+#                                        ^^^ comment.block.sql constant.other.placeholder.python
+#                                            ^^ comment.block.sql constant.other.placeholder.python
+#                                                  ^^^^ keyword.other
+#                                                            ^^^ comment.line.double-dash.sql constant.other.placeholder.python
+#                                                                ^^ comment.line.double-dash.sql constant.other.placeholder.python
 
 # fields and placeholders within SQL literals, names and comments of a triple-double-quoted string
 sql = """SELECT '{a} %s', "{b} %(c)d" /* {d} %s */ FROM t -- {e} %i"""
@@ -2173,6 +2625,21 @@ sql = "SELECT a FROM t WHERE b LIKE ANY ('{{x%, y}}')"
 #                                             ^ punctuation.separator.sequence.sql
 #                                                ^^ constant.character.escape.python
 
+# an array literal of LIKE ANY with doubled braces in a single-quoted string
+sql = 'SELECT a FROM t WHERE b LIKE ANY (\'{{x%, y}}\')'
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql
+#                                       ^ meta.string.python meta.statement.select.sql meta.group.sql
+#                                        ^^^^^^^^^^^^^ meta.string.python meta.statement.select.sql meta.group.sql meta.string.like.sql
+#                                                     ^ meta.string.python meta.statement.select.sql meta.group.sql
+#                                                      ^ meta.string.python - meta.statement
+#                                          ^^ constant.character.escape.python
+#                                             ^ constant.other.wildcard.percent.sql
+#                                              ^ punctuation.separator.sequence.sql
+#                                                 ^^ constant.character.escape.python
+
 # an array literal of LIKE ANY with doubled braces in a triple-double-quoted string
 sql = """SELECT a FROM t WHERE b LIKE ANY ('{{x%, y}}')"""
 # <- - meta.statement - meta.string
@@ -2307,6 +2774,15 @@ sql = 'SELECT a \
 #     ^ meta.string.python - meta.statement
 #      ^^^^^^^^^^ meta.string.python meta.statement.select.sql
 #               ^ punctuation.separator.continuation.line.python
+
+# line continuation within an SQL literal of a single-quoted string
+sql = 'SELECT \'a \
+# <- - meta.statement - meta.string
+# ^^^^ - meta.statement - meta.string
+#     ^ meta.string.python - meta.statement
+#      ^^^^^^^ meta.string.python meta.statement.select.sql
+#             ^^^^^ meta.string.python meta.statement.select.sql meta.string.sql
+#                 ^ string.quoted.single.sql punctuation.separator.continuation.line.python
 
 # line continuation within a quoted name of a single-quoted string
 sql = 'SELECT "a \
