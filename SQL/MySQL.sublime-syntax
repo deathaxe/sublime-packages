@@ -6179,7 +6179,8 @@ contexts:
   expect-type:
     - meta_prepend: true
     # <anchored data type> ::= TYPE OF <column name> | ROW TYPE OF { <table name> | <cursor name> }
-    # (ROW is a data type otherwise)
+    #   | <column type reference> | <variable type reference> | <row type reference>
+    # (ROW is a data type otherwise; the latter three: sql_mode=ORACLE)
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable#type-of-row-type-of
     - match: \b(?i:(row)\s+(type))\b
       captures:
@@ -6193,9 +6194,11 @@ contexts:
       set:
         - expect-column-name
         - mysql-maybe-type-of-keyword
+    - include: column-type-references
 
   maybe-after-type:
     - meta_prepend: true
+    - include: type-attributes
     # <charset info> ::= CHARACTER SET <character set name> | ASCII | UNICODE | BINARY
     # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#function_cast
     # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html

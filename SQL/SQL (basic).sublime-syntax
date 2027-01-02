@@ -10491,8 +10491,9 @@ contexts:
     - include: expect-user-defined-type
 
   column-type-references:
-    # used by PostgreSQL (expect-type)
+    # used by MySQL, PostgreSQL (expect-type)
     # <column type reference> ::= [ <schema name> . ] <table name> . <column name> %TYPE
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-procedure
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE
     - match: (?={{identifier_part_for_lookahead}}\.{{identifier_for_lookahead}}%(?i:type)\b)
       set: [maybe-after-type, column-name-meta, table-qualified-identifier]
@@ -10539,7 +10540,7 @@ contexts:
     - include: else-pop
 
   type-attributes:
-    # used by PostgreSQL (maybe-after-type)
+    # used by MySQL, PostgreSQL (maybe-after-type)
     # <variable type reference> ::= <variable name> %TYPE
     # <row type reference> ::= <table name> %ROWTYPE
     # (without blanks, else a modulo operator behind a type cast: a :: int % type)

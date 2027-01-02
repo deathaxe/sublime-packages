@@ -14372,6 +14372,43 @@ CREATE FUNCTION f() RETURNS ROW TYPE OF db.t DETERMINISTIC RETURN 1;
 --                                        ^ punctuation.accessor.dot.sql
 --                                         ^ variable.name.table.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURN <db name> . <table name> . <column name> %TYPE AS <statement>
+-- (MariaDB, sql_mode=ORACLE)
+CREATE FUNCTION f() RETURN db.t.c%TYPE AS BEGIN RETURN 1; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                     ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.return-value - meta.function.body
+--                                        ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                           ^ - meta.statement - meta.block - meta.function.body
+--                         ^^ variable.name.database.sql
+--                           ^ punctuation.accessor.dot.sql
+--                            ^ variable.name.table.sql
+--                             ^ punctuation.accessor.dot.sql
+--                              ^ variable.name.column.sql
+--                               ^ punctuation.accessor.percent.sql
+--                                ^^^^ storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURN <table name> %ROWTYPE AS <statement> (MariaDB, sql_mode=ORACLE)
+CREATE FUNCTION f() RETURN t%ROWTYPE AS BEGIN RETURN 1; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                   ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.return-value - meta.function.body
+--                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                         ^ - meta.statement - meta.block - meta.function.body
+--                         ^ support.type.sql
+--                          ^ punctuation.accessor.percent.sql
+--                           ^^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------
@@ -17913,6 +17950,52 @@ CREATE PROCEDURE p(a TYPE OF t.c, IN b ROW TYPE OF db.t) BEGIN END;
 --                                                 ^^ variable.name.database.sql
 --                                                   ^ punctuation.accessor.dot.sql
 --                                                    ^ variable.name.table.sql
+
+-- CREATE PROCEDURE <procedure name> ( <parameter name> <table name> . <column name> %TYPE ,
+--   <parameter name> <table name> %ROWTYPE ) (MariaDB, sql_mode=ORACLE)
+CREATE PROCEDURE p(a t.c%TYPE, b t%ROWTYPE) BEGIN END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                         ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                                          ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                   ^ - meta.statement - meta.block - meta.function.body
+--                 ^ variable.parameter.sql
+--                   ^ variable.name.table.sql
+--                    ^ punctuation.accessor.dot.sql
+--                     ^ variable.name.column.sql
+--                      ^ punctuation.accessor.percent.sql
+--                       ^^^^ storage.modifier.sql
+--                             ^ variable.parameter.sql
+--                               ^ support.type.sql
+--                                ^ punctuation.accessor.percent.sql
+--                                 ^^^^^^^ storage.modifier.sql
+
+-- CREATE PROCEDURE <procedure name> ( <parameter name> <db name> . <table name> . <column name> %TYPE ,
+--   <parameter name> <db name> . <table name> %ROWTYPE ) (MariaDB, sql_mode=ORACLE)
+CREATE PROCEDURE p(a db.t.c%TYPE, b db.t%ROWTYPE) BEGIN END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                         ^ - meta.statement - meta.block - meta.function.body
+--                   ^^ variable.name.database.sql
+--                     ^ punctuation.accessor.dot.sql
+--                      ^ variable.name.table.sql
+--                       ^ punctuation.accessor.dot.sql
+--                        ^ variable.name.column.sql
+--                         ^ punctuation.accessor.percent.sql
+--                          ^^^^ storage.modifier.sql
+--                                  ^^ variable.name.database.sql
+--                                    ^ punctuation.accessor.dot.sql
+--                                     ^ support.type.sql
+--                                      ^ punctuation.accessor.percent.sql
+--                                       ^^^^^^^ storage.modifier.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
@@ -24750,6 +24833,60 @@ DECLARE c CURSOR FOR (SELECT 1) FOR UPDATE;
 --                                        ^ - meta.statement
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^ keyword.other.sql
+
+-- DECLARE <variable name> , <variable name> <table name> . <column name> %TYPE DEFAULT <value> (MariaDB,
+-- sql_mode=ORACLE)
+DECLARE a, b t.c%TYPE DEFAULT 1;
+-- <- meta.statement.declare.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                             ^ - meta.statement
+--           ^ variable.name.table.sql
+--            ^ punctuation.accessor.dot.sql
+--             ^ variable.name.column.sql
+--              ^ punctuation.accessor.percent.sql
+--               ^^^^ storage.modifier.sql
+--                    ^^^^^^^ keyword.other.sql
+
+-- DECLARE <variable name> <db name> . <table name> %ROWTYPE (MariaDB, sql_mode=ORACLE)
+DECLARE r db.t%ROWTYPE;
+-- <- meta.statement.declare.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                    ^ - meta.statement
+--        ^^ variable.name.database.sql
+--          ^ punctuation.accessor.dot.sql
+--           ^ support.type.sql
+--            ^ punctuation.accessor.percent.sql
+--             ^^^^^^^ storage.modifier.sql
+
+-- DECLARE <variable name> <variable name> %TYPE (MariaDB, sql_mode=ORACLE)
+DECLARE b a%TYPE;
+-- <- meta.statement.declare.sql
+-- ^^^^^^^^^^^^^ meta.statement.declare.sql
+--              ^ - meta.statement
+--        ^ support.type.sql
+--         ^ punctuation.accessor.percent.sql
+--          ^^^^ storage.modifier.sql
+
+-- DECLARE <variable name> ROW ( <field name> <table name> . <column name> %TYPE ) (MariaDB, sql_mode=ORACLE)
+DECLARE r ROW (f t.c%TYPE, g INT);
+-- <- meta.statement.declare.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
+--                               ^ - meta.statement - meta.group
+--               ^ variable.name.table.sql
+--                ^ punctuation.accessor.dot.sql
+--                 ^ variable.name.column.sql
+--                  ^ punctuation.accessor.percent.sql
+--                   ^^^^ storage.modifier.sql
+
+-- TYPE <type name> IS REF CURSOR RETURN <table name> %ROWTYPE (MariaDB, sql_mode=ORACLE)
+DECLARE TYPE rc IS REF CURSOR RETURN t%ROWTYPE;
+-- <- meta.statement.declare.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                            ^ - meta.statement
+--                                   ^ support.type.sql
+--                                    ^ punctuation.accessor.percent.sql
+--                                     ^^^^^^^ storage.modifier.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements

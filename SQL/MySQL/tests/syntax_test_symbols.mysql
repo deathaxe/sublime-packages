@@ -3146,6 +3146,15 @@ CREATE PROCEDURE p(a TYPE OF t.c, IN b ROW TYPE OF db.t) BEGIN END;
 --                                                 @@ reference
 --                                                    @ reference
 
+-- CREATE PROCEDURE <procedure name> ( <parameter name> <db name> . <table name> . <column name> %TYPE ,
+--   <parameter name> <db name> . <table name> %ROWTYPE ) (MariaDB, sql_mode=ORACLE)
+CREATE PROCEDURE p(a db.t.c%TYPE, b db.t%ROWTYPE) BEGIN END;
+--               @ definition
+--                   @@ reference
+--                      @ reference
+--                        @ reference
+--                                  @@ reference
+
 -- ----------------------------------------------------------------------------
 -- CREATE RESOURCE GROUP statements
 -- ----------------------------------------------------------------------------
@@ -3920,6 +3929,17 @@ DECLARE UNDO HANDLER
 DECLARE c CURSOR (IN a INT, b CHAR(3)) FOR SELECT a;
 --      @ definition
 --                                                @ reference
+
+-- DECLARE <variable name> <db name> . <table name> %ROWTYPE (MariaDB, sql_mode=ORACLE)
+DECLARE r db.t%ROWTYPE;
+--        @@ reference
+
+-- DECLARE <variable name> ROW ( <field name> <table name> . <column name> %TYPE ) (MariaDB, sql_mode=ORACLE)
+DECLARE r ROW (f t.c%TYPE, g INT);
+--             @ definition
+--               @ reference
+--                 @ reference
+--                         @ definition
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
