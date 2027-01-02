@@ -19,24 +19,28 @@ contexts:
     - include: Packages/PHP/PHP Source.sublime-syntax#interpolations
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
     - include: php-escapes
+    - include: php-escaped-dollar-in-code
 
   comment-prototype:
     - meta_append: true
     - include: Packages/PHP/PHP Source.sublime-syntax#interpolations
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
     - include: php-escapes
+    - include: php-escaped-dollar
 
   identifier-prototype:
     - meta_prepend: true
     - include: Packages/PHP/PHP Source.sublime-syntax#interpolations
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
     - include: php-escapes
+    - include: php-escaped-dollar
 
   string-prototype:
     - meta_prepend: true
     - include: Packages/PHP/PHP Source.sublime-syntax#string-interpolations
     - include: Packages/PHP/PHP Source.sublime-syntax#sql-placeholders
     - include: php-escapes
+    - include: php-escaped-dollar
 
   php-escapes:
     # quotes and backslashes are escaped for SQL, see the variables
@@ -44,7 +48,17 @@ contexts:
     # a backslash of SQL ahead of an interpolation
     - match: \\\\(?=\{\$|\$[\{[:alpha:]_])
       scope: constant.character.escape.php
-    - match: \\(?:[0-7]{1,3}|x\h{1,2}|u\{\h+\}|[efnrtv$])
+    - match: \\(?:[0-7]{1,3}|x\h{1,2}|u\{\h+\}|[efnrtv])
+      scope: constant.character.escape.php
+
+  php-escaped-dollar:
+    # dollar quotes of SQL, which comments, names and literals don't begin
+    - match: \\\$
+      scope: constant.character.escape.php
+
+  php-escaped-dollar-in-code:
+    # leaves dollar quotes and positional parameters to SQL
+    - match: \\\$(?!\d|{{dollar_quote_tag}}{{dollar_quote}})
       scope: constant.character.escape.php
 
 variables:
@@ -52,6 +66,8 @@ variables:
   double_quote: \\?"
   # an SQL backslash is escaped by the host, too
   backslash: \\\\
+  # a dollar sign of SQL is escaped, or none PHP would interpolate
+  dollar_quote: (?:\\\$|\$(?![\{[:alpha:]_]))
   # the braces of interpolations are no ODBC escapes
   brace_start: \{(?!\$)
   # an interpolation or a placeholder may stand for a name

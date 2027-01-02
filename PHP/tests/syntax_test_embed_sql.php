@@ -279,7 +279,7 @@ $sql = "SELECT \"a\" FROM t\n WHERE b = \$1";
 //                   ^^^^ keyword.other.sql
 //                         ^^ constant.character.escape.php
 //                            ^^^^^ keyword.other.sql
-//                                      ^ constant.character.escape.php
+//                                      ^^^ variable.parameter.sql
 //                                         ^ punctuation.definition.string.end.php
 
 // escapes of a double quoted string
@@ -388,6 +388,48 @@ $sql = 'SELECT "%s", \'%d%%\' FROM t';
 //                     ^^ constant.other.placeholder.php
 //                       ^^ constant.character.escape.php
 //                            ^^^^ keyword.other.sql
+
+// dollar quoted strings and positional parameters with escaped dollar signs
+$sql = "SELECT \$\$a\$\$, \$t\$b\$t\$, \$1 FROM t";
+//             ^^^^^^^^^ meta.string.sql
+//                        ^^^^^^^^^^^ meta.string.sql
+//             ^^^^ punctuation.definition.string.begin.sql
+//                  ^^^^ punctuation.definition.string.end.sql
+//                        ^^^^^ punctuation.definition.string.begin.sql
+//                              ^^^^^ punctuation.definition.string.end.sql
+//                                     ^^^ variable.parameter.sql
+//                                         ^^^^ keyword.other.sql
+
+// a function body between escaped dollar signs
+$sql = <<<SQL
+DO \$\$ BEGIN NULL; END \$\$;
+// ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
+// ^^^^ punctuation.section.block.begin.psql
+//      ^^^^^ keyword.other.verb.begin.sql
+//                      ^^^^ punctuation.section.block.end.psql
+SQL;
+
+// dollar signs which need no escaping
+$sql = "SELECT $$ a $$ FROM t";
+//             ^^^^^^^ meta.string.sql
+//             ^^ punctuation.definition.string.begin.sql
+//                  ^^ punctuation.definition.string.end.sql
+//                     ^^^^ keyword.other.sql
+
+// a literal dollar sign ahead of an interpolation starts no dollar quoted string
+$sql = "SELECT a FROM t WHERE b = \$$n AND c = 1";
+//                                ^^ constant.character.escape.php
+//                                  ^^ meta.interpolation.php
+//                                     ^^^ keyword.operator.logical.sql
+
+// escaped dollar signs which belong to no dollar quote of the SQL
+$sql = "SELECT '\$a\$' /* \$b\$ */ , \$c\$d\$c\$";
+//              ^^ constant.character.escape.php
+//                 ^^ constant.character.escape.php
+//                        ^^ constant.character.escape.php
+//                           ^^ constant.character.escape.php
+//                                   ^^^^^ punctuation.definition.string.begin.sql
+//                                         ^^^^^ punctuation.definition.string.end.sql
 
 // a backslash of the SQL ahead of an interpolation
 $sql = "SELECT a FROM t WHERE b = 'c\\$d' AND e = 1";

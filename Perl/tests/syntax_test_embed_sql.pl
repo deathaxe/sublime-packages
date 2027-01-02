@@ -52,7 +52,7 @@ $q = <<SQL;
 #         ^^ constant.character.escape.perl
 #               ^^ constant.character.escape
 #                     ^^^^ keyword.other.sql
-#                                      ^^ constant.character.escape.perl
+#                                      ^^^ variable.parameter.sql
 SQL
 
 # placeholders of a format string
@@ -147,4 +147,37 @@ $dbh->do(<<SQL);
 #                             ^^ constant.character.escape.perl
 #                               ^^ meta.interpolation.perl
 #                                   ^^^ keyword.operator.logical.sql
+SQL
+
+# dollar quoted strings and positional parameters need escaped dollar signs
+$dbh->do(<<SQL);
+  DO \$\$ BEGIN NULL; END \$\$;
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
+#    ^^^^ punctuation.section.block.begin.psql
+#         ^^^^^ keyword.other.verb.begin.sql
+#                         ^^^^ punctuation.section.block.end.psql
+  SELECT \$t\$b\$t\$, \$1 FROM t
+#        ^^^^^^^^^^^ meta.string.sql
+#        ^^^^^ punctuation.definition.string.begin.sql
+#              ^^^^^ punctuation.definition.string.end.sql
+#                     ^^^ variable.parameter.sql
+#                         ^^^^ keyword.other.sql
+SQL
+
+# a bare pair of dollar signs is the process id
+$q = <<SQL;
+  SELECT $$ FROM t
+#        ^^ meta.interpolation.perl
+#           ^^^^ keyword.other.sql
+SQL
+
+# escaped dollar signs which belong to no dollar quote of the SQL
+$q = <<SQL;
+  SELECT '\$a\$' /* \$b\$ */ , \$c\$d\$c\$
+#         ^^ constant.character.escape.perl
+#            ^^ constant.character.escape.perl
+#                   ^^ constant.character.escape.perl
+#                      ^^ constant.character.escape.perl
+#                              ^^^^^ punctuation.definition.string.begin.sql
+#                                    ^^^^^ punctuation.definition.string.end.sql
 SQL

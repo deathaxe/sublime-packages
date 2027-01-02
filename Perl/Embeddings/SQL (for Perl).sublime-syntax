@@ -12,24 +12,28 @@ contexts:
   prototype:
     - meta_prepend: true
     - include: perl-escapes
+    - include: perl-escaped-dollar-in-code
     - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
     - include: perl-interpolations
 
   comment-prototype:
     - meta_prepend: true
     - include: perl-escapes
+    - include: perl-escaped-dollar
     - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
     - include: perl-interpolations
 
   identifier-prototype:
     - meta_prepend: true
     - include: perl-escapes
+    - include: perl-escaped-dollar
     - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
     - include: perl-interpolations
 
   string-prototype:
     - meta_prepend: true
     - include: perl-escapes
+    - include: perl-escaped-dollar
     - include: Packages/Perl/Perl.sublime-syntax#sql-placeholders
     - include: perl-string-interpolations
 
@@ -39,7 +43,17 @@ contexts:
     # a backslash of SQL ahead of an interpolation
     - match: \\\\(?={{perl_variable_begin}})
       scope: constant.character.escape.perl
-    - match: \\(?:x\{\h*\}|x\h{1,2}|N\{[^}]*\}|[0-7]{1,3}|[^\\'"])
+    - match: \\(?:x\{\h*\}|x\h{1,2}|N\{[^}]*\}|[0-7]{1,3}|[^\\'"$])
+      scope: constant.character.escape.perl
+
+  perl-escaped-dollar:
+    # dollar quotes of SQL, which comments, names and literals don't begin
+    - match: \\\$
+      scope: constant.character.escape.perl
+
+  perl-escaped-dollar-in-code:
+    # leaves dollar quotes and positional parameters to SQL
+    - match: \\\$(?!\d|{{dollar_quote_tag}}{{dollar_quote}})
       scope: constant.character.escape.perl
 
   perl-interpolations:
@@ -69,6 +83,8 @@ variables:
   double_quote: \\?"
   # an SQL backslash is escaped by the host, too
   backslash: \\\\
+  # a dollar sign of SQL is escaped, a bare one is interpolated
+  dollar_quote: \\\$
   perl_variable_begin: '[$@][{\w:^$]'
   # an interpolation or a placeholder may stand for a name
   # (keeps dialects from reading them as operators, too)
