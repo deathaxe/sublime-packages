@@ -12458,6 +12458,13 @@ contexts:
     - include: string-escapes
     - include: literal-backslashes
 
+  literal-backslashes:
+    # a backslash no rule before has consumed. A host escaping backslashes writes
+    # one as two characters, which must not be split: it reads the second one as
+    # the begin of its own escape sequence.
+    # Last in every context with quoted or commented content and a host hook.
+    - match: '{{backslash}}'
+
   single-quoted-string-end:
     - match: '{{single_quote}}'
       scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -12476,13 +12483,6 @@ contexts:
   string-prototype:
     # literals span lines, so a conflict may be inside of one
     - include: merge-conflict-markers
-
-  literal-backslashes:
-    # a backslash no rule before has consumed. A host escaping backslashes writes
-    # one as two characters, which must not be split: it reads the second one as
-    # the begin of its own escape sequence.
-    # Last in every context with quoted or commented content and a host hook.
-    - match: '{{backslash}}'
 
   maybe-unicode-escape-specifier:
     # <Unicode escape specifier> ::= [ UESCAPE ' <Unicode escape character> ' ]

@@ -5965,6 +5965,10 @@ contexts:
     - meta_prepend: true
     - include: like-double-backslash-escapes
 
+  # \' is a string escape sequence, never the escape character before a <quote
+  # symbol>
+  like-backslash-escape-before-quote-symbol: []
+
   like-backslash-escape-character:
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
     # ESCAPE "\\"
@@ -6032,10 +6036,6 @@ contexts:
     - meta_prepend: true
     - match: '{{backslash}}(?![%_]){{escaped_character}}'
       scope: constant.character.escape.sql
-
-  # \' is a string escape sequence, never the escape character before a <quote
-  # symbol>
-  like-backslash-escape-before-quote-symbol: []
 
   like-pattern-prefixes:
     # LIKE BINARY 'A%' (cast operator, see <like predicate>)
