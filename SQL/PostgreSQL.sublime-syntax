@@ -5209,7 +5209,7 @@ contexts:
         1: keyword.other.sql
         2: keyword.other.sql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - pgsql-maybe-rows-from-group
 
   pgsql-maybe-rows-from-group:
@@ -5246,12 +5246,12 @@ contexts:
     - match: \b(?i:regexp_(?:matches|split_to_table))\b
       scope: meta.function-call.identifier.sql support.function.psql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-regexp-flags-third-argument-list
     - match: \b{{set_returning_functions}}\b
       scope: meta.function-call.identifier.sql support.function.psql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-function-call-argument-list
     # <xmltable> ::= XMLTABLE (
     #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
@@ -5263,7 +5263,7 @@ contexts:
     - match: \b(?i:xmltable)\b
       scope: meta.function-call.identifier.sql support.function.psql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-json-function-argument-list
 
   maybe-table-alias:

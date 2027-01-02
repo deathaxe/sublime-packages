@@ -1186,14 +1186,14 @@ contexts:
     - match: \b(?i:json_table_primitive)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-json-function-argument-list
     - match: \b(?i:(final|new|old)\s+(table))\b
       captures:
         1: keyword.other.sql
         2: keyword.other.noun.sql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-data-change-group
 
   maybe-data-change-group:
@@ -1221,7 +1221,7 @@ contexts:
     - meta_prepend: true
     - include: json-table-function
 
-  maybe-table-alias:
+  maybe-table-factor-tail:
     - meta_prepend: true
     - include: partitioned-join-clauses
 

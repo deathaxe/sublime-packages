@@ -5085,7 +5085,7 @@ contexts:
     - match: \b(?i:json_table)\b
       scope: meta.function-call.identifier.sql support.function.mysql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-function-call-argument-list
 
   maybe-after-table-name:

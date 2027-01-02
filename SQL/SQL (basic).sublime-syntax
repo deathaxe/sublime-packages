@@ -6442,7 +6442,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - inside-joined-table-group
         - maybe-query-or-table-reference
     # <lateral derived table> ::= LATERAL <query expression group>
@@ -6455,7 +6455,7 @@ contexts:
       scope: storage.modifier.sql
       set:
         - maybe-after-table-name
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - inside-only-table-name-clause
     # (UNNEST ( ... ) and TABLE ( ... ) are function calls, too)
     - match: (?=\S)
@@ -6497,14 +6497,14 @@ contexts:
     - match: \b(?i:graph_table)\b
       scope: meta.function-call.identifier.sql support.function.sql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-graph-table-argument-list
     - match: \b{{builtin_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
-      set: [maybe-table-alias, maybe-function-call-argument-list]
+      set: [maybe-table-factor-tail, maybe-function-call-argument-list]
     - match: ''
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-function-call-argument-list
         - qualified-function-call-name
 
@@ -6513,7 +6513,7 @@ contexts:
     - match: ''
       set:
         - maybe-after-table-name
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-table-name-fail-if-function-call
         - expect-table-name
 
@@ -6521,16 +6521,24 @@ contexts:
     # hook for clauses following a table name and its alias (e.g. index hints)
     - include: else-pop
 
-  maybe-table-alias:
+  maybe-table-factor-tail:
+    # what follows the name, function or group of a <table factor>
     # <correlation or recognition> ::= [ AS ] <table alias>
     #   [ ( <column name list> ) ] | <row pattern recognition clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-or-recognition
     - include: sample-clauses
     - include: with-ordinality-clauses
     - include: row-pattern-recognition-clauses
+    - include: table-timespecs
+    - include: maybe-table-alias
+
+  maybe-table-alias:
+    # see <correlation or recognition>: [ AS ] <table alias> [ ( <column name list> ) ]
+    # of targets: DELETE, MERGE, UPDATE, USING ( ... ) AS; table references take
+    # `maybe-table-factor-tail`, which includes these rules
+    # (dialects prepend what may follow the name of any table: hints, partitions, `*`)
     - match: (?=\b{{table_alias_end}}\b)
       pop: 1
-    - include: table-timespecs
     # FOR is reserved, no alias: a FOR clause, e.g. FOR UPDATE
     - include: pop-before-for
     - include: as-table-name-clause
@@ -8544,7 +8552,7 @@ contexts:
     - match: \b(?i:json_table)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-json-function-argument-list
 
   maybe-json-function-argument-list:

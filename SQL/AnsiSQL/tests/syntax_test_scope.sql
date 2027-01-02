@@ -28978,6 +28978,15 @@ UPDATE t FOR PORTION OF p FROM CURRENT_USER TO CURRENT_DATE SET a = 1;
 --                                             ^^^^^^^^^^^^ support.function.scalar.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
+-- UPDATE <target table> <correlation name> SET <set clause> (REPEATABLE of TABLESAMPLE is no alias clause here)
+UPDATE t repeatable SET a = 1;
+-- <- meta.statement.update.sql keyword.other.verb.sql
+--                           ^ - meta.statement
+--     ^ variable.name.table.sql
+--       ^^^^^^^^^^ variable.name.table.sql
+--                  ^^^ keyword.other.verb.sql
+--                           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- VALUES statements
 -- ----------------------------------------------------------------------------

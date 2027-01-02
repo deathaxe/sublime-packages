@@ -8932,7 +8932,7 @@ contexts:
     - match: \b(?i:openjson|openxml|predict)\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - tsql-maybe-with-column-definition
         - tsql-maybe-table-function-argument-list
     # <openquery function> ::= OPENQUERY ( <linked server name> , <query> )
@@ -8975,12 +8975,12 @@ contexts:
     - match: \b(?i:regexp_(?:matches|split_to_table))\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - maybe-regexp-flags-third-argument-list
     - match: \b{{table_valued_functions}}\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
-        - maybe-table-alias
+        - maybe-table-factor-tail
         - tsql-maybe-table-function-argument-list
     # see <openrowset function>
     - match: \b(?i:openrowset)\b
@@ -9007,7 +9007,7 @@ contexts:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - match: \)
       scope: punctuation.section.arguments.end.sql
-      set: maybe-table-alias
+      set: maybe-table-factor-tail
     - match: ';'
       scope: punctuation.separator.sequence.tsql
     - match: \b(?i:single_(?:blob|clob|nclob))\b
@@ -9077,19 +9077,21 @@ contexts:
       set: maybe-column-declaration-list
     - include: else-pop
 
-  maybe-table-alias:
+  maybe-table-factor-tail:
     - meta_prepend: true
     - match: (?=\b(?i:tablesample)\b)
       set: tsql-maybe-table-sample
-    # FOR SYSTEM_TIME must be matched before the base context pops before FOR
-    - include: table-timespecs
-    - include: tsql-with-table-options
     # see <table source>: <table name> FOR PATH [ [ AS ] <table alias> ]
     # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path#for-path
     - match: \b(?i:(for)\s+(path))\b
       captures:
         1: keyword.other.sql
         2: keyword.other.tsql
+
+  maybe-table-alias:
+    - meta_prepend: true
+    - include: tsql-with-table-options
+    # (the alias of a pivoted table may be followed by another PIVOT)
     - match: (?=\b(?i:pivot|unpivot)\b)
       pop: 1
 
