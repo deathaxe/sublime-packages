@@ -82,6 +82,20 @@ SELECT x.{b}, col_{n} FROM db_{env}.t;
 --                ^^^ variable.name.column.sql constant.other.placeholder.test
 --                            ^^^^^ variable.name.table.sql constant.other.placeholder.test
 
+-- <binary string literal> with a placeholder behind an invalid digit
+SELECT X'G{x}' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^ meta.statement.select.sql meta.string.sql
+--            ^^^^^^^ meta.statement.select.sql - meta.string
+--                   ^ - meta.statement
+--     ^ storage.type.string.sql
+--       ^ invalid.illegal.not-a-hex-digit.sql
+--        ^^^ constant.other.placeholder.test
+--           ^ punctuation.definition.string.end.sql
+--             ^^^^ keyword.other.sql
+--                   ^ punctuation.terminator.statement.sql
+
 -- placeholders as qualifiers of columns (their end is unknown to the lookahead for dots)
 UPDATE t SET {t}.a = 1, x_{t}.b = 2;
 -- <- meta.statement.update.sql

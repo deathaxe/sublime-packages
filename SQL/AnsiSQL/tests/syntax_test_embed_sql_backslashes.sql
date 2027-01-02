@@ -35,6 +35,19 @@ SELECT \"a\\ b\";
 --        ^^ variable.name.column
 --^^^^^^^^^^^^^^^ - invalid
 
+-- <binary string literal> with a backslash
+SELECT X\'F\\\' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^ meta.statement.select.sql meta.string.sql
+--             ^^^^^^^ meta.statement.select.sql - meta.string
+--                    ^ - meta.statement
+--     ^ storage.type.string.sql
+--         ^^ invalid.illegal.not-a-hex-digit.sql
+--           ^^ punctuation.definition.string.end.sql
+--              ^^^^ keyword.other.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- <character string literal>
 SELECT \'a\\ b\';
 -- <- meta.statement.select.sql - meta.string - invalid

@@ -810,6 +810,20 @@ SELECT a REGEXP '{x}({y}|[{z}](--))', b RLIKE "{v}({w}[{u}](--))" FROM t;
 --                                                 ^^^ constant.other.placeholder.test
 --                                                     ^^^ constant.other.placeholder.test
 
+-- <bit value literal> with a placeholder behind an invalid digit
+SELECT B'2{x}' FROM t;
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^ meta.statement.select.sql meta.string.sql
+--            ^^^^^^^ meta.statement.select.sql - meta.string
+--                   ^ - meta.statement
+--     ^ storage.type.string.sql
+--       ^ invalid.illegal.not-a-bit.sql
+--        ^^^ constant.other.placeholder.test
+--           ^ punctuation.definition.string.end.sql
+--             ^^^^ keyword.other.sql
+--                   ^ punctuation.terminator.statement.sql
+
 -- <pattern>: placeholders in quoted literals
 SELECT a REGEXP '\\Q{x}/**/', b REGEXP "\\Q{y}/**/" FROM t;
 -- <- meta.statement.select.sql - meta.string

@@ -45,6 +45,19 @@ CREATE PROCEDURE p() BEGIN <<`a\\ b`>> LOOP END LOOP; END;
 --                             ^^ entity.name.label
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
 
+-- <bit value literal> with a backslash
+SELECT B\'1\\\' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^ meta.statement.select.sql meta.string.sql
+--             ^^^^^^^ meta.statement.select.sql - meta.string
+--                    ^ - meta.statement
+--     ^ storage.type.string.sql
+--         ^^ invalid.illegal.not-a-bit.sql
+--           ^^ punctuation.definition.string.end.sql
+--              ^^^^ keyword.other.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- <double quoted string>
 SELECT \"x\\
 -- <- meta.statement.select.sql - meta.string - invalid

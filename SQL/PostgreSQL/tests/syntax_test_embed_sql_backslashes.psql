@@ -14,6 +14,19 @@ DO $$ BEGIN <<\"a\\ b\">> NULL; END $$;
 --               ^^ entity.name.label
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - invalid
 
+-- <bit string literal> with a backslash
+SELECT B\'1\\\' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^ meta.statement.select.sql meta.string.sql
+--             ^^^^^^^ meta.statement.select.sql - meta.string
+--                    ^ - meta.statement
+--     ^ storage.type.string.sql
+--         ^^ invalid.illegal.not-a-bit.psql
+--           ^^ punctuation.definition.string.end.sql
+--              ^^^^ keyword.other.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- <dollar-quoted string constant>
 SELECT $$a \\ b$$;
 -- <- meta.statement.select.sql - meta.string - invalid
