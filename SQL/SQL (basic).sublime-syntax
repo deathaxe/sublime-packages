@@ -7231,10 +7231,11 @@ contexts:
   inside-target-column-list:
     # see <column name list>
     - meta_scope: meta.group.sql
-    # (words which are no names first)
+    # (words which are no names before names; the group end first, as its line bailout
+    # would else be matched as one of them)
+    - include: group-end
     - include: never-names
     - include: target-column-names
-    - include: group-end
     - include: expressions
 
   target-column-names:
@@ -8944,6 +8945,12 @@ contexts:
     - include: else-pop
 
   group-end:
+    - include: terminated-group-end
+    # a missing parenthesis ends before a line beginning a statement
+    - include: pop-before-statement-line
+
+  terminated-group-end:
+    # used by T-SQL, whose lines within brackets may begin with a statement verb
     - match: \)
       scope: punctuation.section.group.end.sql
       pop: 1
@@ -12698,6 +12705,10 @@ contexts:
   pop-before-query:
     # subqueries are parenthesized, so a query at this level starts a new statement
     - match: (?=\b(?i:select)\b)
+      pop: 1
+
+  pop-before-statement-line:
+    - match: ^(?=\s*(?i:alter|commit|create|drop|grant|revoke|rollback|truncate)\b)
       pop: 1
 
   pop-before-statement-list-end:

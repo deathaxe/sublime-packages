@@ -426,6 +426,32 @@ ALLOCATE DESCRIPTOR d ;
 --                  @ reference
 
 -- ----------------------------------------------------------------------------
+-- ALTER ASSERTION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ASSERTION <constraint name> (no ISO statement)
+ALTER ASSERTION x;
+--    @@@@@@@@@ reference
+--              @ reference
+
+-- ----------------------------------------------------------------------------
+-- ALTER CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CHARACTER SET <character set name> (no ISO statement)
+ALTER CHARACTER SET x;
+--                  @ reference
+
+-- ----------------------------------------------------------------------------
+-- ALTER COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER COLLATION <collation name> (no ISO statement)
+ALTER COLLATION x;
+--    @@@@@@@@@ reference
+--              @ reference
+
+-- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -447,6 +473,17 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE * 2 > f(VALUE));
 -- ALTER FUNCTION <routine name> <alter routine characteristics> RESTRICT
 ALTER FUNCTION f LANGUAGE SQL RESTRICT;
 --             @ reference
+
+-- ----------------------------------------------------------------------------
+-- ALTER INDEX statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER INDEX <index name> RENAME TO <new name> (no ISO statement)
+ALTER INDEX i RENAME TO j;
+--    @@@@@ reference
+--          @ reference
+--            @@@@@@ reference
+--                      @ reference
 
 -- ----------------------------------------------------------------------------
 -- ALTER METHOD statements
@@ -494,6 +531,16 @@ ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person DROP LABEL (p);
 --                   @ reference
 --                                        @@@@@@ reference
 --                                                           @ reference
+
+-- ----------------------------------------------------------------------------
+-- ALTER ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ROLE <role name> WITH LOGIN (no ISO statement)
+ALTER ROLE r WITH LOGIN;
+--    @@@@ reference
+--         @ reference
+--                @@@@@ definition
 
 -- ----------------------------------------------------------------------------
 -- ALTER SEQUENCE statements
@@ -586,6 +633,22 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 --                                                  @@ reference
 
 -- ----------------------------------------------------------------------------
+-- ALTER TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSLATION <transliteration name> (no ISO statement)
+ALTER TRANSLATION x;
+--                @ reference
+
+-- ----------------------------------------------------------------------------
+-- ALTER TRIGGER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRIGGER <trigger name> (no ISO statement)
+ALTER TRIGGER x;
+--            @ reference
+
+-- ----------------------------------------------------------------------------
 -- ALTER TYPE statements
 -- ----------------------------------------------------------------------------
 
@@ -608,6 +671,15 @@ ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
 ALTER TYPE t ADD ATTRIBUTE a addr DEFAULT 1;
 --         @ reference
 --                         @ definition
+
+-- ----------------------------------------------------------------------------
+-- ALTER VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER VIEW <table name> (no ISO statement)
+ALTER VIEW x;
+--    @@@@ reference
+--         @ reference
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -1437,6 +1509,22 @@ CREATE TABLE t (a CHAR DEFAULT CURRENT_CATALOG, b CHAR DEFAULT CURRENT_SCHEMA, c
 --              @ definition
 --                                              @ definition
 --                                                                             @ definition
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before ALTER)
+CREATE TABLE t (a INT,
+--           @ definition
+--              @ definition
+ALTER TABLE u DROP c;
+--          @ reference
+--                 @ reference
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before GRANT)
+CREATE TABLE t (a INT,
+--           @ definition
+--              @ definition
+GRANT SELECT ON u TO r;
+--              @ reference
+--                   @ reference
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements

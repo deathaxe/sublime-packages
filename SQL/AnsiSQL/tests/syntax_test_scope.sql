@@ -11366,6 +11366,98 @@ CREATE TABLE t (a CHAR DEFAULT CURRENT_CATALOG, b CHAR DEFAULT CURRENT_SCHEMA, c
 --                                                                                            ^^^^^^^^^^^^ variable.language.sql
 --                                                                                                         ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before ALTER)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+ALTER TABLE u DROP c;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table - meta.group
+--^^^^ meta.statement.alter.sql - meta.table - meta.group
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                  ^ - meta.statement - meta.table
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before COMMIT)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.group - meta.table
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.group - meta.table
+--    ^ - meta.statement - meta.block
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before CREATE)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+CREATE TABLE u (b INT);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table - meta.group
+--^^^^^ meta.statement.create.sql - meta.table - meta.group
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^ - meta.statement - meta.table - meta.group
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before DROP)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+DROP TABLE u;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table - meta.group
+--^^^ meta.statement.drop.sql - meta.table - meta.group
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql
+--          ^ - meta.statement - meta.table
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before GRANT)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+GRANT SELECT ON u TO r;
+-- <- meta.statement.grant.sql keyword.other.verb.sql - meta.group - meta.table
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group - meta.table
+--                    ^ - meta.statement
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before REVOKE)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+REVOKE SELECT ON u FROM r;
+-- <- meta.statement.revoke.sql keyword.other.verb.sql - meta.group - meta.table
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql - meta.group - meta.table
+--                       ^ - meta.statement
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before ROLLBACK)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+ROLLBACK;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.group - meta.table
+--^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.group - meta.table
+--      ^ - meta.statement - meta.block
+
+-- CREATE TABLE <table name> ( <column definition> , (unclosed group before TRUNCATE)
+CREATE TABLE t (a INT,
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+TRUNCATE TABLE u;
+-- <- meta.statement.truncate.sql keyword.other.verb.sql - meta.group - meta.table
+--^^^^^^^^^^^^^^ meta.statement.truncate.sql - meta.group - meta.table
+--              ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -15701,6 +15793,18 @@ INSERT INTO t VALUES ROW(DEFAULT, NULL);
 --                       ^^^^^^^ constant.language.default.sql
 --                                ^^^^ constant.language.null.sql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- INSERT INTO <insertion target> ( <column name list> (unclosed group before a statement, which is
+--   no name)
+INSERT INTO t (a, b
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^ meta.statement.insert.sql meta.group.sql
+DROP TABLE u;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table - meta.group - meta.statement.insert
+--^^^ meta.statement.drop.sql - meta.table - meta.group - meta.statement.insert
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql
+--          ^ - meta.statement - meta.table
 
 -- ----------------------------------------------------------------------------
 -- Merge Conflict Markers

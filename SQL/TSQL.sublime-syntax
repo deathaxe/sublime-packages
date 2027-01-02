@@ -2960,7 +2960,8 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - include: comments
-    - include: group-end
+    # (no group-end: DROP CONTRACT may begin a line)
+    - include: terminated-group-end
     - include: comma-separators
     - match: \b(?i:add|drop)\b
       scope: keyword.other.verb.sql
