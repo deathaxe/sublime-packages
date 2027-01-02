@@ -6660,8 +6660,8 @@ ALTER TABLE t DROP PERIOD FOR SYSTEM_TIME, COLUMN a, b, PERIOD FOR SYSTEM_TIME, 
 --    ^^^^^ keyword.other.noun.sql
 --          ^ variable.name.table.sql
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^ storage.modifier.sql
---                        ^^^ storage.modifier.sql
+--                 ^^^^^^ keyword.other.noun.sql
+--                        ^^^ keyword.other.sql
 --                            ^^^^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.separator.sequence.sql
 --                                         ^^^^^^ keyword.other.noun.sql
@@ -6669,8 +6669,8 @@ ALTER TABLE t DROP PERIOD FOR SYSTEM_TIME, COLUMN a, b, PERIOD FOR SYSTEM_TIME, 
 --                                                 ^ punctuation.separator.sequence.sql
 --                                                   ^ variable.name.column.sql
 --                                                    ^ punctuation.separator.sequence.sql
---                                                      ^^^^^^ storage.modifier.sql
---                                                             ^^^ storage.modifier.sql
+--                                                      ^^^^^^ keyword.other.noun.sql
+--                                                             ^^^ keyword.other.sql
 --                                                                 ^^^^^^^^^^^ keyword.other.sql
 --                                                                            ^ punctuation.separator.sequence.sql
 --                                                                              ^ variable.name.constraint.sql
@@ -35509,8 +35509,8 @@ CREATE TABLE Department
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
---  ^^^^^^ storage.modifier.sql
---         ^^^ storage.modifier.sql
+--  ^^^^^^ keyword.other.noun.sql
+--         ^^^ keyword.other.sql
 --             ^^^^^^^^^^^ keyword.other.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^^^^^^^^^^^^ variable.name.column.sql

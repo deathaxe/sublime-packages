@@ -2233,10 +2233,11 @@ contexts:
     - include: column-keywords
     - include: drop-constraint-clause
     - include: drop-table-period-clause
-    - match: (?=\b{{system_versioning_begin}}\b)
-      set:
-        - maybe-drop-behavior
-        - maybe-system-versioning-clause
+    - match: \b(?i:(system)\s+(versioning))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+      set: maybe-drop-behavior
     # <drop column definition> ::= DROP [ COLUMN ] [ IF EXISTS ] <column name> <drop behavior>
     # (IF EXISTS: vendor extension, not ISO)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-definition
@@ -2326,8 +2327,11 @@ contexts:
 
   add-system-versioning-clause:
     # see <add system versioning clause> (SYSTEM can be a column name)
-    - match: (?=\b{{system_versioning_begin}}\b)
-      set: maybe-system-versioning-clause
+    - match: \b(?i:(system)\s+(versioning))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+      pop: 1
 
   add-table-period-clause:
     # see <add table period definition> (PERIOD can be a column name)
@@ -5620,7 +5624,7 @@ contexts:
     # PERIOD [ IF [ NOT ] EXISTS ] FOR
     # (IF [ NOT ] EXISTS: MariaDB)
     - match: \b(?i:period)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-table-period-for
         - maybe-if-exists-clause
@@ -5628,7 +5632,7 @@ contexts:
 
   maybe-table-period-for:
     - match: \b(?i:for)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -12918,8 +12922,6 @@ variables:
   # <like option> of a <like clause>
   like_options: |-
     (?xi: defaults | generation | identity )
-  # (the lookahead decides whether SYSTEM is a column name)
-  system_versioning_begin: (?i:system\s+versioning)
   table_constraint_begin: |-
     (?xi: check | foreign | primary | unique )
   # words beginning a <table element> which is no column

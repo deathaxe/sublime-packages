@@ -2835,8 +2835,8 @@ ALTER TABLE t ADD PERIOD FOR SYSTEM_TIME (s, e);
 --    ^^^^^ keyword.other.noun.sql
 --          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^ storage.modifier.sql
---                       ^^^ storage.modifier.sql
+--                ^^^^^^ keyword.other.noun.sql
+--                       ^^^ keyword.other.sql
 --                           ^^^^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^ variable.name.column.sql
@@ -2854,7 +2854,7 @@ ALTER TABLE t ADD PERIOD FOR SYSTEM_TIME (s, e) ADD COLUMN s DATE ADD COLUMN e D
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                                                                 ^ - meta.statement - meta.table
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^ storage.modifier.sql
+--                ^^^^^^ keyword.other.noun.sql
 --                                              ^^^ keyword.other.verb.sql
 --                                                  ^^^^^^ keyword.other.noun.sql
 --                                                           ^^^^ storage.type.sql
@@ -2872,8 +2872,8 @@ ALTER TABLE t DROP PERIOD FOR p CASCADE;
 --    ^^^^^ keyword.other.noun.sql
 --          ^ variable.name.table.sql
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^ storage.modifier.sql
---                        ^^^ storage.modifier.sql
+--                 ^^^^^^ keyword.other.noun.sql
+--                        ^^^ keyword.other.sql
 --                            ^ variable.name.other.sql
 --                              ^^^^^^^ keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql
@@ -2888,9 +2888,20 @@ ALTER TABLE t ADD SYSTEM VERSIONING;
 --    ^^^^^ keyword.other.noun.sql
 --          ^ variable.name.table.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^ storage.modifier.sql
---                       ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^ keyword.other.noun.sql
+--                       ^^^^^^^^^^ keyword.other.noun.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD SYSTEM VERSIONING with a stray word (no column definition)
+ALTER TABLE t ADD SYSTEM VERSIONING x;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                   ^ - meta.statement
+--                ^^^^^^ keyword.other.noun.sql
+--                       ^^^^^^^^^^ keyword.other.noun.sql
+--                                  ^ - entity.name
+--                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> DROP SYSTEM VERSIONING RESTRICT
 ALTER TABLE t DROP SYSTEM VERSIONING RESTRICT;
@@ -2902,8 +2913,8 @@ ALTER TABLE t DROP SYSTEM VERSIONING RESTRICT;
 --    ^^^^^ keyword.other.noun.sql
 --          ^ variable.name.table.sql
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^ storage.modifier.sql
---                        ^^^^^^^^^^ storage.modifier.sql
+--                 ^^^^^^ keyword.other.noun.sql
+--                        ^^^^^^^^^^ keyword.other.noun.sql
 --                                   ^^^^^^^^ keyword.other.sql
 --                                           ^ punctuation.terminator.statement.sql
 
@@ -2961,8 +2972,8 @@ ALTER TABLE t DROP PERIOD FOR
 --    ^^^^^ keyword.other.noun.sql
 --          ^ variable.name.table.sql
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^ storage.modifier.sql
---                        ^^^ storage.modifier.sql
+--                 ^^^^^^ keyword.other.noun.sql
+--                        ^^^ keyword.other.sql
     p CASCADE;
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
@@ -9892,8 +9903,8 @@ CREATE TABLE h (a int, s TIMESTAMP GENERATED ALWAYS AS ROW START, e TIMESTAMP GE
 --                                                                                                ^^^ storage.modifier.sql
 --                                                                                                    ^^^ storage.modifier.sql
 --                                                                                                       ^ punctuation.separator.sequence.sql
---                                                                                                         ^^^^^^ storage.modifier.sql
---                                                                                                                ^^^ storage.modifier.sql
+--                                                                                                         ^^^^^^ keyword.other.noun.sql
+--                                                                                                                ^^^ keyword.other.sql
 --                                                                                                                    ^^^^^^^^^^^ keyword.other.sql
 --                                                                                                                                ^ punctuation.section.group.begin.sql
 --                                                                                                                                 ^ variable.name.column.sql
@@ -10262,8 +10273,8 @@ CREATE TABLE t (s DATE, e DATE, PERIOD FOR p (s, e));
 --                      ^ entity.name.column.sql
 --                        ^^^^ storage.type.sql
 --                            ^ punctuation.separator.sequence.sql
---                              ^^^^^^ storage.modifier.sql
---                                     ^^^ storage.modifier.sql
+--                              ^^^^^^ keyword.other.noun.sql
+--                                     ^^^ keyword.other.sql
 --                                         ^ entity.name.period.sql
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^ variable.name.column.sql
