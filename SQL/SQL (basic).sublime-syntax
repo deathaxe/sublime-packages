@@ -10490,6 +10490,13 @@ contexts:
     - include: built-in-type
     - include: expect-user-defined-type
 
+  column-type-references:
+    # used by PostgreSQL (expect-type)
+    # <column type reference> ::= [ <schema name> . ] <table name> . <column name> %TYPE
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE
+    - match: (?={{identifier_part_for_lookahead}}\.{{identifier_for_lookahead}}%(?i:type)\b)
+      set: [maybe-after-type, column-name-meta, table-qualified-identifier]
+
   expect-user-defined-type:
     # reserved words are no type names
     - match: (?=\b{{never_function_names}}\b(?!\s*\())
@@ -10530,6 +10537,17 @@ contexts:
     - include: character-set-clauses
     - include: collate-clauses
     - include: else-pop
+
+  type-attributes:
+    # used by PostgreSQL (maybe-after-type)
+    # <variable type reference> ::= <variable name> %TYPE
+    # <row type reference> ::= <table name> %ROWTYPE
+    # (without blanks, else a modulo operator behind a type cast: a :: int % type)
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-ROWTYPES
+    - match: (%)((?i:rowtype|type))\b
+      captures:
+        1: punctuation.accessor.percent.sql
+        2: storage.modifier.sql
 
   expect-user-defined-type-name:
     # <user-defined type name> ::= <identifier chain>

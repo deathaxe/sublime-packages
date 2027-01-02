@@ -6419,25 +6419,14 @@ contexts:
     - match: \b{{type_position_types}}\b(?!\s*[.(])
       scope: storage.type.sql
       set: maybe-after-type
-    # see <column type reference>
-    - match: (?={{identifier_part_for_lookahead}}\.{{identifier_for_lookahead}}%(?i:type)\b)
-      set: [maybe-after-type, column-name-meta, table-qualified-identifier]
+    - include: column-type-references
 
   maybe-after-type:
     # <array type> ::= <data type> { '[' [ <size> ] ']' }...
     #   | <data type> ARRAY [ '[' [ <size> ] ']' ]
     # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
-    # <column type reference> ::= [ <schema name> . ] <table name> . <column name> %TYPE
-    # <variable type reference> ::= <variable name> %TYPE
-    # <row type reference> ::= <table name> %ROWTYPE
-    # (without blanks, else a modulo operator behind a type cast: a :: int % type)
-    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE
-    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-ROWTYPES
-    - match: (%)((?i:rowtype|type))\b
-      captures:
-        1: punctuation.accessor.percent.psql
-        2: storage.modifier.psql
+    - include: type-attributes
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       push: pgsql-maybe-inside-array-type-bound

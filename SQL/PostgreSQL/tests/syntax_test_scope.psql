@@ -14453,8 +14453,8 @@ CREATE FUNCTION f(a s.t.c%TYPE, SETOF int) RETURNS SETOF s.ty LANGUAGE sql;
 --                    ^ variable.name.table.sql
 --                     ^ punctuation.accessor.dot.sql
 --                      ^ variable.name.column.sql
---                       ^ punctuation.accessor.percent.psql
---                        ^^^^ storage.modifier.psql
+--                       ^ punctuation.accessor.percent.sql
+--                        ^^^^ storage.modifier.sql
 --                              ^^^^^ storage.modifier.psql
 --                                    ^^^ storage.type.sql
 --                                                 ^^^^^ storage.modifier.psql
@@ -14478,8 +14478,8 @@ CREATE FUNCTION f() RETURNS SETOF t.c%TYPE LANGUAGE sql;
 --                                ^ variable.name.table.sql
 --                                 ^ punctuation.accessor.dot.sql
 --                                  ^ variable.name.column.sql
---                                   ^ punctuation.accessor.percent.psql
---                                    ^^^^ storage.modifier.psql
+--                                   ^ punctuation.accessor.percent.sql
+--                                    ^^^^ storage.modifier.sql
 
 -- CREATE FUNCTION <function name> ( ) RETURNS SETOF (incomplete)
 CREATE FUNCTION f() RETURNS SETOF;
@@ -22505,18 +22505,18 @@ DO $$ DECLARE a s.t.c%TYPE; b t%ROWTYPE; c CONSTANT a%TYPE[] := x; BEGIN b := 5 
 --                ^ variable.name.table.sql
 --                 ^ punctuation.accessor.dot.sql
 --                  ^ variable.name.column.sql
---                   ^ punctuation.accessor.percent.psql
---                    ^^^^ storage.modifier.psql
+--                   ^ punctuation.accessor.percent.sql
+--                    ^^^^ storage.modifier.sql
 --                        ^ punctuation.terminator.statement.sql
 --                          ^ variable.other.sql
 --                            ^ support.type.sql
---                             ^ punctuation.accessor.percent.psql
---                              ^^^^^^^ storage.modifier.psql
+--                             ^ punctuation.accessor.percent.sql
+--                              ^^^^^^^ storage.modifier.sql
 --                                       ^ variable.other.sql
 --                                         ^^^^^^^^ storage.modifier.psql
 --                                                  ^ support.type.sql
---                                                   ^ punctuation.accessor.percent.psql
---                                                    ^^^^ storage.modifier.psql
+--                                                   ^ punctuation.accessor.percent.sql
+--                                                    ^^^^ storage.modifier.sql
 --                                                        ^ punctuation.section.brackets.begin.sql
 --                                                         ^ punctuation.section.brackets.end.sql
 --                                                           ^^ keyword.operator.assignment.sql
@@ -22640,7 +22640,7 @@ DO $$ DECLARE c NO SCROLL CURSOR (k integer, v varchar(9) ARRAY) FOR SELECT 1; r
 --                                                               ^^^ keyword.other.sql
 --                                                                   ^^^^^^ keyword.other.verb.sql
 --                                                                             ^ variable.other.sql
---                                                                                 ^^^^^^^ storage.modifier.psql
+--                                                                                 ^^^^^^^ storage.modifier.sql
 --                                                                                          ^^^^^ keyword.other.verb.begin.sql
 
 -- DECLARE <cursor name> CURSOR ( <parameter name> <data type> ) IS <query expression>
@@ -22657,7 +22657,7 @@ DO $$ DECLARE c CURSOR (k t.a%TYPE, v date) IS SELECT 1; r integer; BEGIN NULL; 
 --                                                                                 ^^^ meta.statement.do.sql meta.block.psql
 --                                                                                    ^ - meta.statement - meta.block
 --                      ^ variable.parameter.sql
---                            ^^^^ storage.modifier.psql
+--                            ^^^^ storage.modifier.sql
 --                                  ^ variable.parameter.sql
 --                                    ^^^^ storage.type.sql
 --                                          ^^ keyword.other.sql
@@ -23004,21 +23004,21 @@ DO $$ DECLARE a t.c%TYPE; b s.t."c"%type[]; c s.t%ROWTYPE; d s.ty; BEGIN END $$;
 --              ^ variable.name.table.sql - variable.name.column - variable.name.database
 --               ^ punctuation.accessor.dot.sql - variable.name.column - support.type - variable.name.table - variable.name.database
 --                ^ variable.name.column.sql - support.type - variable.name.table - variable.name.database
---                 ^ punctuation.accessor.percent.psql
---                  ^^^^ storage.modifier.psql
+--                 ^ punctuation.accessor.percent.sql
+--                  ^^^^ storage.modifier.sql
 --                          ^ variable.name.database.sql - variable.name.column - variable.name.table
 --                           ^ punctuation.accessor.dot.sql - variable.name.column - support.type - variable.name.table - variable.name.database
 --                            ^ variable.name.table.sql - variable.name.column - variable.name.database
 --                             ^ punctuation.accessor.dot.sql - variable.name.column - support.type - variable.name.table - variable.name.database
 --                              ^^^ variable.name.column.sql - support.type - variable.name.table - variable.name.database
---                                 ^ punctuation.accessor.percent.psql
---                                  ^^^^ storage.modifier.psql
+--                                 ^ punctuation.accessor.percent.sql
+--                                  ^^^^ storage.modifier.sql
 --                                      ^ punctuation.section.brackets.begin.sql
 --                                            ^ variable.name.database.sql - support.type
 --                                             ^ punctuation.accessor.dot.sql - variable.name.column - support.type - variable.name.table - variable.name.database
 --                                              ^ support.type.sql - variable.name.database
---                                               ^ punctuation.accessor.percent.psql
---                                                ^^^^^^^ storage.modifier.psql
+--                                               ^ punctuation.accessor.percent.sql
+--                                                ^^^^^^^ storage.modifier.sql
 --                                                           ^ variable.name.database.sql - support.type
 --                                                            ^ punctuation.accessor.dot.sql - variable.name.column - support.type - variable.name.table - variable.name.database
 --                                                             ^^ support.type.sql - variable.name.database
@@ -23528,7 +23528,7 @@ DO $$ DECLARE n v%TYPE; BEGIN NULL; END $$;
 --                      ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
 --                                     ^^^ meta.statement.do.sql meta.block.psql
 --                                        ^ - meta.statement - meta.block
---                ^^^^ storage.modifier.psql
+--                ^^^^ storage.modifier.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- DO $$ DECLARE <name> <table name>%ROWTYPE; BEGIN NULL; END $$
@@ -23540,7 +23540,7 @@ DO $$ DECLARE n t%ROWTYPE; BEGIN NULL; END $$;
 --                         ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
 --                                        ^^^ meta.statement.do.sql meta.block.psql
 --                                           ^ - meta.statement - meta.block
---                ^^^^^^^ storage.modifier.psql
+--                ^^^^^^^ storage.modifier.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- DO $$ DECLARE <name> <table>.<column>%TYPE; BEGIN NULL; END $$
@@ -23552,7 +23552,7 @@ DO $$ DECLARE n t.c%TYPE; BEGIN NULL; END $$;
 --                        ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
 --                                       ^^^ meta.statement.do.sql meta.block.psql
 --                                          ^ - meta.statement - meta.block
---                  ^^^^ storage.modifier.psql
+--                  ^^^^ storage.modifier.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- DO $$ BEGIN DELETE FROM <table> WHERE CURRENT OF <cursor>; END $$
