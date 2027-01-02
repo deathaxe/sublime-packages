@@ -1,0 +1,12 @@
+<snippet>
+	<content><![CDATA[CREATE TRIGGER IF NOT EXISTS ${1:name}
+	${2:AFTER} ${3:UPDATE} ON ${4:table}
+	FOR EACH ROW
+	WHEN ${5:condition}
+BEGIN
+	$0;
+END;]]></content>
+	<tabTrigger>ctrg</tabTrigger>
+	<scope>source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Row trigger</description>
+</snippet>

@@ -1,0 +1,300 @@
+{
+	"scope": "source.sql.sqlite & meta.statement.pragma - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "analysis_limit",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "application_id",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "auto_vacuum",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "automatic_index",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "busy_timeout",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "cache_size",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "cache_spill",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "case_sensitive_like",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "cell_size_check",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "checkpoint_fullfsync",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "collation_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "compile_options",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "data_version",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "database_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "defer_foreign_keys",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "encoding",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "foreign_key_check",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "foreign_key_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "foreign_keys",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "freelist_count",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "fullfsync",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "function_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "hard_heap_limit",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "ignore_check_constraints",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "incremental_vacuum",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "index_info",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "index_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "index_xinfo",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "integrity_check",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "journal_mode",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "journal_size_limit",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "legacy_alter_table",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "locking_mode",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "max_page_count",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "mmap_size",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "module_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "optimize",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "page_count",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "page_size",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "pragma_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "query_only",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "quick_check",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "read_uncommitted",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "recursive_triggers",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "reverse_unordered_selects",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "secure_delete",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "shrink_memory",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "soft_heap_limit",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "synchronous",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "table_info",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "table_list",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "table_xinfo",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "temp_store",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "threads",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "trusted_schema",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "user_version",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "wal_autocheckpoint",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "wal_checkpoint",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		},
+		{
+			"trigger": "writable_schema",
+			"kind": ["variable", "p", "Pragma"],
+			"annotation": "pragma"
+		}
+	]
+}

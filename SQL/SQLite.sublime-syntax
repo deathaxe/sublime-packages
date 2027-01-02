@@ -1,0 +1,929 @@
+%YAML 1.2
+---
+# https://www.sqlite.org/lang.html
+# https://www.sublimetext.com/docs/syntax.html
+name: SQLite
+scope: source.sql.sqlite
+version: 2
+
+extends: Packages/SQL/SQL (basic).sublime-syntax
+
+file_extensions:
+  - sqlite.sql
+
+contexts:
+
+  dml-statement:
+    - meta_append: true
+    - include: sqlite-replace-statement
+
+  other-statement:
+    - meta_prepend: true
+    - include: sqlite-analyze-statement
+    - include: sqlite-attach-statement
+    - include: sqlite-detach-statement
+    - include: sqlite-explain-statement
+    - include: sqlite-pragma-statement
+    - include: sqlite-reindex-statement
+    - include: sqlite-vacuum-statement
+
+###[ DDL CREATE STATEMENTS ]###################################################
+
+  maybe-create-target:
+    - meta_prepend: true
+    - include: sqlite-create-virtual-table
+
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
+
+  inside-create-table-statement:
+    # <table option> ::= WITHOUT ROWID | STRICT
+    # https://www.sqlite.org/lang_createtable.html
+    - meta_prepend: true
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push: sqlite-maybe-rowid-keyword
+    - match: \b(?i:strict)\b
+      scope: storage.modifier.sqlite
+
+  sqlite-maybe-rowid-keyword:
+    - match: \b(?i:rowid)\b
+      scope: storage.modifier.sqlite
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
+
+  inside-create-trigger-statement:
+    # [ BEFORE | AFTER | INSTEAD OF ] { DELETE | INSERT | UPDATE [ OF ... ] }
+    # (the trigger time is optional)
+    # https://www.sqlite.org/lang_createtrigger.html
+    - meta_prepend: true
+    - match: (?=\b(?i:delete|insert|update)\b)
+      push: maybe-trigger-event-list
+
+  triggered-action:
+    # WHEN <expression> (without brackets)
+    - meta_prepend: true
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.sql
+      push: sqlite-inside-triggered-when-clause
+
+  sqlite-inside-triggered-when-clause:
+    - match: (?=\b(?i:begin)\b)
+      pop: 1
+    - include: pop-before-terminator
+    - include: expressions
+
+###[ DDL CREATE VIRTUAL TABLE STATEMENTS ]#####################################
+
+  sqlite-create-virtual-table:
+    # CREATE VIRTUAL TABLE [ IF NOT EXISTS ] [ <schema name> . ] <table name>
+    #   USING <module name> [ ( <module argument> [ , ... ] ) ]
+    # https://www.sqlite.org/lang_createvtab.html
+    - match: \b(?i:virtual)\b
+      scope: keyword.other.noun.sql
+      set: sqlite-expect-virtual-table-keyword
+
+  sqlite-expect-virtual-table-keyword:
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      set:
+        - table-meta
+        - sqlite-inside-create-virtual-table-statement
+        - expect-table-creation-name
+        - maybe-if-exists-clause
+    - include: else-pop
+
+  sqlite-inside-create-virtual-table-statement:
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      set:
+        - sqlite-maybe-module-argument-list
+        - maybe-other-name
+    - include: inside-create-common-statement
+
+  sqlite-maybe-module-argument-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - sqlite-inside-module-argument-list
+        - sqlite-maybe-module-argument
+    - include: else-pop
+
+  sqlite-inside-module-argument-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: sqlite-maybe-module-argument
+    - include: expressions
+
+  sqlite-maybe-module-argument:
+    # an option (<name> = <value>) or a column (R*Tree's auxiliary ones with +)
+    # https://www.sqlite.org/fts5.html
+    # https://www.sqlite.org/rtree.html
+    - meta_include_prototype: false
+    - include: comments
+    - match: \+
+      scope: storage.modifier.sqlite
+    - match: \b({{simple_identifier}})\s*(=)
+      captures:
+        1: variable.parameter.sql
+        2: keyword.operator.assignment.sql
+      set: sqlite-expect-setting-value
+    - match: '{{name_begin}}'
+      set:
+        - sqlite-maybe-module-column-modifier
+        - expect-column-declaration-name
+    - include: else-pop
+
+  sqlite-maybe-module-column-modifier:
+    # UNINDEXED of FTS5, types of R*Tree's auxiliary columns
+    - match: \b(?i:unindexed)\b
+      scope: storage.modifier.sqlite
+    - match: (?=\S)
+      set: expect-type
+
+###[ DDL ALTER TABLE STATEMENTS ]##############################################
+
+  inside-alter-table-statement:
+    # ADD CONSTRAINT ... CHECK | SET NOT NULL may have a conflict clause
+    # https://www.sqlite.org/lang_altertable.html
+    - meta_prepend: true
+    - include: alter-rename-clause
+    - include: referential-triggered-actions
+
+###[ DML EXPLAIN STATEMENTS ]##################################################
+
+  sqlite-explain-statement:
+    # EXPLAIN [ QUERY PLAN ] <sql statement>
+    # https://www.sqlite.org/lang_explain.html
+    - match: \b(?i:explain)\b
+      scope: keyword.other.verb.sql
+      set:
+        - explain-meta
+        - maybe-statement
+        - sqlite-maybe-query-plan
+
+  sqlite-maybe-query-plan:
+    - match: \b(?i:query)\b
+      scope: keyword.other.sql
+      set: sqlite-maybe-plan-keyword
+    - include: else-pop
+
+  sqlite-maybe-plan-keyword:
+    - match: \b(?i:plan)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+###[ DML INSERT STATEMENTS ]###################################################
+
+  inside-insert-clause:
+    # INSERT [ OR <conflict resolution> ] INTO
+    # https://www.sqlite.org/lang_insert.html
+    - meta_prepend: true
+    - include: sqlite-or-conflict-resolutions
+
+  insert-statement-end:
+    # see <on conflict clause>
+    - meta_prepend: true
+    - include: on-conflict-clauses
+
+  maybe-insert-column-group:
+    # INSERT INTO <table name> [ AS <alias> ]
+    - meta_prepend: true
+    - include: insert-alias-clauses
+
+###[ DML REPLACE STATEMENTS ]##################################################
+
+  sqlite-replace-statement:
+    # REPLACE INTO is an alias of INSERT OR REPLACE INTO
+    # https://www.sqlite.org/lang_replace.html
+    - match: \b(?i:replace)\b(?!\s*\()
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-replace-statement-meta
+        - pop-before-next-token
+        - inside-insert-statement
+        - maybe-insert-column-group
+        - expect-table-name
+        - inside-insert-clause
+
+  sqlite-replace-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.replace.sql
+    - include: immediately-pop
+
+###[ DML UPDATE STATEMENTS ]###################################################
+
+  dml-update:
+    # UPDATE [ OR <conflict resolution> ] <qualified table name>
+    # https://www.sqlite.org/lang_update.html
+    - meta_prepend: true
+    - include: sqlite-or-conflict-resolutions
+
+###[ ADMINISTRATION STATEMENTS ]###############################################
+
+  sqlite-analyze-statement:
+    # ANALYZE [ <schema name> | [ <schema name> . ] <table or index name> ]
+    # https://www.sqlite.org/lang_analyze.html
+    - match: \b(?i:analyze)\b
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-analyze-meta
+        - pop-before-next-token
+        - maybe-other-name
+
+  sqlite-analyze-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.analyze.sql
+    - include: immediately-pop
+
+  sqlite-pragma-statement:
+    # PRAGMA [ <schema name> . ] <pragma name>
+    #   [ = <pragma value> | ( <pragma value> ) ]
+    # https://www.sqlite.org/pragma.html#syntax
+    - match: \b(?i:pragma)\b
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-pragma-meta
+        - pop-before-next-token
+        - sqlite-expect-pragma-name
+
+  sqlite-expect-pragma-name:
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{qualifier_begin}}'
+      push:
+        - schema-qualifier
+        - identifier-part
+    - match: \b{{table_pragmas}}\b
+      scope: variable.parameter.sql
+      set: sqlite-maybe-pragma-table-argument
+    - match: \b{{index_pragmas}}\b
+      scope: variable.parameter.sql
+      set: sqlite-maybe-pragma-index-argument
+    - match: '{{identifier_begin}}'
+      set:
+        - sqlite-maybe-pragma-value
+        - sqlite-pragma-name-meta
+        - single-identifier
+    - include: else-pop
+
+  sqlite-maybe-pragma-index-argument:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: sqlite-expect-pragma-index-name
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - sqlite-inside-pragma-value-group
+        - sqlite-expect-pragma-index-name
+    - include: else-pop
+
+  sqlite-expect-pragma-index-name:
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?={{single_quote}})
+      set: sqlite-inside-setting-literal
+    - match: '{{name_begin}}'
+      set:
+        - index-name-meta
+        - schema-qualified-identifier
+    - include: else-pop
+
+  sqlite-maybe-pragma-table-argument:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: sqlite-expect-pragma-table-name
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - sqlite-inside-pragma-value-group
+        - sqlite-expect-pragma-table-name
+    - include: else-pop
+
+  sqlite-expect-pragma-table-name:
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\d|{{single_quote}})
+      set: sqlite-inside-setting-literal
+    - match: '{{name_begin}}'
+      set:
+        - table-name-meta
+        - schema-qualified-identifier
+    - include: else-pop
+
+  sqlite-maybe-pragma-value:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: sqlite-expect-setting-value
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - sqlite-inside-pragma-value-group
+        - sqlite-expect-setting-value
+    - include: else-pop
+
+  sqlite-expect-setting-value:
+    # <pragma value> ::= <numeric literal> | <identifier> | <string literal>
+    # (any word is a value, even reserved ones as DELETE and ON)
+    # https://www.sqlite.org/pragma.html#syntax
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\b(?i:false|no|off|on|true|yes)\b)
+      set: sqlite-inside-setting-literal
+    # (journal_mode DELETE is no statement)
+    - match: \b(?i:delete)\b
+      scope: constant.other.sql
+      pop: 1
+    # the next statement, if the value is missing
+    - include: pop-before-statement-end
+    - include: sign-operators
+    - match: \b(?=[[:alpha:]_]){{simple_identifier}}\b(?!{{single_quote}})
+      scope: constant.other.sql
+      pop: 1
+    - match: (?=\S)
+      set: sqlite-inside-setting-literal
+
+  sqlite-inside-setting-literal:
+    # YES and NO are booleans of pragma values only
+    - match: \b(?i:yes)\b
+      scope: constant.language.boolean.true.sql
+    - match: \b(?i:no)\b
+      scope: constant.language.boolean.false.sql
+    - include: onoff-constants
+    - include: literals-and-variables
+    - include: else-pop
+
+  sqlite-inside-pragma-value-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-reserved-word
+    - include: expressions
+
+  sqlite-pragma-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.parameter.sql
+    - include: immediately-pop
+
+  sqlite-pragma-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.pragma.sql
+    - include: immediately-pop
+
+  sqlite-reindex-statement:
+    # REINDEX [ <collation name> | [ <schema name> . ] <table or index name> ]
+    # https://www.sqlite.org/lang_reindex.html
+    - match: \b(?i:reindex)\b
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-reindex-meta
+        - pop-before-next-token
+        - maybe-other-name
+
+  sqlite-reindex-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.reindex.sql
+    - include: immediately-pop
+
+  sqlite-vacuum-statement:
+    # VACUUM [ <schema name> ] [ INTO <filename> ]
+    # https://www.sqlite.org/lang_vacuum.html
+    - match: \b(?i:vacuum)\b
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-vacuum-meta
+        - sqlite-inside-vacuum-statement
+        - sqlite-maybe-vacuum-schema
+
+  sqlite-inside-vacuum-statement:
+    # (INTO is a reserved word of expressions)
+    - include: pop-before-reserved-word
+    - include: expressions
+
+  sqlite-maybe-vacuum-schema:
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{name_begin}}'
+      set:
+        - database-name-meta
+        - single-identifier
+    - include: else-pop
+
+  sqlite-vacuum-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.vacuum.sql
+    - include: immediately-pop
+
+###[ CONNECTION STATEMENTS ]###################################################
+
+  sqlite-attach-statement:
+    # ATTACH [ DATABASE ] <expression> AS <schema name> [ KEY <expression> ]
+    # https://www.sqlite.org/lang_attach.html
+    - match: \b(?i:attach)\b
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-attach-meta
+        - sqlite-inside-attach-statement
+        - sqlite-maybe-database-keyword
+
+  sqlite-attach-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.attach.sql
+    - include: immediately-pop
+
+  sqlite-inside-attach-statement:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-database-creation-name
+    - match: \b(?i:key)\b
+      scope: keyword.other.sql
+    - include: pop-before-reserved-word
+    - include: expressions
+
+  sqlite-detach-statement:
+    # DETACH [ DATABASE ] <schema name>
+    # https://www.sqlite.org/lang_detach.html
+    - match: \b(?i:detach)\b
+      scope: keyword.other.verb.sql
+      set:
+        - sqlite-detach-meta
+        - pop-before-next-token
+        - expect-database-name
+        - sqlite-maybe-database-keyword
+
+  sqlite-detach-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.detach.sql
+    - include: immediately-pop
+
+  sqlite-maybe-database-keyword:
+    - match: \b(?i:database)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+###[ TRANSACTION STATEMENTS ]##################################################
+
+  transaction-statement:
+    # BEGIN [ DEFERRED | IMMEDIATE | EXCLUSIVE ] [ TRANSACTION [ <name> ] ]
+    # https://www.sqlite.org/lang_transaction.html
+    - meta_prepend: true
+    - match: \b(?i:begin)\b
+      scope: meta.block.sql keyword.other.verb.sql
+      set: sqlite-maybe-begin-transaction
+
+  maybe-transaction-work:
+    # TRANSACTION [ <transaction name> ]
+    - meta_prepend: true
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.noun.sql
+      set: sqlite-maybe-transaction-name
+
+  sqlite-maybe-transaction-name:
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{name_begin}}(?!(?i:to)\b)'
+      set:
+        - sqlite-transaction-name-meta
+        - single-identifier
+    - include: else-pop
+
+  sqlite-transaction-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.name.transaction.sql
+    - include: immediately-pop
+
+  sqlite-maybe-begin-transaction:
+    - meta_content_scope: meta.block.sql
+    - match: (?=[^\s;])
+      set:
+        - transaction-meta
+        - maybe-transaction-work
+        - sqlite-maybe-transaction-mode
+    - include: else-pop
+
+  sqlite-maybe-transaction-mode:
+    - match: \b(?i:deferred|immediate)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - match: \b(?i:exclusive)\b
+      scope: storage.modifier.sqlite
+      pop: 1
+    - include: else-pop
+
+###[ DDL COLUMN CLAUSES ]######################################################
+
+  column-modifiers:
+    # <column constraint>
+    # https://www.sqlite.org/syntax/column-constraint.html
+    - meta_prepend: true
+    # MATCH <name> behind referential actions
+    - match: \b(?i:match)\b
+      scope: keyword.other.sql
+      push: maybe-match-type
+    # PRIMARY KEY [ ASC | DESC ]
+    - include: sqlite-indexed-column-modifiers
+
+  sqlite-indexed-column-modifiers:
+    # [ ASC | DESC ] [ AUTOINCREMENT ]
+    - include: sort-order-keywords
+    - match: \b(?i:autoincrement)\b
+      scope: storage.modifier.sqlite
+
+###[ DDL CONSTRAINT CLAUSES ]##################################################
+
+  maybe-referential-triggered-action:
+    # <conflict clause> ::= ON CONFLICT <conflict resolution>
+    # (INSERT is a trigger event of SQLite's <foreign key clause>)
+    # https://www.sqlite.org/syntax/conflict-clause.html
+    - meta_prepend: true
+    - match: \b(?i:insert)\b
+      scope: keyword.other.verb.sql
+      set: maybe-referential-action
+    - match: \b(?i:conflict)\b
+      scope: keyword.other.sql
+      set: sqlite-maybe-conflict-resolution
+
+###[ DML ON CONFLICT CLAUSES ]#################################################
+
+  sqlite-or-conflict-resolutions:
+    # INSERT OR <conflict resolution>, UPDATE OR <conflict resolution>
+    - match: \b(?i:or)\b
+      scope: keyword.other.sql
+      push: sqlite-maybe-conflict-resolution
+
+  sqlite-maybe-conflict-resolution:
+    # <conflict resolution> ::= ABORT | FAIL | IGNORE | REPLACE | ROLLBACK
+    # https://www.sqlite.org/lang_conflict.html
+    - match: \b(?i:abort|fail|ignore|replace|rollback)\b
+      scope: storage.modifier.sqlite
+      pop: 1
+    - include: else-pop
+
+###[ DML TARGET CLAUSES ]######################################################
+
+  sqlite-indexed-by-clauses:
+    # <sqlite indexed by clause> ::= INDEXED BY <index name> | NOT INDEXED
+    # https://www.sqlite.org/lang_indexedby.html
+    - match: \b(?i:indexed)\b
+      scope: keyword.other.sql
+      set: sqlite-expect-by-keyword
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+      set: sqlite-maybe-indexed-keyword
+
+  sqlite-expect-by-keyword:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set: expect-index-name
+    - include: else-pop
+
+  sqlite-maybe-indexed-keyword:
+    - match: \b(?i:indexed)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+###[ QUERY TABLE REFERENCE CLAUSES ]###########################################
+
+  table-reference-sequence:
+    - meta_prepend: true
+    - include: join-clauses
+
+  maybe-table-alias:
+    - meta_prepend: true
+    - include: sqlite-indexed-by-clauses
+
+###[ QUERY WITH CLAUSES ]######################################################
+
+  with-list-element:
+    # WITH ... REPLACE INTO
+    - meta_prepend: true
+    - match: (?=\b(?i:replace)\b(?!\s*\())
+      pop: 1
+
+  maybe-cte-query-group:
+    # AS [ [ NOT ] MATERIALIZED ] ( <select statement> )
+    # https://www.sqlite.org/lang_with.html
+    - meta_prepend: true
+    - include: cte-materialization-modifiers
+
+###[ COLUMN LIST CLAUSES ]#####################################################
+
+  inside-column-name-list:
+    # <indexed column> ::= <column name> [ COLLATE <collation name> ] [ ASC | DESC ]
+    #   [ AUTOINCREMENT ]
+    # https://www.sqlite.org/syntax/indexed-column.html
+    - meta_prepend: true
+    - include: sqlite-indexed-column-modifiers
+
+###[ EXPRESSIONS ]#############################################################
+
+  expressions-except-names:
+    - meta_prepend: true
+    - include: transition-variables
+
+  predicates:
+    - meta_append: true
+    - include: null-predicates
+
+###[ FUNCTION CALL EXPRESSIONS ]###############################################
+
+  built-in-bracketed-function-call:
+    - meta_prepend: true
+    - match: \b(?i:raise)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: sqlite-maybe-raise-argument-list
+
+  sqlite-maybe-raise-argument-list:
+    # RAISE ( IGNORE | { ROLLBACK | ABORT | FAIL } , <error message> )
+    # https://www.sqlite.org/lang_createtrigger.html#raise
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set:
+        - sqlite-inside-raise-argument-list
+        - sqlite-maybe-raise-action
+    - include: else-pop
+
+  sqlite-inside-raise-argument-list:
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: expressions
+
+  sqlite-maybe-raise-action:
+    - match: \b(?i:abort|fail|ignore|rollback)\b
+      scope: storage.modifier.sqlite
+      pop: 1
+    - include: else-pop
+
+###[ IN PREDICATES ]###########################################################
+
+  in-predicates:
+    # <expression> [ NOT ] IN [ <schema name> . ] { <table name> | <table function> }
+    # https://www.sqlite.org/lang_expr.html#in_op
+    - meta_prepend: true
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      push: sqlite-maybe-in-table-name
+
+  sqlite-maybe-in-table-name:
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?={{identifier_for_lookahead}}\s*\()
+      pop: 1
+    - match: '{{name_begin}}'
+      set:
+        - table-name-meta
+        - schema-qualified-identifier
+    - include: else-pop
+
+###[ REGEXP PREDICATES ]#######################################################
+
+  regexp-predicates:
+    # <expression> [ NOT ] { GLOB | MATCH | REGEXP } <expression>
+    # (calls of the functions glob() and match() are no predicates)
+    # https://www.sqlite.org/lang_expr.html#like
+    - meta_prepend: true
+    - match: \b(?i:glob)\b(?!\s*\()
+      scope: keyword.operator.comparison.sql
+      push: sqlite-inside-glob-pattern
+    - match: \b(?i:match|regexp)\b(?!\s*\()
+      scope: keyword.operator.comparison.sql
+
+  sqlite-inside-glob-pattern:
+    # the <pattern> may be composed of string literals and other operands
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      push: [maybe-pattern-concatenation, sqlite-inside-glob-string]
+    - include: pattern-operands
+
+  sqlite-inside-glob-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.glob.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: sqlite-glob-wildcards
+
+  sqlite-glob-wildcards:
+    # * ? [...] [^...]
+    - match: \*
+      scope: constant.other.wildcard.asterisk.sql
+    - match: \?
+      scope: constant.other.wildcard.questionmark.sql
+    - include: similar-regexp-sets
+
+###[ TYPES ]###################################################################
+
+  expect-type:
+    # types are optional: column constraints follow column names
+    - meta_prepend: true
+    - include: sqlite-pop-before-column-constraint
+
+  maybe-after-type:
+    # <type name> ::= <identifier> ... [ ( <numeric literal> [ , <numeric literal> ] ) ]
+    # https://www.sqlite.org/syntax/type-name.html
+    - meta_prepend: true
+    - match: '{{name_begin}}'
+      set: expect-type
+
+  sqlite-pop-before-column-constraint:
+    - match: (?=\b{{column_constraint_begin}}\b)
+      pop: 1
+
+###[ OBJECTS ]#################################################################
+
+  expect-column-alias-name:
+    # strings are accepted as column aliases
+    - meta_prepend: true
+    - match: (?={{single_quote}})
+      set:
+        - column-name-meta
+        - maybe-single-quoted-identifier-part
+
+  maybe-after-table-alias-name:
+    - meta_prepend: true
+    - include: sqlite-indexed-by-clauses
+
+###[ IDENTIFIERS ]#############################################################
+
+  identifier-part:
+    # "name", `name` and [name]
+    # https://www.sqlite.org/lang_keywords.html
+    - meta_prepend: true
+    - include: backtick-quoted-identifier-part
+    - include: bracket-quoted-identifier-part
+
+###[ OPERATORS ]###############################################################
+
+  operators:
+    # https://www.sqlite.org/lang_expr.html#operators_and_parse_affecting_attributes
+    - meta_prepend: true
+    - match: ->>?
+      scope: keyword.operator.sql
+    - include: bitwise-operators
+
+  maybe-operator:
+    # <json operator> ::= '->' | '->>'
+    # https://www.sqlite.org/json1.html#jptr
+    # (behind a column name)
+    - meta_prepend: true
+    - match: ->>?
+      scope: keyword.operator.sql
+      pop: 1
+
+###[ VARIABLES ]###############################################################
+
+  dynamic-parameters:
+    # ? | ?<number> | @<name> | #<name> | $<name> [ ::<name> ] [ ( <suffix> ) ]
+    # https://www.sqlite.org/lang_expr.html#varparam
+    - meta_prepend: true
+    - match: \?\d+
+      scope: variable.parameter.sql
+    # (names may begin with digits)
+    - match: '[@#](?={{simple_identifier_char}}|{{interpolation_start}})'
+      scope: punctuation.definition.variable.sql
+      push: inside-host-parameter-name
+    - match: \$(?={{simple_identifier_char}}|::|{{interpolation_start}})
+      scope: punctuation.definition.variable.sql
+      push: sqlite-inside-dollar-parameter-name
+
+  sqlite-inside-dollar-parameter-name:
+    # $name may have TCL's namespace qualifiers and a suffix in parentheses
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.sql
+    - match: '::'
+    - match: \([^\s()]*\)
+      pop: 1
+    - include: inside-unquoted-identifier-part
+
+variables:
+
+###[ DATA TYPES ]##############################################################
+
+  # https://www.sqlite.org/datatype3.html#affinity_name_examples
+  simple_types: |-
+    (?xi: any | bigint | blob | boolean | clob | date(?:time)?
+    | int(?: [28] | eger )? | mediumint | real | smallint | text | tinyint
+    | unsigned\s+big\s+int )
+  types_with_optional_number: |-
+    (?xi: char(?:acter)? | decimal | double(?:\s+precision)? | float
+    | native\s+character | n(?: char | umeric | varchar )
+    | var(?: char | ying\s+character ) )
+
+###[ EXPRESSIONS ]#############################################################
+
+  arithmetic_operators: '[-+/*%]'
+  equal_operators: '==?(?![=>])'
+
+###[ FUNCTIONS ]###############################################################
+
+  # https://www.sqlite.org/lang_aggfunc.html
+  # https://www.sqlite.org/json1.html
+  aggregate_functions: |-
+    (?xi: avg | count | group_concat | jsonb?_group_(?: array | object ) | max
+    | median | min | percentile(?: _cont | _disc )? | string_agg | sum
+    | total )
+  # https://www.sqlite.org/lang_corefunc.html
+  # https://www.sqlite.org/lang_datefunc.html
+  # https://www.sqlite.org/lang_mathfunc.html
+  # https://www.sqlite.org/windowfunctions.html
+  # https://www.sqlite.org/json1.html
+  builtin_functions: |-
+    (?xi: abs | acos | acosh | asin | asinh | atan | atan2 | atanh | ceil
+    | ceiling | changes | char | coalesce | concat | concat_ws | cos | cosh
+    | cume_dist | date | datetime | degrees | dense_rank | exp | first_value
+    | floor | format | glob | hex | if | ifnull | iif | instr
+      | json(?: _(?: array_length | each | error_position | pretty | quote
+        | tree | type | valid ) | b?_(?: array | extract | insert | object
+          | patch | remove | replace | set ) | b(?: _each | _tree )? )?
+    | julianday | lag | last_insert_rowid | last_value | lead | length | like
+    | likelihood | likely | ln | load_extension | log | log10 | log2 | lower
+    | ltrim | mod | nth_value | ntile | nullif | octet_length | percent_rank
+    | pi | pow | power | printf | quote | radians | random | randomblob | rank
+    | replace | round | row_number | rtrim | sign | sin | sinh | soundex
+    | sqlite_(?: compileoption_get | compileoption_used | offset | source_id
+      | version )
+    | sqrt | strftime | substr | substring | tan | tanh | time | timediff
+    | total_changes | trim | trunc | typeof | unhex | unicode | unistr
+    | unistr_quote | unixepoch | unlikely | upper | zeroblob )
+  builtin_scalar_functions: |-
+    (?xi: current_(?: date | time(?:stamp)? ) )
+  builtin_user_functions: (?!x)x
+  session_values: (?!x)x
+  json_functions: (?!x)x
+  regex_functions: (?!x)x
+  special_argument_functions: (?!x)x
+  # pragmas taking the name of a table or an index
+  index_pragmas: (?i:index_x?info)
+  table_pragmas: |-
+    (?xi: foreign_key_(?: check | list ) | index_list | integrity_check
+    | quick_check | table_(?: info | list | xinfo ) )
+
+###[ IDENTIFIERS ]#############################################################
+
+  # like() is a function
+  like_keywords: (?i:like(?!\s*\())
+  column_constraint_begin: |-
+    (?xi: as | check | collate | constraint | default | generated | not | null
+    | primary | references | unique )
+  delimited_identifier: |-
+    (?x: {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )*
+      {{double_quote}}
+    | {{backtick_quote}} (?: [^`] | (?:{{backtick_quote}}){2} )*
+      {{backtick_quote}}
+    | \[ [^\]]* \] )
+  delimited_identifier_start: |-
+    (?x: {{double_quote}} | {{backtick_quote}} | \[ )
+  simple_identifier_char: '[[:alnum:]_$]'
+
+###[ LITERALS ]################################################################
+
+  binary_integer_prefix: (?!x)x
+  octal_integer_prefix: (?!x)x
+
+###[ QUERIES ]#################################################################
+
+  fetch_clause_keywords: (?!x)x
+  only_keywords: (?!x)x
+  subquery_begin: |-
+    (?xi: select | values | with )
+  table_period_begin: (?!x)x
+
+###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
+
+  # the upsert clause behind the SELECT of INSERT
+  additional_select_statement_end: (?i:on\s+conflict)
+  clause_begin: |-
+    (?xi: cross | except | from | full | group | having | inner | intersect
+    | join | left | limit | natural | offset | on | order | outer | returning
+    | right | union | where | window )
+  # words which are no names: the keywords without fallback to identifiers
+  # (see parse.y; join types and INDEXED are names in expressions)
+  # https://github.com/sqlite/sqlite/blob/master/src/parse.y
+  never_names: |-
+    (?xi: add | all | alter | and | as | autoincrement | between | case | check
+    | collate | commit | constraint | create | default | deferrable | delete
+    | distinct | drop | else | escape | exists | foreign | from | group
+    | having | in | index | insert | into | is | isnull | join | limit | not
+    | nothing | notnull | null | on | or | order | primary | references
+    | returning | select | set | table | then | to | transaction | union
+    | unique | update | using | values | when | where )
+  schema_statement_begin: |-
+    (?xi: alter | create | drop )
+  statement_begin: |-
+    (?xi: {{schema_statement_begin}} | commit | delete | insert | rollback
+    | select | set | update )
+  statement_line_keywords: |-
+    (?xi: alter | commit | create | drop | rollback )
+
+###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
+
+  # (END may end a transaction; END CASE etc. end compound statements)
+  commit_keywords: |-
+    (?xi: commit | end (?! \s+ {{compound_statement_end_exclusions}} \b ) )

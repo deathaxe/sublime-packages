@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[CREATE VIRTUAL TABLE IF NOT EXISTS ${1:table}
+USING fts5(${2:title}, ${3:body}, tokenize = '${4:unicode61}');$0]]></content>
+	<tabTrigger>cvtab</tabTrigger>
+	<scope>source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Full-text search table (FTS5)</description>
+</snippet>

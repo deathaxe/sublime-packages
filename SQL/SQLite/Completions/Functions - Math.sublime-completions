@@ -1,0 +1,215 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "acos",
+			"contents": "acos(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Arc cosine"
+		},
+		{
+			"trigger": "acosh",
+			"contents": "acosh(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Inverse hyperbolic cosine"
+		},
+		{
+			"trigger": "asin",
+			"contents": "asin(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Arc sine"
+		},
+		{
+			"trigger": "asinh",
+			"contents": "asinh(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Inverse hyperbolic sine"
+		},
+		{
+			"trigger": "atan",
+			"contents": "atan(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Arc tangent"
+		},
+		{
+			"trigger": "atan2",
+			"contents": "atan2(${1:y}, ${2:x})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Arc tangent of y/x"
+		},
+		{
+			"trigger": "atanh",
+			"contents": "atanh(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Inverse hyperbolic tangent"
+		},
+		{
+			"trigger": "ceil",
+			"contents": "ceil(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Round up"
+		},
+		{
+			"trigger": "ceiling",
+			"contents": "ceiling(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Round up"
+		},
+		{
+			"trigger": "cos",
+			"contents": "cos(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Cosine"
+		},
+		{
+			"trigger": "cosh",
+			"contents": "cosh(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Hyperbolic cosine"
+		},
+		{
+			"trigger": "degrees",
+			"contents": "degrees(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Radians to degrees"
+		},
+		{
+			"trigger": "exp",
+			"contents": "exp(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "e raised to the number"
+		},
+		{
+			"trigger": "floor",
+			"contents": "floor(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Round down"
+		},
+		{
+			"trigger": "ln",
+			"contents": "ln(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Natural logarithm"
+		},
+		{
+			"trigger": "log",
+			"contents": "log(${1:base}, ${2:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Logarithm, base 10 with one argument"
+		},
+		{
+			"trigger": "log10",
+			"contents": "log10(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Base 10 logarithm"
+		},
+		{
+			"trigger": "log2",
+			"contents": "log2(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Base 2 logarithm"
+		},
+		{
+			"trigger": "mod",
+			"contents": "mod(${1:dividend}, ${2:divisor})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Remainder"
+		},
+		{
+			"trigger": "pi",
+			"contents": "pi()$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Pi"
+		},
+		{
+			"trigger": "pow",
+			"contents": "pow(${1:base}, ${2:exponent})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Power"
+		},
+		{
+			"trigger": "power",
+			"contents": "power(${1:base}, ${2:exponent})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Power"
+		},
+		{
+			"trigger": "radians",
+			"contents": "radians(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Degrees to radians"
+		},
+		{
+			"trigger": "round",
+			"contents": "round(${1:number}, ${2:digits})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Round half away from zero"
+		},
+		{
+			"trigger": "sin",
+			"contents": "sin(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Sine"
+		},
+		{
+			"trigger": "sinh",
+			"contents": "sinh(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Hyperbolic sine"
+		},
+		{
+			"trigger": "sqrt",
+			"contents": "sqrt(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Square root"
+		},
+		{
+			"trigger": "tan",
+			"contents": "tan(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Tangent"
+		},
+		{
+			"trigger": "tanh",
+			"contents": "tanh(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Hyperbolic tangent"
+		},
+		{
+			"trigger": "trunc",
+			"contents": "trunc(${1:number})$0",
+			"kind": ["function", "m", "Math Function"],
+			"annotation": "math",
+			"details": "Round towards zero"
+		}
+	]
+}

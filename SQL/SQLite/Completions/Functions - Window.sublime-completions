@@ -1,0 +1,82 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "cume_dist",
+			"contents": "cume_dist()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Cumulative distribution"
+		},
+		{
+			"trigger": "dense_rank",
+			"contents": "dense_rank()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Rank without gaps"
+		},
+		{
+			"trigger": "first_value",
+			"contents": "first_value(${1:column})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of the first row of the frame"
+		},
+		{
+			"trigger": "lag",
+			"contents": "lag(${1:column}, ${2:offset})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of a preceding row"
+		},
+		{
+			"trigger": "last_value",
+			"contents": "last_value(${1:column})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of the last row of the frame"
+		},
+		{
+			"trigger": "lead",
+			"contents": "lead(${1:column}, ${2:offset})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of a following row"
+		},
+		{
+			"trigger": "nth_value",
+			"contents": "nth_value(${1:column}, ${2:n})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of the n-th row of the frame"
+		},
+		{
+			"trigger": "ntile",
+			"contents": "ntile(${1:buckets})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Bucket number of the row"
+		},
+		{
+			"trigger": "percent_rank",
+			"contents": "percent_rank()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Relative rank"
+		},
+		{
+			"trigger": "rank",
+			"contents": "rank()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Rank with gaps"
+		},
+		{
+			"trigger": "row_number",
+			"contents": "row_number()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Number of the row"
+		}
+	]
+}

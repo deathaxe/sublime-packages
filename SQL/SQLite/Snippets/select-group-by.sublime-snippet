@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[SELECT ${2:column}, count(*)
+FROM ${1:table}
+GROUP BY ${2:column}
+HAVING ${3:count(*) > 1}
+ORDER BY ${4:2 DESC};$0]]></content>
+	<tabTrigger>selgroup</tabTrigger>
+	<scope>source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Aggregate rows per group</description>
+</snippet>

@@ -1,0 +1,89 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "avg",
+			"contents": "avg(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Average of the values"
+		},
+		{
+			"trigger": "count",
+			"contents": "count(*)$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Number of rows, or of non-null values"
+		},
+		{
+			"trigger": "group_concat",
+			"contents": "group_concat(${1:column}, ${2:separator})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Values joined to a string"
+		},
+		{
+			"trigger": "max",
+			"contents": "max(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Largest value"
+		},
+		{
+			"trigger": "median",
+			"contents": "median(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Median of the values"
+		},
+		{
+			"trigger": "min",
+			"contents": "min(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Smallest value"
+		},
+		{
+			"trigger": "percentile",
+			"contents": "percentile(${1:column}, ${2:percent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Percentile, percent from 0 to 100"
+		},
+		{
+			"trigger": "percentile_cont",
+			"contents": "percentile_cont(${1:column}, ${2:fraction})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Continuous percentile"
+		},
+		{
+			"trigger": "percentile_disc",
+			"contents": "percentile_disc(${1:column}, ${2:fraction})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Discrete percentile"
+		},
+		{
+			"trigger": "string_agg",
+			"contents": "string_agg(${1:column}, ${2:separator})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Synonym of group_concat()"
+		},
+		{
+			"trigger": "sum",
+			"contents": "sum(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum, NULL without rows"
+		},
+		{
+			"trigger": "total",
+			"contents": "total(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum as REAL, 0.0 without rows"
+		}
+	]
+}

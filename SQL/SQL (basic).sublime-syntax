@@ -11660,8 +11660,7 @@ contexts:
       pop: 1
 
   onoff-constants:
-    # used by PostgreSQL and T-SQL
-    # PgSQL, T-SQL only
+    # used by PostgreSQL, SQLite and T-SQL
     - match: \b(?i:on)\b
       scope: constant.language.boolean.true.sql
     - match: \b(?i:off)\b

@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[CREATE VIEW IF NOT EXISTS ${1:view} AS
+SELECT ${2:columns}
+FROM ${3:table};$0]]></content>
+	<tabTrigger>cvw</tabTrigger>
+	<scope>source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE VIEW over a query</description>
+</snippet>

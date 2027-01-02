@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[${1:row_number}() OVER (PARTITION BY ${2:column} ORDER BY ${3:column})$0]]></content>
+	<tabTrigger>winfunc</tabTrigger>
+	<scope>source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Function over a window</description>
+</snippet>

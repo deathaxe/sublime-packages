@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>scope</key>
+	<string>source.sql.sqlite - string - comment.block</string>
+	<key>settings</key>
+	<dict>
+		<!-- BEGIN of a transaction may name its locking mode, see Basic -->
+		<key>increaseIndentPattern</key>
+		<string><![CDATA[(?xi)
+			^
+			(?:
+			# branch and loop headers ending a line
+			  (?! \s* when \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b then \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			| \s* (?: (?: \w+ \s* : | << \s* \w+ \s* >> ) \s* )? (?: for | while ) \b
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b do \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# blocks opened at the end of a line (not END LOOP)
+			| (?! \s* end \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  (?: \b (?: begin | loop | repeat ) | [\[{] )
+			  \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# BEGIN of a block at the start of a line (not of a transaction)
+			| \s* (?: \w+ \s* : \s* | << \s* \w+ \s* >> \s* )? begin \b
+			  (?! \s* ; )
+			  (?! \s+ (?: deferred | exclusive | immediate | transaction ) \b )
+			  (?! .* \b end \b )
+			# CASE without END on its line
+			| (?! \s* end \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b case \b (?! .* \b end \b )
+			| \s* else \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# UNTIL of REPEAT, its END REPEAT follows
+			| \s* until \b (?! .* \b end \s+ repeat \b )
+			)
+		]]></string>
+
+		<!-- BEGIN of a block stays at the level of the line before it -->
+		<key>disableIndentNextLinePattern</key>
+		<string><![CDATA[(?xi)
+			^ \s*
+			(?:
+			  \{ [\]})]* \s* $
+			| begin \b (?! \s+ (?: deferred | exclusive | immediate | transaction ) \b )
+			)
+		]]></string>
+	</dict>
+</dict>
+</plist>

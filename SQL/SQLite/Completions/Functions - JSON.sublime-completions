@@ -1,0 +1,229 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "json",
+			"contents": "json(${1:json})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Validated, minified JSON"
+		},
+		{
+			"trigger": "json_array",
+			"contents": "json_array(${1:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Array of the arguments"
+		},
+		{
+			"trigger": "json_array_length",
+			"contents": "json_array_length(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Length of an array"
+		},
+		{
+			"trigger": "json_each",
+			"contents": "json_each(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Table of the direct children"
+		},
+		{
+			"trigger": "json_error_position",
+			"contents": "json_error_position(${1:json})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Position of the first syntax error"
+		},
+		{
+			"trigger": "json_extract",
+			"contents": "json_extract(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Values at the paths"
+		},
+		{
+			"trigger": "json_group_array",
+			"contents": "json_group_array(${1:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Aggregate to an array"
+		},
+		{
+			"trigger": "json_group_object",
+			"contents": "json_group_object(${1:label}, ${2:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Aggregate to an object"
+		},
+		{
+			"trigger": "json_insert",
+			"contents": "json_insert(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Add values which do not exist"
+		},
+		{
+			"trigger": "json_object",
+			"contents": "json_object(${1:label}, ${2:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Object of label and value pairs"
+		},
+		{
+			"trigger": "json_patch",
+			"contents": "json_patch(${1:json}, ${2:patch})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "RFC 7396 merge patch"
+		},
+		{
+			"trigger": "json_pretty",
+			"contents": "json_pretty(${1:json})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Indented JSON"
+		},
+		{
+			"trigger": "json_quote",
+			"contents": "json_quote(${1:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "JSON of an SQL value"
+		},
+		{
+			"trigger": "json_remove",
+			"contents": "json_remove(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Remove values"
+		},
+		{
+			"trigger": "json_replace",
+			"contents": "json_replace(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Overwrite existing values"
+		},
+		{
+			"trigger": "json_set",
+			"contents": "json_set(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Insert or overwrite values"
+		},
+		{
+			"trigger": "json_tree",
+			"contents": "json_tree(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Table of all descendants"
+		},
+		{
+			"trigger": "json_type",
+			"contents": "json_type(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Type of a value"
+		},
+		{
+			"trigger": "json_valid",
+			"contents": "json_valid(${1:json})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Whether it is well-formed"
+		},
+		{
+			"trigger": "jsonb",
+			"contents": "jsonb(${1:json})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Validated, minified JSON, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_array",
+			"contents": "jsonb_array(${1:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Array of the arguments, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_each",
+			"contents": "jsonb_each(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Table of the direct children, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_extract",
+			"contents": "jsonb_extract(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Values at the paths, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_group_array",
+			"contents": "jsonb_group_array(${1:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Aggregate to an array, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_group_object",
+			"contents": "jsonb_group_object(${1:label}, ${2:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Aggregate to an object, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_insert",
+			"contents": "jsonb_insert(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Add values which do not exist, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_object",
+			"contents": "jsonb_object(${1:label}, ${2:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Object of label and value pairs, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_patch",
+			"contents": "jsonb_patch(${1:json}, ${2:patch})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "RFC 7396 merge patch, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_remove",
+			"contents": "jsonb_remove(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Remove values, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_replace",
+			"contents": "jsonb_replace(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Overwrite existing values, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_set",
+			"contents": "jsonb_set(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Insert or overwrite values, as binary JSONB"
+		},
+		{
+			"trigger": "jsonb_tree",
+			"contents": "jsonb_tree(${1:json}, ${2:path})$0",
+			"kind": ["function", "j", "JSON Function"],
+			"annotation": "json",
+			"details": "Table of all descendants, as binary JSONB"
+		}
+	]
+}

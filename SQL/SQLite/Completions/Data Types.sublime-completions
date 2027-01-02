@@ -1,0 +1,55 @@
+{
+	"scope": "source.sql.sqlite & (meta.statement.create | meta.statement.alter | meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ANY",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Any value without conversion (STRICT tables)"
+		},
+		{
+			"trigger": "BLOB",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Bytes as given"
+		},
+		{
+			"trigger": "BOOLEAN",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Stored as 0 or 1 (numeric affinity)"
+		},
+		{
+			"trigger": "DATETIME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Numeric affinity, there is no date type"
+		},
+		{
+			"trigger": "INT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Integer affinity"
+		},
+		{
+			"trigger": "INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Integer affinity; INTEGER PRIMARY KEY is the ROWID"
+		},
+		{
+			"trigger": "NUMERIC",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Numeric affinity"
+		},
+		{
+			"trigger": "REAL",
+			"kind": ["type", "t", "Data Type"],
+			"details": "8-byte IEEE floating point"
+		},
+		{
+			"trigger": "TEXT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Character string"
+		},
+		{
+			"trigger": "VARCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Text affinity"
+		}
+	]
+}

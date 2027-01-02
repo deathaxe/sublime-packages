@@ -1,0 +1,165 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ANALYZE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Gather statistics for the query planner"
+		},
+		{
+			"trigger": "ATTACH DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Add a database file to the connection"
+		},
+		{
+			"trigger": "AUTOINCREMENT",
+			"kind": ["keyword", "o", "Option"],
+			"details": "Never reuse a ROWID"
+		},
+		{
+			"trigger": "BEGIN DEFERRED",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Lock when first needed"
+		},
+		{
+			"trigger": "BEGIN EXCLUSIVE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Lock out other writers and readers"
+		},
+		{
+			"trigger": "BEGIN IMMEDIATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Take the write lock at once"
+		},
+		{
+			"trigger": "CREATE VIRTUAL TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Table implemented by a module"
+		},
+		{
+			"trigger": "DETACH DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove an attached database"
+		},
+		{
+			"trigger": "DO NOTHING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Conflict action of an upsert"
+		},
+		{
+			"trigger": "EXPLAIN QUERY PLAN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Describe how a statement is executed"
+		},
+		{
+			"trigger": "GLOB",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Case sensitive pattern with * ? [...]"
+		},
+		{
+			"trigger": "INDEXED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Require an index"
+		},
+		{
+			"trigger": "ISNULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "IS NULL"
+		},
+		{
+			"trigger": "MATCH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Full-text query"
+		},
+		{
+			"trigger": "NOT INDEXED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Forbid using indexes"
+		},
+		{
+			"trigger": "NOTNULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "IS NOT NULL"
+		},
+		{
+			"trigger": "ON CONFLICT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Conflict resolution or upsert"
+		},
+		{
+			"trigger": "OR ABORT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Undo the statement on conflict"
+		},
+		{
+			"trigger": "OR FAIL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Stop at the first conflict"
+		},
+		{
+			"trigger": "OR IGNORE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Skip conflicting rows"
+		},
+		{
+			"trigger": "OR REPLACE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Replace conflicting rows"
+		},
+		{
+			"trigger": "OR ROLLBACK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Roll back the transaction on conflict"
+		},
+		{
+			"trigger": "PRAGMA",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Query or change library settings"
+		},
+		{
+			"trigger": "RAISE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Raise an error in a trigger"
+		},
+		{
+			"trigger": "REGEXP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Calls the application defined regexp()"
+		},
+		{
+			"trigger": "REINDEX",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Rebuild indexes"
+		},
+		{
+			"trigger": "REPLACE INTO",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "INSERT OR REPLACE"
+		},
+		{
+			"trigger": "RETURNING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Columns of the changed rows"
+		},
+		{
+			"trigger": "STRICT",
+			"kind": ["keyword", "o", "Option"],
+			"details": "Enforce column types"
+		},
+		{
+			"trigger": "USING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Module of a virtual table"
+		},
+		{
+			"trigger": "VACUUM",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Rebuild the database file"
+		},
+		{
+			"trigger": "WITHOUT ROWID",
+			"kind": ["keyword", "o", "Option"],
+			"details": "Table clustered by its primary key"
+		}
+	]
+}

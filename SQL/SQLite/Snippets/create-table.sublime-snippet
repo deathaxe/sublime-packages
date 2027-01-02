@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[CREATE TABLE IF NOT EXISTS ${1:table} (
+	${2:id} INTEGER PRIMARY KEY,
+	${3:name} TEXT NOT NULL,
+	${4:created} TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+) STRICT;$0]]></content>
+	<tabTrigger>ctable</tabTrigger>
+	<scope>source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE TABLE with integer key</description>
+</snippet>

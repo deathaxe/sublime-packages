@@ -1,0 +1,341 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "abs",
+			"contents": "abs(${1:number})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Absolute value"
+		},
+		{
+			"trigger": "changes",
+			"contents": "changes()$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Rows changed by the last statement"
+		},
+		{
+			"trigger": "char",
+			"contents": "char(${1:code})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Characters of the given code points"
+		},
+		{
+			"trigger": "coalesce",
+			"contents": "coalesce(${1:a}, ${2:b})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "First argument which is not NULL"
+		},
+		{
+			"trigger": "concat",
+			"contents": "concat(${1:a}, ${2:b})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Concatenated arguments, NULL is an empty string"
+		},
+		{
+			"trigger": "concat_ws",
+			"contents": "concat_ws(${1:separator}, ${2:a}, ${3:b})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Arguments joined by a separator"
+		},
+		{
+			"trigger": "format",
+			"contents": "format(${1:format}, ${2:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "printf-like formatting"
+		},
+		{
+			"trigger": "glob",
+			"contents": "glob(${1:pattern}, ${2:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "string GLOB pattern"
+		},
+		{
+			"trigger": "hex",
+			"contents": "hex(${1:blob})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Upper case hexadecimal digits"
+		},
+		{
+			"trigger": "if",
+			"contents": "if(${1:condition}, ${2:then}, ${3:else})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Synonym of iif()"
+		},
+		{
+			"trigger": "ifnull",
+			"contents": "ifnull(${1:value}, ${2:fallback})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Value or fallback, if it is NULL"
+		},
+		{
+			"trigger": "iif",
+			"contents": "iif(${1:condition}, ${2:then}, ${3:else})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Value chosen by a condition"
+		},
+		{
+			"trigger": "instr",
+			"contents": "instr(${1:string}, ${2:part})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Position of the first occurrence, from 1"
+		},
+		{
+			"trigger": "last_insert_rowid",
+			"contents": "last_insert_rowid()$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "ROWID of the last inserted row"
+		},
+		{
+			"trigger": "length",
+			"contents": "length(${1:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Characters of a string, bytes of a blob"
+		},
+		{
+			"trigger": "like",
+			"contents": "like(${1:pattern}, ${2:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "string LIKE pattern"
+		},
+		{
+			"trigger": "likelihood",
+			"contents": "likelihood(${1:expression}, ${2:probability})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Planner hint: probability of being true"
+		},
+		{
+			"trigger": "likely",
+			"contents": "likely(${1:expression})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Planner hint: usually true"
+		},
+		{
+			"trigger": "load_extension",
+			"contents": "load_extension(${1:path})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Load a run-time extension"
+		},
+		{
+			"trigger": "lower",
+			"contents": "lower(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "ASCII lower case"
+		},
+		{
+			"trigger": "ltrim",
+			"contents": "ltrim(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Without leading spaces or characters"
+		},
+		{
+			"trigger": "nullif",
+			"contents": "nullif(${1:a}, ${2:b})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "NULL if both are equal, else the first"
+		},
+		{
+			"trigger": "octet_length",
+			"contents": "octet_length(${1:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Bytes of the value"
+		},
+		{
+			"trigger": "printf",
+			"contents": "printf(${1:format}, ${2:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Synonym of format()"
+		},
+		{
+			"trigger": "quote",
+			"contents": "quote(${1:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "SQL literal of the value"
+		},
+		{
+			"trigger": "random",
+			"contents": "random()$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Random 64-bit integer"
+		},
+		{
+			"trigger": "randomblob",
+			"contents": "randomblob(${1:bytes})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Blob of random bytes"
+		},
+		{
+			"trigger": "replace",
+			"contents": "replace(${1:string}, ${2:search}, ${3:replacement})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Replace all occurrences"
+		},
+		{
+			"trigger": "rtrim",
+			"contents": "rtrim(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Without trailing spaces or characters"
+		},
+		{
+			"trigger": "sign",
+			"contents": "sign(${1:number})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "-1, 0 or 1"
+		},
+		{
+			"trigger": "soundex",
+			"contents": "soundex(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Soundex code (compile time option)"
+		},
+		{
+			"trigger": "sqlite_compileoption_get",
+			"contents": "sqlite_compileoption_get(${1:index})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Compile option by index"
+		},
+		{
+			"trigger": "sqlite_compileoption_used",
+			"contents": "sqlite_compileoption_used(${1:name})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Whether a compile option was used"
+		},
+		{
+			"trigger": "sqlite_offset",
+			"contents": "sqlite_offset(${1:column})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "File offset of a value (compile time option)"
+		},
+		{
+			"trigger": "sqlite_source_id",
+			"contents": "sqlite_source_id()$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Source check-in of the library"
+		},
+		{
+			"trigger": "sqlite_version",
+			"contents": "sqlite_version()$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Version of the library"
+		},
+		{
+			"trigger": "substr",
+			"contents": "substr(${1:string}, ${2:start}, ${3:length})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Part of a string or blob, from 1"
+		},
+		{
+			"trigger": "substring",
+			"contents": "substring(${1:string}, ${2:start}, ${3:length})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Synonym of substr()"
+		},
+		{
+			"trigger": "total_changes",
+			"contents": "total_changes()$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Rows changed since the connection opened"
+		},
+		{
+			"trigger": "trim",
+			"contents": "trim(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Without surrounding spaces or characters"
+		},
+		{
+			"trigger": "typeof",
+			"contents": "typeof(${1:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Storage class: 'null', 'integer', 'real', 'text' or 'blob'"
+		},
+		{
+			"trigger": "unhex",
+			"contents": "unhex(${1:hex})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Blob of hexadecimal digits"
+		},
+		{
+			"trigger": "unicode",
+			"contents": "unicode(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Code point of the first character"
+		},
+		{
+			"trigger": "unistr",
+			"contents": "unistr(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Interpret backslash Unicode escapes"
+		},
+		{
+			"trigger": "unistr_quote",
+			"contents": "unistr_quote(${1:value})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "SQL literal with unistr() escapes"
+		},
+		{
+			"trigger": "unlikely",
+			"contents": "unlikely(${1:expression})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Planner hint: usually false"
+		},
+		{
+			"trigger": "upper",
+			"contents": "upper(${1:string})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "ASCII upper case"
+		},
+		{
+			"trigger": "zeroblob",
+			"contents": "zeroblob(${1:bytes})$0",
+			"kind": ["function", "c", "Core Function"],
+			"annotation": "core",
+			"details": "Blob of zero bytes"
+		}
+	]
+}

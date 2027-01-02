@@ -1,0 +1,54 @@
+{
+	"scope": "source.sql.sqlite - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "date",
+			"contents": "date(${1:time_value})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Date as YYYY-MM-DD: date('now', '+1 day')"
+		},
+		{
+			"trigger": "datetime",
+			"contents": "datetime(${1:time_value})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Date and time as YYYY-MM-DD HH:MM:SS"
+		},
+		{
+			"trigger": "julianday",
+			"contents": "julianday(${1:time_value})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Julian day number"
+		},
+		{
+			"trigger": "strftime",
+			"contents": "strftime(${1:format}, ${2:time_value})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Formatted date and time"
+		},
+		{
+			"trigger": "time",
+			"contents": "time(${1:time_value})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Time as HH:MM:SS"
+		},
+		{
+			"trigger": "timediff",
+			"contents": "timediff(${1:end}, ${2:start})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Difference between two times"
+		},
+		{
+			"trigger": "unixepoch",
+			"contents": "unixepoch(${1:time_value})$0",
+			"kind": ["function", "d", "Date and Time Function"],
+			"annotation": "date",
+			"details": "Seconds since 1970-01-01"
+		}
+	]
+}
