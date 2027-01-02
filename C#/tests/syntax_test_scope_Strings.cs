@@ -529,6 +529,27 @@ var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE 
 ///                                                                                                            ^ punctuation.definition.string.end.sql
 ///                                                                                                              ^ punctuation.terminator.statement.cs
 
+// a value in double quotes of the SQL, which are doubled
+var query = @"ALTER DATABASE d SET a = ""x""; SELECT 1";
+///                                    ^^ punctuation.definition.constant.begin.sql
+///                                       ^^ punctuation.definition.constant.end.sql
+///                                           ^^^^^^ keyword.other.verb.sql
+///                                                    ^ punctuation.terminator.statement.cs
+
+// doubled quotes within literals, names and comments of the SQL
+var query = @"SELECT 'a ""b"" c', [""d""] /* ""e"" */ -- ""f"" g";
+///                     ^^ constant.character.escape.cs
+///                        ^^ constant.character.escape.cs
+///                                ^^ constant.character.escape.cs
+///                                   ^^ constant.character.escape.cs
+///                                          ^^ constant.character.escape.cs
+///                                             ^^ constant.character.escape.cs
+///                                                      ^^ constant.character.escape.cs
+///                                                         ^^ constant.character.escape.cs
+///                                       ^^^^^^^^^^^ comment.block.sql
+///                                                   ^^ comment.line.double-dash.sql
+///                                                              ^ punctuation.terminator.statement.cs
+
 
 /**
  * Verbatim SQL format strings
@@ -610,6 +631,27 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///                                                                                                          ^ punctuation.section.interpolation.end.cs
 ///                                                                                                           ^ string.quoted.single.sql punctuation.definition.string.end.sql
 ///                                                                                                             ^ punctuation.terminator.statement.cs
+
+// a value in double quotes of the SQL, which are doubled
+var query = $@"ALTER DATABASE d SET a = ""x""; SELECT 1";
+///                                     ^^ punctuation.definition.constant.begin.sql
+///                                        ^^ punctuation.definition.constant.end.sql
+///                                            ^^^^^^ keyword.other.verb.sql
+///                                                     ^ punctuation.terminator.statement.cs
+
+// doubled quotes within literals, names and comments of the SQL
+var query = $@"SELECT 'a ""b"" c', [""d""] /* ""e"" */ -- ""f"" g";
+///                      ^^ constant.character.escape.cs
+///                         ^^ constant.character.escape.cs
+///                                 ^^ constant.character.escape.cs
+///                                    ^^ constant.character.escape.cs
+///                                           ^^ constant.character.escape.cs
+///                                              ^^ constant.character.escape.cs
+///                                                       ^^ constant.character.escape.cs
+///                                                          ^^ constant.character.escape.cs
+///                                        ^^^^^^^^^^^ comment.block.sql
+///                                                    ^^ comment.line.double-dash.sql
+///                                                               ^ punctuation.terminator.statement.cs
 
 
 /**

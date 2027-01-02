@@ -15,18 +15,21 @@ contexts:
   comment-prototype:
     - meta_prepend: true
     - include: string-terminator
+    - include: doubled-quotes
     - include: scope:source.cs.plain#string-placeholder-escapes
     - include: scope:source.cs.plain#extended-verbatim-string-placeholders
 
   identifier-prototype:
     - meta_prepend: true
     - include: string-terminator
+    - include: doubled-quotes
     - include: scope:source.cs.plain#string-placeholder-escapes
     - include: scope:source.cs.plain#extended-verbatim-string-placeholders
 
   string-prototype:
     - meta_prepend: true
     - include: string-terminator
+    - include: doubled-quotes
     - include: scope:source.cs.plain#string-placeholder-escapes
     - include: scope:source.cs.plain#extended-verbatim-string-placeholders
 
@@ -61,6 +64,15 @@ contexts:
       pop: 1
     - include: string-prototype
 
+  doubled-quotes:
+    # a pair is a quote of the SQL, whose second one would end the string
+    - match: '{{double_quote}}'
+      scope: constant.character.escape.cs
+
   string-terminator:
     - match: (?="(?!"))
       pop: 1
+
+variables:
+  # a double quote of the SQL is doubled in a verbatim string
+  double_quote: '""'
