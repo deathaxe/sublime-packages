@@ -1842,6 +1842,106 @@ sql = '''SELECT 'a\\{{b' FROM t'''
 # Placeholders #
 ################
 
+# replacement fields stand for names and printf placeholders end operators in a double-quoted string
+sql = "WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r"
+#           ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                               ^^^^^ support.type.sql constant.other.placeholder.python
+#                                             ^^^ constant.other.placeholder.python
+#                                                      ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                 ^ keyword.operator.comparison.sql
+#                                                                  ^^ constant.other.placeholder.python
+#                                                                          ^ keyword.operator.comparison.sql
+#                                                                           ^^ constant.other.placeholder.python
+
+# replacement fields stand for names and printf placeholders end operators in a single-quoted string
+sql = 'WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r'
+#           ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                               ^^^^^ support.type.sql constant.other.placeholder.python
+#                                             ^^^ constant.other.placeholder.python
+#                                                      ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                 ^ keyword.operator.comparison.sql
+#                                                                  ^^ constant.other.placeholder.python
+#                                                                          ^ keyword.operator.comparison.sql
+#                                                                           ^^ constant.other.placeholder.python
+
+# replacement fields stand for names and printf placeholders end operators in a triple-double-quoted string
+sql = """WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r"""
+#             ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                                 ^^^^^ support.type.sql constant.other.placeholder.python
+#                                               ^^^ constant.other.placeholder.python
+#                                                        ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                   ^ keyword.operator.comparison.sql
+#                                                                    ^^ constant.other.placeholder.python
+#                                                                            ^ keyword.operator.comparison.sql
+#                                                                             ^^ constant.other.placeholder.python
+
+# replacement fields stand for names and printf placeholders end operators in a triple-single-quoted string
+sql = '''WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r'''
+#             ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                                 ^^^^^ support.type.sql constant.other.placeholder.python
+#                                               ^^^ constant.other.placeholder.python
+#                                                        ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                   ^ keyword.operator.comparison.sql
+#                                                                    ^^ constant.other.placeholder.python
+#                                                                            ^ keyword.operator.comparison.sql
+#                                                                             ^^ constant.other.placeholder.python
+
+# a replacement field declares a column in a string
+sql = "CREATE TABLE {t} ({col} int)"
+#                   ^^^ meta.table.sql entity.name.table.sql
+#                        ^^^^^ entity.name.column.sql
+#                              ^^^ storage.type.sql
+
+# replacement fields stand for names and printf placeholders end operators in a raw double-quoted string
+sql = r"WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r"
+#            ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                                ^^^^^ support.type.sql constant.other.placeholder.python
+#                                              ^^^ constant.other.placeholder.python
+#                                                       ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                  ^ keyword.operator.comparison.sql
+#                                                                   ^^ constant.other.placeholder.python
+#                                                                           ^ keyword.operator.comparison.sql
+#                                                                            ^^ constant.other.placeholder.python
+
+# replacement fields stand for names and printf placeholders end operators in a raw single-quoted string
+sql = r'WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r'
+#            ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                                ^^^^^ support.type.sql constant.other.placeholder.python
+#                                              ^^^ constant.other.placeholder.python
+#                                                       ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                  ^ keyword.operator.comparison.sql
+#                                                                   ^^ constant.other.placeholder.python
+#                                                                           ^ keyword.operator.comparison.sql
+#                                                                            ^^ constant.other.placeholder.python
+
+# replacement fields stand for names and printf placeholders end operators in a raw triple-double-quoted string
+sql = r"""WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r"""
+#              ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                                  ^^^^^ support.type.sql constant.other.placeholder.python
+#                                                ^^^ constant.other.placeholder.python
+#                                                         ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                    ^ keyword.operator.comparison.sql
+#                                                                     ^^ constant.other.placeholder.python
+#                                                                             ^ keyword.operator.comparison.sql
+#                                                                              ^^ constant.other.placeholder.python
+
+# replacement fields stand for names and printf placeholders end operators in a raw triple-single-quoted string
+sql = r'''WITH {w!s} AS (SELECT a::{t.x}) SELECT {c} FROM {w} WHERE b<%i AND c=%r'''
+#              ^^^^^ entity.name.cte-table.sql constant.other.placeholder.python
+#                                  ^^^^^ support.type.sql constant.other.placeholder.python
+#                                                ^^^ constant.other.placeholder.python
+#                                                         ^^^ variable.name.table.sql constant.other.placeholder.python
+#                                                                    ^ keyword.operator.comparison.sql
+#                                                                     ^^ constant.other.placeholder.python
+#                                                                             ^ keyword.operator.comparison.sql
+#                                                                              ^^ constant.other.placeholder.python
+
+# a replacement field declares a column in a raw string
+sql = r"CREATE TABLE {t} ({col} int)"
+#                    ^^^ meta.table.sql entity.name.table.sql
+#                         ^^^^^ entity.name.column.sql
+#                               ^^^ storage.type.sql
+
 # fields and placeholders within SQL literals, names and comments of a triple-double-quoted string
 sql = """SELECT '{a} %s', "{b} %(c)d" /* {d} %s */ FROM t -- {e} %i"""
 # <- - meta.statement - meta.string

@@ -28,3 +28,14 @@ contexts:
     - meta_prepend: true
     - include: Packages/Python/Python.sublime-syntax#string-continuations
     - include: Packages/Python/Python.sublime-syntax#double-quoted-sql-raw-u-string-content
+
+variables:
+
+  # Braces: may be overidden for embedding in format strings
+  brace_end: \}\}
+  brace_start: \{\{
+
+  # a replacement field or a placeholder may stand for a name
+  # (keeps dialects from reading them as operators, too)
+  interpolation_start: |-
+    (?x: \{[\w.\[\]]*[}!:] | %(?: \( | [-+\#.*\d]*[acdeEfFgGiorsuxX] ) )
