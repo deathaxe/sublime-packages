@@ -8,7 +8,7 @@
 # `SQL (basic)` implements the ANSI SQL core shared by all dialects.
 # This syntax adds what's specific to the standard only.
 # No file extensions are assigned, as *.sql files are handled by `SQL`.
-name: SQL (ANSI)
+name: ANSI SQL
 scope: source.sql.ansi
 version: 2
 
