@@ -653,6 +653,11 @@ var query = $@"SELECT 'a ""b"" c', [""d""] /* ""e"" */ -- ""f"" g";
 ///                                                    ^^ comment.line.double-dash.sql
 ///                                                               ^ punctuation.terminator.statement.cs
 
+// braces of the SQL are doubled in a format string
+var query = $@"SELECT 1 FROM t WHERE MATCH(SHORTEST_PATH(a(-(e)->b){{1,3}}))";
+///                                                                ^^^^^^^ keyword.operator.quantifier.sql
+///                                                                          ^ punctuation.terminator.statement.cs
+
 
 /**
  * Raw SQL strings

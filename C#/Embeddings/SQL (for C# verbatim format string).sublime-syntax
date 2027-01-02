@@ -76,3 +76,6 @@ contexts:
 variables:
   # a double quote of the SQL is doubled in a verbatim string
   double_quote: '""'
+  # braces of the SQL are doubled in a format string
+  brace_start: \{\{
+  brace_end: \}\}
